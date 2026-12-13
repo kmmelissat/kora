@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SelectorPeriodo } from "@/features/home/ui/SelectorPeriodo";
 import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
 import { SinMovimientos } from "@/features/home/ui/SinMovimientos";
@@ -44,7 +43,7 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   const rango = rangoCorto(periodo.desdeFecha, periodo.hastaFecha);
   const hoy = fechaLocalDe(ahora);
   const tramos = tramosDelGrafico(periodo);
-  // El selector muestra el rango como dd/mm/aaaa
+  // El selector muestra el rango como dd/mm/aaaa. `hastaFecha` no se incluye: el último día es `hasta`
   const ddmmaaaa = (fecha: string) => fecha.split("-").reverse().join("/");
   // El nombre de la persona, si lo contó al crear el negocio: la bienvenida la saluda a ella y no al negocio
   const { data: claims } = bienvenida ? await supabase.auth.getClaims() : { data: null };
@@ -118,7 +117,7 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
       <div className="flex flex-col gap-6">
         {negocio.puedeGestionar && (
           <div className="-mb-2 flex justify-end">
-            <SelectorPeriodo modo={modo} etiqueta={modo === "todo" ? titulo : `${ddmmaaaa(periodo.desdeFecha)} - ${ddmmaaaa(periodo.hastaFecha)}`} desde={periodo.desdeFecha} hasta={hasta} hoy={hoy} />
+            <SelectorPeriodo modo={modo} etiqueta={modo === "todo" ? titulo : `${ddmmaaaa(periodo.desdeFecha)} - ${ddmmaaaa(hasta)}`} desde={periodo.desdeFecha} hasta={hasta} hoy={hoy} />
           </div>
         )}
         {tarjetaBienvenida}
@@ -149,12 +148,6 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
         </div>
 
         <PedidosRecientes pedidos={recientes} />
-
-        <nav aria-label={t.masEnlaces} className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <Link href="/balance" className="underline underline-offset-4 hover:text-foreground">{t.verBalance}</Link>
-          <Link href="/pedidos" className="underline underline-offset-4 hover:text-foreground">{t.verPedidos}</Link>
-          {negocio.vitrinaActiva && <Link href="/ajustes/tienda" className="underline underline-offset-4 hover:text-foreground">{t.verTienda}</Link>}
-        </nav>
       </div>
     </>
   );

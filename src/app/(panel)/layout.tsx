@@ -5,9 +5,13 @@ import { ArribaConDatos, ArribaSinDatos, BarraConDatos, BarraSinDatos } from "@/
 import { CarcasaKora } from "@/components/nav/CarcasaKora";
 import { PanelContenido } from "@/components/nav/PanelContenido";
 import { RequiereNegocio } from "@/components/nav/RequiereNegocio";
+import { textos } from "@/lib/textos";
 
 // El panel es privado: los buscadores no lo indexan.
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: { default: textos.nombre, template: `${textos.nombre} | %s` },
+  robots: { index: false, follow: false },
+};
 
 // La barra lateral y el panel redondeado donde va cada pantalla. Cada pantalla pone su propio encabezado.
 export default function PanelLayout({ children }: LayoutProps<"/">) {

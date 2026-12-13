@@ -15,7 +15,7 @@ import { textos } from "@/lib/textos";
 
 const t = textos.admin;
 
-export const metadata: Metadata = { title: t.titulo, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { absolute: `${textos.nombre} | ${t.titulo}` }, robots: { index: false, follow: false } };
 
 /** El panel de la admin de Kora: elegir los destacados del Marketplace. Para cualquier otra cuenta, no existe. */
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {

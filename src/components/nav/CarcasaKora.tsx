@@ -56,7 +56,7 @@ export function CarcasaKora({ barra, arriba, children }: { barra: ReactNode; arr
       open={!cerrado}
       onOpenChange={cambiar}
       style={{ "--sidebar-width": "256px", "--sidebar-width-icon": "76px" } as CSSProperties}
-      className="relative isolate bg-background! max-md:flex-col md:h-dvh md:overflow-hidden"
+      className="relative isolate bg-background! h-dvh overflow-hidden max-md:flex-col"
     >
       <Fondo />
       <a
