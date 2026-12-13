@@ -49,6 +49,7 @@ export const nav = {
   alternarMenu: "Abrir o cerrar el menú",
   sinAvisos: "No hay nada nuevo.",
   menuPerfil: "Menú de tu cuenta",
+  tema: { titulo: "Apariencia", claro: "Claro", oscuro: "Oscuro", sistema: "Como el sistema" },
   rapida: {
     titulo: "Acción rápida",
     atajo: "N",

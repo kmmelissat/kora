@@ -5,7 +5,6 @@ import { ImageResponse } from "next/og";
 import type { ReactElement } from "react";
 import sharp from "sharp";
 import { urlFoto } from "./fotos";
-import { textos } from "./textos";
 
 // Lo que comparten las imágenes de vista previa (las que se ven al pegar un enlace en WhatsApp o Instagram):
 // tamaño, colores de la marca, fuentes, el isotipo y las fotos ya listas para dibujar.
@@ -58,6 +57,12 @@ export function isoOg(): Promise<string> {
   return (iso ??= readFile(join(process.cwd(), "public/kora/kori-moneda.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
 }
 
+let logo: Promise<string> | null = null;
+/** El logo completo (moneda y palabra), listo para un <img>. */
+export function logoOg(): Promise<string> {
+  return (logo ??= readFile(join(process.cwd(), "public/kora/logo.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
+}
+
 /**
  * Una foto del bucket como PNG cuadrado (el dibujante de imágenes no entiende WebP). null si no se pudo:
  * la imagen se arma igual, sin esa foto.
@@ -74,15 +79,12 @@ export async function fotoOg(ruta: string | null | undefined, lado = 600): Promi
   }
 }
 
-/** El logo de Kora, igual que en la app: el isotipo y "punch." en minúscula. */
-export function LogoOg({ iso, escala = 1 }: { iso: string; escala?: number }) {
+/** El logo de Kora, igual que en la app. */
+export function LogoOg({ logo, escala = 1 }: { logo: string; escala?: number }) {
   return (
-    <div style={{ display: "flex", alignSelf: "flex-start", alignItems: "center", gap: 10 * escala }}>
+    <div style={{ display: "flex", alignSelf: "flex-start" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={iso} width={48 * escala} height={48 * escala} alt="" />
-      <div style={{ display: "flex", fontFamily: "Fredoka", fontSize: 38 * escala, color: COLOR.tealOscuro, lineHeight: 1 }}>
-        {textos.nombre.toLowerCase()}
-      </div>
+      <img src={logo} width={179 * escala} height={48 * escala} alt="" />
     </div>
   );
 }
@@ -112,10 +114,10 @@ export function StickerOg({ foto, lado, giro, iso, sombra = COLOR.tealOscuro }: 
 }
 
 /** Si la tienda o el producto ya no existen: la marca sola, para que el enlace igual se vea bien. */
-export function VaciaOg({ iso }: { iso: string }) {
+export function VaciaOg({ logo }: { logo: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COLOR.crema }}>
-      <LogoOg iso={iso} escala={3} />
+      <LogoOg logo={logo} escala={3} />
     </div>
   );
 }

@@ -52,7 +52,7 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
             </h2>
             <p className="text-sm text-texto-2">{t.alDiaTexto}</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
             <Icon nombre="check" className="size-4" />
             {t.alDiaTitulo}
           </span>
@@ -62,7 +62,7 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
             <li key={a.href} className="flex">
               <Link
                 href={a.href}
-                className={`group relative flex min-h-24 w-full overflow-hidden flex-col justify-between rounded-[20px] p-4 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 ${a.href === "/productos/nuevo" ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}
+                className="group relative flex min-h-24 w-full flex-col justify-between overflow-hidden rounded-[20px] border border-linea bg-gris-50 p-4 text-foreground transition-colors hover:bg-gris-100 focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 {a.href === "/asistente" && (
                   <>
@@ -71,7 +71,7 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
                     <Destello className="right-3 top-12 size-3" retraso="1.7s" />
                   </>
                 )}
-                <span className="flex size-9 items-center justify-center rounded-[12px] bg-card">
+                <span className={`flex size-9 items-center justify-center rounded-full ${a.href === "/productos/nuevo" ? "bg-primary text-primary-foreground" : "bg-ficha-verde text-chip-texto-verde"}`}>
                   <Icon nombre={a.icono} className="size-5" />
                 </span>
                 <span className="flex items-end justify-between gap-2 text-sm font-semibold leading-tight">
@@ -87,7 +87,7 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
   }
 
   return (
-    <section aria-labelledby="atencion" className="relative flex h-full flex-col gap-5 rounded-[24px] bg-accent p-6 text-accent-foreground">
+    <section aria-labelledby="atencion" className="relative flex h-full flex-col gap-5 rounded-[24px] bg-accent p-6 text-accent-foreground dark:border dark:border-border dark:bg-card dark:text-foreground">
       <h2 id="atencion" className="text-lg">
         {t.accionTitulo}
       </h2>
@@ -111,10 +111,10 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
       </div>
 
       {resto.length > 0 && (
-        <ul className="flex flex-col gap-1 border-t border-accent-foreground/20 pt-3">
+        <ul className="flex flex-col gap-1 border-t border-accent-foreground/20 pt-3 dark:border-border">
           {resto.map((p) => (
             <li key={p.clave}>
-              <Link href={p.href} className="flex min-h-10 items-center gap-2.5 rounded-full px-3 text-sm font-medium hover:bg-card/50">
+              <Link href={p.href} className="flex min-h-10 items-center gap-2.5 rounded-full px-3 text-sm font-medium hover:bg-card/50 dark:hover:bg-secondary">
                 <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${p.punto}`} />
                 <span className="min-w-0 flex-1 truncate">
                   <b className="font-semibold">{p.cifra}</b> {p.titulo}

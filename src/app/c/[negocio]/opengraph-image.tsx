@@ -1,7 +1,7 @@
 import { agruparParaVitrina } from "@/features/catalog/agruparVitrina";
 import { colorDeMarca } from "@/features/catalog/marca";
 import { listarProductosPublicos, obtenerNegocioPublico } from "@/features/catalog/repositorio";
-import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, logoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
@@ -33,7 +33,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
     listarProductosPublicos(supabase, slug).catch(() => []),
     isoOg(),
   ]);
-  if (!negocio) return imagenOg(<VaciaOg iso={iso} />);
+  if (!negocio) return imagenOg(<VaciaOg logo={await logoOg()} />);
 
   // Una foto por producto (no tres colores de la misma funda), primero lo que tiene unidades
   const productos = agruparParaVitrina(lista);
@@ -90,7 +90,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <LogoOg iso={iso} escala={0.9} />
+          <LogoOg logo={await logoOg()} escala={0.9} />
           <span style={{ fontSize: 22, color: COLOR.texto2, whiteSpace: "nowrap" }}>{`${dominio}/c/${slug}`}</span>
         </div>
       </div>

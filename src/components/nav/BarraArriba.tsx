@@ -1,24 +1,26 @@
 "use client";
 
-import { Bell, CircleHelp, Search, Settings } from "lucide-react";
+import { Bell, Check, CircleHelp, Monitor, Moon, Search, Settings, Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CerrarSesion } from "@/features/auth/ui/CerrarSesion";
 import { textos } from "@/lib/textos";
 import type { DatosBarra } from "./datosBarra";
 import { activaEn } from "./menu";
 import { Paleta } from "./Paleta";
+import { PeriodoEnBarra } from "./PeriodoEnBarra";
+import { elegirTema, suscribirTema, temaElegido } from "./tema";
 import { TITULOS } from "./titulos";
 import { useCerrarAfuera } from "./useCerrarAfuera";
 
 const t = textos.nav;
 
-const BOTON = "flex size-[42px] shrink-0 items-center justify-center rounded-full border border-border hover:border-brand";
+const BOTON = "flex size-[42px] shrink-0 items-center justify-center rounded-full bg-card dark:bg-secondary hover:bg-turquesa-3 dark:hover:bg-secondary";
 
 /** La barra de arriba: en qué pestaña estás, el buscador, los avisos y tu cuenta. */
-export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena }: DatosBarra) {
+export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGestionar }: DatosBarra) {
   const pathname = usePathname();
   const [paleta, setPaleta] = useState(false);
   const titulo = TITULOS.find((x) => activaEn(pathname, x.href))?.etiqueta ?? textos.nombre;
@@ -36,15 +38,20 @@ export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena }: DatosB
   }, []);
 
   return (
-    <div className="relative z-20 shrink-0 border-b border-border px-4 py-3 md:px-[40px]">
+    <div className="relative z-20 shrink-0 bg-turquesa-2 px-4 dark:bg-background pt-5 pb-2 md:px-[40px] md:pt-[22px]">
       {/* El mismo ancho que PanelContenido, para que los bordes caigan en línea */}
-      <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-2 transition-[max-width] duration-200 ease-linear group-has-data-[state=collapsed]/sidebar-wrapper:max-w-full md:gap-3">
+      <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-2 transition-[max-width] duration-300 ease-in-out group-has-data-[state=collapsed]/sidebar-wrapper:max-w-full md:gap-3">
       {pathname === "/inicio" ? (
           <h1 className="min-w-0 flex-1 truncate text-[22px] leading-[28px]">{textos.inicio.saludo(usuario.nombre)}</h1>
         ) : (
           <p className="min-w-0 flex-1 truncate font-heading text-[22px] leading-[28px]">{titulo}</p>
         )}
-      <button type="button" onClick={() => setPaleta(true)} aria-label={t.paleta.abrir} className={`${BOTON} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`}>
+      {pathname === "/inicio" && puedeGestionar && (
+          <div className="max-md:order-last max-md:basis-full">
+            <PeriodoEnBarra />
+          </div>
+        )}
+        <button type="button" onClick={() => setPaleta(true)} aria-label={t.paleta.abrir} className={`${BOTON} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`}>
         <Search className="size-[18px] shrink-0" />
         <span className="hidden flex-1 text-left text-[13px] text-muted-foreground md:block">{t.buscarCorto}</span>
         <kbd className="hidden rounded-full bg-muted px-2 py-[3px] font-sans text-[12px] leading-[16px] text-muted-foreground md:block">{t.barra.atajoBuscar}</kbd>
@@ -91,7 +98,7 @@ function Usuario({ usuario }: { usuario: DatosBarra["usuario"] }) {
   const iniciales = usuario.nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase();
 
   const avatar = (
-    <span className="flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-foreground bg-accent text-[14px] leading-[20px] font-medium text-accent-foreground">
+    <span className="flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-card text-[14px] leading-[20px] font-medium text-foreground dark:bg-lima-9 dark:text-lima-12">
       {usuario.logo ? <Image src={usuario.logo} alt="" width={80} height={80} className="size-full object-cover" /> : iniciales}
     </span>
   );
@@ -112,9 +119,32 @@ function Usuario({ usuario }: { usuario: DatosBarra["usuario"] }) {
             <Settings className="size-5" />
             {t.ajustes}
           </Link>
+          <Apariencia />
           <CerrarSesion variante="menu" />
         </div>
       )}
+    </div>
+  );
+}
+
+const TEMAS = [
+  { tema: "claro", etiqueta: t.tema.claro, Icono: Sun },
+  { tema: "oscuro", etiqueta: t.tema.oscuro, Icono: Moon },
+  { tema: "sistema", etiqueta: t.tema.sistema, Icono: Monitor },
+] as const;
+
+/** Claro, oscuro o como esté el sistema. */
+function Apariencia() {
+  const elegido = useSyncExternalStore(suscribirTema, temaElegido, () => "sistema" as const);
+  return (
+    <div role="group" aria-label={t.tema.titulo} className="my-1 border-y border-border py-1">
+      {TEMAS.map(({ tema, etiqueta, Icono }) => (
+        <button key={tema} type="button" role="menuitemradio" aria-checked={elegido === tema} onClick={() => elegirTema(tema)} className="flex min-h-11 w-full items-center gap-3 rounded-full px-3 text-left font-medium hover:bg-muted">
+          <Icono className="size-5" />
+          <span className="flex-1">{etiqueta}</span>
+          {elegido === tema && <Check className="size-4" />}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SelectorPeriodo } from "@/features/home/ui/SelectorPeriodo";
 import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
 import { SinMovimientos } from "@/features/home/ui/SinMovimientos";
 import { ButtonLink } from "@/components/ui/Button";
@@ -39,12 +38,9 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   const { supabase, negocio } = await negocioActual();
   const ahora = new Date();
   // El periodo: la semana por defecto, o el que se eligió en el selector
-  const { modo, periodo, previo, titulo, contra, hasta } = periodoInicio(modoPedido, desdePedido, hastaPedido, ahora);
+  const { periodo, previo, titulo, contra } = periodoInicio(modoPedido, desdePedido, hastaPedido, ahora);
   const rango = rangoCorto(periodo.desdeFecha, periodo.hastaFecha);
-  const hoy = fechaLocalDe(ahora);
   const tramos = tramosDelGrafico(periodo);
-  // El selector muestra el rango como dd/mm/aaaa. `hastaFecha` no se incluye: el último día es `hasta`
-  const ddmmaaaa = (fecha: string) => fecha.split("-").reverse().join("/");
   // El nombre de la persona, si lo contó al crear el negocio: la bienvenida la saluda a ella y no al negocio
   const { data: claims } = bienvenida ? await supabase.auth.getClaims() : { data: null };
   const nombrePersona = claims?.claims.user_metadata?.nombre_persona;
@@ -115,24 +111,18 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   return (
     <>
       <div className="flex flex-col gap-6">
-        {negocio.puedeGestionar && (
-          <div className="-mb-2 flex justify-end">
-            <SelectorPeriodo modo={modo} etiqueta={modo === "todo" ? titulo : `${ddmmaaaa(periodo.desdeFecha)} - ${ddmmaaaa(hasta)}`} desde={periodo.desdeFecha} hasta={hasta} hoy={hoy} />
-          </div>
-        )}
         {tarjetaBienvenida}
 
         <AvisoResenas pendientes={pendientesResenas} />
 
         {actual && (
           <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <CifraPeriodo principal etiqueta="Ingresos" valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" />
-            <CifraPeriodo etiqueta="Ganancia" valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="moneda" />
-            <CifraPeriodo etiqueta="Egresos" valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" icono="billetera" />
-            <CifraPeriodo etiqueta="Pedidos" valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" icono="pedidos" />
+            <CifraPeriodo principal etiqueta="Ganancia" contra={contra} color="bg-card text-primary" nota={actual.estimada ? "Estimada: faltan costos" : undefined} tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)} valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="ganancia" />
+            <CifraPeriodo etiqueta="Ingresos" contra={contra} color="bg-ficha-verde text-chip-texto-verde" valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" />
+            <CifraPeriodo etiqueta="Egresos" contra={contra} color="bg-chip-rojo text-chip-texto-rojo" valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" icono="billetera" />
+            <CifraPeriodo etiqueta="Pedidos" contra={contra} color="bg-ficha-celeste text-chip-texto-celeste" valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" icono="pedidos" />
           </section>
         )}
-        {actual && actual.estimada && <p className="-mt-3 text-sm text-texto-2">Estimada: faltan costos en algunos productos.</p>}
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
           {cifras && sinDatos && <SinMovimientos />}

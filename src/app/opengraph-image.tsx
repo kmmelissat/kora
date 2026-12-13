@@ -1,4 +1,4 @@
-import { COLOR, isoOg, imagenOg, LogoOg, TAMANO_OG } from "@/lib/og";
+import { COLOR, imagenOg, LogoOg, logoOg, TAMANO_OG } from "@/lib/og";
 import { textos } from "@/lib/textos";
 
 export const alt = textos.landing.titulo;
@@ -8,7 +8,6 @@ export const contentType = "image/jpeg";
 // La imagen que se ve al compartir el enlace: crema, borde y sombra duros, el logo sticker y el título de la landing.
 export default async function Imagen() {
   const t = textos.landing.hero;
-  const iso = await isoOg();
   return imagenOg(
     <div style={{ display: "flex", width: "100%", height: "100%", background: COLOR.crema, padding: 48, fontFamily: "Jakarta" }}>
       <div
@@ -25,7 +24,7 @@ export default async function Imagen() {
           padding: 56,
         }}
       >
-        <LogoOg iso={iso} escala={1.3} />
+        <LogoOg logo={await logoOg()} escala={1.3} />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", flexWrap: "wrap", fontSize: 84, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, color: COLOR.tealOscuro }}>
             <span style={{ marginRight: 20 }}>{t.tituloInicio}</span>

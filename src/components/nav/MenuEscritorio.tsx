@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
@@ -29,11 +30,7 @@ export function MenuEscritorio({ datos, cerrado, alternarMenu, abrirPaleta }: Pr
       cabecera={
         <div className="relative flex items-center justify-center gap-2 group-data-[cerrado]:flex-col">
           <Link href="/inicio" aria-label={textos.nombre} className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-superficie/70">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/kora/kori-moneda.svg" alt="" className="size-11 shrink-0" />
-            <span className="font-logo text-[30px] lowercase tracking-tight leading-none text-teal-oscuro group-data-[cerrado]:hidden">
-              kora
-            </span>
+            <Logo />
           </Link>
           <div className="absolute right-0 top-1/2 mt-2 flex -translate-y-1/2 items-center gap-0.5 group-data-[cerrado]:static group-data-[cerrado]:translate-y-0">
             <button

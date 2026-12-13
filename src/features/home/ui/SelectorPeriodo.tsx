@@ -46,7 +46,7 @@ export function SelectorPeriodo({ modo, etiqueta, desde, hasta, hoy, ruta = "/in
         }}
         aria-expanded={abierto}
         aria-haspopup="dialog"
-        className="flex h-10 items-center gap-2 rounded-full bg-card px-4 text-foreground text-sm font-semibold shadow-[0_1px_4px_rgb(14_31_43/0.14)] hover:shadow-md"
+        className="flex h-[42px] items-center gap-2 rounded-full bg-card px-4 text-[13px] text-foreground hover:bg-turquesa-3 dark:bg-secondary"
       >
         <Icon nombre="calendario" className="size-4 text-texto-2" />
         {etiqueta}

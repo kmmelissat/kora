@@ -23,9 +23,12 @@ const t = textos.nav;
 
 type Seccion = { href: Route; etiqueta: string; Icono: LucideIcon; externo?: boolean; contador?: number };
 
+/** Lo que aparece o desaparece al recoger la barra, al mismo ritmo que el ancho. */
+const FUNDIDO = "transition-opacity duration-300 ease-in-out";
+
 // La app usa 14 px de base: las medidas del diseño van en px para que no se encojan.
 const PILDORA =
-  "h-[38px]! w-full gap-[10px] rounded-full pl-[13px]! pr-[12px]! text-[13px] leading-[18px] font-medium text-primary-foreground hover:bg-card/20 hover:text-primary-foreground data-[active=true]:bg-card data-[active=true]:hover:bg-card data-[active=true]:font-bold data-[active=true]:text-foreground data-[active=true]:hover:text-foreground group-data-[collapsible=icon]:size-[38px]! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! [&>svg]:size-[18px]";
+  "h-[38px]! w-full gap-[10px] rounded-full pl-[13px]! pr-[12px]! text-[13px] leading-[18px] font-medium text-tinta-12 dark:text-tinta-2 hover:bg-card/60 hover:text-tinta-12 dark:hover:text-tinta-2 data-[active=true]:bg-primary data-[active=true]:hover:bg-primary data-[active=true]:font-bold data-[active=true]:text-primary-foreground data-[active=true]:hover:text-primary-foreground group-data-[collapsible=icon]:h-[38px]! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:pl-[13px]! group-data-[collapsible=icon]:pr-[12px]! transition-colors [&>svg]:size-[18px]";
 
 /** La barra lateral de Kora. En el celular es el mismo contenido dentro de un cajón. */
 export function BarraKora(datos: DatosBarra) {
@@ -94,37 +97,30 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
   return (
     <>
       <Sidebar variant="inset" collapsible="icon" className="px-0! py-[16px]!">
-        <SidebarHeader
-          className={cn(
-            "gap-[4px] px-[16px] pt-[20px] pb-0 text-primary-foreground",
-            recogida && "items-center",
-          )}
-        >
-          <div className="flex items-center justify-center pt-[4px] pb-[12px]">
-            <Link href="/inicio" aria-label={textos.nombre} className="flex items-center gap-[10px] rounded-full">
-              <span className={"relative block size-[38px] shrink-0"}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- el SVG trae aire alrededor: se agranda para que la moneda mida lo del diseño */}
-                <img src="/kora/kori-moneda.svg" alt="" className="absolute top-1/2 left-1/2 size-[126%] max-w-none -translate-1/2" />
-              </span>
-              {!recogida && <span className="font-heading text-[32px] leading-[36px] tracking-[-0.02em]">kora</span>}
+        {/* Recoger no cambia el orden ni mueve los íconos: el texto solo se desvanece mientras la barra se angosta */}
+        <SidebarHeader className="px-[16px] pt-[20px] pb-0 text-tinta-12 dark:text-tinta-2">
+          <div className="pt-[4px] pb-[12px]">
+            {/* Un solo dibujo, centrado: al recoger se desliza a la izquierda y el recorte esconde la palabra, así queda la moneda */}
+            <Link href="/inicio" aria-label={textos.nombre} className="block overflow-hidden rounded-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/kora/logo.svg" alt="" className={cn("h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:hidden", recogida ? "ml-[3px]" : "ml-[41px]")} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/kora/logo-blanco.svg" alt="" className={cn("hidden h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:block", recogida ? "ml-[3px]" : "ml-[41px]")} />
             </Link>
           </div>
         </SidebarHeader>
 
-        <SidebarContent className={cn("gap-[4px] px-[16px] pt-[4px] group-data-[collapsible=icon]:overflow-y-auto", recogida && "items-center [scrollbar-width:none]")}>
-          <nav aria-label="Principal" className={cn("flex w-full flex-col gap-[4px]", recogida && "items-center")}>
+        <SidebarContent className="gap-[4px] overflow-x-hidden px-[16px] pt-[4px] [scrollbar-width:none] group-data-[collapsible=icon]:overflow-y-auto">
+          <nav aria-label="Principal" className="flex w-full flex-col gap-[4px]">
             {grupos.map((g) => (
-              <section key={g.titulo} aria-label={g.titulo} className={cn("flex w-full flex-col gap-[4px]", recogida && "items-center")}>
-                {recogida ? (
-                  <span aria-hidden="true" className="flex h-[36px] shrink-0 items-center">
-                    <span className="h-px w-[28px] bg-card/40" />
-                  </span>
-                ) : (
-                  <h2 className="pt-[16px] pb-[4px] pl-[14px] font-sans text-[11px] leading-[16px] font-medium tracking-[0.08em] text-primary-foreground/80 uppercase">
+              <section key={g.titulo} aria-label={g.titulo} className="flex w-full flex-col gap-[4px]">
+                <div className="relative h-[36px] shrink-0">
+                  <h2 className={cn("pt-[16px] pl-[14px] font-sans text-[11px] leading-[16px] font-medium tracking-[0.08em] whitespace-nowrap text-tinta-11 dark:text-tinta-6 uppercase", FUNDIDO, recogida && "opacity-0")}>
                     {g.titulo}
                   </h2>
-                )}
-                <SidebarMenu className={cn("gap-[4px]", recogida && "items-center")}>
+                  <span aria-hidden="true" className={cn("absolute top-1/2 left-[8px] h-px w-[28px] bg-tinta-12/15 dark:bg-card", FUNDIDO, !recogida && "opacity-0")} />
+                </div>
+                <SidebarMenu className="gap-[4px]">
                   {g.secciones.map((s) => {
                     const activa = !s.externo && activaEn(pathname, s.href);
                     return (
@@ -137,14 +133,14 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
                             {...(s.externo ? { target: "_blank", rel: "noreferrer" } : {})}
                           >
                             <s.Icono />
-                            {!recogida && <span className="flex-1 truncate">{s.etiqueta}</span>}
-                            {!recogida && !!s.contador && (
-                              <span className="rounded-full bg-accent px-[8px] py-[2px] font-bold text-[12px] leading-[16px] font-medium text-accent-foreground">
+                            <span className={cn("min-w-0 flex-1 overflow-hidden whitespace-nowrap", FUNDIDO, recogida && "opacity-0")}>{s.etiqueta}</span>
+                            {!!s.contador && (
+                              <span className={cn("rounded-full bg-accent px-[8px] py-[2px] text-[12px] leading-[16px] font-bold text-accent-foreground", FUNDIDO, recogida && "opacity-0")}>
                                 <span className="sr-only">{t.porAtender(s.contador)}: </span>
                                 {s.contador}
                               </span>
                             )}
-                            {!recogida && s.externo && <ExternalLink className="size-[16px]! opacity-70" />}
+                            {s.externo && <ExternalLink className={cn("size-[16px]!", FUNDIDO, recogida ? "opacity-0" : "opacity-70")} />}
                             {s.externo && <span className="sr-only">{textos.explorar.sobre.nuevaPestana}</span>}
                           </Link>
                         </SidebarMenuButton>
@@ -159,13 +155,13 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
 
         {/* Abrir y recoger: en la misma esquina de las dos formas. En el celular el cajón se cierra tocando afuera */}
         {!isMobile && (
-          <SidebarFooter className={cn("px-[16px] pt-[8px] pb-[8px]", recogida && "items-center")}>
+          <SidebarFooter className="px-[16px] pt-[8px] pb-[8px]">
             <button
               type="button"
               onClick={toggleSidebar}
               aria-label={t.alternarMenu}
               aria-expanded={!recogida}
-              className={cn("flex size-[38px] items-center justify-center rounded-full text-primary-foreground/80 hover:bg-card/20 hover:text-primary-foreground", !recogida && "ml-[3px]")}
+              className={cn("flex size-[38px] items-center justify-center rounded-full text-tinta-11 dark:text-tinta-6 ml-[3px] hover:bg-card/60 hover:text-tinta-12 dark:hover:text-tinta-2")}
             >
               {recogida ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
             </button>

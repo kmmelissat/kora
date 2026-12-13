@@ -13,7 +13,7 @@ export function Pie() {
     <footer className="border-t border-teal-oscuro bg-teal-oscuro text-crema">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1.4fr] md:px-8">
         <div className="flex flex-col items-start gap-4">
-          <Logo />
+          <Logo claro />
           <p className="max-w-xs text-crema/80">{textos.eslogan}</p>
           <p className="flex items-center gap-2 text-sm text-crema/80">
             <span className="-rotate-3 rounded-md border border-crema bg-chip-amarillo px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-teal-oscuro">

@@ -148,6 +148,43 @@
   --destructive-foreground: #ffffff;
 }
 
+/* Los tokens fijos que usan las pantallas, en oscuro: así no hay que tocar cada clase. */
+.dark {
+  --color-teal-oscuro: var(--color-tinta-2);
+  --color-teal: var(--color-turquesa-7);
+  --color-texto: var(--color-tinta-2);
+  --color-texto-2: var(--color-tinta-6);
+  --color-superficie: var(--color-noche-2);
+  --color-fondo: var(--color-noche-1);
+  --color-crema: var(--color-noche-1);
+  --color-linea: var(--color-noche-4);
+  --color-borde: var(--color-noche-4);
+  --color-gris-50: var(--color-noche-3);
+  --color-gris-100: var(--color-noche-4);
+  --color-chip-celeste: var(--color-celeste-12);
+  --color-chip-amarillo: var(--color-lima-12);
+  --color-chip-rosa: var(--color-violeta-12);
+  --color-chip-lila: var(--color-violeta-12);
+  --color-chip-verde: var(--color-turquesa-12);
+  --color-chip-rojo: var(--color-peligro-12);
+  --color-chip-texto-amarillo: var(--color-lima-7);
+  --color-chip-texto-rosa: var(--color-violeta-4);
+  --color-chip-texto-lila: var(--color-violeta-4);
+  --color-chip-texto-verde: var(--color-turquesa-6);
+  --color-chip-texto-rojo: var(--color-peligro-5);
+  --color-chip-texto-celeste: var(--color-celeste-5);
+  --color-chip-texto-neutro: var(--color-tinta-4);
+  --color-ficha-celeste: var(--color-celeste-12);
+  --color-ficha-rosa: var(--color-violeta-12);
+  --color-ficha-amarillo: var(--color-lima-12);
+  --color-ficha-lila: var(--color-violeta-12);
+  --color-ficha-verde: var(--color-turquesa-12);
+  --color-ficha-teal: var(--color-turquesa-12);
+  --color-ambar-texto: var(--color-lima-7);
+  --color-exito: var(--color-turquesa-7);
+  --color-error: var(--color-peligro-6);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -781,5 +818,11 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
 
 /* La barra en el celular es un cajón aparte: lleva el mismo gradiente que el fondo del escritorio */
 [data-sidebar="sidebar"][data-mobile="true"] {
-  background: linear-gradient(to bottom, var(--color-turquesa-10), var(--color-violeta-9));
+  background: linear-gradient(to bottom, var(--color-turquesa-5), var(--color-violeta-5));
+}
+
+/* En oscuro, el marco va con color (turquesa a violeta) y el panel casi negro, para que el marco resalte */
+.dark [data-fondo-kora],
+.dark [data-sidebar="sidebar"][data-mobile="true"] {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--color-turquesa-11) 45%, var(--color-noche-1)), color-mix(in oklab, var(--color-violeta-11) 45%, var(--color-noche-1)));
 }

@@ -21,7 +21,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
         </div>
         <Link
           href="/pedidos"
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-muted px-4 text-sm font-semibold text-teal-oscuro transition-colors hover:bg-tinta-4"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-turquesa-3 px-4 text-sm font-semibold text-teal-oscuro transition-colors hover:bg-turquesa-4 dark:bg-secondary dark:hover:bg-noche-4"
         >
           {t.verPedidos}
           <Icon nombre="adelante" className="size-4" />
@@ -47,7 +47,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
                   ) : (
                     <span
                       aria-hidden="true"
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold bg-foreground text-accent`}
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold bg-foreground text-accent dark:bg-secondary`}
                     >
                       {cliente.trim().charAt(0).toUpperCase() || "?"}
                     </span>

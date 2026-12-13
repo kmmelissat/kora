@@ -1,5 +1,5 @@
 import { explorarProductos } from "@/features/catalog/explorar";
-import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, logoOg, StickerOg, TAMANO_OG } from "@/lib/og";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
 
@@ -44,7 +44,7 @@ export default async function Imagen() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <LogoOg iso={iso} escala={1.1} />
+          <LogoOg logo={await logoOg()} escala={1.1} />
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 50, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1.5 }}>
               <span style={{ whiteSpace: "nowrap" }}>{t.ogExplorarTitulo}</span>

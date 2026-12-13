@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -10,19 +11,6 @@ import { ajustesEscritorio, pestanas, type DatosMenu } from "./menu";
 import { Buscar, TarjetaPerfil } from "./PiezasMenu";
 
 const t = textos.nav;
-
-/** El iso con "kora" (el mismo del menú de escritorio). */
-function LogoKora() {
-  return (
-    <span className="flex items-center gap-2">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kora/kori-moneda.svg" alt="" className="size-11 shrink-0" />
-      <span className="font-logo text-[32px] lowercase tracking-tight leading-none text-teal-oscuro">
-        kora
-      </span>
-    </span>
-  );
-}
 
 function Punto({ datos }: { datos: DatosMenu }) {
   if (datos.porAtender === 0) return null;
@@ -64,7 +52,7 @@ export function EncabezadoMovil({
         </button>
       </div>
       <Link href="/inicio" aria-label={t.inicio} className="group">
-        <LogoKora />
+        <Logo />
       </Link>
       <Link
         href="/asistente"
@@ -133,7 +121,7 @@ export function BarraLateral({
         cabecera={
           <div className="flex items-center justify-between gap-2 group-data-[cerrado]:flex-col">
             <Link href="/inicio" aria-label={textos.nombre} className="px-1">
-              <LogoKora />
+              <Logo />
             </Link>
             <div className="flex items-center group-data-[cerrado]:flex-col">
               {buscar}

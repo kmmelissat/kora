@@ -2,7 +2,7 @@ import { nombreBase } from "@/domain";
 import { colorDeMarca } from "@/features/catalog/marca";
 import { listarProductosPublicos, obtenerNegocioPublico, obtenerProductoPublico } from "@/features/catalog/repositorio";
 import { formatearDolares } from "@/lib/formato";
-import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, logoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
@@ -27,7 +27,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
     listarProductosPublicos(supabase, slug).catch(() => []),
     isoOg(),
   ]);
-  if (!negocio || !p) return imagenOg(<VaciaOg iso={iso} />);
+  if (!negocio || !p) return imagenOg(<VaciaOg logo={await logoOg()} />);
 
   // Con variantes: el rango de precios y todo lo que queda entre todas
   const familia = p.grupo ? todos.filter((o) => o.grupo === p.grupo) : [];
@@ -97,7 +97,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 24, color: COLOR.texto2 }}>{`${dominio}/c/${slug}`}</span>
-            <LogoOg iso={iso} escala={0.9} />
+            <LogoOg logo={await logoOg()} escala={0.9} />
           </div>
         </div>
       </div>
