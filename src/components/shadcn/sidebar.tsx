@@ -53,6 +53,23 @@ function useSidebar() {
   return context
 }
 
+const sinCambios = () => () => {}
+
+/**
+ * La barra llega por Suspense y puede hidratar después de que el proveedor ya leyó que estaba recogida. Mientras
+ * hidrata se le da el estado del servidor (abierta) y justo después el de verdad.
+ */
+function SidebarAlHidratar({ children }: { children: React.ReactNode }) {
+  const contexto = useSidebar()
+  const hidratada = React.useSyncExternalStore(sinCambios, () => true, () => false)
+
+  return (
+    <SidebarContext.Provider value={hidratada ? contexto : { ...contexto, state: "expanded", open: true }}>
+      {children}
+    </SidebarContext.Provider>
+  )
+}
+
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -697,6 +714,7 @@ function SidebarMenuSubButton({
 
 export {
   Sidebar,
+  SidebarAlHidratar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,

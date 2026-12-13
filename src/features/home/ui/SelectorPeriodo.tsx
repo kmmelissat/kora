@@ -46,14 +46,14 @@ export function SelectorPeriodo({ modo, etiqueta, desde, hasta, hoy, ruta = "/in
         }}
         aria-expanded={abierto}
         aria-haspopup="dialog"
-        className="flex h-10 items-center gap-2 rounded-[14px] border border-linea bg-superficie px-3.5 text-sm font-medium shadow-xs hover:border-teal-oscuro/40"
+        className="flex h-10 items-center gap-2 rounded-full bg-card px-4 text-foreground text-sm font-semibold shadow-[0_1px_4px_rgb(14_31_43/0.14)] hover:shadow-md"
       >
         <Icon nombre="calendario" className="size-4 text-texto-2" />
         {etiqueta}
         <Icon nombre="flecha" className={`size-4 text-texto-2 transition-transform ${abierto ? "rotate-180" : ""}`} />
       </button>
       {abierto && (
-        <div role="dialog" aria-label="Elegir periodo" className="absolute right-0 z-30 mt-2 flex w-[min(92vw,34rem)] flex-col gap-4 rounded-[24px] border border-linea bg-superficie p-4 shadow-lg sm:flex-row">
+        <div role="dialog" aria-label="Elegir periodo" className="absolute right-0 z-30 mt-2 flex w-[min(92vw,34rem)] flex-col gap-4 rounded-[24px] border border-linea bg-superficie p-4 text-foreground shadow-lg sm:flex-row">
           <ul className="flex flex-row flex-wrap gap-1 sm:w-44 sm:shrink-0 sm:flex-col sm:border-r sm:border-linea sm:pr-3">
             {PREDETERMINADOS.map((o) => (
               <li key={o.modo} className="max-sm:flex-1">

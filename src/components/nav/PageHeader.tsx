@@ -2,6 +2,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { TituloPantalla } from "./TituloPantalla";
 
 /**
  * El encabezado de cada pantalla. `volver` pone una flecha al lado del título (su texto queda para lectores de
@@ -35,10 +36,7 @@ export function PageHeader({
           </Link>
         )}
         <div className="min-w-0">
-          <h1 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">
-            <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] bg-rosa" />
-            {titulo}
-          </h1>
+          <TituloPantalla>{titulo}</TituloPantalla>
           {descripcion && <p className="mt-1 text-sm text-texto-2">{descripcion}</p>}
         </div>
       </div>

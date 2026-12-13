@@ -99,7 +99,7 @@ Detalle de diseño y reglas en [GESTION.md](GESTION.md). La sección "Dinero" (`
 
 - ✅ Exportar productos, pedidos, clientes y gastos a CSV.
 - ✅ Reseñas: llegan pendientes y la tienda decide cuáles publicar, ocultar o borrar; también puede agregar las suyas.
-- ✅ Inicio, resumen del periodo (estilo Punch, `features/home/ui/Panel.tsx`): un selector de rango pegado al título (`SelectorPeriodo`): el mes por defecto, con sus fechas; al abrirlo, desde–hasta y los predeterminados Esta semana, Este mes, Últimos 90 días y Todo el historial (en la dirección: `?p=semana|90|todo|rango&desde=&hasta=`; lógica en `periodoInicio.ts`). Debajo, cuatro cifras del periodo (`CifraPeriodo`: Vendiste, Ganancia, Gastos y Pedidos, cada una con su cambio contra el periodo anterior en verde si es bueno, rojo si es malo y gris si no cambió; en Gastos, subir es lo malo); el gráfico de barras de ventas y gastos (`GraficoPeriodo`, por día, semana o mes según el largo; `tramosDelGrafico`) junto a "Para atender hoy" (estado de ahora, no depende del periodo); y los pedidos recientes. Los primeros pasos se quitaron (tarjeta, avance en el menú y su lógica) para rehacerlos desde cero; falta restilar la bienvenida y el aviso de reseñas.
+- ✅ Inicio, resumen del periodo (estilo Punch, `features/home/ui/Panel.tsx`): un selector de rango pegado al título (`SelectorPeriodo`): el mes por defecto, con sus fechas; al abrirlo, desde–hasta y los predeterminados Esta semana, Este mes, Últimos 90 días y Todo el historial (en la dirección: `?p=semana|90|todo|rango&desde=&hasta=`; lógica en `periodoInicio.ts`). Debajo, cuatro cifras del periodo (`CifraPeriodo`: Vendiste, Ganancia, Gastos y Pedidos, cada una con su cambio contra el periodo anterior en verde si es bueno, rojo si es malo y gris si no cambió; en Gastos, subir es lo malo); el gráfico de barras de ventas y gastos (`GraficoPeriodo`, por día, semana o mes según el largo; `tramosDelGrafico`) junto a "Para atender hoy" (estado de ahora, no depende del periodo); y los pedidos recientes. Los primeros pasos se quitaron (tarjeta, avance en el menú y su lógica) para rehacerlos desde cero; falta restilar la bienvenida y el aviso de reseñas. El saludo va en la barra de arriba; el selector (fechas dd/mm/aaaa), debajo, a la derecha. Si el periodo no tiene dinero ni pedidos, no se muestran los porcentajes y en lugar del gráfico sale un estado vacío con «Registrar venta» (`SinMovimientos`).
 
 ## Para quien compra (la vitrina, `/c/<tienda>`)
 
@@ -192,6 +192,7 @@ Cada sección, sus rutas y dónde está su código (en `src/features/` salvo que
 | Sección | Rutas | Código |
 |---|---|---|
 | Inicio | `/inicio` | `home` |
+| Barra de arriba (pestaña, buscador ⌘K, avisos, cuenta) | todo el panel | `components/nav/BarraArriba.tsx` |
 | Productos | `/productos` (`/nuevo`, `/lote`, `/importar`, `/promociones`, `/promociones/nueva`, `/<código>`, `/<código>/editar`) | `products`, `import`, `offers` (ofertas con fechas), `promotions` (packs y llevá y pagá) |
 | Pedidos | `/pedidos` (`/nuevo`, `/<código>`) | `orders`, `payments` (cobros y comprobante con IA), `shipping` (envíos y paquetera) |
 | Clientes | `/clientes` (`/<id>`) | `customers` |

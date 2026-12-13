@@ -45,6 +45,9 @@ export const nav = {
   porAtender: (n: number) => (n === 1 ? "1 pedido requiere tu acción" : `${n} pedidos requieren tu acción`),
   urgente: "Hay algo urgente",
   enCamino: (n: number) => (n === 1 ? "1 pedido en camino" : `${n} pedidos en camino`),
+  avisos: "Notificaciones",
+  alternarMenu: "Abrir o cerrar el menú",
+  sinAvisos: "No hay nada nuevo.",
   menuPerfil: "Menú de tu cuenta",
   rapida: {
     titulo: "Acción rápida",

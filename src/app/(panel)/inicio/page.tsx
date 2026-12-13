@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/nav/PageHeader";
+import { SelectorPeriodo } from "@/features/home/ui/SelectorPeriodo";
+import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
+import { SinMovimientos } from "@/features/home/ui/SinMovimientos";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
 import { GraficoPeriodo } from "@/features/home/ui/GraficoPeriodo";
 import { PedidosRecientes } from "@/features/home/ui/PedidosRecientes";
 import { TarjetaAtencion } from "@/features/home/ui/TarjetaAtencion";
@@ -19,7 +20,6 @@ import { flujoPorPeriodos } from "@/features/home/flujo";
 import { gastosComoSalidas, pagosDelPeriodo } from "@/features/profit/movimientos";
 import { partidasDelPeriodo } from "@/features/gestion/apartes";
 import { periodoInicio, tramosDelGrafico } from "@/features/home/periodoInicio";
-import { SelectorPeriodo } from "@/features/home/ui/SelectorPeriodo";
 import { compararCifra, rangoCorto } from "@/features/home/resumenSemana";
 import { aplicarGastosFijos } from "@/features/gestion/gastosFijos";
 import { formatearDolares } from "@/lib/formato";
@@ -44,6 +44,8 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   const rango = rangoCorto(periodo.desdeFecha, periodo.hastaFecha);
   const hoy = fechaLocalDe(ahora);
   const tramos = tramosDelGrafico(periodo);
+  // El selector muestra el rango como dd/mm/aaaa
+  const ddmmaaaa = (fecha: string) => fecha.split("-").reverse().join("/");
   // El nombre de la persona, si lo contó al crear el negocio: la bienvenida la saluda a ella y no al negocio
   const { data: claims } = bienvenida ? await supabase.auth.getClaims() : { data: null };
   const nombrePersona = claims?.claims.user_metadata?.nombre_persona;
@@ -78,22 +80,6 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
     negocio.puedeGestionar ? contarPendientes(supabase, negocio.id) : 0,
   ]);
 
-  const encabezado = (
-    <PageHeader
-      titulo={
-        negocio.nombre ? (
-          <>
-            Hola, {negocio.nombre}
-          </>
-        ) : (
-          t.saludo("")
-        )
-      }
-      descripcion={t.subtitulo}
-      accion={negocio.puedeGestionar ? <SelectorPeriodo modo={modo} etiqueta={modo === "semana" ? `${titulo} · ${rango}` : modo === "todo" ? titulo : rango} desde={periodo.desdeFecha} hasta={hasta} hoy={hoy} /> : undefined}
-    />
-  );
-
   // Sin unidades de ningún tipo es que todavía no hay productos.
   const sinProductos = unidades.disponibles + unidades.apartadas + unidades.vendidas === 0;
   const r = resumenInicio(unidades, pedidos, ahora);
@@ -104,7 +90,6 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   if (sinProductos) {
     return (
       <>
-        <PageHeader titulo={t.saludo(negocio.nombre)} descripcion={t.subtitulo} />
         <div className="flex flex-col gap-4">
           {tarjetaBienvenida}
           <EmptyState
@@ -126,27 +111,33 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
   };
   const actual = datos(-1);
   const anterior = datos(-2);
+  const sinDatos = !!actual && !actual.vendido && !actual.gastos && !actual.pedidos;
 
   return (
     <>
-      {encabezado}
       <div className="flex flex-col gap-6">
+        {negocio.puedeGestionar && (
+          <div className="-mb-2 flex justify-end">
+            <SelectorPeriodo modo={modo} etiqueta={modo === "todo" ? titulo : `${ddmmaaaa(periodo.desdeFecha)} - ${ddmmaaaa(periodo.hastaFecha)}`} desde={periodo.desdeFecha} hasta={hasta} hoy={hoy} />
+          </div>
+        )}
         {tarjetaBienvenida}
 
         <AvisoResenas pendientes={pendientesResenas} />
 
         {actual && (
           <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <CifraPeriodo etiqueta="Ingresos" valor={formatearDolares(actual.vendido)} cambio={anterior ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" color="bg-ficha-celeste" />
-            <CifraPeriodo etiqueta="Ganancia" valor={formatearDolares(actual.ganancia)} cambio={anterior ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="moneda" color="bg-ficha-verde" />
-            <CifraPeriodo etiqueta="Egresos" valor={formatearDolares(actual.gastos)} cambio={anterior ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" icono="billetera" color="bg-ficha-rosa" />
-            <CifraPeriodo etiqueta="Pedidos" valor={actual.pedidos} cambio={anterior ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" icono="pedidos" color="bg-ficha-amarillo" />
+            <CifraPeriodo principal etiqueta="Ingresos" valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" />
+            <CifraPeriodo etiqueta="Ganancia" valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="moneda" />
+            <CifraPeriodo etiqueta="Egresos" valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" icono="billetera" />
+            <CifraPeriodo etiqueta="Pedidos" valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" icono="pedidos" />
           </section>
         )}
         {actual && actual.estimada && <p className="-mt-3 text-sm text-texto-2">Estimada: faltan costos en algunos productos.</p>}
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
-          {cifras && (
+          {cifras && sinDatos && <SinMovimientos />}
+          {cifras && !sinDatos && (
             <GraficoPeriodo
               subtitulo={`${titulo} · ${rango}`}
               puntos={cifras[1].map((x, i) => ({ etiqueta: tramos[i].etiqueta, vendido: x.entro / 100, gastos: x.salio / 100, pedidos: x.resumen.pedidos }))}
@@ -159,10 +150,10 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
 
         <PedidosRecientes pedidos={recientes} />
 
-        <nav aria-label={t.masEnlaces} className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-texto-2">
-          <Link href="/balance" className="underline underline-offset-4 hover:text-teal-oscuro">{t.verBalance}</Link>
-          <Link href="/pedidos" className="underline underline-offset-4 hover:text-teal-oscuro">{t.verPedidos}</Link>
-          {negocio.vitrinaActiva && <Link href="/ajustes/tienda" className="underline underline-offset-4 hover:text-teal-oscuro">{t.verTienda}</Link>}
+        <nav aria-label={t.masEnlaces} className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link href="/balance" className="underline underline-offset-4 hover:text-foreground">{t.verBalance}</Link>
+          <Link href="/pedidos" className="underline underline-offset-4 hover:text-foreground">{t.verPedidos}</Link>
+          {negocio.vitrinaActiva && <Link href="/ajustes/tienda" className="underline underline-offset-4 hover:text-foreground">{t.verTienda}</Link>}
         </nav>
       </div>
     </>

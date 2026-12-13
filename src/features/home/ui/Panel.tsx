@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 /** La tarjeta de Kora para Inicio: blanca, borde fino, sombra mínima. El relleno se cambia pasando su propia clase `p-*`. */
 export function Panel({ className = "", ...props }: ComponentProps<"div">) {
   const relleno = /(^|\s)p-/.test(className) ? "" : "p-5 md:p-6";
-  return <div className={`min-w-0 rounded-[24px] border border-linea bg-superficie shadow-xs ${relleno} ${className}`} {...props} />;
+  return <div className={`min-w-0 rounded-[24px] bg-card shadow-[0_1px_3px_rgb(14_31_43/0.08),0_8px_24px_rgb(14_31_43/0.05)] ${relleno} ${className}`} {...props} />;
 }
 
 /** El cuadrito de color con un ícono: el pop de cada tarjeta. */

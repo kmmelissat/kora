@@ -8,6 +8,7 @@ export type DatosBarra = {
   slug: string;
   tieneLocal: boolean;
   esDuena: boolean;
+  puedeGestionar: boolean;
 };
 
 export const DATOS_EJEMPLO: DatosBarra = {
@@ -17,4 +18,5 @@ export const DATOS_EJEMPLO: DatosBarra = {
   slug: "mr-vinyls",
   tieneLocal: true,
   esDuena: true,
+  puedeGestionar: true,
 };

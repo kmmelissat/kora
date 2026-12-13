@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Icon, type NombreIcono } from "@/components/ui/Icon";
-import { FichaIcono, Panel } from "./Panel";
+import { Panel } from "./Panel";
 
 export type Cambio = { texto: string; corto: string; sube: boolean | null };
 
@@ -19,7 +19,7 @@ export function CifraPeriodo<T extends string>({
   masEsMalo = false,
   href,
   icono,
-  color,
+  principal = false,
 }: {
   etiqueta: string;
   valor: string | number;
@@ -27,20 +27,19 @@ export function CifraPeriodo<T extends string>({
   masEsMalo?: boolean;
   href: Route<T>;
   icono: NombreIcono;
-  color: string;
+  /** La cifra que manda: va en morado sólido */
+  principal?: boolean;
 }) {
   return (
-    <Panel className="flex flex-col gap-2 p-5">
+    <Panel className={`flex flex-col gap-2 p-5 ${principal ? "bg-primary! text-primary-foreground" : ""}`}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-medium text-texto-2">{etiqueta}</h3>
-        <FichaIcono color={`${color} !rounded-full !size-9`}>
-          <Icon nombre={icono} className="size-4" />
-        </FichaIcono>
+        <h3 className={`font-sans text-sm font-medium ${principal ? "" : "text-muted-foreground"}`}>{etiqueta}</h3>
+        <Icon nombre={icono} className="size-4" />
       </div>
-      <p className="text-3xl font-semibold tabular-nums tracking-tight">{valor}</p>
+      <p className="font-heading text-[32px] leading-[36px] tracking-normal">{valor}</p>
       <div className="flex min-h-6 items-center justify-between gap-2">
         {cambio ? (
-          <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ring-teal-oscuro/10 ${tono(cambio, masEsMalo)}`} title={cambio.texto}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${principal ? "bg-card text-foreground" : tono(cambio, masEsMalo)}`} title={cambio.texto}>
             {cambio.sube !== null && <Icon nombre="flecha" className={`size-3 ${cambio.sube ? "rotate-180" : ""}`} />}
             {cambio.corto}
             <span className="sr-only"> ({cambio.texto})</span>
@@ -48,7 +47,7 @@ export function CifraPeriodo<T extends string>({
         ) : (
           <span />
         )}
-        <Link href={href} className="text-xs text-texto-2 hover:text-teal-oscuro">
+        <Link href={href} className={`text-xs hover:underline ${principal ? "" : "text-muted-foreground"}`}>
           Ver detalle ↗
         </Link>
       </div>

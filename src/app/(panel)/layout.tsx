@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Migas } from "@/components/nav/Migas";
-import { BarraConDatos, BarraSinDatos } from "@/components/nav/BarraConDatos";
+import { ArribaConDatos, ArribaSinDatos, BarraConDatos, BarraSinDatos } from "@/components/nav/BarraConDatos";
 import { CarcasaKora } from "@/components/nav/CarcasaKora";
 import { PanelContenido } from "@/components/nav/PanelContenido";
 import { RequiereNegocio } from "@/components/nav/RequiereNegocio";
@@ -16,6 +16,11 @@ export default function PanelLayout({ children }: LayoutProps<"/">) {
       barra={
         <Suspense fallback={<BarraSinDatos />}>
           <BarraConDatos />
+        </Suspense>
+      }
+      arriba={
+        <Suspense fallback={<ArribaSinDatos />}>
+          <ArribaConDatos />
         </Suspense>
       }
     >

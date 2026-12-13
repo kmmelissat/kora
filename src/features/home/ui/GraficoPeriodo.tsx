@@ -6,8 +6,8 @@ import { Panel } from "./Panel";
 
 export type PuntoGrafico = { etiqueta: string; vendido: number; gastos: number; pedidos: number };
 
-const VENDIDO = "var(--color-turquesa-9)";
-const GASTOS = "var(--color-violeta-6)";
+const VENDIDO = "var(--color-violeta-9)";
+const GASTOS = "var(--color-turquesa-9)";
 const NETO = "var(--color-tinta-12)";
 
 // Con muchas barras los montos se pisarían: solo se escriben cuando caben
@@ -53,10 +53,10 @@ export function GraficoPeriodo({ puntos, subtitulo }: { puntos: PuntoGrafico[]; 
             <XAxis dataKey="etiqueta" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-texto-2)" }} interval="preserveStartEnd" />
             <YAxis width={40} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-texto-2)" }} tickFormatter={(v: number) => `$${v.toLocaleString("en-US")}`} />
             <Tooltip cursor={{ fill: "var(--color-gris-50)" }} content={(props) => <Detalle {...props} />} />
-            <Bar dataKey="vendido" name="Ingresos" fill={VENDIDO} radius={[6, 6, 0, 0]} maxBarSize={22}>
+            <Bar dataKey="vendido" name="Ingresos" fill={VENDIDO} radius={[11, 11, 0, 0]} maxBarSize={22}>
               {conMontos && <LabelList dataKey="vendido" position="top" formatter={monto} fontSize={10} fill="var(--color-texto-2)" />}
             </Bar>
-            <Bar dataKey="gastos" name="Egresos" fill={GASTOS} radius={[6, 6, 0, 0]} maxBarSize={22}>
+            <Bar dataKey="gastos" name="Egresos" fill={GASTOS} radius={[11, 11, 0, 0]} maxBarSize={22}>
               {conMontos && <LabelList dataKey="gastos" position="top" formatter={monto} fontSize={10} fill="var(--color-texto-2)" />}
             </Bar>
             <Line dataKey="neto" name="Neto" type="monotone" stroke={NETO} strokeWidth={2} dot={{ r: 3, fill: NETO, strokeWidth: 0 }} activeDot={{ r: 4 }} />

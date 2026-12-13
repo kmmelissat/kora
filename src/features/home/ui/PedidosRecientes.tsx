@@ -11,15 +11,6 @@ import { textos } from "@/lib/textos";
 
 const t = textos.inicio;
 
-const COLORES = ["bg-ficha-celeste", "bg-ficha-rosa", "bg-ficha-amarillo", "bg-ficha-lila", "bg-ficha-verde"];
-
-/** Un color estable por cliente, para que el mismo nombre siempre se vea igual. */
-function colorDe(nombre: string): string {
-  let h = 0;
-  for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) % COLORES.length;
-  return COLORES[h];
-}
-
 export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
   return (
     <Panel className="flex flex-col gap-4">
@@ -30,7 +21,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
         </div>
         <Link
           href="/pedidos"
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-linea px-3 text-sm font-semibold text-teal-oscuro transition-colors hover:bg-gris-50"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-muted px-4 text-sm font-semibold text-teal-oscuro transition-colors hover:bg-tinta-4"
         >
           {t.verPedidos}
           <Icon nombre="adelante" className="size-4" />
@@ -56,7 +47,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
                   ) : (
                     <span
                       aria-hidden="true"
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-teal-oscuro ${colorDe(cliente)}`}
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold bg-foreground text-accent`}
                     >
                       {cliente.trim().charAt(0).toUpperCase() || "?"}
                     </span>
@@ -69,7 +60,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
-                    <p className="font-bold tabular-nums">{formatearDolares(p.total)}</p>
+                    <p className="font-heading text-base">{formatearDolares(p.total)}</p>
                     <StatusChip estado={p.estado} discreto />
                   </div>
                 </Link>
