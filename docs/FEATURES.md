@@ -212,7 +212,7 @@ Cada sección, sus rutas y dónde está su código (en `src/features/` salvo que
 Lo compartido:
 
 - `src/domain/`: las reglas de dinero, estados, fechas y texto. Funciones puras con pruebas; acá se calculan todos los montos.
-- `src/components/ui/` (botones, campos, tarjetas, modales) y `src/components/nav/` (menú, buscador ⌘K con sus destinos en `destinos.ts`).
+- `src/components/ui/` (botones, campos, tarjetas, modales) y `src/components/nav/` (marco de la app: `CarcasaKora` con los brillos, `BarraKora` la barra lateral que se recoge a íconos y en celular es un cajón, `PanelContenido` el panel redondeado; la tarjeta de meta usa datos de ejemplo; buscador ⌘K con sus destinos en `destinos.ts`). Los componentes de shadcn van en `src/components/shadcn/` (se copian a mano: no correr `shadcn add`, reescribe `globals.css` y `button.tsx` choca con `Button.tsx`).
 - `src/lib/`: Supabase (`supabase/`, con los tipos generados en `database.types.ts`), formato de dinero y fechas, enlaces tipados (`ruta.ts`) y los textos de la interfaz (`textos/`, un archivo por tema).
 - Base de datos: `supabase/*.sql` (se corren a mano en Supabase) y [esquema_actual.sql](esquema_actual.sql), la versión vigente de cada tabla y función (`pnpm esquema`; solo para leer).
 - `scripts/`: datos de prueba (`pnpm semilla`), limpiar fotos sin usar (`pnpm fotos-sueltas`), generar ilustraciones con OpenAI (`pnpm imagenes-*`) y el esquema (`pnpm esquema`).

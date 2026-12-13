@@ -1,4 +1,11 @@
 export const nav = {
+  barra: {
+    asistente: "Asistente",
+    atajoBuscar: "⌘K",
+    metaBien: "¡Vas muy bien!",
+    metaAvance: (p: number) => `${p}% de tu meta del mes`,
+    meta: "Avance de la meta del mes",
+  },
   inicio: "Inicio",
   productos: "Productos",
   nuevo: "Acción rápida",
