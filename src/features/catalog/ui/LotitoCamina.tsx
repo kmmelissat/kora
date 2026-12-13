@@ -1,8 +1,8 @@
-const ROSA = "#b3b3b3";
-const CREMA = "#f8f8f8";
-const TRAZO = "#292929";
-const MANGO = "#acacac";
-const LIMON = "#dfdfdf";
+const ROSA = "var(--color-violeta-6)";
+const CREMA = "var(--color-tinta-1)";
+const TRAZO = "var(--color-tinta-12)";
+const MANGO = "var(--color-turquesa-9)";
+const LIMON = "var(--color-lima-9)";
 
 // Los pasos van dentro del dibujo: piernas y brazos a destiempo y el cuerpo que rebota con cada paso.
 // Con movimiento reducido, quieto.

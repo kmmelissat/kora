@@ -35,7 +35,7 @@ describe("getStoreTheme", () => {
   it("el rosa pálido se oscurece pero sigue siendo rosa", () => {
     const t = getStoreTheme("#f9c6e0");
     expect(t.buttonBg).not.toBe("#f9c6e0");
-    expect(t.onButton).toBe("#ffffff");
+    expect(contrasteWcag(t.buttonBg, t.onButton === "#ffffff" ? "#ffffff" : TEXTO)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("el amarillo usa el texto oscuro del proyecto si lee mejor", () => {

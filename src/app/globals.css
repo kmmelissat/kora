@@ -233,71 +233,71 @@
 
 @theme static {
   /* Punch: chips de estado (fondo 200, texto 800), ver /design-system */
-  --color-chip-celeste: #c0eaf9;
-  --color-chip-amarillo: #fae5a9;
-  --color-chip-rosa: #f7c7d7;
-  --color-chip-lila: #d6cdf6;
-  --color-chip-verde: #b9e8c8;
-  --color-chip-rojo: #f9c5c0;
-  --color-chip-texto-amarillo: #826a19;
-  --color-chip-texto-rosa: #9f3261;
-  --color-chip-texto-lila: #512a92;
-  --color-chip-texto-verde: #206a3e;
-  --color-chip-texto-rojo: #9f271c;
-  --color-chip-texto-celeste: #013c47;
-  --color-chip-texto-neutro: #287480;
+  --color-chip-celeste: var(--color-celeste-4);
+  --color-chip-amarillo: var(--color-lima-5);
+  --color-chip-rosa: var(--color-violeta-3);
+  --color-chip-lila: var(--color-violeta-4);
+  --color-chip-verde: var(--color-turquesa-4);
+  --color-chip-rojo: var(--color-peligro-4);
+  --color-chip-texto-amarillo: var(--color-lima-11);
+  --color-chip-texto-rosa: var(--color-violeta-11);
+  --color-chip-texto-lila: var(--color-violeta-11);
+  --color-chip-texto-verde: var(--color-turquesa-11);
+  --color-chip-texto-rojo: var(--color-peligro-11);
+  --color-chip-texto-celeste: var(--color-celeste-12);
+  --color-chip-texto-neutro: var(--color-tinta-11);
   /* Punch: neutros y fichas del menú lateral nuevo (ver /design-system) */
-  --color-linea: #e6eaec;
-  --color-gris-50: #f9fafa;
-  --color-gris-100: #f2f4f5;
-  --color-ficha-celeste: #c0eaf9;
-  --color-ficha-rosa: #f7c7d7;
-  --color-ficha-amarillo: #fae5a9;
-  --color-ficha-lila: #d6cdf6;
-  --color-ficha-verde: #b9e8c8;
-  --color-ficha-teal: #a5f1f3;
-  --color-teal-oscuro: #0e1f2b;
-  --color-teal: #0b6b62;
-  --color-rosa: #f194b4;
-  --color-ambar: #ffb100;
-  --color-perla: #ffebc6;
+  --color-linea: var(--color-tinta-3);
+  --color-gris-50: var(--color-tinta-1);
+  --color-gris-100: var(--color-tinta-2);
+  --color-ficha-celeste: var(--color-celeste-4);
+  --color-ficha-rosa: var(--color-violeta-3);
+  --color-ficha-amarillo: var(--color-lima-5);
+  --color-ficha-lila: var(--color-violeta-4);
+  --color-ficha-verde: var(--color-turquesa-4);
+  --color-ficha-teal: var(--color-turquesa-5);
+  --color-teal-oscuro: var(--color-tinta-12);
+  --color-teal: var(--color-turquesa-11);
+  --color-rosa: var(--color-violeta-6);
+  --color-ambar: var(--color-lima-10);
+  --color-perla: var(--color-lima-3);
 
-  --color-fondo: #f9fafa;
+  --color-fondo: var(--color-tinta-1);
   --color-superficie: #ffffff;
-  --color-texto: #0e1f2b;
-  --color-texto-2: #3f505c;
-  --color-borde: #d9dfe3;
+  --color-texto: var(--color-tinta-12);
+  --color-texto-2: var(--color-tinta-11);
+  --color-borde: var(--color-tinta-4);
   /* Bordes de campos y controles: 3.5 a 1 sobre blanco (WCAG 1.4.11 pide 3 a 1) */
-  --color-borde-control: #6c7983;
+  --color-borde-control: var(--color-tinta-10);
 
-  --color-ambar-texto: #7a5200;
-  --color-rosa-texto: #9c3a60;
-  --color-rosa-fondo: #fce4ec;
-  --color-teal-fondo: #e1f2f0;
-  --color-gris-fondo: #e6eaec;
-  --color-azul-fondo: #deedf4;
+  --color-ambar-texto: var(--color-lima-11);
+  --color-rosa-texto: var(--color-violeta-11);
+  --color-rosa-fondo: var(--color-violeta-3);
+  --color-teal-fondo: var(--color-turquesa-3);
+  --color-gris-fondo: var(--color-tinta-3);
+  --color-azul-fondo: var(--color-celeste-3);
   /* Verde para lo que entra: 5.6 a 1 sobre blanco */
-  --color-exito: #17743f;
-  --color-error: #b3261e;
-  --color-error-fondo: #fde8e6;
+  --color-exito: var(--color-turquesa-11);
+  --color-error: var(--color-peligro-11);
+  --color-error-fondo: var(--color-peligro-3);
 
   /* Acentos con personalidad: en el marketplace y la landing van vivos; el panel los baja (ver [data-app=panel]). */
-  --color-mango: #19b5a5;
-  --color-limon: #c8f169;
-  --color-rosa-palido: #fdeaf1;
-  --color-celeste: #5cc8ff;
-  --color-celeste-palido: #deedf4;
-  --color-crema: #f9fafa;
+  --color-mango: var(--color-turquesa-9);
+  --color-limon: var(--color-lima-9);
+  --color-rosa-palido: var(--color-violeta-2);
+  --color-celeste: var(--color-celeste-9);
+  --color-celeste-palido: var(--color-celeste-3);
+  --color-crema: var(--color-tinta-1);
   /* Más acentos vivos, a la altura del rosa y el celeste: cada sección del menú tiene el suyo y ninguno se repite. */
-  --color-menta: #8fdcb0;
-  --color-coral: #ff9c8a;
-  --color-lila: #c4b0f5;
-  --color-turquesa: #6fd6cc;
-  --color-lima: #b6e04a;
-  --color-pervinca: #9fb7ff;
-  --color-orquidea: #e8a0f0;
+  --color-menta: var(--color-turquesa-6);
+  --color-coral: var(--color-violeta-5);
+  --color-lila: var(--color-violeta-5);
+  --color-turquesa: var(--color-turquesa-7);
+  --color-lima: var(--color-lima-10);
+  --color-pervinca: var(--color-celeste-7);
+  --color-orquidea: var(--color-violeta-6);
   /* El color de la acción principal: mango, salvo en las páginas de una tienda que eligió su color (ver marca.ts) */
-  --color-accion: #5b3df5;
+  --color-accion: var(--color-violeta-9);
   --color-accion-texto: #ffffff;
   --shadow-dura: 2px 2px 0 0 var(--color-teal-oscuro);
   --shadow-dura-chica: 1px 1px 0 0 var(--color-teal-oscuro);
@@ -522,7 +522,7 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
   top: 64%;
   translate: -50% -50%;
   border-radius: 9999px;
-  border: 1.5px solid rgb(41 41 41 / 0.16);
+  border: 1.5px solid rgb(14 31 43 / 0.16);
   animation: late-anillo 6s ease-in-out infinite;
   animation-delay: var(--retraso, 0s);
 }
@@ -565,7 +565,7 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
   box-shadow:
     inset 0 0 0 calc(var(--u) * 0.35) rgb(255 255 255 / 0.4),
     0 calc(var(--u) * 1) calc(var(--u) * 2) rgb(0 0 0 / 0.25),
-    0 calc(var(--u) * 6) calc(var(--u) * 16) rgb(41 41 41 / 0.35);
+    0 calc(var(--u) * 6) calc(var(--u) * 16) rgb(14 31 43 / 0.35);
 }
 .iphone-pantalla {
   position: relative;

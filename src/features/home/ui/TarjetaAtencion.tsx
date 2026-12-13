@@ -29,7 +29,7 @@ function pendientes(r: ResumenInicio, ahora: Date): Pendiente[] {
     clave: `apartado-${p.id}`,
     emoji: "💸",
     fondo: "bg-ficha-rosa",
-    punto: "bg-[#828282]",
+    punto: "bg-violeta-9",
     cifra: formatearDolares(p.total),
     titulo: p.cliente ?? textos.pedidos.sinCliente,
     detalle: `Apartado · ${t.venceEn(tiempoRestante(p.venceEn!, ahora))}`,
@@ -37,9 +37,9 @@ function pendientes(r: ResumenInicio, ahora: Date): Pendiente[] {
     accion: t.cobrarAccion,
   }));
   if (r.porPagar > 0)
-    lista.push({ clave: "por-pagar", emoji: "💸", fondo: "bg-ficha-amarillo", punto: "bg-[#949494]", cifra: String(r.porPagar), titulo: t.porPagarEtiqueta(r.porPagar), detalle: t.porPagarAyuda, href: "/pedidos?estado=pendiente", accion: t.verAccion });
+    lista.push({ clave: "por-pagar", emoji: "💸", fondo: "bg-ficha-amarillo", punto: "bg-lima-10", cifra: String(r.porPagar), titulo: t.porPagarEtiqueta(r.porPagar), detalle: t.porPagarAyuda, href: "/pedidos?estado=pendiente", accion: t.verAccion });
   if (r.porEnviar > 0)
-    lista.push({ clave: "por-enviar", emoji: "📦", fondo: "bg-ficha-teal/40", punto: "bg-[#808080]", cifra: String(r.porEnviar), titulo: t.porEnviarTitulo(r.porEnviar), detalle: t.porEnviarAyuda, href: "/pedidos?estado=pagado", accion: t.enviarAccion });
+    lista.push({ clave: "por-enviar", emoji: "📦", fondo: "bg-ficha-teal/40", punto: "bg-turquesa-9", cifra: String(r.porEnviar), titulo: t.porEnviarTitulo(r.porEnviar), detalle: t.porEnviarAyuda, href: "/pedidos?estado=pagado", accion: t.enviarAccion });
   return lista;
 }
 
@@ -56,7 +56,7 @@ export function TarjetaAtencion({ r, ahora }: { r: ResumenInicio; ahora: Date })
             </h2>
             <p className="text-sm text-texto-2">{t.alDiaTexto}</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#d6d6d6] px-2 py-0.5 text-xs font-medium text-[#3f3f3f] ring-1 ring-inset ring-[#2c2c2c]/8">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-lima-5 px-2 py-0.5 text-xs font-medium text-lima-12 ring-1 ring-inset ring-lima-12/10">
             <Icon nombre="check" className="size-4" />
             {t.alDiaTitulo}
           </span>

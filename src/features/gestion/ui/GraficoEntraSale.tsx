@@ -23,9 +23,9 @@ import { textos } from "@/lib/textos";
 const t = textos.gestion.grafico;
 
 // Los mismos colores que el gráfico de Inicio
-const INGRESOS = "#a3a3a3";
-const EGRESOS = "#d9d9d9";
-const NETO = "#171717";
+const INGRESOS = "var(--color-turquesa-9)";
+const EGRESOS = "var(--color-violeta-6)";
+const NETO = "var(--color-tinta-12)";
 
 /** "2026-11-02" → "2": el día del mes basta como etiqueta del eje cuando hay muchos días. */
 const diaDelMes = (fecha: string) => String(Number(fecha.slice(8, 10)));

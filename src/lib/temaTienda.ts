@@ -1,11 +1,11 @@
 // Colores accesibles a partir del color de marca de una tienda. Sin librerías: contraste WCAG y HSL a mano.
 
 /** El teal real de Kora: respaldo cuando el color es inválido o casi gris, blanco o negro */
-export const TEAL_LOTE = "#006c67";
+export const TEAL_LOTE = "#0b6b62";
 /** Fondo de la página (--color-fondo) contra el que se miden el texto y los botones */
-export const FONDO = "#f5f8f7";
+export const FONDO = "#f9fafa";
 /** Texto oscuro del proyecto (--color-texto); en el CSS se usa el token, este hex solo sirve para medir */
-export const TEXTO = "#003844";
+export const TEXTO = "#0e1f2b";
 const BLANCO = "#ffffff";
 const SATURACION_MINIMA = 0.12;
 

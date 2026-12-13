@@ -49,7 +49,7 @@ export function EncabezadoMovil({
   abrirMas: () => void;
 }) {
   return (
-    <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sticky top-0 z-30 bg-[#f5f5f5] px-3 py-2 md:hidden">
+    <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sticky top-0 z-30 bg-tinta-2 px-3 py-2 md:hidden">
       <div className="flex justify-start">
         <button
           type="button"

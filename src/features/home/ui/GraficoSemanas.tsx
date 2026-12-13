@@ -13,8 +13,8 @@ const dia = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 type Punto = { etiqueta: string; desde: string; vendido: number; gastos: number; ganancia: number; pedidos: number };
 
 const LINEAS = [
-  { clave: "vendido" as const, color: "var(--color-rosa)", etiqueta: t.flujoVendido },
-  { clave: "gastos" as const, color: "#a5a5a5", etiqueta: t.flujoGastos },
+  { clave: "vendido" as const, color: "var(--color-turquesa-9)", etiqueta: t.flujoVendido },
+  { clave: "gastos" as const, color: "var(--color-violeta-6)", etiqueta: t.flujoGastos },
   { clave: "ganancia" as const, color: "var(--color-teal)", etiqueta: t.flujoGanancia },
 ];
 
@@ -55,8 +55,8 @@ export function GraficoSemanas({ semanas }: { semanas: SemanaResumen[] }) {
   const ganancia = semanas.reduce((suma, s) => suma + s.gananciaDespuesDeGastos, 0);
   const pedidos = semanas.reduce((suma, s) => suma + s.resumen.pedidos, 0);
   const totales: { etiqueta: string; valor: string; color?: string }[] = [
-    { etiqueta: t.flujoVendido, valor: formatearDolares(vendido), color: "bg-rosa" },
-    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-[#a5a5a5]" },
+    { etiqueta: t.flujoVendido, valor: formatearDolares(vendido), color: "bg-turquesa-9" },
+    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-violeta-6" },
     { etiqueta: t.flujoGanancia, valor: formatearDolares(ganancia), color: "bg-teal" },
     { etiqueta: t.flujoPedidos, valor: String(pedidos) },
   ];

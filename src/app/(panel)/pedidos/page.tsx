@@ -28,11 +28,11 @@ type Pestana = (typeof PESTANAS)[number];
 /** El color de cada estado, como puntito en su pestaña (los mismos tonos de los chips) */
 const PUNTO: Record<Pestana, string | undefined> = {
   todos: undefined,
-  pendiente: "bg-[#949494]",
-  pagado: "bg-[#737373]",
-  preparando: "bg-[#828282]",
-  enviado: "bg-[#8c8c8c]",
-  entregado: "bg-[#8c8c8c]",
+  pendiente: "bg-lima-10",
+  pagado: "bg-turquesa-9",
+  preparando: "bg-violeta-9",
+  enviado: "bg-celeste-9",
+  entregado: "bg-turquesa-11",
 };
 const esPestana = (s: string | undefined): s is Pestana => PESTANAS.includes(s as Pestana);
 

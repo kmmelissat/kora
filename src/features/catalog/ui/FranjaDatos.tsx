@@ -55,7 +55,7 @@ export function FranjaDatos({
       id: "resenas",
       valor: (
         <>
-          <span aria-hidden="true" className="text-[#949494]">
+          <span aria-hidden="true" className="text-tinta-9">
             ★
           </span>{" "}
           {estrellas.promedio.toFixed(1)}
