@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "3mb" }, agentUpgrade: "security" },
   // Las imágenes de vista previa leen sus fuentes y el isotipo del disco: que viajen con esas rutas al desplegar.
   outputFileTracingIncludes: {
-    "/**/opengraph-image*": ["./assets/fuentes/**/*", "./public/punch.svg"],
+    "/**/opengraph-image*": ["./assets/fuentes/**/*", "./public/kora/kori-moneda.svg"],
   },
   // Explorar pasó a llamarse Marketplace: los enlaces viejos (y lo que ya indexaron los buscadores) siguen funcionando
   async redirects() {
@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // TEMPORAL: se acabó la cuota de optimización de imágenes de Vercel. Quitar esta línea para volver a optimizar.
+    unoptimized: true,
     // Solo las fotos públicas de productos de nuestro Supabase.
     remotePatterns: [
       {
