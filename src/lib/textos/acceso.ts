@@ -1,6 +1,6 @@
 export const acceso = {
-  titulo: "Entrá a Punch",
-  tituloResalta: "Punch",
+  titulo: "Entrá a Kora",
+  tituloResalta: "Kora",
   globo: "¡Hola! ¿Entramos?",
   globoLateral: "Tranquila, yo llevo la cuenta.",
   descripcion: "Con tu cuenta de Google o con tu correo.",
@@ -26,7 +26,7 @@ export const acceso = {
     "Sabé cuánto ganás con cada producto.",
   ],
   lema: { antes: "Todo lo que", chiquito: "tu negocio", medio: "necesita,", grande: "en un solo lugar.", despues: "" },
-  lemaAyuda: "Punch te ayuda a llevar tu inventario y tus cuentas, a ver cuánto ganás y a que más gente te encuentre. Vos vendé, que de lo demás se encarga Punch.",
+  lemaAyuda: "Kora te ayuda a llevar tu inventario y tus cuentas, a ver cuánto ganás y a que más gente te encuentre. Vos vendé, que de lo demás se encarga Kora.",
   volver: "Volver al inicio",
   explorar: "¿Solo querés mirar? Entrá al Marketplace",
   privacidad: "Al entrar aceptás el",

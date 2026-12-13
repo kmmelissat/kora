@@ -17,7 +17,7 @@ const t = textos.admin;
 
 export const metadata: Metadata = { title: t.titulo, robots: { index: false, follow: false } };
 
-/** El panel de la admin de Punch: elegir los destacados del Marketplace. Para cualquier otra cuenta, no existe. */
+/** El panel de la admin de Kora: elegir los destacados del Marketplace. Para cualquier otra cuenta, no existe. */
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   await connection();
   const supabase = await createClient();

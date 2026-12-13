@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Datos estructurados: qué es Punch (una aplicación gratis para empezar), para los buscadores.
+// Datos estructurados: qué es Kora (una aplicación gratis para empezar), para los buscadores.
 const datosEstructurados = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -31,7 +31,7 @@ const datosEstructurados = {
 
 const t = textos.landing.construccion;
 
-// La portada se ve sin sesión: avisa que Punch está en construcción y lista lo que ya funciona.
+// La portada se ve sin sesión: avisa que Kora está en construcción y lista lo que ya funciona.
 export default async function Portada() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();

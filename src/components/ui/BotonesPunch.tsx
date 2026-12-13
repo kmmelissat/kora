@@ -2,11 +2,11 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-/** Botones y tarjeta de Punch para Vender y la Caja. Los de `components/ui` siguen con el estilo viejo hasta que se migren. */
+/** Botones y tarjeta de Kora para Vender y la Caja. Los de `components/ui` siguen con el estilo viejo hasta que se migren. */
 const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[14px] px-4 text-sm font-medium transition-colors disabled:opacity-50 md:h-10";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors disabled:opacity-50 md:h-10";
 const variantes = {
-  primario: "bg-teal-oscuro text-white hover:bg-teal-oscuro/90",
+  primario: "bg-primary text-primary-foreground hover:bg-primary-hover",
   secundario:
     "border border-linea bg-superficie text-teal-oscuro hover:bg-gris-50",
   peligro: "bg-error text-white hover:bg-error/90",

@@ -9,11 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/inicio",
     display: "standalone",
     background_color: "#fafafa",
-    theme_color: "#171717",
+    theme_color: "#0e1f2b",
     lang: "es",
     icons: [
-      { src: "/punch-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/punch-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/kora/icono-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/kora/icono-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
     ],
   };
 }

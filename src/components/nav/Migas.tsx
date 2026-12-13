@@ -36,7 +36,7 @@ function armar(pathname: string): { casa: Casa; items: Miga[] } | null {
   const partes = pathname.split("/").filter(Boolean);
   if (!partes.length || SIN_MIGAS.has(partes[0])) return null;
 
-  // La portada de una tienda lleva su propia barra con el logo de Punch
+  // La portada de una tienda lleva su propia barra con el logo de Kora
   if (partes[0] === "c" && (partes.length === 2 || (partes.length === 3 && /^\d+$/.test(partes[2])))) return null;
 
   // El carrito también: lleva la barra de la tienda
@@ -76,7 +76,7 @@ function armar(pathname: string): { casa: Casa; items: Miga[] } | null {
 }
 
 function Pastilla({ children, actual, href, panel }: { children: ReactNode; actual: boolean; href?: Route; panel?: boolean }) {
-  // En el panel las migas son texto gris sin pastilla (Punch); la actual va en oscuro
+  // En el panel las migas son texto gris sin pastilla (Kora); la actual va en oscuro
   const clase = panel
     ? actual
       ? "inline-flex max-w-full items-center gap-1 truncate text-base font-semibold text-teal-oscuro"

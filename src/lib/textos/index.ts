@@ -39,7 +39,7 @@ import { admin } from "./admin";
 import { promociones } from "./promociones";
 
 export const textos = {
-  nombre: "Punch",
+  nombre: "Kora",
   eslogan: "Tu tienda en línea y tus cuentas claras.",
   descripcion:
     "Una tienda en línea con tu enlace, donde te compran, y tus cuentas claras: inventario, pedidos, cobros, ganancia y balance.",

@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { Icon } from "./Icon";
 
-/** Búsqueda Punch con la lupa adentro: borde fino, esquina de 14 px y halo teal al enfocar. `className` va en el contenedor (ancho, márgenes). */
+/** Búsqueda Kora con la lupa adentro: borde fino, esquina de 14 px y halo teal al enfocar. `className` va en el contenedor (ancho, márgenes). */
 export function CampoBusqueda({ className = "", ...props }: ComponentProps<"input">) {
   return (
     <div className={`relative ${className}`}>

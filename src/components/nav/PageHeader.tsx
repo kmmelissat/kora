@@ -18,7 +18,7 @@ export function PageHeader({
   descripcion?: string;
   accion?: ReactNode;
   volver?: { href: Route; etiqueta: string };
-  /** Un dibujo (Punch) al lado de la acción; solo en pantallas anchas */
+  /** Un dibujo (Kora) al lado de la acción; solo en pantallas anchas */
   ilustracion?: ReactNode;
 }) {
   return (

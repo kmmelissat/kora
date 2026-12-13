@@ -67,7 +67,7 @@ export function Pie() {
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-crema/70 md:px-8">
           <p className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/punch.svg" alt="" aria-hidden="true" className="size-5" />
+            <img src="/kora/kori-moneda.svg" alt="" aria-hidden="true" className="size-5" />
             {t.derechos}
           </p>
           <p>{t.hechoEn}</p>

@@ -1,8 +1,8 @@
-// El catálogo de Punch: rubros y, dentro de cada uno, categorías fijas. Es el mismo para todas las tiendas, así Explorar
+// El catálogo de Kora: rubros y, dentro de cada uno, categorías fijas. Es el mismo para todas las tiendas, así Explorar
 // agrupa sin adivinar: la tienda solo elige de la lista (nada se escribe a mano). Las mismas categorías están en
 // supabase/catalogo_fijo.sql (tabla categoria_lote); si se cambia una, cambia en los dos lados (una prueba lo cuida).
 //
-// Cada categoría trae `claves`: palabras que la reconocen en un texto libre (importar un CSV, lo que dice Punch).
+// Cada categoría trae `claves`: palabras que la reconocen en un texto libre (importar un CSV, lo que dice Kora).
 // Una clave con "!" delante pesa el triple: es la que manda cuando el texto nombra dos cosas ("brocha de maquillaje").
 
 import { normalizarTexto } from "@/domain";

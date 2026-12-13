@@ -25,16 +25,16 @@ export async function imagenOg(contenido: ReactElement): Promise<Response> {
 }
 
 export const COLOR = {
-  tealOscuro: "#292929",
-  teal: "#4b4b4b",
-  crema: "#f8f8f8",
-  limon: "#dfdfdf",
-  rosa: "#b3b3b3",
-  rosaPalido: "#f0f0f0",
-  celeste: "#c4c4c4",
-  mango: "#acacac",
+  tealOscuro: "#0e1f2b",
+  teal: "#0b6b62",
+  crema: "#f9fafa",
+  limon: "#c8f169",
+  rosa: "#f194b4",
+  rosaPalido: "#fdeaf1",
+  celeste: "#5cc8ff",
+  mango: "#19b5a5",
   blanco: "#ffffff",
-  texto2: "#626262",
+  texto2: "#3f505c",
 };
 
 const fuente = (archivo: string) => readFile(join(process.cwd(), "assets/fuentes", archivo));
@@ -53,9 +53,9 @@ async function cargarFuentes() {
 export const fuentesOg = () => (fuentes ??= cargarFuentes());
 
 let iso: Promise<string> | null = null;
-/** El isotipo de Punch, listo para un <img>. */
+/** El isotipo de Kora, listo para un <img>. */
 export function isoOg(): Promise<string> {
-  return (iso ??= readFile(join(process.cwd(), "public/punch.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
+  return (iso ??= readFile(join(process.cwd(), "public/kora/kori-moneda.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
 }
 
 /**
@@ -74,15 +74,14 @@ export async function fotoOg(ruta: string | null | undefined, lado = 600): Promi
   }
 }
 
-/** El logo de Punch, igual que en la app: el isotipo y "punch." en minúscula. */
+/** El logo de Kora, igual que en la app: el isotipo y "punch." en minúscula. */
 export function LogoOg({ iso, escala = 1 }: { iso: string; escala?: number }) {
   return (
     <div style={{ display: "flex", alignSelf: "flex-start", alignItems: "center", gap: 10 * escala }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={iso} width={48 * escala} height={46 * escala} alt="" />
+      <img src={iso} width={48 * escala} height={48 * escala} alt="" />
       <div style={{ display: "flex", fontFamily: "Fredoka", fontSize: 38 * escala, color: COLOR.tealOscuro, lineHeight: 1 }}>
         {textos.nombre.toLowerCase()}
-        <span style={{ color: COLOR.celeste }}>.</span>
       </div>
     </div>
   );

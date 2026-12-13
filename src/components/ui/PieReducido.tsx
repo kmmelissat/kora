@@ -3,7 +3,7 @@ import { textos } from "@/lib/textos";
 
 const t = textos.pie;
 
-/** El pie de las pantallas de compra: solo la línea legal y © Punch. */
+/** El pie de las pantallas de compra: solo la línea legal y © Kora. */
 export function PieReducido() {
   return (
     <footer className="border-t border-linea/10 bg-superficie max-md:pb-20">

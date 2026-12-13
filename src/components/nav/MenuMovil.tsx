@@ -11,14 +11,14 @@ import { Buscar, TarjetaPerfil } from "./PiezasMenu";
 
 const t = textos.nav;
 
-/** El iso con "punch." (el mismo del menú de escritorio). */
-function LogoPunch() {
+/** El iso con "kora" (el mismo del menú de escritorio). */
+function LogoKora() {
   return (
     <span className="flex items-center gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/punch.svg" alt="" className="size-11 shrink-0" />
-      <span className="font-logo text-[32px] font-bold lowercase leading-none text-teal-oscuro">
-        punch<span className="text-ficha-celeste brightness-90">.</span>
+      <img src="/kora/kori-moneda.svg" alt="" className="size-11 shrink-0" />
+      <span className="font-logo text-[32px] lowercase tracking-tight leading-none text-teal-oscuro">
+        kora
       </span>
     </span>
   );
@@ -64,7 +64,7 @@ export function EncabezadoMovil({
         </button>
       </div>
       <Link href="/inicio" aria-label={t.inicio} className="group">
-        <LogoPunch />
+        <LogoKora />
       </Link>
       <Link
         href="/asistente"
@@ -133,7 +133,7 @@ export function BarraLateral({
         cabecera={
           <div className="flex items-center justify-between gap-2 group-data-[cerrado]:flex-col">
             <Link href="/inicio" aria-label={textos.nombre} className="px-1">
-              <LogoPunch />
+              <LogoKora />
             </Link>
             <div className="flex items-center group-data-[cerrado]:flex-col">
               {buscar}

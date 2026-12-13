@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { Icon, type NombreIcono } from "./Icon";
 
-/** Estilo Punch: borde fino, esquinas de 14 px y sin sombra dura; cambia el color de relleno. */
+/** Estilo Kora: borde fino, esquinas de 14 px y sin sombra dura; cambia el color de relleno. */
 const variantes = {
   primario: "border-teal-oscuro bg-teal-oscuro text-white hover:bg-teal",
   mango: "border-teal-oscuro bg-teal-oscuro text-white hover:bg-teal",

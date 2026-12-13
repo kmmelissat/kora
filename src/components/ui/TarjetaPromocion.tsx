@@ -13,7 +13,7 @@ const TONOS_ESTADO = {
 } as const;
 
 /**
- * Una promoción o una oferta en la lista (Punch): el sello con lo que ofrece ("2x1", "$25.00", "−20 %") en una ficha de color,
+ * Una promoción o una oferta en la lista (Kora): el sello con lo que ofrece ("2x1", "$25.00", "−20 %") en una ficha de color,
  * el estado como chip, el nombre y qué cubre. `pie` lleva las acciones (encender, borrar, cancelar).
  */
 export function TarjetaPromocion({

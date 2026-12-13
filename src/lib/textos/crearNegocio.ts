@@ -33,12 +33,12 @@ export const crearNegocio = {
       antes: "¿De qué es ",
       sinNombre: "tu negocio",
       despues: "?",
-      ayuda: "Elegí el que más se parece: es opcional. Así Punch te ayuda a tu medida.",
+      ayuda: "Elegí el que más se parece: es opcional. Así Kori te ayuda a tu medida.",
       rubro: "Rubro",
       sinRubro: "Elige un rubro",
       frase: "Descripción del negocio",
       frasePlaceholder: "Ej. Postres caseros por encargo para cumpleaños y fiestas.",
-      fraseAyuda: "Punch la usa para escribirte posts y consejos que suenen a tu negocio.",
+      fraseAyuda: "Kori la usa para escribirte posts y consejos que suenen a tu negocio.",
     },
     actividad: { antes: "¿A qué se dedica ", despues: "?", sinNombre: "tu negocio" },
     vende: {
@@ -70,7 +70,7 @@ export const crearNegocio = {
       sello: "Listo para vender",
     },
     notas: [
-      "¡Hola! Soy Punch. Empecemos por lo más lindo: el nombre.",
+      "¡Hola! Soy Kori. Empecemos por lo más lindo: el nombre.",
       "Con esto te escribo posts a tu medida y sé qué costos pedirte.",
       "Con el WhatsApp tus clientes te encuentran y te escriben. ¡Último paso!",
     ],

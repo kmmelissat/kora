@@ -3,7 +3,7 @@ import { Icon, type NombreIcono } from "./Icon";
 
 type Estilo = { texto: string; clase: string; icono: NombreIcono };
 
-// Un solo mapa estado → texto, ícono y colores para productos y pedidos. La paleta de Punch, no grises.
+// Un solo mapa estado → texto, ícono y colores para productos y pedidos. La paleta de Kora, no grises.
 const estilos = {
   disponible: { texto: textos.estadosProducto.disponible, clase: "bg-chip-celeste text-chip-texto-celeste", icono: "check" },
   apartado: { texto: textos.estadosProducto.apartado, clase: "bg-chip-amarillo text-chip-texto-amarillo", icono: "reloj" },
@@ -22,7 +22,7 @@ export type Estado = keyof typeof estilos;
 /** El relleno de un estado, para pintar una banda al lado de una fila o un contador con el mismo color de su chip. */
 export const colorDeEstado = (estado: Estado) => estilos[estado].clase.split(" ")[0];
 
-// Panel: chips de Punch (fondo 200, texto 800). Ver docs/PUNCH.md.
+// Panel: chips de Kora (fondo 200, texto 800). Ver docs/PUNCH.md.
 // La landing, el Marketplace y las vitrinas conservan los colores juguetones de siempre.
 const clasePublica: Record<Estado, string> = {
   disponible: "bg-(--store-soft,var(--color-accion)) text-(--store-on-soft,var(--color-accion-texto))",

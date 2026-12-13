@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import { bloquesDe, type Trozo } from "../formatoRespuesta";
 
-/** El avatar de Punch: su carita en versión perlada. Con `enLinea`, el puntito. */
+/** El avatar de Kora: su carita en versión perlada. Con `enLinea`, el puntito. */
 export function AvatarLotito({
   className = "size-8",
   enLinea = false,
@@ -13,7 +13,7 @@ export function AvatarLotito({
   return (
     <span aria-hidden="true" className={`relative flex shrink-0 ${className}`}>
       <Image
-        src="/punch_ai.png"
+        src="/kora/kori-moneda.svg"
         alt=""
         width={256}
         height={256}
@@ -36,7 +36,7 @@ function Trozos({ trozos }: { trozos: Trozo[] }) {
   );
 }
 
-/** Lo que escribe Punch, con sus listas y negritas dibujadas (sin interpretar HTML). */
+/** Lo que escribe Kora, con sus listas y negritas dibujadas (sin interpretar HTML). */
 export function TextoLotito({ texto }: { texto: string }) {
   return (
     <div className="flex flex-col gap-2">
@@ -70,7 +70,7 @@ export function TextoLotito({ texto }: { texto: string }) {
   );
 }
 
-/** Punch está pensando: puntitos con degradado que pulsan, sin burbuja. */
+/** Kora está pensando: puntitos con degradado que pulsan, sin burbuja. */
 export function Escribiendo({ etiqueta }: { etiqueta: string }) {
   return (
     <span role="status" className="flex items-center gap-1.5 py-3">

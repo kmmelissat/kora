@@ -60,8 +60,8 @@ export const ajustes = {
     secciones: {
       marca: "Datos de la tienda",
       marcaAyuda: "El nombre, el logo, tu número y tus redes. No hace falta tener tienda en línea.",
-      lotito: "Contale a Punch de tu tienda",
-      lotitoAyuda: "Punch lo lee cada vez que mirás la foto de un producto, para escribir la ficha como la escribirías vos.",
+      lotito: "Contale a Kori de tu tienda",
+      lotitoAyuda: "Kori lo lee cada vez que mirás la foto de un producto, para escribir la ficha como la escribirías vos.",
     },
     indice: {
       etiqueta: "Secciones",
@@ -76,7 +76,7 @@ export const ajustes = {
       confianza: "Confianza",
       confianzaAyuda: "Qué ven al pedir",
       confianzaTexto: "Lo que ven antes de pedir y si aparecés en el Marketplace.",
-      lotito: "Punch",
+      lotito: "Kori",
       lotitoAyuda: "Cómo escribe las fichas",
       pagos: "Pagos",
       pagosAyuda: "Cómo te pagan",
@@ -108,7 +108,7 @@ export const ajustes = {
       { titulo: "Cómo querés los nombres", inicio: "Los nombres siempre con talla y color, por ejemplo \"Chaqueta negra M\". " },
       { titulo: "Qué no debe inventar", inicio: "No inventes marcas, medidas ni el estado de la prenda. " },
     ],
-    lotitoNota: "Punch usa esto solo para leer fotos. Los precios y costos nunca los inventa.",
+    lotitoNota: "Kori usa esto solo para leer fotos. Los precios y costos nunca los inventa.",
     soloDuena: "Solo quien es titular del negocio puede cambiar la tienda.",
   },
   vitrina: {
@@ -126,7 +126,7 @@ export const ajustes = {
       titulo: "Tienda en línea",
       texto: "Una página con tu enlace. Pueden comprar, apartar, o mirar y escribirte.",
       interruptor: "Tener una tienda en línea",
-      ayuda: "Es opcional. Sin ella, Punch sirve igual para registrar tus ventas, ver tu ganancia y llevar tu stock.",
+      ayuda: "Es opcional. Sin ella, Kora sirve igual para registrar tus ventas, ver tu ganancia y llevar tu stock.",
       apagada: "Sin tienda en línea nadie ve tus productos desde afuera y no aparecés en el Marketplace. Tus productos, pedidos y ganancia siguen igual, y la podés prender cuando quieras.",
     },
     look: {
@@ -173,7 +173,7 @@ export const ajustes = {
     modoApartar: "Pueden apartar solos unas horas. Para pagar, te escriben.",
     explorar: "Aparecer en el Marketplace",
     explorarAyuda:
-      "El Marketplace es el escaparate con las tiendas en línea de todos los negocios de Punch. Si lo prendés, tu tienda y tus productos disponibles se pueden descubrir ahí. Empieza apagado.",
+      "El Marketplace es el escaparate con las tiendas en línea de todos los negocios de Kora. Si lo prendés, tu tienda y tus productos disponibles se pueden descubrir ahí. Empieza apagado.",
     verExplorar: "Ver el Marketplace",
     apartarAyuda: "Lo guardan sin pagar por unas horas, mientras se deciden.",
     apagadoAviso: "Apartar está apagado: estos dos valores se guardan, pero no se usan hasta que lo prendas.",
@@ -205,7 +205,7 @@ export const ajustes = {
     volver: "Volver a ajustes",
     quienTitulo: "¿Quién se encarga de los envíos?",
     quienTexto: "Elegí cómo le llegan los pedidos a tus clientes.",
-    quienLote: "Que Punch los gestione",
+    quienLote: "Que Kora los gestione",
     quienLoteTexto: "Cotizamos, creamos la guía con una paquetera y te mostramos el seguimiento. Vos solo empacás.",
     quienPropio: "Yo gestiono mis envíos",
     quienPropioTexto: "Vos entregás o mandás con tu paquetera, y anotás la guía a mano. Es lo que tenés hoy.",

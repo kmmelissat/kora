@@ -32,7 +32,7 @@ type Mensaje =
       vigente: boolean;
     };
 
-// Punch se acuerda de lo último que se habló, por unos minutos: así entiende "¿y el mes pasado?".
+// Kora se acuerda de lo último que se habló, por unos minutos: así entiende "¿y el mes pasado?".
 const MEMORIA_MS = 5 * 60_000;
 const TURNOS_DE_MEMORIA = 6;
 

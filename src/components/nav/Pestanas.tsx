@@ -4,7 +4,7 @@ import Link from "next/link";
 type Pestana = { valor: string; etiqueta: string; etiquetaCorta?: string; href: Route; cantidad?: number; punto?: string };
 
 /**
- * Los estados de una lista como filtro (Punch): una barra gris donde la activa se levanta en blanco. Cada uno es un
+ * Los estados de una lista como filtro (Kora): una barra gris donde la activa se levanta en blanco. Cada uno es un
  * enlace y la pantalla lee el parámetro en el servidor. Los que están en cero no se muestran, salvo "todos" y el que
  * está elegido.
  */

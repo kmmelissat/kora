@@ -7,7 +7,7 @@ const variantes = {
   secundario: "bg-superficie text-teal-oscuro",
   mango: "bg-chip-amarillo text-teal-oscuro",
   peligro: "bg-error text-white",
-  /** Punch: borde fino y esquina de 14 px, para filas de una lista, donde uno por fila no debe competir */
+  /** Kora: borde fino y esquina de 14 px, para filas de una lista, donde uno por fila no debe competir */
   suave: "bg-superficie text-teal-oscuro",
 } as const;
 

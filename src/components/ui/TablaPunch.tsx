@@ -27,7 +27,7 @@ type Props<T> = {
 };
 
 /**
- * La tabla de Punch: tarjeta blanca con borde fino, encabezado gris claro, filas separadas por una línea y hover gris.
+ * La tabla de Kora: tarjeta blanca con borde fino, encabezado gris claro, filas separadas por una línea y hover gris.
  * Cifras a la derecha. Cuando no hay lugar para las columnas se convierte en una lista apilada con `apilada`.
  * Es de servidor: las celdas pueden ser enlaces, chips o botones de cliente.
  */

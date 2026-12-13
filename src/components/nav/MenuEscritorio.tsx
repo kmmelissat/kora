@@ -30,9 +30,9 @@ export function MenuEscritorio({ datos, cerrado, alternarMenu, abrirPaleta }: Pr
         <div className="relative flex items-center justify-center gap-2 group-data-[cerrado]:flex-col">
           <Link href="/inicio" aria-label={textos.nombre} className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-superficie/70">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/punch.svg" alt="" className="size-11 shrink-0" />
-            <span className="font-logo text-[30px] font-bold lowercase leading-none text-teal-oscuro group-data-[cerrado]:hidden">
-              punch<span className="text-ficha-celeste brightness-90">.</span>
+            <img src="/kora/kori-moneda.svg" alt="" className="size-11 shrink-0" />
+            <span className="font-logo text-[30px] lowercase tracking-tight leading-none text-teal-oscuro group-data-[cerrado]:hidden">
+              kora
             </span>
           </Link>
           <div className="absolute right-0 top-1/2 mt-2 flex -translate-y-1/2 items-center gap-0.5 group-data-[cerrado]:static group-data-[cerrado]:translate-y-0">

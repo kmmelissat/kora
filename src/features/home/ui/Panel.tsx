@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-/** La tarjeta de Punch para Inicio: blanca, borde fino, sombra mínima. El relleno se cambia pasando su propia clase `p-*`. */
+/** La tarjeta de Kora para Inicio: blanca, borde fino, sombra mínima. El relleno se cambia pasando su propia clase `p-*`. */
 export function Panel({ className = "", ...props }: ComponentProps<"div">) {
   const relleno = /(^|\s)p-/.test(className) ? "" : "p-5 md:p-6";
   return <div className={`min-w-0 rounded-[24px] border border-linea bg-superficie shadow-xs ${relleno} ${className}`} {...props} />;

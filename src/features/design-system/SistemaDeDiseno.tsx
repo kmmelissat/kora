@@ -364,13 +364,13 @@ export function SistemaDeDiseno() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="flex flex-col items-center justify-center gap-4 rounded-2xl bg-white p-8 border border-(--linea) shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/punch.svg" alt="Iso de Punch: un monito con forma de etiqueta" className="size-40" />
-            <p className="text-sm text-(--teal-700)">Iso · public/punch.svg</p>
+            <img src="/kora/kori-moneda.svg" alt="Iso de Punch: un monito con forma de etiqueta" className="size-40" />
+            <p className="text-sm text-(--teal-700)">Iso · public/kora/kori-moneda.svg</p>
           </div>
           <div className="flex flex-col items-center justify-center gap-4 rounded-2xl bg-white p-8 border border-(--linea) shadow-xs">
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/punch.svg" alt="" className="size-14" />
+              <img src="/kora/kori-moneda.svg" alt="" className="size-14" />
               <span className="font-logo text-5xl font-bold lowercase text-(--teal-900)">
                 punch<span className="text-(--celeste-500)">.</span>
               </span>
@@ -683,7 +683,7 @@ export function SistemaDeDiseno() {
         <div className="flex flex-col gap-4 rounded-2xl bg-white p-4 border border-(--linea) shadow-xs md:flex-row md:items-center md:gap-6">
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/punch.svg" alt="" className="size-10" />
+            <img src="/kora/kori-moneda.svg" alt="" className="size-10" />
             <span className="font-logo text-3xl font-bold lowercase">
               punch<span className="text-(--celeste-500)">.</span>
             </span>
@@ -727,7 +727,7 @@ export function SistemaDeDiseno() {
           <aside aria-label="Menú de ejemplo" className="flex w-full flex-col gap-4 rounded-2xl border border-(--gris-100) bg-white p-3 shadow-[0_1px_2px_rgba(44,44,44,0.05),0_6px_20px_-10px_rgba(44,44,44,0.14)] md:w-64">
             <button type="button" className="flex items-center gap-2.5 rounded-2xl p-2 text-left transition-colors hover:bg-(--gris-50)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/punch.svg" alt="" className="size-9" />
+              <img src="/kora/kori-moneda.svg" alt="" className="size-9" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold">Velvet</span>
                 <span className="block truncate text-xs text-(--teal-700)">Tienda abierta</span>
@@ -849,7 +849,7 @@ export function SistemaDeDiseno() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="flex flex-col items-center gap-4 rounded-2xl bg-white p-8 text-center border border-(--linea) shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/punch.svg" alt="" className="size-24 -rotate-6" />
+            <img src="/kora/kori-moneda.svg" alt="" className="size-24 -rotate-6" />
             <div>
               <h3 className="text-lg font-bold">Todavía no tenés pedidos</h3>
               <p className="mt-1 text-(--teal-700)">Cuando alguien te compre o te aparte algo, aparece acá.</p>

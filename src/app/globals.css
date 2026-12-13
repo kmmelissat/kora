@@ -1,5 +1,233 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Rediseño: escalas de color (bg-violeta-9, text-tinta-11, etc.) */
+@theme static {
+  --color-turquesa-1: #f9fbfb;
+  --color-turquesa-2: #f0f7f6;
+  --color-turquesa-3: #e1f2f0;
+  --color-turquesa-4: #cfedea;
+  --color-turquesa-5: #b9e9e4;
+  --color-turquesa-6: #9de7df;
+  --color-turquesa-7: #77e4d9;
+  --color-turquesa-8: #48cdbf;
+  --color-turquesa-9: #19b5a5;
+  --color-turquesa-10: #17a596;
+  --color-turquesa-11: #0b6b62;
+  --color-turquesa-12: #06312d;
+
+  --color-violeta-1: #f9f9fb;
+  --color-violeta-2: #f1f0f7;
+  --color-violeta-3: #e3e0f3;
+  --color-violeta-4: #d2ccf0;
+  --color-violeta-5: #beb4ee;
+  --color-violeta-6: #a496ee;
+  --color-violeta-7: #826dee;
+  --color-violeta-8: #6f55f1;
+  --color-violeta-9: #5b3df5;
+  --color-violeta-10: #4a2fdb;
+  --color-violeta-11: #3a25b8;
+  --color-violeta-12: #1e1458;
+
+  --color-lima-1: #fafbf9;
+  --color-lima-2: #f5f7f0;
+  --color-lima-3: #edf2e0;
+  --color-lima-4: #e4eecd;
+  --color-lima-5: #dcecb6;
+  --color-lima-6: #d2ea99;
+  --color-lima-7: #c5e972;
+  --color-lima-8: #c7ed6e;
+  --color-lima-9: #c8f169;
+  --color-lima-10: #b8e24f;
+  --color-lima-11: #4c6212;
+  --color-lima-12: #263306;
+
+  --color-celeste-1: #f9fafb;
+  --color-celeste-2: #f0f5f8;
+  --color-celeste-3: #deedf4;
+  --color-celeste-4: #cae4f2;
+  --color-celeste-5: #b1dcf1;
+  --color-celeste-6: #91d2f3;
+  --color-celeste-7: #66c5f5;
+  --color-celeste-8: #61c7fa;
+  --color-celeste-9: #5cc8ff;
+  --color-celeste-10: #3db6f2;
+  --color-celeste-11: #0a6b9b;
+  --color-celeste-12: #07324a;
+
+  --color-tinta-1: #f9fafa;
+  --color-tinta-2: #f2f4f5;
+  --color-tinta-3: #e6eaec;
+  --color-tinta-4: #d9dfe3;
+  --color-tinta-5: #c9d3d9;
+  --color-tinta-6: #b6c4ce;
+  --color-tinta-7: #9cb0bf;
+  --color-tinta-8: #8b9ba8;
+  --color-tinta-9: #7a8791;
+  --color-tinta-10: #6c7983;
+  --color-tinta-11: #3f505c;
+  --color-tinta-12: #0e1f2b;
+
+  --color-peligro-1: #fbf9f9;
+  --color-peligro-2: #f6f1f1;
+  --color-peligro-3: #f0e3e3;
+  --color-peligro-4: #ead3d2;
+  --color-peligro-5: #e5c0bd;
+  --color-peligro-6: #e0a7a4;
+  --color-peligro-7: #da8681;
+  --color-peligro-8: #d76c66;
+  --color-peligro-9: #d4524a;
+  --color-peligro-10: #c0423b;
+  --color-peligro-11: #9b2f2a;
+  --color-peligro-12: #4a1412;
+
+  --color-noche-1: #0e1f2b;
+  --color-noche-2: #122633;
+  --color-noche-3: #172e3d;
+  --color-noche-4: #1d3748;
+  --color-noche-5: #244456;
+  --color-noche-6: #2d5266;
+}
+
+/* Modo claro */
+:root {
+  --background: var(--color-tinta-1);
+  --foreground: var(--color-tinta-12);
+  --card: #ffffff;
+  --card-foreground: var(--color-tinta-12);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-tinta-12);
+  --primary: var(--color-violeta-9);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--color-violeta-10);
+  --secondary: var(--color-turquesa-3);
+  --secondary-foreground: var(--color-turquesa-12);
+  --accent: var(--color-lima-9);
+  --accent-foreground: var(--color-lima-12);
+  --brand: var(--color-turquesa-9);
+  --brand-strong: var(--color-turquesa-10);
+  --brand-foreground: var(--color-tinta-12);
+  --info: var(--color-celeste-9);
+  --info-foreground: var(--color-tinta-12);
+  --muted: var(--color-tinta-3);
+  --muted-foreground: var(--color-tinta-11);
+  --border: var(--color-tinta-6);
+  --input: var(--color-tinta-7);
+  --ring: var(--color-violeta-7);
+  --destructive: var(--color-peligro-10);
+  --destructive-foreground: #ffffff;
+}
+
+/* Modo oscuro */
+.dark {
+  --background: var(--color-noche-1);
+  --foreground: var(--color-tinta-2);
+  --card: var(--color-noche-2);
+  --card-foreground: var(--color-tinta-2);
+  --popover: var(--color-noche-3);
+  --popover-foreground: var(--color-tinta-2);
+  --primary: var(--color-violeta-9);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--color-violeta-8);
+  --secondary: var(--color-noche-3);
+  --secondary-foreground: var(--color-turquesa-4);
+  --accent: var(--color-lima-9);
+  --accent-foreground: var(--color-lima-12);
+  --brand: var(--color-turquesa-9);
+  --brand-strong: var(--color-turquesa-10);
+  --brand-foreground: var(--color-tinta-12);
+  --info: var(--color-celeste-9);
+  --info-foreground: var(--color-tinta-12);
+  --muted: var(--color-noche-3);
+  --muted-foreground: var(--color-tinta-6);
+  --border: var(--color-noche-4);
+  --input: var(--color-noche-4);
+  --ring: var(--color-violeta-7);
+  --destructive: var(--color-peligro-10);
+  --destructive-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cal-sans), var(--font-dm-sans), sans-serif;
+}
+
+/* Tipografía. text-xs, sm, base y lg de Tailwind ya coinciden con Figma */
+@theme {
+  --text-display: 4.5rem;
+  --text-display--line-height: 4.75rem;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: 3.5rem;
+  --text-h1--line-height: 3.75rem;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 2.75rem;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 2rem;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.75rem;
+  --text-h4--letter-spacing: -0.01em;
+
+  --text-overline: 0.75rem;
+  --text-overline--line-height: 1rem;
+  --text-overline--letter-spacing: 0.08em;
+  --text-overline--font-weight: 500;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-normal;
+    /* Cal Sans solo trae un peso: que el navegador no invente negritas */
+    font-synthesis-weight: none;
+  }
+}
+
+/* Tokens anteriores: se borran cuando ninguna pantalla los use. */
+
 /* static + source: el build de Vercel tree-shakea tokens que solo se ven en SVG/inline */
 @source inline("bg-celeste bg-celeste-palido text-celeste fill-celeste");
 
@@ -19,47 +247,47 @@
   --color-chip-texto-celeste: #013c47;
   --color-chip-texto-neutro: #287480;
   /* Punch: neutros y fichas del menú lateral nuevo (ver /design-system) */
-  --color-linea: #e1e8e8;
-  --color-gris-50: #f7f9f9;
-  --color-gris-100: #eef2f2;
+  --color-linea: #e6eaec;
+  --color-gris-50: #f9fafa;
+  --color-gris-100: #f2f4f5;
   --color-ficha-celeste: #c0eaf9;
   --color-ficha-rosa: #f7c7d7;
   --color-ficha-amarillo: #fae5a9;
   --color-ficha-lila: #d6cdf6;
   --color-ficha-verde: #b9e8c8;
   --color-ficha-teal: #a5f1f3;
-  --color-teal-oscuro: #003844;
-  --color-teal: #006c67;
+  --color-teal-oscuro: #0e1f2b;
+  --color-teal: #0b6b62;
   --color-rosa: #f194b4;
   --color-ambar: #ffb100;
   --color-perla: #ffebc6;
 
-  --color-fondo: #f5f8f7;
+  --color-fondo: #f9fafa;
   --color-superficie: #ffffff;
-  --color-texto: #003844;
-  --color-texto-2: #4a6b73;
-  --color-borde: #dce5e4;
+  --color-texto: #0e1f2b;
+  --color-texto-2: #3f505c;
+  --color-borde: #d9dfe3;
   /* Bordes de campos y controles: 3.5 a 1 sobre blanco (WCAG 1.4.11 pide 3 a 1) */
-  --color-borde-control: #6b8990;
+  --color-borde-control: #6c7983;
 
   --color-ambar-texto: #7a5200;
   --color-rosa-texto: #9c3a60;
   --color-rosa-fondo: #fce4ec;
-  --color-teal-fondo: #ddefee;
-  --color-gris-fondo: #e6eeef;
-  --color-azul-fondo: #dce8ea;
+  --color-teal-fondo: #e1f2f0;
+  --color-gris-fondo: #e6eaec;
+  --color-azul-fondo: #deedf4;
   /* Verde para lo que entra: 5.6 a 1 sobre blanco */
   --color-exito: #17743f;
   --color-error: #b3261e;
   --color-error-fondo: #fde8e6;
 
   /* Acentos con personalidad: en el marketplace y la landing van vivos; el panel los baja (ver [data-app=panel]). */
-  --color-mango: #ff9a2e;
-  --color-limon: #ffe27a;
+  --color-mango: #19b5a5;
+  --color-limon: #c8f169;
   --color-rosa-palido: #fdeaf1;
-  --color-celeste: #8fd6f4;
-  --color-celeste-palido: #e2f4fc;
-  --color-crema: #fff7e8;
+  --color-celeste: #5cc8ff;
+  --color-celeste-palido: #deedf4;
+  --color-crema: #f9fafa;
   /* Más acentos vivos, a la altura del rosa y el celeste: cada sección del menú tiene el suyo y ninguno se repite. */
   --color-menta: #8fdcb0;
   --color-coral: #ff9c8a;
@@ -69,8 +297,8 @@
   --color-pervinca: #9fb7ff;
   --color-orquidea: #e8a0f0;
   /* El color de la acción principal: mango, salvo en las páginas de una tienda que eligió su color (ver marca.ts) */
-  --color-accion: #ff9a2e;
-  --color-accion-texto: #003844;
+  --color-accion: #5b3df5;
+  --color-accion-texto: #ffffff;
   --shadow-dura: 2px 2px 0 0 var(--color-teal-oscuro);
   --shadow-dura-chica: 1px 1px 0 0 var(--color-teal-oscuro);
   --animate-flotar: flotar 4s ease-in-out infinite;
@@ -89,32 +317,15 @@
   /* La calle del Marketplace: Punch va y vuelve por la acera (los pasos van dentro de su dibujo) */
   --animate-pasear: pasear 48s linear infinite;
 
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-logo: var(--font-fredoka), var(--font-jakarta), system-ui, sans-serif;
+  --font-logo: var(--font-cal-sans), var(--font-dm-sans), sans-serif;
 
   --radius-tarjeta: 1rem;
 }
 
 html {
-  background: var(--color-fondo);
   /* 14 px de base (todo va en rem). Es un porcentaje del tamaño del navegador, así que el zoom y los
      ajustes de la persona se respetan. */
   font-size: 87.5%;
-}
-
-body {
-  background: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--font-sans);
-}
-
-/* El panel de vendedora: mismo mango y limón, un poco más bajos, para que no se coman al teal. */
-[data-app="panel"] {
-  --color-mango: color-mix(in srgb, #acacac 68%, #797979);
-  --color-accion: var(--color-mango);
-  --color-limon: color-mix(in srgb, #dfdfdf 55%, white);
-  --color-crema: color-mix(in srgb, #f8f8f8 40%, #f7f7f7);
-  --color-perla: color-mix(in srgb, #ededed 50%, white);
 }
 
 /* Punch flota en la esquina de abajo; donde hay una barra de guardar o de cobro se sube para quedar encima y no tapar los botones.

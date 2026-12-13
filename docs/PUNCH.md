@@ -2,6 +2,10 @@
 
 Desde el 8 de noviembre de 2026 la app se llama **Punch** (antes Lote). Este documento reúne lo que decidimos para su sistema de diseño. La referencia viva está en `/design-system` (`src/features/design-system/SistemaDeDiseno.tsx`). `BRANDING.md` describe la marca vieja (Lote, cartoon) y sigue valiendo para la landing y las vitrinas mientras no se rehagan.
 
+## Rediseño (13 de diciembre de 2026)
+
+La base nueva ya está en `src/app/globals.css` y reemplaza la dirección de color y tipografía descrita abajo: Cal Sans para títulos y DM Sans para texto; violeta (principal), turquesa (marca), lima (acento), celeste (info), tinta (neutros), con tokens semánticos (`bg-primary`, `bg-card`, `text-muted-foreground`, etc.) y modo oscuro con la clase `.dark`. La marca ahora es **Kora** y el personaje es **Kori** (arte en `public/kora/`; `Monito` y `LotitoMas` lo pintan). Los tokens anteriores ya toman los colores de Kora en `globals.css`; las pantallas se migran a los semánticos una por una.
+
 ## Estado
 
 - Rama `rediseno-punch`. Se rehace primero la página `/design-system`; en la app se aplicó la **barra lateral de escritorio** y el **marco del celular** (encabezado y cajón). El resto (pantallas, `components/ui`) sigue con el estilo viejo.

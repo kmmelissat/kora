@@ -45,7 +45,7 @@ export function ZonaFotos({
   negocioId: string;
   rutas: string[];
   onCambio: (rutas: string[]) => void;
-  /** Solo donde Punch de verdad lee la foto y llena la ficha: así la zona no promete lo que no hace */
+  /** Solo donde Kora de verdad lee la foto y llena la ficha: así la zona no promete lo que no hace */
   conLotito?: boolean;
   /** Sin monito ni título grande: la foto de un diseño, no la ficha del producto */
   compacto?: boolean;
@@ -271,7 +271,7 @@ export function ZonaFotos({
         )}
         {!compacto && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/punch-photos.svg" alt="" aria-hidden="true" className={`aspect-[3/2] shrink-0 object-contain ${rutas.length ? "w-20" : "w-40"}`} />
+          <img src="/kora/kori-senala.svg" alt="" aria-hidden="true" className={`aspect-[3/2] shrink-0 object-contain ${rutas.length ? "w-20" : "w-40"}`} />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {!compacto && (

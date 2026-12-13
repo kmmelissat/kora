@@ -34,14 +34,8 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-teal-oscuro/80">{t.lemaAyuda}</p>
           </div>
-          {/* Ilustración dibujada a mano: va debajo del texto y sangra por abajo y por la derecha. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/login/mesa.webp"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none relative -mb-10 -mr-10 mt-auto w-[calc(100%+1rem)] max-w-none self-end lg:-mb-14 lg:-mr-14 lg:w-[calc(100%+2rem)]"
-          />
+          <img src="/kora/kori-saludo.svg" alt="" aria-hidden="true" className="pointer-events-none relative mt-auto w-2/3 max-w-sm self-end" />
         </aside>
 
         <main className="flex flex-col justify-center bg-superficie px-4 py-10 md:px-12 lg:px-20">

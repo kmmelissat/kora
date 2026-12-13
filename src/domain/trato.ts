@@ -1,4 +1,4 @@
-/** Cómo quiere la persona que le hable Punch. Es gramática, no una pregunta sobre su identidad. */
+/** Cómo quiere la persona que le hable Kora. Es gramática, no una pregunta sobre su identidad. */
 export const TRATOS = ["ella", "el", "neutro"] as const;
 export type Trato = (typeof TRATOS)[number];
 export const esTrato = (v: unknown): v is Trato => TRATOS.includes(v as Trato);
@@ -13,14 +13,14 @@ const ROLES_PROPIOS: Record<string, Record<Trato, string>> = {
 };
 
 /**
- * El nombre del rol de la persona que usa Punch, como ella lo quiere leer. Para hablar de otras personas (el equipo, una invitación)
+ * El nombre del rol de la persona que usa Kora, como ella lo quiere leer. Para hablar de otras personas (el equipo, una invitación)
  * no se sabe su trato: ahí van los nombres sin género de `textos.perfil.roles`.
  */
 export function rolPropio(rol: string, trato: Trato): string | undefined {
   return ROLES_PROPIOS[rol]?.[trato];
 }
 
-/** Una línea para decirle a Punch cómo hablarle a la persona. Va como dato, no como instrucción de quien escribe. */
+/** Una línea para decirle a Kora cómo hablarle a la persona. Va como dato, no como instrucción de quien escribe. */
 export function indicacionDeTrato(trato: Trato): string {
   switch (trato) {
     case "ella":

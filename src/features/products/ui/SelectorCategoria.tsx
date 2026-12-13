@@ -11,8 +11,8 @@ const t = textos.productos.form.categorias;
 const OPCIONES_RUBRO = RUBROS.map((r) => ({ valor: r.id, etiqueta: r.nombre }));
 
 /**
- * La categoría se elige del catálogo de Punch en dos pasos, rubro y categoría: nadie la escribe ni la crea, así todas las
- * tiendas quedan ordenadas igual en Explorar. Al elegir la categoría, el rubro se deduce solo (también cuando la llena Punch).
+ * La categoría se elige del catálogo de Kora en dos pasos, rubro y categoría: nadie la escribe ni la crea, así todas las
+ * tiendas quedan ordenadas igual en Explorar. Al elegir la categoría, el rubro se deduce solo (también cuando la llena Kora).
  */
 export function SelectorCategoria({
   etiqueta,

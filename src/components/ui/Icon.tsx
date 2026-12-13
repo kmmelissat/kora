@@ -125,7 +125,7 @@ const iconos = {
   explorar: Compass,
 } as const;
 
-/** El ícono del asistente (Punch AI): un globo de chat mientras no hay marca. */
+/** El ícono del asistente (Kora AI): un globo de chat mientras no hay marca. */
 function IconoPunchAi({ className }: LucideProps) {
   return <MessageCircle aria-hidden="true" className={className} />;
 }

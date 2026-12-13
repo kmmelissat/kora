@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LotitoMas, type PoseLotito } from "./LotitoMas";
 
-/** Cuando no hay nada que mostrar: Punch, el de la landing, se asoma, dice qué pasa y, si se puede, ofrece una acción. */
+/** Cuando no hay nada que mostrar: Kora, el de la landing, se asoma, dice qué pasa y, si se puede, ofrece una acción. */
 export function EmptyState({
   titulo,
   texto,
@@ -11,7 +11,7 @@ export function EmptyState({
   titulo?: string;
   texto: string;
   accion?: ReactNode;
-  /** `null` para no mostrar a Punch */
+  /** `null` para no mostrar a Kora */
   monito?: PoseLotito | null;
 }) {
   return (
