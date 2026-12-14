@@ -3,10 +3,15 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useRef, type ReactNode } from "react";
+import { armarCamino } from "./camino";
+import { armarHilo } from "./hilo";
 import { armarPuente } from "./puente";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 /** Envuelve la landing (que se arma en el servidor) y le pone el movimiento. Con "menos movimiento" no hace nada. */
 export function Animaciones({ children }: { children: ReactNode }) {
@@ -28,6 +33,29 @@ export function Animaciones({ children }: { children: ReactNode }) {
             el.onpointermove = el.onpointerleave = null;
           });
         };
+
+        // Scroll con inercia: Lenis avanza con el mismo reloj que GSAP. En táctil queda el scroll del sistema.
+        const lenis = new Lenis();
+        lenis.on("scroll", ScrollTrigger.update);
+        const reloj = (s: number) => lenis.raf(s * 1000);
+        gsap.ticker.add(reloj);
+        gsap.ticker.lagSmoothing(0);
+        limpiar.push(() => {
+          gsap.ticker.remove(reloj);
+          gsap.ticker.lagSmoothing(500, 33);
+          lenis.destroy();
+        });
+        // Los enlaces a una sección bajan con la misma inercia. `destinos` corrige los que no empiezan arriba de la sección.
+        const destinos: Record<string, () => number> = {};
+        const ir = (e: MouseEvent) => {
+          const hash = (e.target as Element).closest('a[href^="#"]')?.getAttribute("href");
+          const destino = hash && hash.length > 1 ? (destinos[hash]?.() ?? document.querySelector<HTMLElement>(hash)) : null;
+          if (destino === null) return;
+          e.preventDefault();
+          lenis.scrollTo(destino);
+        };
+        document.addEventListener("click", ir);
+        limpiar.push(() => document.removeEventListener("click", ir));
 
         // El teléfono da una vuelta por paso y cambia de pantalla; el texto del paso activo lo abre el CSS con `data-paso`.
         const seccion = uno("#como");
@@ -64,18 +92,14 @@ export function Animaciones({ children }: { children: ReactNode }) {
         if (puente) {
           puente.pintar(0);
           // "Cómo funciona" lleva al final del paso desde el hero, no a su comienzo.
-          const ir = (e: MouseEvent) => {
-            if (!(e.target as Element).closest('a[href="#como"]')) return;
-            e.preventDefault();
+          destinos["#como"] = () => {
             const st = como.scrollTrigger!;
-            window.scrollTo({ top: st.start + ((st.end - st.start) * INTRO) / como.duration() + 2, behavior: "smooth" });
+            return st.start + ((st.end - st.start) * INTRO) / como.duration() + 2;
           };
-          document.addEventListener("click", ir);
-          limpiar.push(() => document.removeEventListener("click", ir), puente.limpiar);
+          limpiar.push(puente.limpiar);
         }
 
-        // Tarjetas que se levantan, números que cuentan e inclinación con el puntero.
-        gsap.from(".b", { rotationX: -55, y: 120, opacity: 0, stagger: 0.06, duration: 0.5, ease: "power3.out", scrollTrigger: { trigger: ".bento", start: "top 95%" } });
+        // Números que cuentan.
         todos("[data-n]").forEach((el) => {
           const final = Number(el.dataset.n);
           const decimales = final % 1 ? 2 : 0;
@@ -89,129 +113,155 @@ export function Animaciones({ children }: { children: ReactNode }) {
             },
           });
         });
-        // Las cuentas en vivo: Karla paga lo que falta, la moneda vuela al balance y las cifras se mueven solas.
-        const bento = uno(".bento");
-        const moneda = uno(".moneda");
-        const barra = uno(".abonado i");
-        const pill = uno(".debe-pill");
-        // La pastilla cambia de texto dándose vuelta; las cifras no se cambian de golpe, cuentan.
-        const cifras = todos("#cuentas [data-luego]")
-          .filter((el) => el !== pill)
-          .map((el) => {
-            const antes = el.textContent!;
-            const hallado = antes.match(/[\d,]+(\.\d+)?/)!;
-            const decimales = hallado[1] ? hallado[1].length - 1 : 0;
-            const numero = (t: string) => Number(t.match(/[\d,]+(\.\d+)?/)![0].replaceAll(",", ""));
-            const [de, a] = [numero(antes), numero(el.dataset.luego!)];
-            return { el, antes, pintar: (v: number) => (el.textContent = antes.replace(hallado[0], (de + (a - de) * v).toLocaleString("en-US", { minimumFractionDigits: decimales, maximumFractionDigits: decimales }))) };
-          });
-        const pago = { v: 0 };
-        const contar = () => cifras.forEach((c) => c.pintar(pago.v));
-        const debia = pill.textContent;
-        const pagado = (si: boolean) => {
-          pill.textContent = si ? pill.dataset.luego! : debia;
-          pill.classList.toggle("pagado", si);
-        };
+        // Las cuentas: una venta a la que el scroll le resta el costo y el envío (corre sola al llegar, sin fijar la pantalla).
+        const caja = uno("#cuentas");
+        const frases = todos(".cv-frases p");
+        const cifra = uno(".cv-gana b");
+        const rotulo = uno(".cv-gana span");
+        const debe = uno(".cv-debe strong");
+        const abono = uno(".cv-debe span[data-antes]");
+        const [debia, saldado, abonado, pagado] = [debe.dataset.antes!, debe.textContent, abono.dataset.antes!, abono.textContent];
+        const gana = { v: 15 };
+        gsap.set(frases, { autoAlpha: 0 });
+        gsap.set(frases[0], { autoAlpha: 1 });
+        gsap.set(".cv-costo, .cv-envio", { autoAlpha: 0 });
+        gsap.set(".cv-card", { autoAlpha: 0, x: ancho ? 80 : 0, y: ancho ? 0 : 40 });
+        const venta = gsap.timeline({
+          defaults: { ease: "power2.inOut" },
+          scrollTrigger: { trigger: ancho ? caja : ".cv-foto", start: "top 55%" },
+          onUpdate: () => {
+            const v = Math.round(gana.v);
+            const listo = venta.progress() > 0.93;
+            cifra.textContent = `$${v}`;
+            rotulo.textContent = (v <= 5 ? cifra.dataset.ganaste : v < 15 ? cifra.dataset.quedan : cifra.dataset.vendiste)!;
+            debe.textContent = listo ? saldado : debia;
+            abono.textContent = listo ? pagado : abonado;
+          },
+        });
+        const frase = (i: number) => venta.to(frases[i - 1], { autoAlpha: 0, y: -16, duration: 0.3 }, "+=.5").fromTo(frases[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3 });
+        const resta = (etiqueta: string, v: number, giro: number) =>
+          venta
+            .fromTo(etiqueta, { autoAlpha: 0, scale: 2, y: -60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, "<")
+            .to(gana, { v, duration: 0.5 }, "<.3")
+            .to(".cv-marco", { rotation: giro, duration: 0.15, yoyo: true, repeat: 1 }, "<");
+        venta.from(".cv-venta", { scale: 0, duration: 0.6, ease: "back.out(2)" });
+        venta.timeScale(1.5);
+        frase(1);
+        resta(".cv-costo", 7, -2);
+        frase(2);
+        resta(".cv-envio", 5, 2);
+        frase(3);
+        venta
+          .to(".cv-etq", { autoAlpha: 0, scale: 0.4, y: 120, stagger: 0.05, duration: 0.5 }, "<")
+          .to(".cv-gana", { scale: 1.14, duration: 0.25, yoyo: true, repeat: 1 }, ">-.2")
+          .to(".cv-card", { autoAlpha: 1, x: 0, y: 0, stagger: 0.3, duration: 0.6 }, "+=.2")
+          .fromTo(".cv-barra i", { width: "55%" }, { width: "100%", duration: 0.6 }, "+=.3")
+          .fromTo(".cv-sello", { autoAlpha: 0, scale: 3 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.in" })
+          .to({}, { duration: 0.6 });
         limpiar.push(() => {
-          cifras.forEach((c) => (c.el.textContent = c.antes));
-          pagado(false);
-        });
-        const centro = (el: HTMLElement, eje: "x" | "y") => {
-          const r = el.getBoundingClientRect();
-          const base = bento.getBoundingClientRect();
-          return eje === "x" ? r.left - base.left + r.width / 2 - moneda.offsetWidth / 2 : r.top - base.top + r.height / 2 - moneda.offsetHeight / 2;
-        };
-        const destino = uno(".saldo [data-luego]");
-        const textos = cifras.map((c) => c.el);
-        gsap.from(barra, { width: 0, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: bento, start: "top 90%" } });
-        gsap.from(".hoja .par, .hoja > .gris", { x: -24, opacity: 0, stagger: 0.03, duration: 0.3, scrollTrigger: { trigger: bento, start: "top 90%" } });
-        const cuentas = gsap
-          .timeline({ delay: 0.9, repeat: -1, repeatDelay: 0.8, repeatRefresh: true, scrollTrigger: { trigger: bento, start: "top 85%", end: "bottom top", toggleActions: "play pause resume pause" } })
-          .set(moneda, { x: () => centro(barra.parentElement!, "x"), y: () => centro(barra.parentElement!, "y") })
-          .fromTo(moneda, { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false })
-          .to(barra, { width: "100%", duration: 0.6, ease: "power2.inOut" }, "<")
-          .to(moneda, { x: () => centro(destino, "x"), duration: 0.9, ease: "power1.inOut" }, "vuelo")
-          .to(moneda, { y: () => centro(destino, "y") - 110, duration: 0.45, ease: "power2.out" }, "vuelo")
-          .to(moneda, { y: () => centro(destino, "y"), duration: 0.45, ease: "power2.in" }, "vuelo+=.45")
-          .to(moneda, { rotation: "+=360", duration: 0.9, ease: "none" }, "vuelo")
-          .to(moneda, { autoAlpha: 0, scale: 0.3, duration: 0.25, ease: "power2.in" })
-          .fromTo(pago, { v: 0 }, { v: 1, duration: 0.8, ease: "power2.out", immediateRender: false, onUpdate: contar }, "<")
-          .fromTo(textos, { scale: 1 }, { scale: 1.18, duration: 0.3, ease: "sine.inOut", repeat: 1, yoyo: true, immediateRender: false }, "<")
-          .to(pill, { scaleY: 0, duration: 0.15, ease: "power1.in" }, "<")
-          .call(pagado, [true])
-          .to(pill, { scaleY: 1, duration: 0.35, ease: "back.out(2)" })
-          // De vuelta al principio con el mismo cuidado: nada salta.
-          .to(pill, { scaleY: 0, duration: 0.15, ease: "power1.in" }, "+=2.6")
-          .call(pagado, [false])
-          .to(pill, { scaleY: 1, duration: 0.3, ease: "power1.out" })
-          .to(pago, { v: 0, duration: 0.7, ease: "power2.inOut", onUpdate: contar }, "<")
-          .to(barra, { width: "55%", duration: 0.7, ease: "power2.inOut" }, "<");
-
-        cuentas.timeScale(1.6);
-
-        todos(".b").forEach((el) => {
-          gsap.set(el, { transformPerspective: 900 });
-          const a = gsap.quickTo(el, "rotationX", { duration: 0.4 });
-          const b = gsap.quickTo(el, "rotationY", { duration: 0.4 });
-          alMover(
-            el,
-            (e) => {
-              const r = el.getBoundingClientRect();
-              b(((e.clientX - r.left) / r.width - 0.5) * 12);
-              a((0.5 - (e.clientY - r.top) / r.height) * 12);
-            },
-            () => {
-              a(0);
-              b(0);
-            },
-          );
+          cifra.textContent = "$5";
+          rotulo.textContent = cifra.dataset.ganaste!;
+          debe.textContent = saldado;
+          abono.textContent = pagado;
         });
 
-        // Kori: cada mensaje se escribe en la barra, se manda y cae como renglón; el total del día se mueve.
-        const escrito = uno(".escrito");
-        const hoy = uno(".hoy");
-        const boton = uno(".barra-kori i");
-        const renglones = todos(".libreta li").reverse(); // en el orden en que se dicen
-        const total = hoy.textContent;
-        const kori = gsap.timeline({ repeat: -1, repeatDelay: 1.5, scrollTrigger: { trigger: "#kori", start: "top 80%", end: "bottom top", toggleActions: "play pause resume pause" } });
-        kori.set(renglones, { display: "none" }).call(() => void (hoy.textContent = "$0"));
-        let suma = 0;
-        renglones.forEach((li) => {
-          const texto = li.dataset.tu!;
-          const letras = { n: 0 };
-          suma += Number(li.dataset.monto);
-          const vas = `$${suma}`;
-          kori
-            .fromTo(letras, { n: 0 }, { n: texto.length, duration: texto.length * 0.025, ease: "none", immediateRender: false, onUpdate: () => void (escrito.textContent = texto.slice(0, Math.round(letras.n))) })
-            .to(boton, { scale: 0.8, duration: 0.1, repeat: 1, yoyo: true }, "+=.15")
-            .call(() => void (escrito.textContent = ""))
-            .set(li, { display: "flex" })
-            // El hueco se abre de a poco (el margen compensa el espacio entre renglones) para que los de abajo no salten.
-            .fromTo(li, { height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: -10, overflow: "hidden" }, { height: "auto", paddingTop: 12, paddingBottom: 12, marginBottom: 0, duration: 0.4, ease: "power2.inOut", immediateRender: false })
-            .fromTo(li, { x: -120, rotation: -6, scale: 0.8, autoAlpha: 0 }, { x: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, "<.1")
-            .call(() => void (hoy.textContent = vas))
-            .to({}, { duration: 0.6 });
-        });
-        limpiar.push(() => {
-          hoy.textContent = total;
-          escrito.textContent = "";
-          gsap.set(renglones, { clearProps: "all" });
-        });
 
-        // Precios: las pastillas saltan una tras otra (los precios cuentan con `data-n`).
-        gsap.from(".planes li", { y: 40, scale: 0.6, autoAlpha: 0, stagger: 0.1, duration: 0.6, ease: "back.out(2)", scrollTrigger: { trigger: ".planes", start: "top 92%" } });
+        // Lo de abajo se mueve con el scroll: la palabra gigante corre y las piezas llegan a su lugar.
+        const conScroll = (trigger: string, end = "top 35%") => ({ trigger, start: "top bottom", end, scrub: 0.3 });
+        // Marketplace: se escribe la búsqueda, caen los productos, resalta el tuyo y se puede tocar.
+        const buscado = uno(".me-buscar span");
+        const busqueda = buscado.dataset.texto!;
+        const teclas = { n: 0 };
+        limpiar.push(() => void (buscado.textContent = busqueda));
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".me-ventana", start: "top 70%" } })
+          .from(".me-ventana", { y: 80, rotation: 4, autoAlpha: 0, duration: 0.6, ease: "power3.out" })
+          .fromTo(teclas, { n: 0 }, { n: busqueda.length, duration: 0.7, ease: "none", onUpdate: () => void (buscado.textContent = busqueda.slice(0, Math.round(teclas.n))) }, "<.3")
+          .from(".me-categorias li", { scale: 0, stagger: 0.06, duration: 0.3, ease: "back.out(2)" }, "<.2")
+          .from(".me-productos figure", { y: 90, scale: 0.6, rotation: (i) => [-12, 8, -8, 12][i], autoAlpha: 0, stagger: 0.1, duration: 0.55, ease: "back.out(1.6)" })
+          .to(".me-tuyo", { scale: 1.09, rotation: -3, duration: 0.45, ease: "back.out(3)" });
 
-        // Cierre: lluvia de monedas y Kori que llega corriendo.
-        const cierre = uno("#cierre");
-        todos(".lluvia").forEach((m) => {
-          gsap.set(m, { visibility: "visible" });
+        // Los cuadritos arman la sección que viene: primero los de abajo, salteados.
+        todos(".pixeles").forEach((franja) => {
           gsap.fromTo(
-            m,
-            { y: -80, scale: gsap.utils.random(0.5, 1.5) },
-            { y: () => cierre.offsetHeight + 80, rotationY: 720, rotation: gsap.utils.random(0, 360), duration: gsap.utils.random(3, 7), delay: -gsap.utils.random(0, 7), repeat: -1, ease: "none" },
+            franja.querySelectorAll("i"),
+            { opacity: 0 },
+            { opacity: 1, duration: 0.05, ease: "none", stagger: (_, el: HTMLElement) => (4 - Number(el.dataset.fila)) * 0.2 + gsap.utils.random(0, 0.45), scrollTrigger: { trigger: franja, start: "top bottom", end: "bottom 40%", scrub: true } },
           );
         });
-        gsap.from("#corre", { x: () => -innerWidth, ease: "none", scrollTrigger: { trigger: cierre, start: "top bottom", end: "top top", scrub: 1 } });
+        // El enredo: el hilo se desenreda con el scroll y, ya recto, entra el remate.
+        const hilo = armarHilo(uno("#enredo"));
+        limpiar.push(hilo.limpiar);
+        const madeja = { p: 0 };
+        hilo.pintar(0);
+        gsap
+          .timeline({ scrollTrigger: { trigger: "#enredo", start: "top 30%", end: "bottom bottom", scrub: 0.3, onRefresh: () => hilo.pintar(madeja.p) } })
+          .to(madeja, { p: 1, duration: 3, ease: "none", onUpdate: () => hilo.pintar(madeja.p) })
+          .from(".en-despues", { y: 40, autoAlpha: 0, duration: 0.5 }, 2.6)
+          .to({}, { duration: 0.4 });
+        // Lo que muestra cada tarjeta entra pieza por pieza.
+        todos(".pi-carta").forEach((carta) => gsap.from(carta.querySelectorAll(".pi-pieza"), { y: 50, scale: 0.8, autoAlpha: 0, stagger: 0.12, duration: 0.5, ease: "back.out(1.8)", scrollTrigger: { trigger: carta, start: "top 70%" } }));
+        // Las carpetas: llegan un poco ladeadas, se enderezan al archivarse y la de abajo se oscurece.
+        const carpetas = todos(".pi-carpeta");
+        carpetas.forEach((carpeta, i) => {
+          const marca = carpeta.previousElementSibling!;
+          gsap.fromTo(carpeta, { rotation: i % 2 ? 3 : -3 }, { rotation: 0, ease: "none", scrollTrigger: { trigger: marca, start: "top bottom", end: "top 40%", scrub: true } });
+          const siguiente = carpetas[i + 1]?.previousElementSibling;
+          if (siguiente) gsap.fromTo(carpeta, { filter: "brightness(1)" }, { filter: "brightness(.82)", ease: "none", scrollTrigger: { trigger: siguiente, start: "top 75%", end: "top 25%", scrub: true } });
+        });
+        // Cada fondo se mueve a su manera mientras su sección cruza la pantalla.
+        const fondo = (sel: string, desde: gsap.TweenVars, hasta: gsap.TweenVars) =>
+          todos(sel).forEach((el) => gsap.fromTo(el, desde, { ...hasta, ease: "none", scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: 0.3 } }));
+        fondo(".deco-monedas i", { y: 160, rotation: -40 }, { y: -160, rotation: 40 });
+        fondo(".deco-codigo i", { xPercent: 0 }, { xPercent: -30 });
+        fondo(".deco-ondas i", { scale: 0.55 }, { scale: 1.25 });
+        fondo(".deco-dudas i", { y: 120, rotation: -25 }, { y: -120, rotation: 25 });
+        fondo(".deco-rayos i", { rotation: 0 }, { rotation: 90 });
+        gsap.fromTo(".plan-card", { y: (i) => [160, 320, 240][i], rotation: (i) => [-9, 4, 10][i] }, { y: 0, rotation: 0, ease: "none", scrollTrigger: conScroll(".tres") });
+        gsap.fromTo("#preguntas details", { x: (i) => 160 + i * 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "none", stagger: 0.05, scrollTrigger: conScroll("#preguntas", "top 30%") });
+        // Títulos: suben línea por línea desde una máscara. `autoSplit` vuelve a partir si cambia la fuente o el ancho.
+        todos("h2.titulo, #cuentas h2, .cta h2").forEach((h) =>
+          SplitText.create(h, {
+            type: "lines",
+            mask: "lines",
+            linesClass: "renglon-t",
+            autoSplit: true,
+            onSplit: (partes) => gsap.from(partes.lines, { yPercent: 120, duration: 0.8, stagger: 0.12, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 85%" } }),
+          }),
+        );
+
+        // Monedas y Kori que flotan.
+        todos(".flota").forEach((el, i) => gsap.to(el, { y: -16, rotation: i % 2 ? 10 : -10, duration: 1.6 + i * 0.25, ease: "sine.inOut", repeat: -1, yoyo: true }));
+
+        // Cierre: la tarjeta sube, Kori entra de un brinco y se queda saludando.
+        const alLlegar = { trigger: "#cierre", start: "top 75%" };
+        gsap.from(".cta", { y: 90, scale: 0.94, autoAlpha: 0, duration: 0.7, ease: "power3.out", scrollTrigger: alLlegar });
+        gsap.from(".cta-kori .kori-vivo", { y: 220, scale: 0.4, rotation: -30, duration: 0.9, delay: 0.2, ease: "back.out(1.6)", scrollTrigger: alLlegar });
+        gsap.from(".cta-globo", { scale: 0, duration: 0.5, delay: 0.8, ease: "back.out(2.5)", scrollTrigger: alLlegar });
+        gsap.to(".cta-kori", { y: -14, duration: 1.4, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+        // El pie se va destapando por debajo del cierre.
+        gsap.fromTo("footer", { yPercent: -45 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "#cierre", start: "bottom bottom", end: () => `+=${raiz.current!.querySelector("footer")!.offsetHeight}`, scrub: true } });
+
+        // El hilo sigue desde el enredo: la punta va a dos tercios de la pantalla y al fondo queda completo.
+        const camino = armarCamino(raiz.current!);
+        const seguir = () => {
+          const fondo = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+          camino.avanzar(fondo ? Infinity : window.innerHeight * 0.65 - raiz.current!.getBoundingClientRect().top);
+        };
+        const repintar = () => {
+          camino.pintar();
+          seguir();
+        };
+        lenis.on("scroll", seguir);
+        window.addEventListener("scroll", seguir, { passive: true });
+        ScrollTrigger.addEventListener("refresh", repintar);
+        limpiar.push(() => {
+          window.removeEventListener("scroll", seguir);
+          ScrollTrigger.removeEventListener("refresh", repintar);
+          camino.limpiar();
+        });
+        seguir();
 
         // Botones magnéticos.
         todos(".iman").forEach((boton) =>

@@ -24,12 +24,13 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
 
   return (
     <HeroAnimaciones
-      className={`${anton.variable} relative flex flex-col overflow-hidden bg-[#f2f3f8] pt-[5.5rem] text-tinta-12 lg:min-h-svh`}
+      className={`${anton.variable} relative flex flex-col overflow-hidden grano-fondo bg-[#1e1458] pt-[5.5rem] text-tinta-12 lg:min-h-svh`}
       barra={
-        <nav data-anim="nav" aria-label={t.menu} className="text-tinta-12 fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white data-[flota]:bg-white/80 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[0_12px_30px_rgba(42,26,138,0.22)] data-[flota]:backdrop-blur-md lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
+        <nav data-anim="nav" aria-label={t.menu} className="group/nav text-white data-[flota]:text-tinta-12 fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white data-[flota]:bg-white/80 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[0_12px_30px_rgba(42,26,138,0.22)] data-[flota]:backdrop-blur-md lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
           <Link href="/" aria-label={textos.nombre} className="mr-auto flex md:mr-0 md:flex-1">
-            {/* La landing es siempre clara: sin la versión de modo oscuro del logo */}
-            <Logo className="[&>img:nth-child(1)]:dark:block [&>img:nth-child(2)]:dark:hidden" />
+            <Logo claro className="group-data-[flota]/nav:hidden" />
+            {/* La burbuja es siempre clara: sin la versión de modo oscuro del logo */}
+            <Logo className="hidden! group-data-[flota]/nav:inline-flex! [&>img:nth-child(1)]:dark:block [&>img:nth-child(2)]:dark:hidden" />
           </Link>
           <div className="flex items-center gap-4 text-sm lg:gap-12 lg:text-base">
             <a href="#como" className="hover:underline max-md:hidden">{t.comoFunciona}</a>
@@ -37,7 +38,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
             {!conSesion && <Link href="/login" className="hover:underline">{t.entrar}</Link>}
           </div>
           <div className="flex justify-end md:flex-1">
-            <Link href={entrada} className="rounded-full bg-tinta-12 px-4 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
+            <Link href={entrada} className="rounded-full bg-[#c8f169] px-4 py-2.5 text-sm font-bold text-tinta-12 group-data-[flota]/nav:bg-tinta-12 group-data-[flota]/nav:text-white transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
               {conSesion ? t.irAlPanel : t.empezar}
             </Link>
           </div>
@@ -45,10 +46,9 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
       }
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div data-anim="luz" className="absolute -left-60 -top-60 size-[46rem] bg-[radial-gradient(closest-side,rgba(185,166,255,0.75),transparent)]" />
-        <div data-anim="luz" className="absolute -bottom-60 -right-60 size-[46rem] bg-[radial-gradient(closest-side,rgba(143,232,224,0.8),transparent)]" />
+        <div data-anim="luz" className="absolute -left-60 -top-60 size-[46rem] bg-[radial-gradient(closest-side,rgba(124,92,255,0.7),transparent)]" />
+        <div data-anim="luz" className="absolute -bottom-60 -right-60 size-[46rem] bg-[radial-gradient(closest-side,rgba(47,208,192,0.35),transparent)]" />
       </div>
-
 
       <div data-anim="mosaico" className="relative flex flex-1 items-center justify-center px-4 pb-14 lg:px-6">
         <div data-anim="escena" className="grid w-full max-w-xl grid-cols-2 gap-3 lg:relative lg:block lg:aspect-[1392/850] lg:w-[min(100%,calc((100svh-11.5rem)*1.6376))] lg:max-w-(--ancho)">
