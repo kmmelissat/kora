@@ -19,13 +19,13 @@ type Aviso = OpcionesAviso & { id: number; mensaje: string; tipo: Tipo };
 const MAXIMO_VISIBLES = 3;
 
 // Es lo único que flota sobre la pantalla y confirma lo que pasó: va con color sólido, borde y sombra de la marca.
-// Éxito en teal, error en rojo e info en celeste; el texto cumple contraste (blanco sobre teal y rojo, oscuro sobre celeste).
+// Éxito en violeta, error en rojo e info en celeste; el texto cumple contraste (blanco sobre violeta y rojo, oscuro sobre celeste).
 const estilos: Record<Tipo, { icono: NombreIcono; caja: string; chapa: string; accion: string; cerrar: string }> = {
   exito: {
     icono: "exito",
-    caja: "bg-teal text-white",
-    chapa: "bg-white text-teal",
-    accion: "bg-white text-teal hover:bg-teal-fondo",
+    caja: "bg-primary text-primary-foreground",
+    chapa: "bg-white text-primary",
+    accion: "bg-white text-primary hover:bg-violeta-3",
     cerrar: "text-white hover:bg-white/20",
   },
   error: {

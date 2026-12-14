@@ -65,7 +65,7 @@ export function PasoDeCobro({
       {verCliente ? (
         cliente
       ) : (
-        <button type="button" onClick={() => setAbiertoAMano(true)} className="flex min-h-12 w-fit items-center gap-1.5 text-sm font-medium text-teal">
+        <button type="button" onClick={() => setAbiertoAMano(true)} className="flex min-h-12 w-fit items-center gap-1.5 text-sm font-medium text-primary dark:text-violeta-5">
           <Icon nombre="mas" className="size-4" />
           {t.paso.clientePastilla}
         </button>
@@ -78,7 +78,7 @@ export function PasoDeCobro({
   ) : (
     <p className="flex flex-wrap items-center gap-2 text-sm text-texto-2">
       {t.paso.entregaAhora}
-      <button type="button" onClick={() => setEntregaAbierta(true)} className="font-medium text-teal">
+      <button type="button" onClick={() => setEntregaAbierta(true)} className="font-medium text-primary dark:text-violeta-5">
         {t.paso.cambiar}
       </button>
     </p>
@@ -87,7 +87,7 @@ export function PasoDeCobro({
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <button type="button" onClick={volver} className="flex min-h-11 w-fit items-center gap-1.5 rounded-[14px] pr-3 text-sm font-medium text-teal">
+        <button type="button" onClick={volver} className="flex min-h-11 w-fit items-center gap-1.5 rounded-full pr-3 text-sm font-medium text-primary dark:text-violeta-5">
           <Icon nombre="atras" className="size-5" />
           {t.paso.volver}
         </button>

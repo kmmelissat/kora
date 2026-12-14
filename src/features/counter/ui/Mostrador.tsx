@@ -9,7 +9,7 @@ import {
 } from "react";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { BarraGuardar } from "@/components/ui/BarraGuardar";
-import { Button } from "@/components/ui/Button";
+import { BotonPunch } from "@/components/ui/BotonesPunch";
 import { CampoDescuento } from "@/components/ui/CampoDescuento";
 import { Icon } from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/Toast";
@@ -558,7 +558,7 @@ export function Mostrador({
                 }
               }}
               placeholder={t.buscar}
-              className="h-11 w-full rounded-[14px] border border-linea bg-superficie pl-11 pr-4 text-sm outline-none focus:border-teal"
+              className="h-11 w-full rounded-full border border-linea bg-superficie pl-11 pr-4 text-sm outline-none focus:border-primary"
             />
           </label>
           <button
@@ -573,7 +573,7 @@ export function Mostrador({
             aria-pressed={camara}
             aria-label={t.escanear}
             title={t.escanear}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-[14px] border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50 pointer-fine:hidden"
           >
             <Icon nombre="camara" className="size-5" />
             <span className="max-sm:sr-only">Escanear</span>
@@ -656,9 +656,9 @@ export function Mostrador({
               <span className="block font-medium">{t.paso.ver(unidades)} ⌃</span>
               <span className="block text-lg font-bold tabular-nums">{formatearDolares(totalAPagar)}</span>
             </button>
-            <Button type="button" variante="primario" tamano="chico" onClick={enCobro ? cobrar : () => setPaso("cobro")} disabled={enCobro ? cobrando || bloqueo !== null : false}>
+            <BotonPunch type="button" onClick={enCobro ? cobrar : () => setPaso("cobro")} disabled={enCobro ? cobrando || bloqueo !== null : false}>
               {textoDelBoton}
-            </Button>
+            </BotonPunch>
           </BarraGuardar>
           <HojaInferior abierta={hoja} cerrar={() => setHoja(false)} titulo={t.carrito}>
             <div className="pb-4">{barra}</div>

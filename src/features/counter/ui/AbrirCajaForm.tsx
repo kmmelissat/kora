@@ -5,7 +5,8 @@ import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import { abrirLaCaja, type EstadoCaja } from "../actions/caja";
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/tarjeta";
 
 const t = textos.caja;
 
@@ -15,7 +16,7 @@ export function AbrirCajaForm() {
     {},
   );
   return (
-    <form action={accion} className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <form action={accion} className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <div className="flex items-center gap-4">
         <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ficha-amarillo text-chip-texto-amarillo">
           <Icon nombre="efectivo" className="size-6" />

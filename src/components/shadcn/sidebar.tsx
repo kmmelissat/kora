@@ -33,6 +33,8 @@ const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 type SidebarContextProps = {
+  /** Como la dibujó el servidor */
+  abiertaAlInicio: boolean
   state: "expanded" | "collapsed"
   open: boolean
   setOpen: (open: boolean) => void
@@ -64,7 +66,7 @@ function SidebarAlHidratar({ children }: { children: React.ReactNode }) {
   const hidratada = React.useSyncExternalStore(sinCambios, () => true, () => false)
 
   return (
-    <SidebarContext.Provider value={hidratada ? contexto : { ...contexto, state: "expanded", open: true }}>
+    <SidebarContext.Provider value={hidratada ? contexto : { ...contexto, state: contexto.abiertaAlInicio ? "expanded" : "collapsed", open: contexto.abiertaAlInicio }}>
       {children}
     </SidebarContext.Provider>
   )
@@ -89,6 +91,7 @@ function SidebarProvider({
   // This is the internal state of the sidebar.
   // We use openProp and setOpenProp for control from outside the component.
   const [_open, _setOpen] = React.useState(defaultOpen)
+  const [abiertaAlInicio] = React.useState(defaultOpen)
   const open = openProp ?? _open
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
@@ -132,6 +135,7 @@ function SidebarProvider({
 
   const contextValue = React.useMemo<SidebarContextProps>(
     () => ({
+      abiertaAlInicio,
       state,
       open,
       setOpen,
@@ -140,7 +144,7 @@ function SidebarProvider({
       setOpenMobile,
       toggleSidebar,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+    [abiertaAlInicio, state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
   )
 
   return (

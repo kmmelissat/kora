@@ -99,7 +99,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
 
   let grupoAnterior = "";
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-teal-oscuro/30 px-3 pt-[12vh]" onMouseDown={cerrar}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-teal-oscuro/30 dark:bg-black/60 px-3 pt-[12vh]" onMouseDown={cerrar}>
       <div
         role="dialog"
         aria-modal="true"

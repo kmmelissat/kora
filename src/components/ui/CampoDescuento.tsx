@@ -52,7 +52,7 @@ export function CampoDescuento({
           aria-label={t.valor}
           aria-invalid={invalido || undefined}
           placeholder={tipo === "monto" ? "0.00" : "10"}
-          className={`h-11 w-0 min-w-0 flex-1 rounded-[14px] border bg-superficie px-3 text-right text-sm font-semibold tabular-nums outline-none focus:border-teal ${invalido ? "border-error" : "border-linea"}`}
+          className={`h-11 w-0 min-w-0 flex-1 rounded-[14px] border bg-superficie px-3 text-right text-sm font-semibold tabular-nums outline-none focus:border-primary ${invalido ? "border-error" : "border-linea"}`}
         />
         {quitar && (
           <button type="button" onClick={quitar} aria-label={t.quitar} title={t.quitar} className="grid size-11 shrink-0 place-items-center rounded-[14px] text-texto-2 hover:bg-gris-100">
@@ -66,7 +66,7 @@ export function CampoDescuento({
     <button
       type="button"
       onClick={() => activar()}
-      className="flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-teal"
+      className="flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-primary dark:text-violeta-5"
     >
       <Icon nombre="mas" className="size-4" />
       {t.agregar}

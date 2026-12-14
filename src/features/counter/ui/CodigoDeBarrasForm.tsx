@@ -38,7 +38,7 @@ export function CodigoDeBarrasForm({
   }
 
   return (
-    <section className="rounded-3xl border border-linea bg-superficie p-5 shadow-xs">
+    <section className="rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-5">
       <form
         onSubmit={(e) => {
           e.preventDefault();

@@ -23,7 +23,7 @@ export function ModalAcciones({ cerrar }: { cerrar: () => void }) {
   }, [cerrar]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-teal-oscuro/40 p-3" onMouseDown={cerrar}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-teal-oscuro/40 dark:bg-black/60 p-3" onMouseDown={cerrar}>
       <div
         role="dialog"
         aria-modal="true"

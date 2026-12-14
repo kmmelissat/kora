@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/tarjeta";
 import { textos } from "@/lib/textos";
 import { asociarCodigoDeBarras } from "../actions/vender";
 import { coincide, nombreCompleto, normalizar } from "../mostrador";
@@ -45,7 +46,7 @@ function AsociarCodigo({
   }
 
   return (
-    <div className={`${TARJETA_PUNCH} flex flex-col gap-3 border-chip-amarillo bg-chip-amarillo/40`} role="alert">
+    <div className={`${TARJETA_KORA} flex flex-col gap-3 border-chip-amarillo bg-chip-amarillo/40`} role="alert">
       <p className="font-semibold">{b.nuevo(codigo)}</p>
       {!puedeGestionar ? (
         <>
@@ -62,7 +63,7 @@ function AsociarCodigo({
             onChange={(e) => setBusca(e.target.value)}
             aria-label={b.elegir}
             placeholder={b.elegir}
-            className="h-11 rounded-[14px] border border-linea bg-superficie px-3.5 text-sm outline-none focus:border-teal"
+            className="h-11 rounded-full border border-linea bg-superficie px-3.5 text-sm outline-none focus:border-primary"
           />
           <ul className="flex flex-col gap-1.5">
             {opciones.map((p) => (
@@ -71,7 +72,7 @@ function AsociarCodigo({
                   type="button"
                   aria-pressed={elegido === p.id}
                   onClick={() => setElegido(p.id)}
-                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-[14px] border px-3 text-left text-sm ${elegido === p.id ? "border-teal bg-teal-fondo font-semibold" : "border-linea"}`}
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-full border px-3 text-left text-sm ${elegido === p.id ? "border-primary bg-primary/10 font-semibold" : "border-linea"}`}
                 >
                   <span className="truncate">{nombreCompleto(p)}</span>
                   <span className="tabular-nums">#{p.codigo}</span>

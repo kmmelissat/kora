@@ -33,9 +33,12 @@ function EncabezadoCelular() {
  * El marco de la app: la barra lateral sobre el fondo con brillos y, al lado, el panel redondeado con la pantalla.
  * Recuerda si dejaste la barra recogida.
  */
-export function CarcasaKora({ barra, arriba, children }: { barra: ReactNode; arriba: ReactNode; children: ReactNode }) {
-  // El servidor la dibuja abierta y el navegador lo ajusta al hidratar.
-  const cerrado = useSyncExternalStore(suscribirMenu, menuCerrado, () => false);
+export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra: ReactNode; arriba: ReactNode; children: ReactNode; cerradoInicial: boolean }) {
+  // El servidor la dibuja como diga la cookie; así al recargar no se abre para volver a cerrarse.
+  const cerrado = useSyncExternalStore(suscribirMenu, menuCerrado, () => cerradoInicial);
+  useEffect(() => {
+    document.cookie = `${CLAVE_CERRADO}=${menuCerrado() ? "1" : "0"};path=/;max-age=31536000;samesite=lax`;
+  }, [cerrado]);
   const cambiar = (abierta: boolean) => {
     try {
       localStorage.setItem(CLAVE_CERRADO, abierta ? "0" : "1");
@@ -55,6 +58,7 @@ export function CarcasaKora({ barra, arriba, children }: { barra: ReactNode; arr
 
   return (
     <SidebarProvider
+      defaultOpen={!cerradoInicial}
       open={!cerrado}
       onOpenChange={cambiar}
       style={{ "--sidebar-width": "256px", "--sidebar-width-icon": "76px" } as CSSProperties}

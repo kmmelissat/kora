@@ -1,13 +1,13 @@
 import { formatearDiaYHora, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { CierrePasado } from "../repositorio";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/tarjeta";
 
 const t = textos.caja.historial;
 
 export function HistorialDeCaja({ cierres }: { cierres: CierrePasado[] }) {
   return (
-    <section className={TARJETA_PUNCH}>
+    <section className={TARJETA_KORA}>
       <h2 className="text-base font-semibold">{t.titulo}</h2>
       {!cierres.length ? (
         <p className="mt-2 text-texto-2">{t.vacio}</p>
@@ -27,7 +27,7 @@ export function HistorialDeCaja({ cierres }: { cierres: CierrePasado[] }) {
                 {c.nota && <p className="text-sm text-texto-2">{c.nota}</p>}
               </div>
               <p
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium ${c.diferencia === 0 ? "bg-chip-verde text-chip-texto-verde" : "bg-chip-amarillo text-chip-texto-amarillo"}`}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${c.diferencia === 0 ? "bg-turquesa-9 text-tinta-12" : "bg-lima-9 text-lima-12"}`}
               >
                 {c.diferencia === 0
                   ? t.cuadra

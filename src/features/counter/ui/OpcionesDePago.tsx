@@ -60,8 +60,8 @@ export function OpcionesDePago({
         {disponibles.map((o) => {
           const activa = pago === o.clave;
           return (
-            <label key={o.clave} className={`flex min-h-12 cursor-pointer items-center gap-3 px-4 text-sm ${activa ? "bg-teal-fondo font-semibold" : "bg-superficie text-texto-2 hover:bg-gris-50"}`}>
-              <input type="radio" name="forma-de-pago" checked={activa} onChange={() => cambiarPago(o.clave)} className="size-4 shrink-0 accent-teal" />
+            <label key={o.clave} className={`flex min-h-12 cursor-pointer items-center gap-3 px-4 text-sm ${activa ? "bg-primary/10 font-semibold" : "bg-superficie text-texto-2 hover:bg-gris-50"}`}>
+              <input type="radio" name="forma-de-pago" checked={activa} onChange={() => cambiarPago(o.clave)} className="size-4 shrink-0 accent-primary" />
               <Icon nombre={o.icono} className="size-5 shrink-0" />
               {o.etiqueta}
             </label>
@@ -71,7 +71,7 @@ export function OpcionesDePago({
 
       {pago === "efectivo" && (
         <div className="flex flex-col gap-3">
-          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-teal">
+          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-primary">
             <span className="shrink-0 text-sm font-medium text-texto-2">{t.recibido}</span>
             <input aria-label={t.recibido} inputMode="decimal" autoComplete="off" value={recibido} onChange={(e) => cambiarRecibido(soloNumero(e.target.value, true))} placeholder={formatearDolares(total)} className="h-11 min-w-0 flex-1 bg-transparent text-right text-base font-semibold tabular-nums outline-none" />
           </label>
@@ -91,7 +91,7 @@ export function OpcionesDePago({
       {pago === "despues" && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-texto-2">{p.despuesAyuda}</p>
-          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-teal">
+          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-primary">
             <span className="shrink-0 text-sm font-medium text-texto-2">
               {t.anticipo.titulo} <span className="font-normal">· {t.anticipo.opcional}</span>
             </span>
@@ -103,7 +103,7 @@ export function OpcionesDePago({
               <div className="flex flex-wrap gap-x-5 gap-y-1">
                 {METODOS.map((m) => (
                   <label key={m} className="flex min-h-9 cursor-pointer items-center gap-2 text-sm">
-                    <input type="radio" name="metodo-anticipo" checked={metodoAnticipo === m} onChange={() => cambiarMetodoAnticipo(m)} className="size-4 accent-teal" />
+                    <input type="radio" name="metodo-anticipo" checked={metodoAnticipo === m} onChange={() => cambiarMetodoAnticipo(m)} className="size-4 accent-primary" />
                     {t.metodos[m]}
                   </label>
                 ))}

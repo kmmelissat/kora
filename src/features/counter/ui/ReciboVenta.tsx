@@ -29,7 +29,7 @@ export function ModalDeRecibo({ recibo, alCerrar }: { recibo: Recibo | null; alC
       aria-label={recibo ? r.titulo[recibo.clase] : r.titulo.venta}
       onClose={alCerrar}
       onClick={(e) => e.target === ventana.current && alCerrar()}
-      className="m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-3xl border border-linea bg-superficie p-0 shadow-md backdrop:bg-teal-oscuro/40"
+      className="m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-0 shadow-md backdrop:bg-teal-oscuro/40 dark:backdrop:bg-black/60"
     >
       {recibo && (
         <div className="flex flex-col items-center gap-3 p-6 text-center" role="status">

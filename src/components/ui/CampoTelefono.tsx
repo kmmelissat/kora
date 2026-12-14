@@ -4,9 +4,9 @@ import { useId, useState } from "react";
 import { digitosLocales, telefonoElSalvador } from "@/domain";
 
 const inputPanel =
-  "h-11 min-w-0 flex-1 rounded-r-[14px] border border-linea bg-superficie px-3.5 text-base tabular-nums outline-none focus:border-teal";
+  "h-11 min-w-0 flex-1 rounded-r-[14px] border border-linea bg-superficie px-3.5 text-base tabular-nums outline-none focus:border-primary";
 const inputVitrina =
-  "h-12 min-w-0 flex-1 rounded-r-[14px] border border-linea bg-superficie px-4 text-base tabular-nums placeholder:text-texto-2/60 focus:border-teal";
+  "h-12 min-w-0 flex-1 rounded-r-[14px] border border-linea bg-superficie px-4 text-base tabular-nums placeholder:text-texto-2/60 focus:border-primary";
 
 /** WhatsApp de El Salvador: el +503 va fijo y el campo solo acepta los 8 números. */
 export function CampoTelefono({

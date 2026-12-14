@@ -4,10 +4,10 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { Icon } from "./Icon";
 
 const ESTILOS = {
-  panel: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20",
-  campo: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20",
-  compacto: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie px-3 text-sm text-teal-oscuro shadow-xs focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20",
-  pildora: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro shadow-xs focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20",
+  panel: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
+  campo: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
+  compacto: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie px-3 text-sm text-teal-oscuro shadow-xs focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
+  pildora: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro shadow-xs focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
 } as const;
 
 export type OpcionLista = { valor: string; etiqueta: string; /** Se muestra a la derecha, por ejemplo el costo de envío */ detalle?: string; /** Lo que se lee en el botón cerrado cuando esta opción está elegida (por defecto, su etiqueta) */ etiquetaBoton?: string };

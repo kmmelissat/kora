@@ -8,7 +8,7 @@ const t = textos.mostrador;
 
 export type LineaDetallada = { productoId: string; cantidad: number; producto: ProductoMostrador };
 
-const boton = "grid size-8 shrink-0 place-items-center rounded-[10px] text-lg text-texto-2 hover:bg-gris-100 hover:text-teal-oscuro";
+const boton = "grid size-8 shrink-0 place-items-center rounded-full text-lg text-texto-2 hover:bg-gris-100 hover:text-teal-oscuro";
 
 /**
  * Lo que lleva la venta, una fila por producto: el nombre a la izquierda, la cantidad con − y + en el medio y lo que suma

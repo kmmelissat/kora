@@ -35,7 +35,7 @@ export function HojaInferior({ abierta, cerrar, titulo, children }: { abierta: b
       aria-label={titulo}
       onClose={cerrar}
       onClick={(e) => e.target === ventana.current && cerrar()}
-      className="mx-auto mb-0 mt-auto max-h-[94dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-[28px] border border-b-0 border-linea bg-superficie p-0 backdrop:bg-teal-oscuro/40"
+      className="mx-auto mb-0 mt-auto max-h-[94dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-[28px] border border-b-0 border-linea bg-superficie p-0 backdrop:bg-teal-oscuro/40 dark:backdrop:bg-black/60"
     >
       <div className="flex flex-col gap-4 p-4 pb-0">
         <div aria-hidden="true" className="mx-auto h-1 w-9 shrink-0 rounded-full bg-linea" />

@@ -2,7 +2,8 @@
 
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useState } from "react";
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/tarjeta";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { Field } from "@/components/ui/Field";
 import { useToast } from "@/components/ui/Toast";
@@ -69,7 +70,7 @@ export function CerrarCajaForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <section className={TARJETA_PUNCH}>
+      <section className={TARJETA_KORA}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold">{t.resumen.titulo}</h2>
           <p className="text-sm text-texto-2">
@@ -91,7 +92,7 @@ export function CerrarCajaForm({
         <p className="mt-3 text-sm text-texto-2">{t.resumen.gastosNota}</p>
       </section>
 
-      <section className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+      <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
         <h2 className="text-base font-semibold">{t.cierre.titulo}</h2>
         <Field
           etiqueta={t.cierre.contado}

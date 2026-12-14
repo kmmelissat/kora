@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
+/* Pantallas bajas (laptops de 720 a 800 px de alto) */
+@custom-variant short (@media (max-height: 820px));
 
 /* Rediseño: escalas de color (bg-violeta-9, text-tinta-11, etc.) */
 @theme static {
@@ -183,6 +185,21 @@
   --color-ambar-texto: var(--color-lima-7);
   --color-exito: var(--color-turquesa-7);
   --color-error: var(--color-peligro-6);
+  --color-error-fondo: var(--color-peligro-12);
+  --color-teal-fondo: var(--color-turquesa-12);
+  --color-gris-fondo: var(--color-noche-4);
+  --color-azul-fondo: var(--color-celeste-12);
+  --color-rosa-fondo: var(--color-violeta-12);
+  --color-rosa-texto: var(--color-violeta-4);
+  --color-borde-control: var(--color-noche-6);
+}
+
+/* Los rellenos oscuros con letra blanca se volverían claros al invertir los tokens: en oscuro van en violeta o rojo */
+.dark .bg-teal-oscuro.text-white {
+  background-color: var(--primary);
+}
+.dark .bg-error.text-white {
+  background-color: var(--color-peligro-10);
 }
 
 @theme inline {

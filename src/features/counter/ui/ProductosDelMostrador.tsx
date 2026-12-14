@@ -12,7 +12,7 @@ import type { ProductoMostrador } from "../repositorio";
 
 const t = textos.mostrador;
 
-const chip = "inline-flex h-6 items-center rounded-lg px-2 text-xs font-medium";
+const chip = "inline-flex h-6 items-center rounded-full px-2 text-xs font-medium";
 /** El color de fondo de la foto cuando el producto no tiene: uno por nombre, estable entre ventas. */
 const FONDOS = ["bg-ficha-rosa", "bg-ficha-celeste", "bg-ficha-amarillo", "bg-ficha-lila", "bg-ficha-verde"];
 const fondoDe = (nombre: string) => FONDOS[[...nombre].reduce((s, c) => s + c.charCodeAt(0), 0) % FONDOS.length];
@@ -52,7 +52,7 @@ export function ProductosDelMostrador({
     return (
       <div className="flex flex-col gap-3">
         {/* Encabezado pegado arriba: se nota en qué producto se está y cuántas unidades van de él */}
-        <div ref={cabecera} className="sticky top-0 z-10 -mx-1 flex items-center justify-between gap-3 bg-superficie px-1 py-1">
+        <div ref={cabecera} className="sticky top-0 z-10 -mx-1 flex items-center justify-between gap-3 bg-background px-1 py-1">
           {/* Botón redondo con la flecha: tocarlo vuelve a la grilla general */}
           <div className="flex min-h-11 min-w-0 items-center gap-3">
             <button
@@ -60,13 +60,13 @@ export function ProductosDelMostrador({
               onClick={() => setClaveAbierta(null)}
               aria-label={t.volverAProductos}
               title={t.volverAProductos}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-linea bg-superficie text-teal-oscuro shadow-xs transition-all hover:-translate-x-0.5 hover:bg-teal-fondo hover:text-teal focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-teal/30 active:scale-95 motion-reduce:transition-none"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-linea bg-superficie text-foreground shadow-xs transition-all hover:-translate-x-0.5 hover:bg-gris-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
             >
               <Undo2 aria-hidden="true" className="size-4" strokeWidth={2.25} />
             </button>
             <h2 className="truncate text-base font-semibold">{abierta.nombre}</h2>
           </div>
-          {enLaVenta > 0 && <span className={`${chip} shrink-0 bg-teal-fondo text-teal`}>{t.deEsteProducto(enLaVenta)}</span>}
+          {enLaVenta > 0 && <span className={`${chip} shrink-0 bg-accent text-accent-foreground`}>{t.deEsteProducto(enLaVenta)}</span>}
         </div>
         <Grilla>
           {abierta.miembros.map((m) => (
@@ -74,6 +74,7 @@ export function ProductosDelMostrador({
               key={m.id}
               nombre={m.variante ?? nombreCompleto(m)}
               etiqueta={nombreCompleto(m)}
+              sobreLaFoto={m.variante ?? undefined}
               foto={m.fotoPropia ?? m.foto}
               precio={formatearDolares(m.precio)}
               precioAnterior={m.precioAnterior}
@@ -125,6 +126,7 @@ function Grilla({ children }: { children: ReactNode }) {
 function Tarjeta({
   nombre,
   etiqueta,
+  sobreLaFoto,
   foto,
   precio,
   precioAnterior,
@@ -139,6 +141,8 @@ function Tarjeta({
   nombre: string;
   /** Para lectores de pantalla, si el nombre visible no alcanza */
   etiqueta?: string;
+  /** La variante, grande sobre la foto: cuando todas comparten imagen es lo único que las distingue */
+  sobreLaFoto?: string;
   foto: string | undefined;
   precio: string;
   precioAnterior: number | null;
@@ -154,18 +158,22 @@ function Tarjeta({
   tocar: () => void;
 }) {
   const pocas = disponibles <= umbral;
+  // La foto que no cargó (p. ej. se borró del almacenamiento): se muestra como "sin foto"
+  const [fotoRota, setFotoRota] = useState<string>();
   return (
     <li className="min-w-0">
       <button
         type="button"
         onClick={tocar}
         aria-label={etiqueta}
-        className="relative flex h-full w-full flex-col gap-2.5 rounded-3xl border border-linea bg-superficie p-2.5 text-left shadow-xs transition-shadow hover:shadow-md active:shadow-xs"
+        aria-pressed={cantidad > 0}
+        className={`relative flex h-full w-full flex-col gap-2.5 rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-2.5 text-left transition-shadow ${cantidad > 0 ? "ring-2 ring-primary" : ""} hover:shadow-md active:shadow-xs`}
       >
         <div className={`relative aspect-[5/4] w-full overflow-hidden rounded-2xl ${fondoDe(nombre)}`}>
-          {foto ? (
+          {foto && foto !== fotoRota ? (
             <Image
               src={urlFoto(foto)}
+              onError={() => setFotoRota(foto)}
               alt=""
               fill
               sizes="(min-width: 1280px) 15vw, (min-width: 640px) 25vw, 45vw"
@@ -178,19 +186,24 @@ function Tarjeta({
           )}
           {(descuento > 0 || promocion) && (
             <span className="absolute left-2 top-2 flex flex-col items-start gap-1">
-              {descuento > 0 && <span className={`${chip} bg-chip-amarillo text-chip-texto-amarillo`}>{t.oferta(descuento)}</span>}
-              {promocion && <span className={`${chip} bg-chip-lila text-chip-texto-lila`}>{promocion.etiqueta}</span>}
+              {descuento > 0 && <span className={`${chip} bg-lima-9 text-lima-12`}>{t.oferta(descuento)}</span>}
+              {promocion && <span className={`${chip} bg-violeta-9 text-white`}>{promocion.etiqueta}</span>}
             </span>
           )}
           {cantidad > 0 && (
-            <span className="absolute right-2 top-2 grid h-6 min-w-6 place-items-center rounded-lg bg-teal-oscuro px-1.5 text-xs font-semibold tabular-nums text-white">
+            <span className="absolute right-2 top-2 grid h-6 min-w-6 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground">
               {cantidad}
+            </span>
+          )}
+          {sobreLaFoto && (
+            <span aria-hidden className="absolute inset-x-2 bottom-2 truncate rounded-full bg-card/95 px-3 py-1.5 text-center text-sm font-bold text-foreground">
+              {sobreLaFoto}
             </span>
           )}
         </div>
         <div className="flex flex-1 flex-col items-start gap-0.5 px-1">
-          <p className="line-clamp-2 text-sm font-semibold">{nombre}</p>
-          {promocion?.detalle && <p className="line-clamp-2 text-xs font-medium text-teal">{promocion.detalle}</p>}
+          {!sobreLaFoto && <p className="line-clamp-2 text-sm font-semibold">{nombre}</p>}
+          {promocion?.detalle && <p className="line-clamp-2 text-xs font-medium text-primary dark:text-violeta-5">{promocion.detalle}</p>}
           <p className="text-xs text-texto-2">
             {opciones !== undefined ? `${t.opciones(opciones)} · ` : ""}
             {pocas ? <span className="font-medium text-chip-texto-rojo">{t.quedan(disponibles)}</span> : t.quedan(disponibles)}
@@ -206,7 +219,7 @@ function Tarjeta({
               </span>
             )}
           </p>
-          <span aria-hidden className="grid size-8 place-items-center rounded-[10px] border border-linea bg-superficie">
+          <span aria-hidden className="grid size-8 place-items-center rounded-full border border-linea bg-superficie">
             <Icon nombre={opciones !== undefined ? "adelante" : "mas"} className="size-4" />
           </span>
         </div>

@@ -27,12 +27,11 @@ async function Pantalla() {
   const encabezado = (
     <PageHeader
       titulo={t.titulo}
-      descripcion={t.descripcion}
       accion={
         conCaja ? (
           <Link
             href="/vender/caja"
-            className="flex h-11 items-center gap-2 rounded-[14px] border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50 md:h-9"
+            className="flex h-11 items-center gap-2 rounded-full border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50 md:h-9"
           >
             <Icon nombre="efectivo" className="size-4" />
             {textos.caja.titulo}

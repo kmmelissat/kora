@@ -84,7 +84,7 @@ export function LogoOg({ logo, escala = 1 }: { logo: string; escala?: number }) 
   return (
     <div style={{ display: "flex", alignSelf: "flex-start" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logo} width={179 * escala} height={48 * escala} alt="" />
+      <img src={logo} width={152 * escala} height={48 * escala} alt="" />
     </div>
   );
 }

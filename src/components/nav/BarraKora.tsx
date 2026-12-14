@@ -103,9 +103,9 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
             {/* Un solo dibujo, centrado: al recoger se desliza a la izquierda y el recorte esconde la palabra, así queda la moneda */}
             <Link href="/inicio" aria-label={textos.nombre} className="block overflow-hidden rounded-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kora/logo.svg" alt="" className={cn("h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:hidden", recogida ? "ml-[3px]" : "ml-[41px]")} />
+              <img src="/kora/logo.svg" alt="" className={cn("h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:hidden", recogida ? "ml-[3px]" : "ml-[52px]")} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kora/logo-blanco.svg" alt="" className={cn("hidden h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:block", recogida ? "ml-[3px]" : "ml-[41px]")} />
+              <img src="/kora/logo-blanco.svg" alt="" className={cn("hidden h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:block", recogida ? "ml-[3px]" : "ml-[52px]")} />
             </Link>
           </div>
         </SidebarHeader>

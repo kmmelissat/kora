@@ -1,6 +1,5 @@
 export const mostrador = {
   titulo: "Vender",
-  descripcion: "Vendé o apartá, en persona o por chat, en pocos toques.",
   errorPermiso: "Tu rol no puede registrar ventas.",
 
   buscar: "Buscá o escaneá",

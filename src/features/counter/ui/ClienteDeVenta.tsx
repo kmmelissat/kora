@@ -14,8 +14,8 @@ const t = textos.pedidos.form;
 const tm = textos.mostrador.cliente;
 
 const CANALES: CanalDeVenta[] = ["instagram", "whatsapp"];
-const campo = "h-11 w-full rounded-[14px] border bg-superficie px-3.5 text-sm outline-none focus:border-teal";
-const prefijo = "flex h-11 items-center rounded-l-[14px] border border-r-0 border-linea bg-gris-50 px-3 text-sm font-medium text-texto-2";
+const campo = "h-11 w-full rounded-full border bg-superficie px-3.5 text-sm outline-none focus:border-primary";
+const prefijo = "flex h-11 items-center rounded-l-full border border-r-0 border-linea bg-gris-50 px-3 text-sm font-medium text-texto-2";
 
 /** Lo que se escribió en cada modo de contacto, ya limpio. Se guarda como "+503 7000 1234", "@usuario" o el correo. */
 export type ContactosEscritos = Record<TipoContacto, string>;
@@ -117,8 +117,8 @@ export function ClienteDeVenta({
         />
         {enfocado && sugerencias.length > 0 && (
           <ul id="sugerencias-clientes" role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-2xl border border-linea bg-superficie shadow-md">
-            {sugerencias.map((c) => (
-              <li key={c.nombre} role="option" aria-selected="false">
+            {sugerencias.map((c, i) => (
+              <li key={`${c.nombre}-${i}`} role="option" aria-selected="false">
                 <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => elegir(c)} className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm hover:bg-gris-50">
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{c.nombre}</span>
@@ -150,7 +150,7 @@ export function ClienteDeVenta({
               inputMode="numeric"
               autoComplete="off"
               placeholder={tm.contacto.placeholder.telefono}
-              className={`h-11 min-w-0 flex-1 rounded-r-[14px] border bg-superficie px-3 text-sm tabular-nums outline-none focus:border-teal ${borde(telefonoMal)}`}
+              className={`h-11 min-w-0 flex-1 rounded-r-full border bg-superficie px-3 text-sm tabular-nums outline-none focus:border-primary ${borde(telefonoMal)}`}
             />
           </span>
         </label>
@@ -166,7 +166,7 @@ export function ClienteDeVenta({
               autoCorrect="off"
               spellCheck={false}
               placeholder={tm.contacto.placeholder.usuario}
-              className={`h-11 min-w-0 flex-1 rounded-r-[14px] border bg-superficie px-3 text-sm outline-none focus:border-teal ${borde(usuarioMal)}`}
+              className={`h-11 min-w-0 flex-1 rounded-r-full border bg-superficie px-3 text-sm outline-none focus:border-primary ${borde(usuarioMal)}`}
             />
           </span>
         </label>
@@ -188,7 +188,7 @@ export function ClienteDeVenta({
         />
       </label>
       ) : (
-        <button type="button" onClick={() => setCorreoAbierto(true)} className="flex min-h-9 w-fit items-center gap-1.5 text-sm font-medium text-teal">
+        <button type="button" onClick={() => setCorreoAbierto(true)} className="flex min-h-9 w-fit items-center gap-1.5 text-sm font-medium text-primary dark:text-violeta-5">
           <Icon nombre="mas" className="size-4" />
           {tm.agregarCorreo}
         </button>
@@ -198,8 +198,8 @@ export function ClienteDeVenta({
       {correoMal && <p className="text-sm text-error">{tm.contacto.invalido.correo}</p>}
 
       {g.telefono && (
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-linea bg-gris-50 p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal">
-          <input type="checkbox" checked={acepta} onChange={(e) => cambiarAcepta(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-teal" />
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-linea bg-gris-50 p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
+          <input type="checkbox" checked={acepta} onChange={(e) => cambiarAcepta(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-primary" />
           <span className="flex flex-col">
             <span className="text-sm font-semibold">{t.acepta}</span>
             <span className="text-xs text-texto-2">{t.aceptaAyuda}</span>
@@ -213,7 +213,7 @@ export function ClienteDeVenta({
           </span>
           {CANALES.map((c) => (
             <label key={c} className="flex min-h-9 cursor-pointer items-center gap-2">
-              <input type="radio" name="canal-venta" checked={canal === c} onChange={() => cambiarCanal(c)} className="size-4 accent-teal" />
+              <input type="radio" name="canal-venta" checked={canal === c} onChange={() => cambiarCanal(c)} className="size-4 accent-primary" />
               {textos.pedidos.canales[c]}
             </label>
           ))}

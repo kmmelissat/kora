@@ -110,7 +110,7 @@ export function BarraLateral({
     </button>
   );
   return (
-    <div className="fixed inset-0 z-40 bg-teal-oscuro/30 md:hidden" onClick={cerrar}>
+    <div className="fixed inset-0 z-40 bg-teal-oscuro/30 dark:bg-black/60 md:hidden" onClick={cerrar}>
       <CascaronMenu
         plataforma="movil"
         desplazable
