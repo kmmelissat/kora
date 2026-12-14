@@ -7,7 +7,6 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useRef, type ReactNode } from "react";
-import { armarCamino } from "./camino";
 import { armarHilo } from "./hilo";
 import { armarPuente } from "./puente";
 
@@ -242,26 +241,6 @@ export function Animaciones({ children }: { children: ReactNode }) {
 
         // El pie se va destapando por debajo del cierre.
         gsap.fromTo("footer", { yPercent: -45 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "#cierre", start: "bottom bottom", end: () => `+=${raiz.current!.querySelector("footer")!.offsetHeight}`, scrub: true } });
-
-        // El hilo sigue desde el enredo: la punta va a dos tercios de la pantalla y al fondo queda completo.
-        const camino = armarCamino(raiz.current!);
-        const seguir = () => {
-          const fondo = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-          camino.avanzar(fondo ? Infinity : window.innerHeight * 0.65 - raiz.current!.getBoundingClientRect().top);
-        };
-        const repintar = () => {
-          camino.pintar();
-          seguir();
-        };
-        lenis.on("scroll", seguir);
-        window.addEventListener("scroll", seguir, { passive: true });
-        ScrollTrigger.addEventListener("refresh", repintar);
-        limpiar.push(() => {
-          window.removeEventListener("scroll", seguir);
-          ScrollTrigger.removeEventListener("refresh", repintar);
-          camino.limpiar();
-        });
-        seguir();
 
         // Botones magnéticos.
         todos(".iman").forEach((boton) =>

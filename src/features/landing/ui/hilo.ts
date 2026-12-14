@@ -1,7 +1,6 @@
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { DER } from "./camino";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
 
@@ -45,15 +44,12 @@ export function armarHilo(seccion: HTMLElement) {
       }
       return { k, x: entre(x + dx, ancho ? w * (0.04 + u * 0.88) : w / 2, k), y: entre(y + dy, ancho ? h * 0.55 : h * (0.25 + u * 0.5), k) };
     };
-    // Sale hacia abajo por el margen, donde lo toma `camino.ts`.
     const primero = punto(0);
     let d = `M${primero.x.toFixed(1)},${primero.y.toFixed(1)}`;
     for (let i = 1; i <= PUNTOS; i++) {
       const { x, y } = punto(i / PUNTOS);
       d += `L${x.toFixed(1)},${y.toFixed(1)}`;
     }
-    const fin = punto(1);
-    d += ` C${w * DER},${fin.y} ${w * DER},${fin.y + 40} ${w * DER},${h + 10}`;
     trazos.forEach((t) => t.setAttribute("d", d));
     cosas.forEach((el, i) => {
       const { x, y, k } = punto((i + 0.5) / cosas.length);
