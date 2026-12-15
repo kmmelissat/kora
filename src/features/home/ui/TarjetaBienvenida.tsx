@@ -6,7 +6,7 @@ import { BotonIconoLink } from "@/components/ui/BotonIcono";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { useToast } from "@/components/ui/Toast";
 import { urlSitio } from "@/lib/sitio";
 import { textos } from "@/lib/textos";
@@ -73,7 +73,7 @@ export function TarjetaBienvenida({ nombre, slug, conVitrina }: { nombre: string
           </div>
         )}
       </div>
-      <LotitoMas nombre="thumbsup" className="absolute -bottom-4 right-6 hidden w-36 motion-safe:animate-asomar sm:block" />
+      <PoseKori nombre="thumbsup" className="absolute -bottom-4 right-6 hidden w-36 motion-safe:animate-asomar sm:block" />
     </Card>
   );
 }

@@ -12,7 +12,7 @@ import { TIPOS_METODO, type MetodoPagoNegocio } from "../repositorio";
 import { textos } from "@/lib/textos";
 import { guardarDatosDePago, type EstadoPagos } from "../actions/ajustes";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Textarea } from "@/components/ui/Textarea";
 
 const t = textos.ajustes.pagos;
@@ -96,10 +96,10 @@ export function PagosForm({ metodos }: { metodos: MetodoPagoNegocio[] }) {
                 {NECESITAN_DATOS.includes(tipo) && !v.datos.trim() && (
                   <div className="flex flex-col items-start gap-2">
                     <Aviso tipo="alerta">{t.faltanDatos}</Aviso>
-                    <BotonPunch type="button" variante="secundario" onClick={() => cambiar(tipo, { datos: t.plantilla[tipo as "transferencia"] })}>
+                    <BotonKora type="button" variante="secundario" onClick={() => cambiar(tipo, { datos: t.plantilla[tipo as "transferencia"] })}>
                       <Icon nombre="mas" className="size-5 shrink-0" />
                       {t.usarPlantilla}
-                    </BotonPunch>
+                    </BotonKora>
                   </div>
                 )}
               </div>
@@ -113,10 +113,10 @@ export function PagosForm({ metodos }: { metodos: MetodoPagoNegocio[] }) {
         <p role="status" className={`mr-auto text-sm ${sucio ? "font-medium text-teal-oscuro" : "text-texto-2"}`}>
           {sucio ? t.cambiosSinGuardar : t.sinCambios}
         </p>
-        <BotonPunch type="submit" disabled={pendiente || !sucio}>
+        <BotonKora type="submit" disabled={pendiente || !sucio}>
           <Icon nombre="check" className="size-5 shrink-0" />
           {pendiente ? t.guardando : t.guardar}
-        </BotonPunch>
+        </BotonKora>
       </BarraFormulario>
     </form>
   );

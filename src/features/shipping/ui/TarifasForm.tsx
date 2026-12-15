@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { Aviso } from "@/components/ui/Aviso";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
 import { Bloque, Replegable, Seccion } from "@/components/ui/BloqueAjustes";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { Interruptor } from "@/components/ui/Interruptor";
 import { MensajeError } from "@/components/ui/MensajeError";
@@ -201,10 +201,10 @@ export function TarifasForm({ tarifas }: { tarifas: Tarifas }) {
         <p role="status" className={`mr-auto text-sm ${sucio ? "font-medium text-teal-oscuro" : "text-texto-2"}`}>
           {sucio ? t.cambiosSinGuardar : t.sinCambios}
         </p>
-        <BotonPunch type="submit" disabled={pendiente || !sucio}>
+        <BotonKora type="submit" disabled={pendiente || !sucio}>
           <Icon nombre="check" className="size-5 shrink-0" />
           {pendiente ? t.guardando : t.guardar}
-        </BotonPunch>
+        </BotonKora>
       </BarraFormulario>
     </form>
   );

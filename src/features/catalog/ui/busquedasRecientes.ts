@@ -1,6 +1,6 @@
 // Las últimas búsquedas de quien usa el Marketplace, guardadas en su navegador (nunca van al servidor).
 
-const CLAVE = "lote:busquedas-recientes";
+const CLAVE = "kora:busquedas-recientes";
 export const MAX_RECIENTES = 5;
 
 export function leerRecientes(): string[] {

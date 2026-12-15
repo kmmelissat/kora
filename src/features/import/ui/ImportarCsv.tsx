@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useMemo, useState, useTransition, type ChangeEvent } from "react";
-import { BotonPunch, EnlacePunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, EnlaceKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { categoriasSinReconocer } from "@/features/catalog/rubros";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { Icon } from "@/components/ui/Icon";
@@ -184,7 +184,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
     return (
       <div className="flex max-w-xl flex-col gap-4">
         <Pasos actual={3} />
-        <section className={`${TARJETA_PUNCH} flex flex-col gap-2`}>
+        <section className={`${TARJETA_KORA} flex flex-col gap-2`}>
           <span className={`flex size-10 items-center justify-center rounded-xl ${deshecha ? "bg-ficha-amarillo text-chip-texto-amarillo" : "bg-ficha-verde text-chip-texto-verde"}`}>
             <Icon nombre="check" className="size-5" strokeWidth={2.5} />
           </span>
@@ -201,17 +201,17 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
           <MensajeError>{error}</MensajeError>
           <div className="mt-3 flex flex-wrap gap-3">
             {!deshecha && (
-              <BotonPunch type="button" variante="secundario" disabled={pendiente} onClick={deshacer}>
+              <BotonKora type="button" variante="secundario" disabled={pendiente} onClick={deshacer}>
                 {pendiente ? t.deshaciendo : t.deshacer}
-              </BotonPunch>
+              </BotonKora>
             )}
-            <EnlacePunch href="/productos" variante={deshecha ? "secundario" : "primario"}>
+            <EnlaceKora href="/productos" variante={deshecha ? "secundario" : "primario"}>
               {t.verProductos}
-            </EnlacePunch>
+            </EnlaceKora>
             {deshecha && (
-              <BotonPunch type="button" onClick={reiniciar}>
+              <BotonKora type="button" onClick={reiniciar}>
                 {t.otroArchivo}
-              </BotonPunch>
+              </BotonKora>
             )}
           </div>
         </section>
@@ -267,18 +267,18 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
     <div className="flex flex-col gap-5">
       <Pasos actual={tieneRequeridos ? 3 : 2} />
 
-      <div className={`${TARJETA_PUNCH} flex flex-wrap items-center gap-3 !p-4`}>
+      <div className={`${TARJETA_KORA} flex flex-wrap items-center gap-3 !p-4`}>
         <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-ficha-verde text-chip-texto-verde">
           <Icon nombre="check" className="size-4" strokeWidth={2.5} />
         </span>
         <p className="min-w-0 flex-1 font-medium text-teal-oscuro">{t.archivoListo(archivo.nombre, archivo.filas.length)}</p>
-        <BotonPunch type="button" variante="secundario" disabled={pendiente} onClick={reiniciar}>
+        <BotonKora type="button" variante="secundario" disabled={pendiente} onClick={reiniciar}>
           {t.cambiar}
-        </BotonPunch>
+        </BotonKora>
       </div>
 
       {tieneRequeridos ? (
-        <details className={`${TARJETA_PUNCH} !py-3`}>
+        <details className={`${TARJETA_KORA} !py-3`}>
           <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 font-medium text-teal-oscuro">
             <Icon nombre="check" className="size-5 text-teal" />
             {t.columnasListas(usadas.size)}
@@ -290,7 +290,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
           </div>
         </details>
       ) : (
-        <section className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+        <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
           <div>
             <h2 className="text-base font-semibold text-teal-oscuro">{t.pasoColumnas}</h2>
             <p className="mt-1 text-texto-2">{t.pasoColumnasAyuda}</p>
@@ -301,7 +301,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
       )}
 
       {tieneRequeridos && (
-        <section className={`${TARJETA_PUNCH} flex flex-col gap-3`}>
+        <section className={`${TARJETA_KORA} flex flex-col gap-3`}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-teal-oscuro">{t.vistaPrevia}</h2>
@@ -414,12 +414,12 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
 
       <MensajeError>{error}</MensajeError>
       <div className="flex flex-wrap gap-3">
-        <BotonPunch type="button" disabled={pendiente || !tieneRequeridos || buenas === 0} onClick={importar}>
+        <BotonKora type="button" disabled={pendiente || !tieneRequeridos || buenas === 0} onClick={importar}>
           {pendiente ? t.importando : t.importar(buenas)}
-        </BotonPunch>
-        <BotonPunch type="button" variante="secundario" disabled={pendiente} onClick={reiniciar}>
+        </BotonKora>
+        <BotonKora type="button" variante="secundario" disabled={pendiente} onClick={reiniciar}>
           {t.otroArchivo}
-        </BotonPunch>
+        </BotonKora>
       </div>
     </div>
   );

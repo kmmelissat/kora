@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
@@ -103,9 +103,9 @@ export function ListaPromociones({ promociones }: { promociones: Promocion[] }) 
                       </span>
                       <span className="truncate text-sm font-medium text-teal-oscuro">{p.activa ? t.encendida : t.apagada}</span>
                     </label>
-                    <BotonPunch type="button" variante="secundario" aria-label={t.borrarEtiqueta(p.nombre)} disabled={pendiente} onClick={() => borrar(p)} className="size-10 shrink-0 px-0 text-error">
+                    <BotonKora type="button" variante="secundario" aria-label={t.borrarEtiqueta(p.nombre)} disabled={pendiente} onClick={() => borrar(p)} className="size-10 shrink-0 px-0 text-error">
                       <Icon nombre="borrar" className="size-4" />
-                    </BotonPunch>
+                    </BotonKora>
                   </>
                 }
               />

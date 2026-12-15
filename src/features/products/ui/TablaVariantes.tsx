@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -17,7 +17,7 @@ function gananciaDe(v: Producto) {
 /** Todas las variantes en una tabla: stock, precio y ganancia. Cada fila lleva a ver solo esa. */
 export function TablaVariantes({ variantes, umbral, url }: { variantes: Producto[]; umbral: number; url: (v: Producto) => Route }) {
   return (
-    <section aria-labelledby="variantes-producto" className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section aria-labelledby="variantes-producto" className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <EncabezadoTarjeta id="variantes-producto" icono="etiqueta" color="lila" titulo={t.variantes.titulo} ayuda={t.variantes.ayuda} />
       <ul className="overflow-hidden rounded-2xl border border-linea">
         {variantes.map((v) => {

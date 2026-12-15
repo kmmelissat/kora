@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { ListaDesplegable } from "@/components/ui/ListaDesplegable";
 import { conBusqueda } from "@/lib/ruta";
@@ -70,7 +70,7 @@ export function FiltrosPedidos({ elegidos, estado, q }: { elegidos: FiltrosElegi
 
   return (
     <div ref={raiz} className="relative">
-      <BotonPunch
+      <BotonKora
         type="button"
         variante="secundario"
         aria-expanded={abierto}
@@ -80,7 +80,7 @@ export function FiltrosPedidos({ elegidos, estado, q }: { elegidos: FiltrosElegi
         <Icon nombre="filtros" className="size-4" />
         {t.boton}
         {activos > 0 && <span className="rounded-md bg-teal-oscuro px-1.5 text-xs tabular-nums text-white">{activos}</span>}
-      </BotonPunch>
+      </BotonKora>
 
       <div
         id="filtros-pedidos"
@@ -106,10 +106,10 @@ export function FiltrosPedidos({ elegidos, estado, q }: { elegidos: FiltrosElegi
           </div>
         ))}
         {activos > 0 && (
-          <BotonPunch type="button" variante="secundario" className="self-start" onClick={() => ir({})}>
+          <BotonKora type="button" variante="secundario" className="self-start" onClick={() => ir({})}>
             <Icon nombre="x" className="size-4" />
             {t.quitar}
-          </BotonPunch>
+          </BotonKora>
         )}
       </div>
     </div>

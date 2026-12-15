@@ -1,7 +1,7 @@
-export type PoseKori = "moneda" | "saludo" | "senala" | "corriendo";
+type Dibujo = "moneda" | "saludo" | "senala" | "corriendo";
 
 /** Qué pose de Kori (public/kora) reemplaza a cada dibujo anterior. */
-export const MONITOS = {
+export const POSES = {
   asoma: "saludo",
   calculadora: "senala",
   caja: "moneda",
@@ -9,10 +9,12 @@ export const MONITOS = {
   moneda: "moneda",
   saluda: "saludo",
   thumbsup: "senala",
-} as const satisfies Record<string, PoseKori>;
+} as const satisfies Record<string, Dibujo>;
+
+export type NombrePose = keyof typeof POSES;
 
 /** Kori, siempre con sus colores. Se dimensiona con el ancho en `className`. */
-export function Monito({ nombre, className = "w-24" }: { nombre: keyof typeof MONITOS; className?: string }) {
+export function PoseKori({ nombre, className = "w-24" }: { nombre: NombrePose; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/kora/kori-${MONITOS[nombre]}.svg`} alt="" aria-hidden="true" className={`block aspect-square object-contain ${className}`} />;
+  return <img src={`/kora/kori-${POSES[nombre]}.svg`} alt="" aria-hidden="true" className={`block aspect-square object-contain ${className}`} />;
 }

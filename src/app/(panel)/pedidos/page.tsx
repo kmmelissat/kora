@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { Pestanas } from "@/components/nav/Pestanas";
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import { CampoBusqueda } from "@/components/ui/CampoBusqueda";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
@@ -92,10 +92,10 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
         descripcion={t.descripcion}
         accion={
           negocio.puedeVender ? (
-            <EnlacePunch href="/vender" variante="primario" className="w-full md:w-auto">
+            <EnlaceKora href="/vender" variante="primario" className="w-full md:w-auto">
               <Icon nombre="mas" className="size-4" />
               {t.registrar}
-            </EnlacePunch>
+            </EnlaceKora>
           ) : undefined
         }
       />
@@ -123,10 +123,10 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
               placeholder={t.buscar.placeholder}
             />
             {q && (
-              <EnlacePunch href={enlace({ sinQ: true })} variante="secundario">
+              <EnlaceKora href={enlace({ sinQ: true })} variante="secundario">
                 <Icon nombre="x" className="size-4" />
                 {t.buscar.quitar}
-              </EnlacePunch>
+              </EnlaceKora>
             )}
           </Form>
           <FiltrosPedidos elegidos={elegidos} estado={estado} q={q} />
@@ -146,7 +146,7 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
 
         {!visibles.length ? (
           <EmptyState
-            monito={null}
+            kori={null}
             texto={
               q
                 ? t.buscar.sinResultados(q)
@@ -164,19 +164,19 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
         {(pagina > 1 || hayMas) && (
           <nav aria-label={t.lista.paginas} className="flex items-center justify-between gap-3">
             {pagina > 1 ? (
-              <EnlacePunch href={enlace({ pagina: pagina - 1 })} variante="secundario">
+              <EnlaceKora href={enlace({ pagina: pagina - 1 })} variante="secundario">
                 <Icon nombre="atras" className="size-4" />
                 {t.lista.anterior}
-              </EnlacePunch>
+              </EnlaceKora>
             ) : (
               <span />
             )}
             <span className="text-sm text-texto-2">{t.lista.pagina(pagina)}</span>
             {hayMas ? (
-              <EnlacePunch href={enlace({ pagina: pagina + 1 })} variante="secundario">
+              <EnlaceKora href={enlace({ pagina: pagina + 1 })} variante="secundario">
                 {t.lista.siguiente}
                 <Icon nombre="adelante" className="size-4" />
-              </EnlacePunch>
+              </EnlaceKora>
             ) : (
               <span />
             )}

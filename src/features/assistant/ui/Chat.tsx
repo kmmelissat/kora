@@ -18,7 +18,7 @@ import { urlFoto } from "@/lib/fotos";
 import type { Turno } from "@/features/ai/provider";
 import { rastrear } from "@/lib/analitica";
 import { enviarAlAsistente } from "../actions/enviar";
-import { AvatarLotito, Escribiendo, TextoLotito } from "./PiezasChat";
+import { AvatarKori, Escribiendo, TextoKori } from "./PiezasChat";
 
 const t = textos.asistente;
 
@@ -139,7 +139,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
         estado,
         historial,
       });
-      rastrear("lotito_mensaje_enviado", { con_foto: Boolean(entrada.foto) });
+      rastrear("kori_mensaje_enviado", { con_foto: Boolean(entrada.foto) });
       setEstado(respuesta.estado ?? null);
       setMensajes((ms) => [
         ...ms,
@@ -214,7 +214,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-superficie">
       <header className="flex shrink-0 items-center gap-3 px-4 pt-4 md:px-6">
-        <AvatarLotito className="size-8" />
+        <AvatarKori className="size-8" />
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {vacio ? (
             <p className="font-semibold leading-tight">{t.titulo}</p>
@@ -243,7 +243,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
           >
             {vacio && (
               <li className="flex min-h-full flex-col items-center justify-center gap-5 py-6 text-center">
-                <AvatarLotito className="size-20" />
+                <AvatarKori className="size-20" />
                 <div>
                   <h1 className="bg-[linear-gradient(90deg,var(--color-violeta-10),var(--color-violeta-9)_50%,var(--color-turquesa-9))] bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
                     {t.vacioTitulo}
@@ -287,11 +287,11 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
                   key={m.id}
                   className="flex items-start gap-3 pr-2 motion-safe:animate-entra"
                 >
-                  <AvatarLotito className="mt-0.5 size-8" />
+                  <AvatarKori className="mt-0.5 size-8" />
                   <div className="flex min-w-0 flex-col items-start gap-3">
                     <span className="sr-only">{t.asistente}:</span>
                     <div className="leading-relaxed text-texto">
-                      <TextoLotito texto={m.respuesta.texto} />
+                      <TextoKori texto={m.respuesta.texto} />
                     </div>
                     {m.respuesta.enlaces?.length ? (
                       <div className="flex flex-wrap gap-2">
@@ -339,7 +339,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
             )}
             {pendiente && (
               <li className="flex items-center gap-3">
-                <AvatarLotito className="size-8" />
+                <AvatarKori className="size-8" />
                 <Escribiendo etiqueta={t.pensando} />
               </li>
             )}

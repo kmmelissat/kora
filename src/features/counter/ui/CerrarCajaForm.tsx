@@ -2,7 +2,7 @@
 
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { TARJETA_KORA } from "@/components/ui/tarjeta";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { Field } from "@/components/ui/Field";
@@ -122,12 +122,12 @@ export function CerrarCajaForm({
           maxLength={300}
         />
         <MensajeError>{error}</MensajeError>
-        <BotonPunch
+        <BotonKora
           onClick={cerrar}
           disabled={cerrando || contado === null}
         >
           {cerrando ? t.cierre.cerrando : t.cierre.cerrar}
-        </BotonPunch>
+        </BotonKora>
       </section>
     </div>
   );

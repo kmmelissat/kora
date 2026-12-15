@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Field } from "@/components/ui/Field";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { Select } from "@/components/ui/Select";
@@ -46,7 +46,7 @@ export function DevolucionPedido({
   return (
     <section
       aria-labelledby="devolucion"
-      className={`${TARJETA_PUNCH} flex flex-col gap-3`}
+      className={`${TARJETA_KORA} flex flex-col gap-3`}
     >
       <div className="flex items-center gap-3">
         <span
@@ -89,27 +89,27 @@ export function DevolucionPedido({
             </label>
             <MensajeError>{estado.error}</MensajeError>
             <div className="flex gap-2">
-              <BotonPunch type="submit" disabled={enviando}>
+              <BotonKora type="submit" disabled={enviando}>
                 {enviando ? t.guardando : t.boton}
-              </BotonPunch>
-              <BotonPunch
+              </BotonKora>
+              <BotonKora
                 type="button"
                 variante="secundario"
                 onClick={() => setAbierto(false)}
               >
                 {t.cancelar}
-              </BotonPunch>
+              </BotonKora>
             </div>
           </form>
         ) : (
-          <BotonPunch
+          <BotonKora
             type="button"
             variante="secundario"
             className="self-start"
             onClick={() => setAbierto(true)}
           >
             {t.registrar}
-          </BotonPunch>
+          </BotonKora>
         ))}
     </section>
   );

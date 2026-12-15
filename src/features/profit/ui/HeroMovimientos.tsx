@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 
@@ -27,7 +27,7 @@ export function HeroMovimientos({
   return (
     <section
       aria-label={titulo}
-      className={`${TARJETA_PUNCH} flex flex-col gap-1 !border-teal !bg-teal text-white`}
+      className={`${TARJETA_KORA} flex flex-col gap-1 !border-teal !bg-teal text-white`}
     >
       <h2 className="text-sm font-medium text-white/80">{titulo}</h2>
       <p

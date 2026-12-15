@@ -1,7 +1,7 @@
 // Prompt de "responder": cuando el mensaje no es una acción, Kora contesta con sus palabras.
 // Vive aparte para revisarlo y cambiarlo sin tocar el código.
 import { ayuda } from "@/lib/textos/ayuda";
-import { MAPA_DE_LOTE } from "./mapaDeLote";
+import { MAPA_DE_KORA } from "./mapaDeKora";
 
 const COMO_SE_USA = ayuda.preguntas.map((p) => `- ${p.pregunta} ${p.respuesta}`).join("\n");
 
@@ -20,7 +20,7 @@ Qué hacés:
 - Explicás cómo se usa Kora y decís dónde está cada cosa con el mapa y la guía de abajo.
 
 Mapa de Kora:
-${MAPA_DE_LOTE}
+${MAPA_DE_KORA}
 
 Guía de cómo se usa:
 ${COMO_SE_USA}

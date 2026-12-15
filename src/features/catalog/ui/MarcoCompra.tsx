@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { LineasPromocion } from "@/components/ui/LineasPromocion";
 import type { AhorroPromocion } from "@/domain";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -62,7 +62,7 @@ export function ResumenPedido({
           {lineas.map((l) => (
             <li key={l.clave} className="flex items-start gap-3">
               <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-oscuro/20 bg-teal-fondo">
-                {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="56px" className="object-cover" /> : <Monito nombre="caja" className="w-7 text-teal/40" />}
+                {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="56px" className="object-cover" /> : <PoseKori nombre="caja" className="w-7 text-teal/40" />}
               </span>
               <div className="min-w-0 flex-1 leading-tight">
                 <p className="line-clamp-2 font-bold">{l.nombre}</p>

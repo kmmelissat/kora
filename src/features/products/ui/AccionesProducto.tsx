@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { Ventana } from "@/components/ui/Ventana";
 import { textos } from "@/lib/textos";
@@ -14,10 +14,10 @@ export function AccionesProducto({ codigo, precio, esSimple }: { codigo: number;
   const agregar = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <BotonPunch type="button" variante="secundario" onClick={() => agregar.current?.showModal()}>
+      <BotonKora type="button" variante="secundario" onClick={() => agregar.current?.showModal()}>
         <Icon nombre="mas" className="size-5 shrink-0" />
         {t.detalle.agregarVariante}
-      </BotonPunch>
+      </BotonKora>
       <Ventana
         ref={agregar}
         titulo={esSimple ? t.variantes.convertirTitulo : t.variantes.agregarTitulo}

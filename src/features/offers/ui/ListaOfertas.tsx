@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { TarjetaPromocion } from "@/components/ui/TarjetaPromocion";
@@ -65,9 +65,9 @@ export function ListaOfertas({ ofertas }: { ofertas: OfertaDeTienda[] }) {
                 cubre={x.productos.length > 1 ? textos.promociones.variantes(x.productos.length) : undefined}
                 fechas={o.fechas(formatearDia(x.desde), formatearDia(x.hasta))}
                 pie={
-                  <BotonPunch type="button" variante="secundario" disabled={pendiente} onClick={() => cancelar(x.lote)}>
+                  <BotonKora type="button" variante="secundario" disabled={pendiente} onClick={() => cancelar(x.lote)}>
                     {pendiente ? o.cancelando : o.cancelar}
-                  </BotonPunch>
+                  </BotonKora>
                 }
               />
             </li>

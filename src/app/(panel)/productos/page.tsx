@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { MenuAcciones } from "@/components/ui/MenuAcciones";
 import { ButtonLink } from "@/components/ui/Button";
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { esFalta, esFiltroEstado, esOrden, FILTROS_ESTADO, type Falta, type Orden } from "@/features/products/filtro";
@@ -46,7 +46,7 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
       <>
         <PageHeader titulo={textos.productos.titulo} descripcion={textos.productos.descripcion} />
         <EmptyState
-          monito="celular"
+          kori="celular"
           titulo={textos.productos.vacioTitulo}
           texto={textos.productos.vacioTextoImportar}
           accion={
@@ -80,10 +80,10 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
             <>
               {/* En celular: lo principal ancho y lo demás guardado en el menú "⋯" */}
               <div className="flex w-full items-center gap-2 md:hidden">
-                <EnlacePunch href="/productos/nuevo" variante="primario" className="flex-1">
+                <EnlaceKora href="/productos/nuevo" variante="primario" className="flex-1">
                   <Icon nombre="mas" className="size-4" />
                   {textos.productos.agregar}
-                </EnlacePunch>
+                </EnlaceKora>
                 <MenuAcciones
                   etiqueta={textos.productos.buscar.masAcciones}
                   acciones={[
@@ -93,18 +93,18 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
                 />
               </div>
               <div className="hidden flex-wrap items-center gap-2 md:flex">
-                <EnlacePunch href="/productos/importar">
+                <EnlaceKora href="/productos/importar">
                   <Icon nombre="hoja" className="size-4" />
                   {textos.productos.importar.boton}
-                </EnlacePunch>
-                <EnlacePunch href="/productos/promociones">
+                </EnlaceKora>
+                <EnlaceKora href="/productos/promociones">
                   <Icon nombre="etiqueta" className="size-4" />
                   {textos.promociones.entrada}
-                </EnlacePunch>
-                <EnlacePunch href="/productos/nuevo" variante="primario">
+                </EnlaceKora>
+                <EnlaceKora href="/productos/nuevo" variante="primario">
                   <Icon nombre="mas" className="size-4" />
                   {textos.productos.agregar}
-                </EnlacePunch>
+                </EnlaceKora>
               </div>
             </>
           ) : undefined

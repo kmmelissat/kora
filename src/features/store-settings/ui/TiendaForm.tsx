@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { Aviso } from "@/components/ui/Aviso";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { CampoTelefono } from "@/components/ui/CampoTelefono";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
@@ -477,7 +477,7 @@ export function TiendaForm({
               </Fila>
             </Bloque>
 
-            <Bloque titulo={t.secciones.lotito} texto={t.secciones.lotitoAyuda} tono="limon">
+            <Bloque titulo={t.secciones.kori} texto={t.secciones.koriAyuda} tono="limon">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={idContexto} className="text-sm font-medium">
                     {t.contexto}
@@ -516,7 +516,7 @@ export function TiendaForm({
                 </ul>
               </div>
               </div>
-              <p className="text-sm text-texto-2">{t.lotitoNota}</p>
+              <p className="text-sm text-texto-2">{t.koriNota}</p>
             </Bloque>
           </Seccion>
       </div>
@@ -526,10 +526,10 @@ export function TiendaForm({
         <p role="status" className={`mr-auto text-base ${sucio ? "font-medium text-teal-oscuro" : "text-texto-2"}`}>
           {sucio ? t.cambiosSinGuardar : t.sinCambios}
         </p>
-        <BotonPunch type="submit" disabled={pendiente || subiendo || !sucio}>
+        <BotonKora type="submit" disabled={pendiente || subiendo || !sucio}>
           <Icon nombre="check" className="size-5 shrink-0" />
           {pendiente ? t.guardando : t.guardar}
-        </BotonPunch>
+        </BotonKora>
       </BarraFormulario>
     </form>
   );

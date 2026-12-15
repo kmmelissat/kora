@@ -296,7 +296,7 @@
 @source inline("bg-celeste bg-celeste-palido text-celeste fill-celeste");
 
 @theme static {
-  /* Punch: chips de estado (fondo 200, texto 800), ver /design-system */
+  /* Kora: chips de estado (fondo 200, texto 800), ver /design-system */
   --color-chip-celeste: var(--color-celeste-4);
   --color-chip-amarillo: var(--color-lima-5);
   --color-chip-rosa: var(--color-violeta-3);
@@ -310,7 +310,7 @@
   --color-chip-texto-rojo: var(--color-peligro-11);
   --color-chip-texto-celeste: var(--color-celeste-12);
   --color-chip-texto-neutro: var(--color-tinta-11);
-  /* Punch: neutros y fichas del menú lateral nuevo (ver /design-system) */
+  /* Kora: neutros y fichas del menú lateral nuevo (ver /design-system) */
   --color-linea: var(--color-tinta-3);
   --color-gris-50: var(--color-tinta-1);
   --color-gris-100: var(--color-tinta-2);
@@ -378,7 +378,7 @@
   --animate-entra: entra 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-desliza: desliza 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-lateral: lateral 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  /* La calle del Marketplace: Punch va y vuelve por la acera (los pasos van dentro de su dibujo) */
+  /* La calle del Marketplace: Kori va y vuelve por la acera (los pasos van dentro de su dibujo) */
   --animate-pasear: pasear 48s linear infinite;
 
   --font-logo: var(--font-cal-sans), var(--font-dm-sans), sans-serif;
@@ -392,13 +392,13 @@ html {
   font-size: 87.5%;
 }
 
-/* Punch flota en la esquina de abajo; donde hay una barra de guardar o de cobro se sube para quedar encima y no tapar los botones.
-   En el celular la barra ocupa dos filas y la burbuja se esconde (Punch sigue en el menú y en la acción rápida). */
-body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
+/* Kori flota en la esquina de abajo; donde hay una barra de guardar o de cobro se sube para quedar encima y no tapar los botones.
+   En el celular la barra ocupa dos filas y la burbuja se esconde (Kori sigue en el menú y en la acción rápida). */
+body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   display: none;
 }
 @media (min-width: 768px) {
-  body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
+  body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
     display: block;
     bottom: 6.25rem;
   }
@@ -452,7 +452,7 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
   }
 }
 
-/* La historieta del seguimiento: Punch rebota en la viñeta actual */
+/* La historieta del seguimiento: Kori rebota en la viñeta actual */
 @keyframes bote {
   50% {
     transform: translateY(-5px);
@@ -761,11 +761,11 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
     transform: scaleX(1);
   }
   49% {
-    left: calc(100% - var(--ancho-lotito, 4rem));
+    left: calc(100% - var(--ancho-kori, 4rem));
     transform: scaleX(1);
   }
   50% {
-    left: calc(100% - var(--ancho-lotito, 4rem));
+    left: calc(100% - var(--ancho-kori, 4rem));
     transform: scaleX(-1);
   }
   99% {
@@ -815,7 +815,7 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
 }
 
 /* Casilla de los filtros: borde oscuro de 2px, radio 6px y amarillo al marcarla */
-.casilla-lote {
+.casilla-kora {
   appearance: none;
   flex-shrink: 0;
   width: 20px;
@@ -825,10 +825,10 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-lotito {
   border-radius: 6px;
   background: var(--color-superficie);
 }
-.casilla-lote:checked {
+.casilla-kora:checked {
   background: var(--color-limon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23292929' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
-.casilla-lote:focus-visible {
+.casilla-kora:focus-visible {
   outline: 2px solid var(--color-teal-oscuro);
   outline-offset: 2px;
 }

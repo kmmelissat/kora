@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState, useTransition } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { BotonIcono } from "@/components/ui/BotonIcono";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { SelectorFecha } from "@/components/ui/SelectorFecha";
@@ -279,9 +279,9 @@ function FormPasivo({
       </div>
 
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.guardando : editando ? t.guardarCambios : t.guardar}
-      </BotonPunch>
+      </BotonKora>
       {pasivo && <QuitarPasivo id={pasivo.id} cerrar={cerrar} />}
     </form>
   );
@@ -299,9 +299,9 @@ export function AnotarPasivo({
       id="anotar-pasivo"
       titulo={t.formTitulo}
       boton={(abrir) => (
-        <BotonPunch type="button" variante="secundario" onClick={abrir}>
+        <BotonKora type="button" variante="secundario" onClick={abrir}>
           {t.agregar}
-        </BotonPunch>
+        </BotonKora>
       )}
     >
       {(cerrar) => <FormPasivo hoy={hoy} cerrar={cerrar} cuentas={cuentas} />}
@@ -358,9 +358,9 @@ export function FormAbono({
         />
       </fieldset>
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.guardando : t.guardarAbono}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }

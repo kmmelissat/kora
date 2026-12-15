@@ -1,4 +1,4 @@
-import { InfoPunch } from "@/components/ui/InfoPunch";
+import { InfoKora } from "@/components/ui/InfoKora";
 import { Icon } from "@/components/ui/Icon";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -73,7 +73,7 @@ export function ResumenInventario({
           <div className="flex items-start justify-between gap-3">
             <h3 className="flex items-center gap-1 text-sm font-medium text-texto-2">
               {t.siVendes}
-              <InfoPunch etiqueta={t.infoEtiqueta}>
+              <InfoKora etiqueta={t.infoEtiqueta}>
                 <p className="font-medium">{t.infoTitulo}</p>
                 <ul className="mt-2 flex flex-col gap-1.5 text-texto-2">
                   <li>{t.infoVenta}</li>
@@ -81,7 +81,7 @@ export function ResumenInventario({
                   <li>{t.infoGanancia}</li>
                   <li>{t.infoMargen}</li>
                 </ul>
-              </InfoPunch>
+              </InfoKora>
             </h3>
             {margen !== null && (
               <span className="shrink-0 rounded-full bg-chip-verde px-2.5 py-0.5 text-xs font-medium text-chip-texto-verde">{t.margen(margen)}</span>

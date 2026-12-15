@@ -31,7 +31,7 @@ type Props<T> = {
  * Cifras a la derecha. Cuando no hay lugar para las columnas se convierte en una lista apilada con `apilada`.
  * Es de servidor: las celdas pueden ser enlaces, chips o botones de cliente.
  */
-export function TablaPunch<T>({ etiqueta, columnas, filas, clave, apilada }: Props<T>) {
+export function TablaKora<T>({ etiqueta, columnas, filas, clave, apilada }: Props<T>) {
   return (
     <div className="@container">
       <div className="hidden overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs @2xl:block">

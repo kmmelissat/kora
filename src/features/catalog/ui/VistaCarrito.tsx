@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { LineasPromocion } from "@/components/ui/LineasPromocion";
-import { Monito } from "@/components/ui/Monito";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { totalAhorro, type AhorroPromocion } from "@/domain";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
@@ -41,7 +40,7 @@ export function VistaCarrito({ slug, envio, inicial }: { slug: string; envio: st
   if (!lineas.length) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-teal-oscuro/30 bg-superficie px-6 py-12 text-center">
-        <LotitoMas nombre="asoma" className="w-24" />
+        <PoseKori nombre="asoma" className="w-24" />
         <h2 className="text-lg font-bold">{t.vacioTitulo}</h2>
         <p className="max-w-sm text-texto-2">{t.vacioTexto}</p>
         <Link href={`/c/${slug}`} className="inline-flex h-12 items-center rounded-full bg-(--store-button) px-8 font-bold text-(--store-on-button)">
@@ -87,7 +86,7 @@ export function VistaCarrito({ slug, envio, inicial }: { slug: string; envio: st
           return (
             <li key={l.codigo} className={`flex min-h-[8rem] items-start gap-4 rounded-[20px] border border-teal-oscuro/30 bg-superficie p-4 ${l.cantidad === 0 ? "opacity-70" : ""}`}>
               <Link href={`/c/${slug}/${l.codigo}`} aria-hidden="true" tabIndex={-1} className="relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-teal-oscuro/20 bg-teal-fondo">
-                {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="96px" className="object-cover" /> : <Monito nombre="caja" className="w-9 text-teal/40" />}
+                {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="96px" className="object-cover" /> : <PoseKori nombre="caja" className="w-9 text-teal/40" />}
               </Link>
               <div className="flex min-h-24 min-w-0 flex-1 flex-col justify-between gap-2">
                 {/* Arriba: el producto y, en la esquina, quitar */}

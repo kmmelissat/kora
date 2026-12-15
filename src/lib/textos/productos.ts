@@ -567,7 +567,7 @@ export const productos = {
     titulo: "Nuevo producto",
     descripcion: "Con la foto, el nombre y el precio ya queda. El resto lo podés poner después.",
     volver: "Volver",
-    lotito: {
+    kori: {
       tallaTono: "Talla o tono",
       variantesVistas: "Armé las variantes con lo que vi en la foto. Revisá los valores y los precios.",
       zonaTitulo: "Subí una foto y Kori llena la ficha por vos",
@@ -752,9 +752,9 @@ export const productos = {
       restaurar: (n: number) => (n === 1 ? "Volver a poner 1 quitada" : `Volver a poner ${n} quitadas`),
       sinCombinaciones: "Agregá valores y acá aparecen las combinaciones.",
       demasiadas: (max: number) => `Máximo ${max} combinaciones: quitá algunas o usá menos valores.`,
-      lotitoVe: (nombre: string, valores: string[]) => `Veo varios ${nombre.toLowerCase()}s en la foto: ${valores.join(", ")}. ¿Los uso como variantes?`,
-      lotitoSi: "Sí, usarlos",
-      lotitoNo: "No, gracias",
+      koriVe: (nombre: string, valores: string[]) => `Veo varios ${nombre.toLowerCase()}s en la foto: ${valores.join(", ")}. ¿Los uso como variantes?`,
+      koriSi: "Sí, usarlos",
+      koriNo: "No, gracias",
     },
     errorVariantes: {
       pocas: "Poné al menos dos variantes, o quitá la opción de variantes.",

@@ -1,4 +1,4 @@
-# Lote
+# Kora
 
 Tu tienda en línea y tus cuentas claras, para emprendedores que venden por redes sociales (Instagram, Facebook, WhatsApp) en El Salvador. Afuera, una tienda con enlace (la vitrina) y el Marketplace, donde te compran, te apartan o solo ven tu catálogo. Adentro, cada producto con su ficha, costo real y ganancia; pedidos con cobro, abonos, envío y entrega; gastos y balance. Se maneja desde un chat (en el panel y, con Meta, por WhatsApp).
 
@@ -10,10 +10,7 @@ Es un producto en beta, en construcción y en pruebas. Nació en el curso Diseñ
 - [ARQUITECTURA.md](docs/ARQUITECTURA.md): cómo está armado por dentro: frontend, servidor, base de datos, APIs y SEO.
 - [app.md](docs/app.md): especificación del producto. Es la fuente de verdad.
 - [PROGRESO.md](docs/PROGRESO.md): bitácora de la construcción. Histórico, está desactualizado.
-- [PUNCH.md](docs/PUNCH.md): el sistema de diseño nuevo de Punch (en rediseño). Leer antes de tocar el panel.
-- [BRANDING_PUNCH.md](docs/BRANDING_PUNCH.md): la marca nueva de Punch en un resumen: dirección, color, formas, componentes y voz.
-- [BRANDING.md](docs/BRANDING.md): colores, formas, monitos y voz. Leer antes de tocar una pantalla.
-- [REDISENO.md](docs/REDISENO.md): rediseño del panel, componentes y estado por pantalla.
+- [BRANDING.md](docs/BRANDING.md): la marca Kora (nombre, Kori, color, formas y voz). Leer antes de tocar una pantalla.
 - [GESTION.md](docs/GESTION.md): el balance general (dinero, deudas e inventario).
 - [AGENTS.md](AGENTS.md): aviso sobre la versión de Next.js (tiene cambios; leer `node_modules/next/dist/docs/` antes de escribir código).
 
@@ -70,8 +67,8 @@ Organizado por funcionalidad. Todo se renderiza en el servidor; `"use client"` s
   - Vender: `products`, `orders`, `customers`, `payments`, `shipping`, `tracking`, `offers`, `promotions`, `counter` (el Mostrador), `import`, `export`.
   - Dinero: `gestion` (balance general), `profit` (ganancia y gastos).
   - La tienda afuera: `catalog` (vitrina y Marketplace), `reviews`, `store-settings`, `search`.
-  - Punch y avisos: `assistant`, `ai`, `whatsapp`.
-  - El resto: `auth`, `team`, `home` (Inicio), `landing`, `ayuda`, `admin`, `design-system`.
+  - Kori y avisos: `assistant`, `ai`, `whatsapp`.
+  - El resto: `auth`, `team`, `home` (Inicio), `landing`, `ayuda`, `admin`.
 - `src/domain/`: reglas de dinero, estados, fechas y texto. Funciones puras con pruebas; no importa de nada fuera de sí mismo.
 - `src/components/`: piezas de interfaz compartidas: `ui/` (botones, tarjetas, campos) y `nav/` (el menú).
 - `src/lib/`: lo compartido que no es interfaz: Supabase, formato de dinero y fechas, fotos, enlaces (`ruta.ts`) y los textos en español salvadoreño (`src/lib/textos/`, un archivo por pantalla).

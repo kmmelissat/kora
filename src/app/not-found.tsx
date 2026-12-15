@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { BotonVolver } from "@/components/ui/BotonVolver";
 import { ButtonLink } from "@/components/ui/Button";
-import { Gorila } from "@/components/ui/Gorila";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { Pie } from "@/components/ui/Pie";
 import { textos } from "@/lib/textos";
 
@@ -17,14 +16,14 @@ export default function NotFound() {
     <div className="flex min-h-dvh flex-col bg-gris-50">
     <main className="flex flex-1 flex-col items-center px-4 py-8">
       <Link href="/" className="inline-flex items-center gap-2 self-start font-bold text-teal-oscuro sm:self-center">
-        <Gorila className="size-9" />
+        <img src="/kora/kori-moneda.svg" alt="" aria-hidden="true" className="size-9" />
         {textos.nombre}
       </Link>
 
       <div className="flex w-full max-w-lg flex-1 flex-col justify-center py-10">
-        {/* El monito se asoma por el borde de arriba de la tarjeta */}
+        {/* El Kori se asoma por el borde de arriba de la tarjeta */}
         <div className="relative mx-auto -mb-2 h-24 w-40 overflow-hidden" aria-hidden="true">
-          <LotitoMas nombre="asoma" className="absolute bottom-0 w-40 motion-safe:animate-asomar" />
+          <PoseKori nombre="asoma" className="absolute bottom-0 w-40 motion-safe:animate-asomar" />
         </div>
 
         <section className="relative motion-safe:animate-entra rounded-[28px] border border-linea bg-white px-6 pb-8 pt-10 text-center shadow-xs">

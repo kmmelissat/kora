@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BotonIconoLink } from "@/components/ui/BotonIcono";
 import { Icon } from "@/components/ui/Icon";
-import { TablaPunch, type ColumnaTabla } from "@/components/ui/TablaPunch";
+import { TablaKora, type ColumnaTabla } from "@/components/ui/TablaKora";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares, formatearFecha, tiempoRestante } from "@/lib/formato";
@@ -152,7 +152,7 @@ export function ListaPedidos({
   ];
 
   return (
-    <TablaPunch
+    <TablaKora
       etiqueta={t.titulo}
       columnas={columnas}
       filas={pedidos}

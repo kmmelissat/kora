@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { estiloBotonPunch } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora } from "@/components/ui/BotonesKora";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { SelectorGaleria } from "@/components/ui/SelectorGaleria";
 import { urlFoto } from "@/lib/fotos";
@@ -12,7 +12,7 @@ import { MAXIMO_FOTOS } from "../limites";
 import { subirFotos } from "@/lib/subirFotos";
 
 const t = textos.productos.fotos;
-const l = textos.productos.form.lotito;
+const l = textos.productos.form.kori;
 
 /**
  * La zona para subir fotos: arrastrar y soltar, elegir de la galería o, en el celular, sacar la foto al momento.
@@ -36,7 +36,7 @@ export function ZonaFotos({
   negocioId,
   rutas,
   onCambio,
-  conLotito = false,
+  conKori = false,
   compacto = false,
   maximo = MAXIMO_FOTOS,
   conMiniaturas = true,
@@ -46,8 +46,8 @@ export function ZonaFotos({
   rutas: string[];
   onCambio: (rutas: string[]) => void;
   /** Solo donde Kora de verdad lee la foto y llena la ficha: así la zona no promete lo que no hace */
-  conLotito?: boolean;
-  /** Sin monito ni título grande: la foto de un diseño, no la ficha del producto */
+  conKori?: boolean;
+  /** Sin dibujo ni título grande: la foto de un diseño, no la ficha del producto */
   compacto?: boolean;
   /** Cuántas fotos como máximo; por defecto el tope de un producto */
   maximo?: number;
@@ -109,7 +109,7 @@ export function ZonaFotos({
   const huecoUtil = (hueco: number | null) => arrastrando !== null && hueco !== null && hueco !== arrastrando && hueco !== arrastrando + 1;
 
   const lleno = rutas.length >= maximo;
-  const boton = estiloBotonPunch("secundario");
+  const boton = estiloBotonKora("secundario");
 
   // Con fotos ya puestas: no hace falta la franja grande. Las fotos en fila, un cuadrito para sumar más y se pueden reordenar.
   if (!compacto && conMiniaturas && rutas.length > 0) {
@@ -261,7 +261,7 @@ export function ZonaFotos({
           compacto ? "rounded-2xl p-3 sm:flex-row sm:text-left" : "rounded-3xl p-5"
         } ${encima ? "border-teal bg-ficha-celeste/40" : "border-linea/60 bg-gris-50"} ${rutas.length && !compacto ? "sm:flex-row sm:text-left" : ""}`}
       >
-        {conLotito && !compacto && (
+        {conKori && !compacto && (
           <>
             <Destello className="left-[8%] top-3 size-4" color="text-rosa" retraso="0s" />
             <Destello className="right-[10%] top-4 size-5" color="text-ficha-lila" retraso="0.9s" />
@@ -276,8 +276,8 @@ export function ZonaFotos({
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {!compacto && (
             <>
-              <p className="text-base font-semibold leading-snug text-teal-oscuro">{rutas.length ? l.agregarOtra : conLotito ? l.zonaTitulo : t.zonaTituloSimple}</p>
-              {!rutas.length && <p className="text-sm text-texto-2">{conLotito ? l.zonaTexto : t.zonaTextoSimple}</p>}
+              <p className="text-base font-semibold leading-snug text-teal-oscuro">{rutas.length ? l.agregarOtra : conKori ? l.zonaTitulo : t.zonaTituloSimple}</p>
+              {!rutas.length && <p className="text-sm text-texto-2">{conKori ? l.zonaTexto : t.zonaTextoSimple}</p>}
             </>
           )}
           {compacto && <p className="text-sm text-texto-2">{rutas.length ? l.agregarOtra : t.zonaTextoSimple}</p>}

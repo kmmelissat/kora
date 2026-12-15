@@ -1,6 +1,6 @@
 "use client";
 
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import type { Route } from "next";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -38,12 +38,12 @@ export function NuevaOferta({ productos, ofertas, alTerminar }: { productos: Opc
   if (elegido) {
     return (
       <div className="flex max-w-2xl flex-col gap-3">
-        <div className={`${TARJETA_PUNCH} flex items-center gap-3 p-3`}>
+        <div className={`${TARJETA_KORA} flex items-center gap-3 p-3`}>
           <Miniatura foto={elegido.foto} />
           <p className="min-w-0 flex-1 font-bold leading-tight">{elegido.nombre}</p>
-          <BotonPunch type="button" variante="secundario" onClick={() => setClave(null)}>
+          <BotonKora type="button" variante="secundario" onClick={() => setClave(null)}>
             {t.cambiar}
-          </BotonPunch>
+          </BotonKora>
         </div>
         <OfertaProducto
           key={elegido.clave}
@@ -58,7 +58,7 @@ export function NuevaOferta({ productos, ofertas, alTerminar }: { productos: Opc
   }
 
   return (
-    <div role="region" aria-labelledby="elegir-oferta" className={`${TARJETA_PUNCH} flex max-w-2xl flex-col gap-3`}>
+    <div role="region" aria-labelledby="elegir-oferta" className={`${TARJETA_KORA} flex max-w-2xl flex-col gap-3`}>
       <div>
         <h2 id="elegir-oferta" className="text-lg font-bold">
           {t.elegir}

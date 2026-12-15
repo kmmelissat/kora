@@ -4,12 +4,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 
-const l = textos.productos.form.lotito;
+const l = textos.productos.form.kori;
 
-export type EstadoLotito = "quieto" | "leyendo" | "listo" | "borrosa" | "sin_ia";
+export type EstadoKori = "quieto" | "leyendo" | "listo" | "borrosa" | "sin_ia";
 
 /** Kora en pose y con una frase corta: lo que está haciendo con la foto. `accion` va al final (por ejemplo, deshacer). */
-export function CartelLotito({ estado, accion }: { estado: EstadoLotito; accion?: ReactNode }) {
+export function CartelKori({ estado, accion }: { estado: EstadoKori; accion?: ReactNode }) {
   const [frase, setFrase] = useState(0);
   useEffect(() => {
     if (estado !== "leyendo") return;

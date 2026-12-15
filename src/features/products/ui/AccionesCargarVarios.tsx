@@ -1,4 +1,4 @@
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 
@@ -8,14 +8,14 @@ const t = textos.productos.form.varios;
 export function AccionesCargarVarios() {
   return (
     <div className="flex flex-wrap justify-end gap-2" role="group" aria-label={t.titulo}>
-      <EnlacePunch href="/productos/lote">
+      <EnlaceKora href="/productos/lote">
         <Icon nombre="camara" className="size-4" />
         {t.fotos}
-      </EnlacePunch>
-      <EnlacePunch href="/productos/importar">
+      </EnlaceKora>
+      <EnlaceKora href="/productos/importar">
         <Icon nombre="hoja" className="size-4" />
         {t.importar}
-      </EnlacePunch>
+      </EnlaceKora>
     </div>
   );
 }

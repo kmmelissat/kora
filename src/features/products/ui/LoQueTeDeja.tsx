@@ -1,5 +1,5 @@
 import type { Route } from "next";
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import type { DesgloseCosto } from "@/domain";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -26,9 +26,9 @@ export function LoQueTeDeja({ productos, hrefCosto }: { productos: Producto[]; h
   );
   const faltan = productos.length - conCosto.length;
   const botonCosto = hrefCosto && (
-    <EnlacePunch href={hrefCosto} variante={conCosto.length ? "secundario" : "primario"}>
+    <EnlaceKora href={hrefCosto} variante={conCosto.length ? "secundario" : "primario"}>
       {t.agregarCosto}
-    </EnlacePunch>
+    </EnlaceKora>
   );
 
   const suma = (k: "disponibles" | "vendidas") => conCosto.reduce((n, x) => n + x.p[k] * x.ganancia, 0);

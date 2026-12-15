@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import type { EstadoPedido } from "@/domain";
 import { textos } from "@/lib/textos";
@@ -48,7 +48,7 @@ export function ProgresoPedido({
   const etiqueta = (p: Paso) => (p === "recoge" ? t.pasoRecoge : textos.estadosPedido[p]);
   const hechos = entregado ? pasos.length : actual;
   return (
-    <section aria-label={t.pasos} className={`${TARJETA_PUNCH} !p-0`}>
+    <section aria-label={t.pasos} className={`${TARJETA_KORA} !p-0`}>
       <div className="flex items-baseline justify-between gap-3 px-5 pt-5 pb-3 sm:px-7">
         <h2 className="text-lg font-semibold">{t.paraCerrar}</h2>
         <span className="shrink-0 text-sm text-texto-2">{t.listos(hechos, pasos.length)}</span>

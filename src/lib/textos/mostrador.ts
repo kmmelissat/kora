@@ -156,7 +156,7 @@ export const mostrador = {
 
   recibo: {
     titulo: { venta: "Venta registrada", apartado: "Apartado guardado", contra: "Contra entrega guardado" },
-    monito: { venta: "Listo, ya quedó anotada.", apartado: "Listo, quedó apartado para esa persona.", contra: "Listo, queda para cobrar al entregar." },
+    mensaje: { venta: "Listo, ya quedó anotada.", apartado: "Listo, quedó apartado para esa persona.", contra: "Listo, queda para cobrar al entregar." },
     pedido: (n: number) => `Pedido #${n}`,
     total: { venta: "Total cobrado", apartado: "Total del pedido", contra: "Se cobra al entregar" },
     cambio: "Cambio a devolver",

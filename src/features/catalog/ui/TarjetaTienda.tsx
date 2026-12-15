@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
 import type { TiendaExplorar } from "../explorar";
@@ -43,7 +43,7 @@ export function TarjetaTienda({ tienda, eager = false }: { tienda: TiendaExplora
           ))
         ) : (
           <span aria-hidden="true" className="col-span-3 row-span-2 flex items-center justify-center">
-            <Monito nombre="caja" className="w-16 text-[var(--tienda)] opacity-40" />
+            <PoseKori nombre="caja" className="w-16 text-[var(--tienda)] opacity-40" />
           </span>
         )}
       </div>

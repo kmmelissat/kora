@@ -7,7 +7,7 @@ import { guardarBase, leerCarrito } from "./carrito";
 // solo se avisa en el grupo de esa tienda (no se revierte nada). Solo guarda si el comprador está reconocido; si no, no llama al servidor.
 
 const ESPERA_MS = 400;
-const EVENTO = "lote:guardado-carrito";
+const EVENTO = "kora:guardado-carrito";
 const temporizadores = new Map<string, ReturnType<typeof setTimeout>>();
 const conError = new Set<string>();
 let reconocido = false;

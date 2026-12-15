@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import type { Balance, Cuenta } from "@/domain";
 import { BotonTarjeta, FilaDeTarjeta, type FilaTarjeta } from "./Tarjetas";
 import { Icon } from "@/components/ui/Icon";
-import { InfoPunch } from "@/components/ui/InfoPunch";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { InfoKora } from "@/components/ui/InfoKora";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { BotonSaldo } from "./BotonSaldo";
@@ -81,7 +81,7 @@ function Linea({
     >
       <span className="flex items-center gap-1">
         {etiqueta}
-        {ayuda && <InfoPunch etiqueta={etiqueta}>{ayuda}</InfoPunch>}
+        {ayuda && <InfoKora etiqueta={etiqueta}>{ayuda}</InfoKora>}
       </span>
       <span className="font-semibold tabular-nums">
         {formatearDolares(monto)}
@@ -109,12 +109,12 @@ function EfectivoYBancos({
   return (
     <section
       aria-labelledby="efectivo"
-      className={`${TARJETA_PUNCH} flex flex-col gap-3`}
+      className={`${TARJETA_KORA} flex flex-col gap-3`}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 id="efectivo" className="flex items-center gap-1 font-semibold">
           {b.activos}
-          <InfoPunch etiqueta={b.activos}>{b.ayudas.activos}</InfoPunch>
+          <InfoKora etiqueta={b.activos}>{b.ayudas.activos}</InfoKora>
         </h2>
         <div className="flex flex-wrap gap-2">
           {editables && (
@@ -128,7 +128,7 @@ function EfectivoYBancos({
       </div>
       <p className="-mb-1 flex items-center gap-1 text-sm font-semibold text-texto-2">
         {b.cuentas.titulo}
-        <InfoPunch etiqueta={b.cuentas.titulo}>{b.ayudas.efectivo}</InfoPunch>
+        <InfoKora etiqueta={b.cuentas.titulo}>{b.ayudas.efectivo}</InfoKora>
       </p>
       <ul className="flex flex-col gap-2">
         {cuentas.map((c) => (
@@ -175,12 +175,12 @@ function Cifra({
     <div className="flex flex-col gap-1.5">
       <h2 className="flex items-center gap-1 text-sm font-medium text-white/80">
         {etiqueta}
-        <InfoPunch
+        <InfoKora
           etiqueta={etiqueta}
           className={`[&_button:hover]:text-teal-oscuro [&_button]:text-white/70 ${derecha ? "[&_[role=tooltip]]:left-auto [&_[role=tooltip]]:right-0" : ""}`}
         >
           {ayuda}
-        </InfoPunch>
+        </InfoKora>
       </h2>
       {children}
     </div>
@@ -282,7 +282,7 @@ export function BalanceGeneral({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-start">
         <div className="flex min-w-0 flex-col gap-4">
           {agenda}
-          <div className={TARJETA_PUNCH}>{detalleUtilidad}</div>
+          <div className={TARJETA_KORA}>{detalleUtilidad}</div>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <EfectivoYBancos

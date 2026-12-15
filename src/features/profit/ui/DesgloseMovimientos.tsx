@@ -1,4 +1,4 @@
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import type { Movimiento } from "@/domain";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -16,7 +16,7 @@ export function GastosPorCategoria({ movimientos }: { movimientos: Movimiento[] 
   if (!partes.length) return null;
   const total = partes.reduce((s, p) => s + p.monto, 0);
   return (
-    <section aria-label={t.gastos} className={`${TARJETA_PUNCH} flex flex-col gap-3`}>
+    <section aria-label={t.gastos} className={`${TARJETA_KORA} flex flex-col gap-3`}>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-semibold">{t.gastos}</h2>
         <span className="text-sm font-semibold tabular-nums text-error">−{formatearDolares(total)}</span>
@@ -53,7 +53,7 @@ export function MovimientoPorCuenta({ movimientos, nombresDeCuenta }: { movimien
   const lista = [...filas.values()].sort((a, b) => b.entra + b.sale - (a.entra + a.sale));
   if (lista.length < 2) return null;
   return (
-    <section aria-label={t.cuentas} className={`${TARJETA_PUNCH} flex flex-col`}>
+    <section aria-label={t.cuentas} className={`${TARJETA_KORA} flex flex-col`}>
       <h2 className="mb-1 font-semibold">{t.cuentas}</h2>
       <ul>
         {lista.map((f) => (

@@ -15,16 +15,16 @@ const variantes = {
 /** Cuadrado de solo ícono: mismo alto que el botón normal, sin el relleno lateral. El ícono va en `size-5 shrink-0`. */
 const soloIcono = "size-11 shrink-0 p-0! md:size-10";
 
-export const estiloBotonPunch = (
+export const estiloBotonKora = (
   variante: keyof typeof variantes = "primario",
   cuadrado = false,
 ) => `${base} ${variantes[variante]}${cuadrado ? ` ${soloIcono}` : ""}`;
 
 /** Tarjeta blanca con borde fino y sombra mínima */
-export const TARJETA_PUNCH =
+export const TARJETA_KORA =
   "rounded-3xl border border-linea bg-superficie p-5 shadow-xs";
 
-export function BotonPunch({
+export function BotonKora({
   variante = "primario",
   soloIcono = false,
   className = "",
@@ -36,12 +36,12 @@ export function BotonPunch({
   return (
     <button
       {...props}
-      className={`${estiloBotonPunch(variante, soloIcono)} ${className}`}
+      className={`${estiloBotonKora(variante, soloIcono)} ${className}`}
     />
   );
 }
 
-export function EnlacePunch<T extends string>({
+export function EnlaceKora<T extends string>({
   variante = "secundario",
   className = "",
   ...props
@@ -50,6 +50,6 @@ export function EnlacePunch<T extends string>({
   "href"
 > & { href: Route<T> }) {
   return (
-    <Link {...props} className={`${estiloBotonPunch(variante)} ${className}`} />
+    <Link {...props} className={`${estiloBotonKora(variante)} ${className}`} />
   );
 }

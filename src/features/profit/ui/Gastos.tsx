@@ -17,7 +17,7 @@ import { soloNumero } from "@/lib/entrada";
 import { textos } from "@/lib/textos";
 import { valorDeTarjeta } from "@/features/gestion/elegirCuenta";
 import { agregarGasto, type EstadoGasto } from "../actions/gastos";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 
 const t = textos.ganancia;
 const fijos = textos.gestion.fijos;
@@ -94,10 +94,10 @@ export function RegistrarGasto({
 
   return (
     <>
-      <BotonPunch onClick={() => ventana.current?.showModal()}>
+      <BotonKora onClick={() => ventana.current?.showModal()}>
         <Icon nombre="mas" className="size-4" strokeWidth={2.5} />
         {t.registrarGasto}
-      </BotonPunch>
+      </BotonKora>
       <dialog
         ref={ventana}
         aria-labelledby="titulo-gasto"
@@ -289,13 +289,13 @@ export function RegistrarGasto({
           <MensajeError>{estado.error}</MensajeError>
           {/* El botón queda a la vista aunque el formulario sea más alto que la pantalla */}
           <div className="sticky bottom-0 -mx-5 -mb-5 border-t border-linea bg-superficie px-5 py-4">
-            <BotonPunch type="submit" disabled={pendiente} className="w-full">
+            <BotonKora type="submit" disabled={pendiente} className="w-full">
               {pendiente
                 ? t.form.guardando
                 : repite
                   ? fijos.guardar
                   : t.form.guardar}
-            </BotonPunch>
+            </BotonKora>
           </div>
         </form>
       </dialog>

@@ -1,7 +1,7 @@
 import Form from "next/form";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { Pestanas } from "@/components/nav/Pestanas";
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import { CampoBusqueda } from "@/components/ui/CampoBusqueda";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
@@ -272,7 +272,7 @@ export async function PantallaMovimientos({
                   />
                 )}
                 {hayFiltros && (
-                  <EnlacePunch
+                  <EnlaceKora
                     href={conBusqueda(
                       ruta,
                       new URLSearchParams({ periodo: clave }),
@@ -281,7 +281,7 @@ export async function PantallaMovimientos({
                   >
                     <Icon nombre="x" className="size-4" />
                     {t.quitarFiltros}
-                  </EnlacePunch>
+                  </EnlaceKora>
                 )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -306,7 +306,7 @@ export async function PantallaMovimientos({
 
             {!pagina_.length ? (
               <EmptyState
-                monito={null}
+                kori={null}
                 texto={
                   q
                     ? t.buscar.sinResultados(q)
@@ -330,25 +330,25 @@ export async function PantallaMovimientos({
                 className="flex items-center justify-between gap-3"
               >
                 {pagina > 1 ? (
-                  <EnlacePunch
+                  <EnlaceKora
                     href={enlace({ pagina: pagina - 1 })}
                     variante="secundario"
                   >
                     <Icon nombre="atras" className="size-4" />
                     {t.anterior}
-                  </EnlacePunch>
+                  </EnlaceKora>
                 ) : (
                   <span />
                 )}
                 <span className="text-sm text-texto-2">{t.pagina(pagina)}</span>
                 {hayMas ? (
-                  <EnlacePunch
+                  <EnlaceKora
                     href={enlace({ pagina: pagina + 1 })}
                     variante="secundario"
                   >
                     {t.siguiente}
                     <Icon nombre="adelante" className="size-4" />
-                  </EnlacePunch>
+                  </EnlaceKora>
                 ) : (
                   <span />
                 )}

@@ -148,7 +148,7 @@ export const vitrina = {
   marca: "Tienda hecha con Kora",
   cinta: ["¡Pasá, mirá lo que hay!", "Escribile a la tienda cuando quieras", "Apartá lo que te guste", "Cada compra ayuda a un emprendimiento"],
   fraseFallback: "Hecho con cariño en El Salvador.",
-  saludoLotito: "¡Pasá, mirá lo que hay!",
+  saludoKori: "¡Pasá, mirá lo que hay!",
   opciones: "Opciones",
   opcionApartada: (etiqueta: string) => `${etiqueta} (apartado)`,
   desde: (precio: string) => `Desde ${precio}`,

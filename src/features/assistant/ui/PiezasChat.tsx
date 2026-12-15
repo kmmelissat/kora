@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { bloquesDe, type Trozo } from "../formatoRespuesta";
 
 /** El avatar de Kora: su carita en versión perlada. Con `enLinea`, el puntito. */
-export function AvatarLotito({
+export function AvatarKori({
   className = "size-8",
   enLinea = false,
 }: {
@@ -37,7 +37,7 @@ function Trozos({ trozos }: { trozos: Trozo[] }) {
 }
 
 /** Lo que escribe Kora, con sus listas y negritas dibujadas (sin interpretar HTML). */
-export function TextoLotito({ texto }: { texto: string }) {
+export function TextoKori({ texto }: { texto: string }) {
   return (
     <div className="flex flex-col gap-2">
       {bloquesDe(texto).map((b, i) =>

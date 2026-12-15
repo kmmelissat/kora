@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { textos } from "@/lib/textos";
 
 const t = textos.mostrador.barras;
@@ -126,9 +126,9 @@ export function EscanerCamara({
           className="aspect-[4/3] w-full rounded-2xl bg-black object-cover"
         />
       )}
-      <BotonPunch variante="secundario" onClick={cerrar}>
+      <BotonKora variante="secundario" onClick={cerrar}>
         {t.camaraCerrar}
-      </BotonPunch>
+      </BotonKora>
     </div>
   );
 }

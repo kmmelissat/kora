@@ -11,15 +11,15 @@ describe("suscribirAEventos", () => {
     vi.stubGlobal("window", ventana);
     const aviso = vi.fn();
 
-    const soltar = suscribirAEventos("lote:carrito")(aviso);
+    const soltar = suscribirAEventos("kora:carrito")(aviso);
     ventana.dispatchEvent(new Event("storage"));
-    ventana.dispatchEvent(new Event("lote:carrito"));
+    ventana.dispatchEvent(new Event("kora:carrito"));
     ventana.dispatchEvent(new Event("otro"));
     expect(aviso).toHaveBeenCalledTimes(2);
 
     soltar();
     ventana.dispatchEvent(new Event("storage"));
-    ventana.dispatchEvent(new Event("lote:carrito"));
+    ventana.dispatchEvent(new Event("kora:carrito"));
     expect(aviso).toHaveBeenCalledTimes(2);
   });
 });

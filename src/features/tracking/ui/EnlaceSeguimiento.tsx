@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { BotonPunch, estiloBotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora, estiloBotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/Toast";
 import { textos } from "@/lib/textos";
@@ -45,7 +45,7 @@ export function EnlaceSeguimiento({ pedidoId }: { pedidoId: string }) {
             {ruta}
           </span>
         </p>
-        <BotonPunch
+        <BotonKora
           type="button"
           variante="secundario"
           onClick={copiar}
@@ -54,14 +54,14 @@ export function EnlaceSeguimiento({ pedidoId }: { pedidoId: string }) {
           soloIcono
         >
           <Icon nombre="copiar" className="size-5 shrink-0" />
-        </BotonPunch>
+        </BotonKora>
         <a
           href={ruta}
           target="_blank"
           rel="noreferrer"
           aria-label={t.abrir}
           title={t.abrir}
-          className={estiloBotonPunch("secundario", true)}
+          className={estiloBotonKora("secundario", true)}
         >
           <Icon nombre="diagonal" className="size-5 shrink-0" />
         </a>

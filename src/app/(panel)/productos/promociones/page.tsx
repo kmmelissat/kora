@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/nav/PageHeader";
-import { EnlacePunch } from "@/components/ui/BotonesPunch";
+import { EnlaceKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { actualizarOfertas, ofertasDeTienda } from "@/features/offers/repositorio";
@@ -38,10 +38,10 @@ async function Pantalla() {
   const [promociones, ofertas] = await Promise.all([listarPromociones(supabase, negocio.id), ofertasDeTienda(supabase, negocio.id)]);
 
   const nueva = (
-    <EnlacePunch href="/productos/promociones/nueva" variante="primario" className="w-full md:w-auto">
+    <EnlaceKora href="/productos/promociones/nueva" variante="primario" className="w-full md:w-auto">
       <Icon nombre="mas" className="size-4" />
       {t.nueva}
-    </EnlacePunch>
+    </EnlaceKora>
   );
 
   if (!promociones.length && !ofertas.length) {

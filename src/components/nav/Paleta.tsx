@@ -71,11 +71,11 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
       : [];
     // Si nada respondió, Kora es la salida: se le lleva la pregunta ya escrita
     const nada = q.length >= 2 && !remotos.length && !locales.length && !ayudas.length;
-    const lotito: Opcion[] =
+    const kori: Opcion[] =
       q.length >= 2 && (nada || !locales.length)
-        ? [{ clave: "lotito", grupo: textos.nav.asistente, titulo: t.preguntarA(consulta.trim()), detalle: t.preguntarDetalle, href: `/asistente?q=${encodeURIComponent(consulta.trim())}`, icono: "chat" }]
+        ? [{ clave: "kori", grupo: textos.nav.asistente, titulo: t.preguntarA(consulta.trim()), detalle: t.preguntarDetalle, href: `/asistente?q=${encodeURIComponent(consulta.trim())}`, icono: "chat" }]
         : [];
-    return [...remotos, ...locales, ...ayudas, ...lotito];
+    return [...remotos, ...locales, ...ayudas, ...kori];
   }, [consulta, encontrado, tieneLocal, esDuena]);
 
   const ir = (o: Opcion) => {

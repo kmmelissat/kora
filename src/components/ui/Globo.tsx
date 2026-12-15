@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Un globo de diálogo con la voz del monito. */
+/** Un globo de diálogo con la voz de Kori. */
 export function Globo({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <span

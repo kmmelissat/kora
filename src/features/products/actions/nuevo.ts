@@ -163,7 +163,7 @@ export async function sugerirFicha(
     const detalles = f.detalles
       .map((d) => ({ nombre: d.nombre.trim().slice(0, 40), valor: d.valor.trim().slice(0, 80) }))
       .filter((d) => d.nombre && d.valor);
-    if (f.detalle && !detalles.some((d) => d.valor.toLowerCase() === f.detalle!.toLowerCase())) detalles.push({ nombre: t.lotito.tallaTono, valor: f.detalle });
+    if (f.detalle && !detalles.some((d) => d.valor.toLowerCase() === f.detalle!.toLowerCase())) detalles.push({ nombre: t.kori.tallaTono, valor: f.detalle });
     return {
       ficha: {
         nombre: f.nombre,

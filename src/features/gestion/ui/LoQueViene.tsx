@@ -1,8 +1,8 @@
 "use client";
 
-import { estiloBotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
-import { InfoPunch } from "@/components/ui/InfoPunch";
+import { InfoKora } from "@/components/ui/InfoKora";
 import { VentanaConBoton } from "@/components/ui/VentanaConBoton";
 import type { Cuenta } from "@/domain";
 import { formatearDolares } from "@/lib/formato";
@@ -15,7 +15,7 @@ const b = textos.gestion.balance;
 const tp = textos.gestion.pasivos;
 const tt = textos.gestion.tarjetas;
 
-const BOTON = `${estiloBotonPunch("secundario")} !h-9 shrink-0 px-3`;
+const BOTON = `${estiloBotonKora("secundario")} !h-9 shrink-0 px-3`;
 const CHIP = {
   rojo: "bg-chip-rojo text-chip-texto-rojo",
   amarillo: "bg-chip-amarillo text-chip-texto-amarillo",
@@ -162,12 +162,12 @@ export function LoQueViene({
   return (
     <section
       aria-labelledby="agenda"
-      className={`${TARJETA_PUNCH} flex flex-col gap-2`}
+      className={`${TARJETA_KORA} flex flex-col gap-2`}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 id="agenda" className="flex items-center gap-1 font-semibold">
           {b.agenda.titulo}
-          <InfoPunch etiqueta={b.agenda.titulo}>{b.ayudas.agenda}</InfoPunch>
+          <InfoKora etiqueta={b.agenda.titulo}>{b.ayudas.agenda}</InfoKora>
         </h2>
         {anotar}
       </div>

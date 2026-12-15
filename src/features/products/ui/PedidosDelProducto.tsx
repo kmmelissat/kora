@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { formatearFecha } from "@/lib/formato";
@@ -11,7 +11,7 @@ const t = textos.productos.detalle.pedidos;
 /** Los últimos pedidos en los que entró el producto: quién, cuándo, cuántas unidades y en qué va. Cada fila lleva al pedido. */
 export function PedidosDelProducto({ pedidos }: { pedidos: PedidoDeProducto[] }) {
   return (
-    <section aria-labelledby="pedidos-producto" className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section aria-labelledby="pedidos-producto" className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <EncabezadoTarjeta id="pedidos-producto" icono="pedidos" color="celeste" titulo={t.titulo} ayuda={t.ayuda} />
       {pedidos.length === 0 ? (
         <p className="rounded-2xl bg-gris-50 px-4 py-3 text-sm text-texto-2">{t.sinPedidos}</p>

@@ -27,7 +27,7 @@ import {
   type DatosFila,
   type EstadoEditor,
 } from "../editorVariantes";
-import { ChipLotito, estiloCampo } from "./campos";
+import { ChipKori, estiloCampo } from "./campos";
 import { SelectorGaleria } from "@/components/ui/SelectorGaleria";
 
 const t = textos.productos.form.variantes;
@@ -115,7 +115,7 @@ export function EditorVariantes({
   onCambio,
   error,
   idLibre = null,
-  deLotito = false,
+  deKori = false,
 }: {
   negocioId: string;
   /** Las fotos de arriba: el comienzo de «Mi galería» */
@@ -126,7 +126,7 @@ export function EditorVariantes({
   /** El producto suelto que se está pasando a "con variantes": queda como la primera combinación */
   idLibre?: string | null;
   /** Kora armó las opciones: cada una lleva su chip hasta que la persona la edite */
-  deLotito?: boolean;
+  deKori?: boolean;
 }) {
   const [editando, setEditando] = useState<string | null>(null);
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({});
@@ -308,7 +308,7 @@ export function EditorVariantes({
             <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-linea bg-gris-50 px-4 py-2.5">
               <b className="min-w-16">
                 {o.nombre}
-                {deLotito && <ChipLotito />}
+                {deKori && <ChipKori />}
               </b>
               <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                 {o.valores.map((v) => (

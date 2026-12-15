@@ -5,7 +5,7 @@ import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import { abrirLaCaja, type EstadoCaja } from "../actions/caja";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { TARJETA_KORA } from "@/components/ui/tarjeta";
 
 const t = textos.caja;
@@ -34,9 +34,9 @@ export function AbrirCajaForm() {
         autoComplete="off"
         error={estado.error}
       />
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.abriendo : t.abrir}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }

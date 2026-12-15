@@ -23,7 +23,7 @@ type Paso = {
 
 /**
  * "Así de fácil": cómo se paga, cómo llega y qué pasa si todavía no se decide. Tres pasos pegados como stickers,
- * con el monito asomándose, para que lo importante se lea de un vistazo y dé confianza.
+ * con el Kori asomándose, para que lo importante se lea de un vistazo y dé confianza.
  */
 export function ComoComprar({
   metodos,

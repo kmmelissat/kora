@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BotonPunch, estiloBotonPunch } from "@/components/ui/BotonesPunch";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, estiloBotonKora } from "@/components/ui/BotonesKora";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useToast } from "@/components/ui/Toast";
@@ -72,7 +72,7 @@ export function CobroPedido({
   return (
     <section
       aria-labelledby="cobropedido"
-      className={`${TARJETA_PUNCH} flex flex-col gap-4`}
+      className={`${TARJETA_KORA} flex flex-col gap-4`}
     >
       <div className="flex items-center gap-3">
         <span
@@ -136,14 +136,14 @@ export function CobroPedido({
       {abierto && saldo > 0 && !contraEntrega && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-3">
-            <BotonPunch type="button" variante="secundario" onClick={copiar}>
+            <BotonKora type="button" variante="secundario" onClick={copiar}>
               {t.copiar}
-            </BotonPunch>
+            </BotonKora>
             <a
               href={`https://wa.me/?text=${encodeURIComponent(mensaje)}`}
               target="_blank"
               rel="noreferrer"
-              className={estiloBotonPunch("secundario")}
+              className={estiloBotonKora("secundario")}
             >
               {t.whatsapp}
             </a>
@@ -171,7 +171,7 @@ export function CobroPedido({
           {!contraEntrega && (
             <p className="text-sm text-texto-2">{t.contraEntregaAyuda}</p>
           )}
-          <BotonPunch
+          <BotonKora
             type="button"
             variante="secundario"
             className="self-start"
@@ -179,7 +179,7 @@ export function CobroPedido({
             onClick={() => cambiarContraEntrega(!contraEntrega)}
           >
             {contraEntrega ? t.quitarContraEntrega : t.contraEntrega}
-          </BotonPunch>
+          </BotonKora>
           <MensajeError>{errorContra}</MensajeError>
         </div>
       )}
@@ -198,7 +198,7 @@ function RegistrarPago({
   const [abierto, setAbierto] = useState(false);
   if (abierto) return <PagoForm pedidoId={pedidoId} saldo={saldo} />;
   return (
-    <BotonPunch
+    <BotonKora
       type="button"
       variante="secundario"
       className="self-start"
@@ -206,6 +206,6 @@ function RegistrarPago({
     >
       <Icon nombre="mas" className="size-5" />
       {t.registrar}
-    </BotonPunch>
+    </BotonKora>
   );
 }

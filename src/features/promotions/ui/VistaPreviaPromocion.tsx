@@ -1,8 +1,8 @@
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -22,7 +22,7 @@ function Fotos({ fotos }: { fotos: (string | null)[] }) {
     <div className="flex -space-x-3">
       {fotos.slice(0, 4).map((f, i) => (
         <div key={i} className="relative size-14 overflow-hidden rounded-xl border border-linea bg-teal-fondo">
-          {f ? <Image src={urlFoto(f)} alt="" fill sizes="56px" className="object-cover" /> : <Monito nombre="caja" className="absolute inset-2 text-teal/40" />}
+          {f ? <Image src={urlFoto(f)} alt="" fill sizes="56px" className="object-cover" /> : <PoseKori nombre="caja" className="absolute inset-2 text-teal/40" />}
         </div>
       ))}
     </div>
@@ -77,7 +77,7 @@ export function VistaPreviaPromocion({
 }) {
   const hayProductos = fotos.length > 0;
   return (
-    <div role="region" aria-labelledby="previa-promocion" className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <div role="region" aria-labelledby="previa-promocion" className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <h2 id="previa-promocion" className="text-lg font-semibold text-teal-oscuro">
         {t.previaTitulo}
       </h2>

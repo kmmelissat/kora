@@ -1,6 +1,6 @@
 "use client";
 
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -162,7 +162,7 @@ export function OfertaProducto({
     <div
       role="region"
       aria-labelledby="oferta-producto"
-      className={`${TARJETA_PUNCH} flex flex-col gap-4`}
+      className={`${TARJETA_KORA} flex flex-col gap-4`}
     >
       <EncabezadoTarjeta
         id="oferta-producto"
@@ -187,7 +187,7 @@ export function OfertaProducto({
                 {t.fechas(formatearDia(o.desde), formatearDia(o.hasta))}
               </p>
               <p className="text-sm">{t.precios(rango(o.precios))}</p>
-              <BotonPunch
+              <BotonKora
                 type="button"
                 variante="secundario"
                 disabled={pendiente}
@@ -195,7 +195,7 @@ export function OfertaProducto({
                 className="self-start"
               >
                 {pendiente ? t.cancelando : t.cancelar}
-              </BotonPunch>
+              </BotonKora>
             </li>
           ))}
         </ul>
@@ -291,9 +291,9 @@ export function OfertaProducto({
           </div>
           <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-end">
             <MensajeError>{error}</MensajeError>
-            <BotonPunch type="submit" disabled={pendiente || !listo}>
+            <BotonKora type="submit" disabled={pendiente || !listo}>
               {pendiente ? t.programando : t.programar}
-            </BotonPunch>
+            </BotonKora>
           </div>
         </form>
       )}

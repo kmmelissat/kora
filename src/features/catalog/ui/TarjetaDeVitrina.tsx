@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { Ventana } from "@/components/ui/Ventana";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
@@ -107,7 +107,7 @@ export function TarjetaDeVitrina({
           />
         ) : (
           <span aria-hidden="true" className="flex size-full items-center justify-center">
-            <Monito nombre="caja" className="w-1/3 text-teal/40" />
+            <PoseKori nombre="caja" className="w-1/3 text-teal/40" />
           </span>
         )}
         {/* Un solo sticker por tarjeta, el más importante: agotado, oferta, pocas unidades o nuevo */}

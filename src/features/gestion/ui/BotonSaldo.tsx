@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useAvisarListo } from "@/components/ui/Toast";
@@ -80,9 +80,9 @@ function FormSaldo({
         </label>
       )}
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.guardando : inicial ? t.guardarInicial : t.guardarAjuste}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }
@@ -117,9 +117,9 @@ export function BotonSaldo({
             {etiqueta}
           </button>
         ) : (
-          <BotonPunch type="button" variante="secundario" onClick={abrir}>
+          <BotonKora type="button" variante="secundario" onClick={abrir}>
             {etiqueta}
-          </BotonPunch>
+          </BotonKora>
         )
       }
     >

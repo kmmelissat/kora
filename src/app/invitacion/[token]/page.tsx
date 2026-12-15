@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ButtonLink } from "@/components/ui/Button";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { TARJETA } from "@/components/ui/tarjeta";
 import { Migas } from "@/components/nav/Migas";
 import { Logo } from "@/components/ui/Logo";
@@ -32,9 +32,9 @@ async function Invitacion({ params }: Pick<PageProps<"/invitacion/[token]">, "pa
       <div className="mx-auto flex w-full max-w-md flex-col justify-center gap-6">
         <Logo />
         <Migas />
-        {/* El monito se asoma por encima del borde de la tarjeta */}
+        {/* El Kori se asoma por encima del borde de la tarjeta */}
         <div className="relative mt-10">
-          <LotitoMas nombre="saluda" className="absolute -top-[4.25rem] right-6 w-24" />
+          <PoseKori nombre="saluda" className="absolute -top-[4.25rem] right-6 w-24" />
           {!info ? (
             <div className={`${TARJETA} flex flex-col gap-2 bg-chip-amarillo`}>
               <h1 className="text-xl font-bold">{t.invalidaTitulo}</h1>

@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { ListaDesplegable } from "@/components/ui/ListaDesplegable";
 import { RUBROS, rubroDeCategoria, type RubroId } from "@/features/catalog/rubros";
 import { textos } from "@/lib/textos";
-import { ChipLotito, MARCA_LOTITO, MensajeCampo, TRABAJANDO_LOTITO } from "./campos";
+import { ChipKori, MARCA_KORI, MensajeCampo, TRABAJANDO_KORI } from "./campos";
 
 const t = textos.productos.form.categorias;
 
@@ -19,14 +19,14 @@ export function SelectorCategoria({
   valor,
   onCambio,
   error,
-  lotito,
+  kori,
   trabajando,
 }: {
   etiqueta: string;
   valor: string;
   onCambio: (v: string) => void;
   error?: string;
-  lotito?: boolean;
+  kori?: boolean;
   trabajando?: boolean;
 }) {
   const id = useId();
@@ -41,13 +41,13 @@ export function SelectorCategoria({
     if (rubroDeCategoria(valor) !== nuevo) onCambio("");
   }
 
-  const marca = `${trabajando ? TRABAJANDO_LOTITO : ""} ${lotito ? MARCA_LOTITO : ""}`;
+  const marca = `${trabajando ? TRABAJANDO_KORI : ""} ${kori ? MARCA_KORI : ""}`;
 
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium">
         {etiqueta}
-        {lotito && <ChipLotito />}
+        {kori && <ChipKori />}
       </label>
       <div className="grid gap-2 sm:grid-cols-2">
         <ListaDesplegable

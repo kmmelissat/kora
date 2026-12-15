@@ -3,7 +3,7 @@
 import { useId, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
-import { ChipLotito } from "./campos";
+import { ChipKori } from "./campos";
 
 /** Color de la ficha del número (los mismos de las fichas del menú). */
 const FICHA = {
@@ -26,7 +26,7 @@ export function BloqueForm({
   tono,
   listo = false,
   opcional = false,
-  lotito = false,
+  kori = false,
   resumen,
   abierto = true,
   onAlternar,
@@ -39,7 +39,7 @@ export function BloqueForm({
   listo?: boolean;
   opcional?: boolean;
   /** Kora llenó este bloque: se marca con su chip para que se note qué revisar */
-  lotito?: boolean;
+  kori?: boolean;
   resumen?: string;
   abierto?: boolean;
   onAlternar?: () => void;
@@ -57,8 +57,8 @@ export function BloqueForm({
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-1 text-base font-semibold leading-tight text-teal-oscuro">
           {titulo}
-          {lotito && <ChipLotito />}
-          {opcional && !lotito && (
+          {kori && <ChipKori />}
+          {opcional && !kori && (
             <span className="ml-1 rounded-lg bg-gris-100 px-2 py-0.5 text-xs font-medium text-texto-2">{textos.productos.form.opcional}</span>
           )}
         </span>

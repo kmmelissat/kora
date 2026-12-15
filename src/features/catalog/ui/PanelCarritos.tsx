@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { conBusqueda, ruta } from "@/lib/ruta";
@@ -97,7 +96,7 @@ function Contenido({ idTitulo, unidades, cerrar, carritos, reintentar }: { idTit
       <div className="flex-1 overflow-y-auto px-5 pb-5">
         {carritos.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-8 text-center">
-            <LotitoMas nombre="asoma" className="w-24" />
+            <PoseKori nombre="asoma" className="w-24" />
             <p className="text-lg font-bold">{p.vacioTitulo}</p>
             <p className="text-sm text-texto-2">{p.vacioTexto}</p>
             <Link href={VER_OFERTAS} onClick={cerrar} className={`inline-flex h-12 items-center rounded-full border border-teal-oscuro bg-accion px-6 font-bold text-accion-texto ${foco}`}>
@@ -185,7 +184,7 @@ function Linea({ slug, linea: l, cerrar }: { slug: string; linea: LineaConDatos;
   return (
     <li className={`flex gap-3 py-3 ${sinStock ? "opacity-80" : ""}`}>
       <Link href={ruta(`/c/${slug}/${l.codigo}`)} onClick={cerrar} aria-hidden="true" tabIndex={-1} className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-oscuro/20 bg-teal-fondo">
-        {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="56px" className="object-cover" /> : <Monito nombre="caja" className="w-6 text-teal/40" />}
+        {l.foto ? <Image src={urlFoto(l.foto)} alt="" fill sizes="56px" className="object-cover" /> : <PoseKori nombre="caja" className="w-6 text-teal/40" />}
       </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-start justify-between gap-1">

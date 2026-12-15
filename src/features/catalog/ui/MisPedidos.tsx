@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { StatusChip } from "@/components/ui/StatusChip";
 import type { EstadoPedido } from "@/domain";
 import { formatearDolares, formatearFecha } from "@/lib/formato";
@@ -63,7 +63,7 @@ export function MisPedidos() {
 
       {pedidos.length === 0 ? (
         <section className="flex flex-col items-center gap-3 rounded-[22px] border border-teal-oscuro bg-white p-8 text-center shadow-dura-chica">
-          <Monito nombre="caja" className="w-20 text-teal/50" />
+          <PoseKori nombre="caja" className="w-20 text-teal/50" />
           <h2 className="font-logo text-xl font-semibold">{t.vacioTitulo}</h2>
           <p className="max-w-md text-texto-2">{t.vacioTexto}</p>
           <Link

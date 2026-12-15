@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { Tira } from "@/components/ui/Tira";
 import { urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
@@ -27,7 +27,7 @@ export function GaleriaVitrina({ fotos, nombre, de = {}, sello }: { fotos: strin
   if (!lista.length) {
     return (
       <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded-[26px] bg-teal-fondo">
-        <Monito nombre="caja" className="w-1/4 text-teal/40" />
+        <PoseKori nombre="caja" className="w-1/4 text-teal/40" />
       </div>
     );
   }

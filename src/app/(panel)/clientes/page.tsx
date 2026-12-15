@@ -29,7 +29,7 @@ async function Lista({ searchParams }: Pick<PageProps<"/clientes">, "searchParam
   const { supabase, negocio } = await negocioActual();
   const todos = await listarClientes(supabase, negocio.id);
 
-  if (!todos.length) return <EmptyState monito="saluda" titulo={t.vacioTitulo} texto={t.vacioTexto} />;
+  if (!todos.length) return <EmptyState kori="saluda" titulo={t.vacioTitulo} texto={t.vacioTexto} />;
 
   return (
     <ListaClientes

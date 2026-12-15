@@ -6,7 +6,7 @@ import {
   useTransition,
   type ChangeEvent,
 } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Field } from "@/components/ui/Field";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useAvisarListo } from "@/components/ui/Toast";
@@ -128,9 +128,9 @@ export function PagoForm({
             ))}
           </Select>
         </label>
-        <BotonPunch type="submit" disabled={pendiente}>
+        <BotonKora type="submit" disabled={pendiente}>
           {pendiente ? t.registrando : t.boton}
-        </BotonPunch>
+        </BotonKora>
         <div className="sm:col-span-3">
           <MensajeError>{estado.error}</MensajeError>
         </div>

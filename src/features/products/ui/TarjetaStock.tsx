@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Ventana } from "@/components/ui/Ventana";
 import type { Cuenta, Tarjeta } from "@/domain/index";
 import { textos } from "@/lib/textos";
@@ -45,9 +45,9 @@ export function TarjetaStock({
         aviso={agotado || poco}
         accion={
           puedeReponer && (
-            <BotonPunch type="button" variante={agotado || poco ? "primario" : "secundario"} onClick={() => ventana.current?.showModal()}>
+            <BotonKora type="button" variante={agotado || poco ? "primario" : "secundario"} onClick={() => ventana.current?.showModal()}>
               {t.reponer.titulo}
-            </BotonPunch>
+            </BotonKora>
           )
         }
       >

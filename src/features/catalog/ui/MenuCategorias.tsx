@@ -60,8 +60,8 @@ export function MenuCategorias() {
   // "Ver todas" de los círculos de categoría abre este mismo menú
   useEffect(() => {
     const abrir = () => setAbierto(true);
-    window.addEventListener("lote:abrir-categorias", abrir);
-    return () => window.removeEventListener("lote:abrir-categorias", abrir);
+    window.addEventListener("kora:abrir-categorias", abrir);
+    return () => window.removeEventListener("kora:abrir-categorias", abrir);
   }, []);
 
   // Mientras está abierto: Escape cierra y devuelve el foco al botón, y la página de atrás no se desliza

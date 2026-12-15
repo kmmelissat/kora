@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { useToast } from "@/components/ui/Toast";
 import { textos } from "@/lib/textos";
@@ -32,7 +32,7 @@ export function CompartirProducto({ slug, producto }: Props) {
   }
 
   return (
-    <section className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <EncabezadoTarjeta icono="enviar" color="rosa" titulo={t.titulo} ayuda={t.ayuda} />
       <div className="flex flex-wrap gap-2">
         <Button type="button" variante="suave" tamano="chico" icono="copiar" onClick={() => copiar("enlace")}>

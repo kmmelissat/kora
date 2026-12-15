@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { EnlacePunch, estiloBotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { EnlaceKora, estiloBotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { nombreBase } from "@/domain";
 import { codigoDeBarrasDe } from "@/features/counter/repositorio";
@@ -135,7 +135,7 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
         detalle={d.ventasNota(r.vendidas)}
         aviso={r.apartadas > 0}
         accion={
-          <a href="#pedidos-producto" className={estiloBotonPunch("secundario")}>
+          <a href="#pedidos-producto" className={estiloBotonKora("secundario")}>
             {d.verPedidos}
           </a>
         }
@@ -172,10 +172,10 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
         acciones={
           <>
             {negocio.puedeGestionar && (
-              <EnlacePunch href={`/productos/${p.codigo}/editar`} variante="primario" className="max-md:flex-1">
+              <EnlaceKora href={`/productos/${p.codigo}/editar`} variante="primario" className="max-md:flex-1">
                 <Icon nombre="editar" className="size-5 shrink-0" />
                 {t.editar.boton}
-              </EnlacePunch>
+              </EnlaceKora>
             )}
             {negocio.slug && negocio.vitrinaActiva && (
               <a
@@ -184,7 +184,7 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
                 rel="noopener noreferrer"
                 aria-label={`${d.verEnVitrina} (se abre en una pestaña nueva)`}
                 title={d.verEnVitrina}
-                className={estiloBotonPunch("secundario", true)}
+                className={estiloBotonKora("secundario", true)}
               >
                 <Icon nombre="enlace" className="size-5 shrink-0" />
               </a>
@@ -216,9 +216,9 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
             (general ? (
               <TablaVariantes variantes={variantes} umbral={negocio.umbralPocoStock} url={urlDe} />
             ) : (
-              <div className={`${TARJETA_PUNCH} flex flex-wrap items-center justify-between gap-3`}>
+              <div className={`${TARJETA_KORA} flex flex-wrap items-center justify-between gap-3`}>
                 <p className="text-sm text-texto-2">{d.soloUnaVariante}</p>
-                <EnlacePunch href={urlTodas}>{d.verTodas}</EnlacePunch>
+                <EnlaceKora href={urlTodas}>{d.verTodas}</EnlaceKora>
               </div>
             ))}
           <PedidosDelProducto pedidos={pedidos} />
@@ -235,7 +235,7 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         {fotos.length > 0 && (
-          <section aria-label={t.fotos.etiqueta} className={`${TARJETA_PUNCH} flex flex-col gap-4 lg:col-span-2`}>
+          <section aria-label={t.fotos.etiqueta} className={`${TARJETA_KORA} flex flex-col gap-4 lg:col-span-2`}>
             <EncabezadoTarjeta icono="camara" color="celeste" titulo={t.fotos.etiqueta} />
             <GaleriaProducto fotos={fotos} nombre={nombreFoto} de={deVariante} />
           </section>

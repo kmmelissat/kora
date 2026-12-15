@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { InfoPunch } from "@/components/ui/InfoPunch";
+import { InfoKora } from "@/components/ui/InfoKora";
 import { resumenDelPeriodo, type Periodo, type ResumenPeriodo } from "@/domain";
 import {
   aGastoPeriodo,
@@ -77,7 +77,7 @@ function Renglon({
     >
       <span className="flex items-center gap-1">
         {etiqueta}
-        {ayuda && <InfoPunch etiqueta={etiqueta}>{ayuda}</InfoPunch>}
+        {ayuda && <InfoKora etiqueta={etiqueta}>{ayuda}</InfoKora>}
       </span>
       <span
         className={`tabular-nums ${fuerte ? "" : "text-texto-2"} ${monto < 0 && fuerte ? "text-chip-texto-rojo" : ""}`}
@@ -108,9 +108,9 @@ export function TarjetaUtilidad({
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-1 font-semibold">
           {b.resultados.titulo}
-          <InfoPunch etiqueta={b.resultados.titulo}>
+          <InfoKora etiqueta={b.resultados.titulo}>
             {b.resultados.ayuda}
-          </InfoPunch>
+          </InfoKora>
         </h2>
         <span className="text-xs text-texto-2">{titulo}</span>
       </div>

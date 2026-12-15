@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useState, useTransition, type FormEvent, type ReactNode } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { OpcionRadio } from "@/components/ui/OpcionRadio";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { CampoTelefono } from "@/components/ui/CampoTelefono";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
@@ -45,7 +45,7 @@ export function EnvioPedido({ pedidoId, estado, cliente, envio, tarifas, puedeVe
   const [editando, setEditando] = useState(!envio && editable);
 
   return (
-    <section aria-labelledby="enviopedido" className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section aria-labelledby="enviopedido" className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <h2 id="enviopedido" className="text-base font-semibold">{t.titulo}</h2>
@@ -54,10 +54,10 @@ export function EnvioPedido({ pedidoId, estado, cliente, envio, tarifas, puedeVe
           )}
         </div>
         {envio && editable && !editando && (
-          <BotonPunch type="button" variante="secundario" onClick={() => setEditando(true)}>
+          <BotonKora type="button" variante="secundario" onClick={() => setEditando(true)}>
             <Icon nombre="editar" className="size-4 shrink-0" />
             {t.editar}
-          </BotonPunch>
+          </BotonKora>
         )}
       </div>
 
@@ -277,13 +277,13 @@ function FormEnvio({
       )}
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
-        <BotonPunch type="submit" disabled={pendiente}>
+        <BotonKora type="submit" disabled={pendiente}>
           {pendiente ? t.guardando : t.guardar}
-        </BotonPunch>
+        </BotonKora>
         {alCancelar && (
-          <BotonPunch type="button" variante="secundario" onClick={alCancelar} disabled={pendiente}>
+          <BotonKora type="button" variante="secundario" onClick={alCancelar} disabled={pendiente}>
             {t.cancelar}
-          </BotonPunch>
+          </BotonKora>
         )}
       </div>
       <MensajeError>{estadoForm.error}</MensajeError>

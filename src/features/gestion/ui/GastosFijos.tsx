@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useState, useTransition } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { BotonIcono } from "@/components/ui/BotonIcono";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { MensajeError } from "@/components/ui/MensajeError";
 import {
   ChipsElegir,
@@ -142,9 +142,9 @@ function FormFijo({
       )}
 
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.guardando : fijo ? t.guardarCambios : t.guardar}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }
@@ -260,7 +260,7 @@ export function SeccionGastosFijos({
 }) {
   if (!fijos.length) return null;
   return (
-    <section className={`${TARJETA_PUNCH} flex flex-col gap-1`}>
+    <section className={`${TARJETA_KORA} flex flex-col gap-1`}>
       <h2 className="font-semibold">{t.titulo}</h2>
       {totalMensual > 0 && (
         <p className="text-sm font-bold text-teal">

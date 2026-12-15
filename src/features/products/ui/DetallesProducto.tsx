@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import { MAX_DETALLES, MAX_NOMBRE_DETALLE, MAX_VALOR_DETALLE, type Detalle } from "../infoExtra";
@@ -66,10 +66,10 @@ export function DetallesProducto({ filas, onCambio }: { filas: Detalle[]; onCamb
       )}
 
       {filas.length < MAX_DETALLES && (
-        <BotonPunch type="button" variante="secundario" className="self-start" onClick={() => onCambio([...filas, { nombre: "", valor: "" }])}>
+        <BotonKora type="button" variante="secundario" className="self-start" onClick={() => onCambio([...filas, { nombre: "", valor: "" }])}>
           <Icon nombre="mas" className="size-4" />
           {t.agregar}
-        </BotonPunch>
+        </BotonKora>
       )}
     </fieldset>
   );

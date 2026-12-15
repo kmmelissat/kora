@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { estiloBotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon, type NombreIcono } from "@/components/ui/Icon";
 import { StatusChip } from "@/components/ui/StatusChip";
-import { TablaPunch, type ColumnaTabla } from "@/components/ui/TablaPunch";
+import { TablaKora, type ColumnaTabla } from "@/components/ui/TablaKora";
 import { enlaceWhatsApp } from "@/features/catalog/enlaces";
 import { formatearDolares, formatearFecha } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -15,7 +15,7 @@ type Pedido = ClienteConResumen["pedidos"][number];
 
 function Dato({ etiqueta, valor, nota, icono, ficha, texto }: { etiqueta: string; valor: string | number; nota: string; icono: NombreIcono; ficha: string; texto: string }) {
   return (
-    <div className={`${TARJETA_PUNCH} flex flex-col gap-3`}>
+    <div className={`${TARJETA_KORA} flex flex-col gap-3`}>
       <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full ${ficha} ${texto}`}>
         <Icon nombre={icono} className="size-4" />
       </span>
@@ -70,9 +70,9 @@ export function FichaCliente({ cliente: c, negocio }: { cliente: ClienteConResum
           {t.historial}
         </h2>
         {!c.pedidos.length ? (
-          <p className={`${TARJETA_PUNCH} text-center text-texto-2`}>{t.sinPedidos}</p>
+          <p className={`${TARJETA_KORA} text-center text-texto-2`}>{t.sinPedidos}</p>
         ) : (
-          <TablaPunch
+          <TablaKora
             etiqueta={t.historial}
             columnas={columnas}
             filas={c.pedidos}
@@ -101,7 +101,7 @@ export function FichaCliente({ cliente: c, negocio }: { cliente: ClienteConResum
       </section>
 
       <div className="order-1 flex flex-col gap-4 lg:order-2">
-        <section className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+        <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ficha-rosa text-lg font-bold text-chip-texto-rosa">
               {inicialDe(c.nombre)}
@@ -123,7 +123,7 @@ export function FichaCliente({ cliente: c, negocio }: { cliente: ClienteConResum
               href={escribir}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${estiloBotonPunch(debe ? "primario" : "secundario")} w-full`}
+              className={`${estiloBotonKora(debe ? "primario" : "secundario")} w-full`}
             >
               <Icon nombre="chat" className="size-4" />
               {debe ? t.cobrar : t.escribirle}
@@ -137,7 +137,7 @@ export function FichaCliente({ cliente: c, negocio }: { cliente: ClienteConResum
         </section>
 
         {c.notas && (
-          <section className={`${TARJETA_PUNCH} flex flex-col gap-1`}>
+          <section className={`${TARJETA_KORA} flex flex-col gap-1`}>
             <h2 className="text-sm font-semibold">{t.notas}</h2>
             <p className="text-sm leading-relaxed text-texto-2">{c.notas}</p>
           </section>

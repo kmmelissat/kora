@@ -109,11 +109,11 @@ export function PanelFiltros({
                 </select>
               </label>
               <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
-                <input type="checkbox" name="gratis" value="1" defaultChecked={f.gratis} className="casilla-lote" />
+                <input type="checkbox" name="gratis" value="1" defaultChecked={f.gratis} className="casilla-kora" />
                 {t.panel.envioGratis}
               </label>
               <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
-                <input type="checkbox" name="oferta" value="1" defaultChecked={f.oferta} className="casilla-lote" />
+                <input type="checkbox" name="oferta" value="1" defaultChecked={f.oferta} className="casilla-kora" />
                 {t.panel.soloOferta}
               </label>
             </fieldset>

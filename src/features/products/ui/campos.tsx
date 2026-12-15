@@ -10,15 +10,15 @@ export const estiloCampo =
   "h-12 w-full rounded-[14px] border border-linea bg-superficie px-4 text-base text-teal-oscuro shadow-xs transition-colors placeholder:text-texto-2/60 focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20";
 
 /** Lo que llenó Kora (resaltado suave) y lo que está escribiendo ahora (pulsa). */
-export const MARCA_LOTITO = "border-chip-texto-amarillo/40 bg-chip-amarillo/25";
-export const TRABAJANDO_LOTITO = "animate-pulse bg-chip-amarillo/40";
+export const MARCA_KORI = "border-chip-texto-amarillo/40 bg-chip-amarillo/25";
+export const TRABAJANDO_KORI = "animate-pulse bg-chip-amarillo/40";
 
 /** El chip que marca lo que llenó Kora, para que se note qué revisar. */
-export function ChipLotito() {
+export function ChipKori() {
   return (
     <span className="ml-2 inline-flex items-center gap-1 rounded-lg border border-chip-texto-amarillo/30 bg-chip-amarillo px-2 py-0.5 align-middle text-xs font-medium text-chip-texto-amarillo">
       <span aria-hidden="true">✦</span>
-      {t.lotito.chip}
+      {t.kori.chip}
     </span>
   );
 }
@@ -28,12 +28,12 @@ export function Etiqueta({
   htmlFor,
   children,
   requerido,
-  lotito,
+  kori,
 }: {
   htmlFor: string;
   children: ReactNode;
   requerido?: boolean;
-  lotito?: boolean;
+  kori?: boolean;
 }) {
   return (
     <label htmlFor={htmlFor} className="text-sm font-medium">
@@ -44,7 +44,7 @@ export function Etiqueta({
         </span>
       )}
       {requerido && <span className="sr-only"> ({t.requerido})</span>}
-      {lotito && <ChipLotito />}
+      {kori && <ChipKori />}
     </label>
   );
 }
@@ -62,7 +62,7 @@ export function Campo({
   etiqueta,
   error,
   requerido,
-  lotito,
+  kori,
   trabajando,
   className = "",
   onChange,
@@ -71,20 +71,20 @@ export function Campo({
   etiqueta: string;
   error?: string;
   requerido?: boolean;
-  lotito?: boolean;
+  kori?: boolean;
   trabajando?: boolean;
 } & ComponentProps<"input">) {
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <Etiqueta htmlFor={id} requerido={requerido} lotito={lotito}>
+      <Etiqueta htmlFor={id} requerido={requerido} kori={kori}>
         {etiqueta}
       </Etiqueta>
       <input
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`${estiloCampo} ${trabajando ? TRABAJANDO_LOTITO : ""} ${lotito ? MARCA_LOTITO : ""} ${className}`}
+        className={`${estiloCampo} ${trabajando ? TRABAJANDO_KORI : ""} ${kori ? MARCA_KORI : ""} ${className}`}
         {...props}
         onChange={(e) => {
           e.target.value = limpiarSiNumero(e.target.value, props.inputMode, props.type);

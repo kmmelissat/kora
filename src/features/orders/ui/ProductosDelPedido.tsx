@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ResultadoGanancia } from "@/domain";
 import { Icon } from "@/components/ui/Icon";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -13,7 +13,7 @@ const t = textos.pedidos;
 /** Lo que lleva el pedido: cada producto con su foto y lo que suma, el descuento y el total. */
 export function ProductosDelPedido({ pedido: p, ganancia }: { pedido: Pedido; ganancia?: ResultadoGanancia | null }) {
   return (
-    <section aria-labelledby="productos" className={`${TARJETA_PUNCH} flex flex-col gap-3`}>
+    <section aria-labelledby="productos" className={`${TARJETA_KORA} flex flex-col gap-3`}>
       <h2 id="productos" className="text-base font-semibold">
         {t.detalle.queLleva}
       </h2>

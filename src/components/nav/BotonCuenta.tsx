@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cerrarSesionDelMarketplace } from "@/features/catalog/actions/cuenta";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { Ventana } from "@/components/ui/Ventana";
 import { PanelAcceso } from "@/features/auth/ui/PanelAcceso";
 import { rutaSegura } from "@/features/auth/rutaSegura";
@@ -81,7 +81,7 @@ export function BotonCuenta({ className }: { className: string }) {
               </li>
             ))}
           </ul>
-          <LotitoMas nombre="saluda" className="absolute -top-2 right-3 w-20" />
+          <PoseKori nombre="saluda" className="absolute -top-2 right-3 w-20" />
         </div>
         <PanelAcceso destino={rutaSegura(pathname) ?? "/marketplace"} />
         <p className="text-center text-sm text-texto-2">{e.entrarSinCuenta}</p>

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
-import { Monito } from "@/components/ui/Monito";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { textos } from "@/lib/textos";
 import {
   ORDENES_EXPLORAR,
@@ -145,7 +144,7 @@ export function CuerpoExplorar({
         )}
         {vacio ? (
           <div className="flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-teal-oscuro bg-white px-6 py-12 text-center">
-            <Monito nombre="caja" className="w-20 text-teal/50" />
+            <PoseKori nombre="caja" className="w-20 text-teal/50" />
             <h2 className="text-lg font-bold">
               {filtrando ? t.sinResultadosTitulo : t.sinTiendasTitulo}
             </h2>
@@ -190,7 +189,7 @@ export function CuerpoExplorar({
                     href="/login"
                     className="relative flex h-full min-h-64 flex-col justify-end gap-2 overflow-hidden rounded-[24px] border border-dashed border-teal-oscuro bg-rosa-palido p-4 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-solid hover:shadow-dura"
                   >
-                    <LotitoMas
+                    <PoseKori
                       nombre="saluda"
                       className="absolute right-4 top-4 w-20 md:w-24"
                     />

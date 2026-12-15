@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
 import { pocoStock } from "@/domain";
@@ -247,7 +247,7 @@ export function ListaProductos({
           }}
         />
         <div className="flex items-center gap-2 md:ml-auto">
-          <BotonPunch
+          <BotonKora
             variante="secundario"
             aria-expanded={verFiltros}
             aria-controls="filtros-productos"
@@ -258,7 +258,7 @@ export function ListaProductos({
             {filtrosActivos > 0 && (
               <span className="rounded-md bg-teal-oscuro px-1.5 text-xs tabular-nums text-white">{filtrosActivos}</span>
             )}
-          </BotonPunch>
+          </BotonKora>
         </div>
       </div>
 
@@ -344,7 +344,7 @@ export function ListaProductos({
           texto={t.buscar.sinResultados}
           accion={
             filtrando ? (
-              <BotonPunch
+              <BotonKora
                 variante="secundario"
                 onClick={() => {
                   setTexto("");
@@ -356,7 +356,7 @@ export function ListaProductos({
               >
                 <Icon nombre="x" className="size-4" />
                 {t.buscar.limpiar}
-              </BotonPunch>
+              </BotonKora>
             ) : undefined
           }
         />

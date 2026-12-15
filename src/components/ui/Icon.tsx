@@ -79,7 +79,7 @@ const iconos = {
   candado: Lock,
   correo: Mail,
   chat: MessageCircle,
-  punchAi: IconoPunchAi,
+  koriAi: IconoKoriAi,
   tienda: Store,
   subir: Upload,
   reloj: Clock,
@@ -126,7 +126,7 @@ const iconos = {
 } as const;
 
 /** El ícono del asistente (Kora AI): un globo de chat mientras no hay marca. */
-function IconoPunchAi({ className }: LucideProps) {
+function IconoKoriAi({ className }: LucideProps) {
   return <MessageCircle aria-hidden="true" className={className} />;
 }
 

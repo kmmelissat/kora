@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type NombreIcono } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { TARJETA_BASE } from "@/components/ui/tarjeta";
 import { textos } from "@/lib/textos";
 
@@ -14,7 +14,7 @@ const ESTILO_GRUPO: Record<(typeof t.grupos)[number]["id"], { tono: string; icon
   ventas: { tono: "bg-rosa", icono: "pedidos" },
   vitrina: { tono: "bg-celeste", icono: "tienda" },
   negocio: { tono: "bg-chip-amarillo", icono: "ganancia" },
-  lotito: { tono: "bg-teal-fondo", icono: "chat" },
+  kori: { tono: "bg-teal-fondo", icono: "chat" },
 };
 
 const ESTILO_ATAJO: Record<(typeof t.atajos)[number], { tono: string; icono: NombreIcono }> = {
@@ -56,10 +56,10 @@ export function PaginaAyuda({ conSesion }: { conSesion: boolean }) {
           </div>
           <ButtonLink href={conSesion ? "/asistente" : "/login"} variante="primario">
             <Icon nombre="chat" className="size-5" />
-            {conSesion ? t.hablarConLotito : t.empezar}
+            {conSesion ? t.hablarConKori : t.empezar}
           </ButtonLink>
         </div>
-        <LotitoMas nombre="saluda" className="absolute -bottom-3 right-4 hidden w-32 motion-safe:animate-asomar sm:block md:right-8 md:w-36" />
+        <PoseKori nombre="saluda" className="absolute -bottom-3 right-4 hidden w-32 motion-safe:animate-asomar sm:block md:right-8 md:w-36" />
       </section>
 
       <section aria-labelledby="atajos-ayuda" className="flex flex-col gap-3">
@@ -142,7 +142,7 @@ export function PaginaAyuda({ conSesion }: { conSesion: boolean }) {
             {conSesion ? t.cierreAccion : t.empezar}
           </ButtonLink>
         </div>
-        <LotitoMas nombre="asoma" className="absolute -bottom-1 right-6 hidden w-24 motion-safe:animate-asomar sm:block" />
+        <PoseKori nombre="asoma" className="absolute -bottom-1 right-6 hidden w-24 motion-safe:animate-asomar sm:block" />
       </section>
     </div>
   );

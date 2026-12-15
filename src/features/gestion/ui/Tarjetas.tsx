@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { BotonIcono } from "@/components/ui/BotonIcono";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useAvisarListo } from "@/components/ui/Toast";
@@ -101,16 +101,16 @@ function FormTarjeta({
       </div>
       <MensajeError>{estado.error}</MensajeError>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonPunch type="submit" disabled={pendiente}>
+        <BotonKora type="submit" disabled={pendiente}>
           {pendiente ? t.guardando : tarjeta ? t.guardar : t.crear}
-        </BotonPunch>
+        </BotonKora>
         {tarjeta &&
           (tarjeta.deuda > 0 ? (
             <p className="text-sm text-texto-2">
               {t.archivarConDeuda(formatearDolares(tarjeta.deuda))}
             </p>
           ) : (
-            <BotonPunch
+            <BotonKora
               type="submit"
               name="archivar"
               value="1"
@@ -119,7 +119,7 @@ function FormTarjeta({
               title={t.archivarAyuda}
             >
               {t.archivar}
-            </BotonPunch>
+            </BotonKora>
           ))}
       </div>
     </form>
@@ -152,9 +152,9 @@ export function BotonTarjeta({
             onClick={abrir}
           />
         ) : (
-          <BotonPunch type="button" variante="secundario" onClick={abrir}>
+          <BotonKora type="button" variante="secundario" onClick={abrir}>
             {t.agregar}
-          </BotonPunch>
+          </BotonKora>
         )
       }
     >
@@ -210,9 +210,9 @@ export function FormPagoTarjeta({
         <input name="nota" maxLength={120} className={estiloCampo} />
       </label>
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente || !cuenta}>
+      <BotonKora type="submit" disabled={pendiente || !cuenta}>
         {pendiente ? t.guardando : t.pagarGuardar}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }

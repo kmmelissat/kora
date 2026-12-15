@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { AtajosDeFechas } from "@/components/ui/AtajosDeFechas";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
-import { BotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Field } from "@/components/ui/Field";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { Select } from "@/components/ui/Select";
@@ -117,9 +117,9 @@ export function FormPromocion({ tipo, productos }: { tipo: TipoPromocion; produc
   }
 
   const boton = (
-    <BotonPunch type="submit" disabled={pendiente || pendientes.length > 0} className="w-full">
+    <BotonKora type="submit" disabled={pendiente || pendientes.length > 0} className="w-full">
       {pendiente ? t.creando : t.crear}
-    </BotonPunch>
+    </BotonKora>
   );
 
   return (
@@ -131,7 +131,7 @@ export function FormPromocion({ tipo, productos }: { tipo: TipoPromocion; produc
         if (!pendientes.length) crear();
       }}
     >
-      <div role="region" aria-label={t.nueva} className={`${TARJETA_PUNCH} flex min-w-0 flex-col gap-6`}>
+      <div role="region" aria-label={t.nueva} className={`${TARJETA_KORA} flex min-w-0 flex-col gap-6`}>
         <section aria-labelledby="productos-promocion" className="flex flex-col gap-3">
           <div>
             <h2 id="productos-promocion" className="font-semibold text-teal-oscuro">

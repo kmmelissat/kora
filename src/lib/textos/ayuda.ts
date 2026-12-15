@@ -6,14 +6,14 @@ export const ayuda = {
   enlaceTexto: "Preguntas frecuentes sobre cómo usar Kora.",
   heroEtiqueta: "Kori te explica",
   heroTitulo: "¿En qué te ayudo?",
-  hablarConLotito: "Preguntale a Kori",
+  hablarConKori: "Preguntale a Kori",
   atajosTitulo: "Lo más buscado",
   grupos: [
-    { id: "productos", titulo: "Tus productos", temas: ["producto_nuevo", "importar", "variantes", "categorias", "lotito_foto"] },
+    { id: "productos", titulo: "Tus productos", temas: ["producto_nuevo", "importar", "variantes", "categorias", "kori_foto"] },
     { id: "ventas", titulo: "Cobrar y enviar", temas: ["apartado_vitrina", "cobrar", "pagar_pedido", "datos_de_pago", "envios_config", "seguimiento"] },
     { id: "vitrina", titulo: "Tu tienda en línea", temas: ["vitrina", "explorar"] },
     { id: "negocio", titulo: "Tu negocio", temas: ["ganancia", "balance", "saldo_inicial", "deuda", "cuota_deuda", "gastos_fijos", "actividad", "permisos", "equipo", "exportar"] },
-    { id: "lotito", titulo: "Hablar con Kori", temas: ["asistente", "deshacer"] },
+    { id: "kori", titulo: "Hablar con Kori", temas: ["asistente", "deshacer"] },
   ],
   cierreTitulo: "¿No encontrás lo que buscás?",
   cierreTexto: "Escribile a Kori como le escribirías a alguien que te ayuda: apartá, cobrá o preguntale cuánto ganaste.",
@@ -175,7 +175,7 @@ export const ayuda = {
         "Solo si vos querés. En Mi tienda está el interruptor del Marketplace y empieza apagado. Cuando lo prendés, tus productos aparecen junto a los de otras tiendas.",
     },
     {
-      id: "lotito_foto",
+      id: "kori_foto",
       donde: ["/productos/nuevo", "/productos"],
       pregunta: "¿Cómo me ayuda Kori con las fotos?",
       respuesta:

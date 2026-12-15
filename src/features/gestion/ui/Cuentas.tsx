@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { BotonIcono } from "@/components/ui/BotonIcono";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useAvisarListo } from "@/components/ui/Toast";
@@ -98,9 +98,9 @@ function FormCuenta({
 
       <MensajeError>{estado.error}</MensajeError>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonPunch type="submit" disabled={pendiente}>
+        <BotonKora type="submit" disabled={pendiente}>
           {pendiente ? t.guardando : cuenta ? t.guardar : t.crear}
-        </BotonPunch>
+        </BotonKora>
         {cuenta &&
           (cuenta.principal ? (
             <p className="text-sm text-texto-2">{t.noArchivarPrincipal}</p>
@@ -109,7 +109,7 @@ function FormCuenta({
               {t.archivarConSaldo(formatearDolares(cuenta.saldo ?? 0))}
             </p>
           ) : (
-            <BotonPunch
+            <BotonKora
               type="submit"
               name="archivar"
               value="1"
@@ -118,7 +118,7 @@ function FormCuenta({
               title={t.archivarAyuda}
             >
               {t.archivar}
-            </BotonPunch>
+            </BotonKora>
           ))}
       </div>
     </form>
@@ -141,9 +141,9 @@ export function BotonCuenta({ cuenta }: { cuenta?: CuentaConSaldo }) {
             onClick={abrir}
           />
         ) : (
-          <BotonPunch type="button" variante="secundario" onClick={abrir}>
+          <BotonKora type="button" variante="secundario" onClick={abrir}>
             {t.agregar}
-          </BotonPunch>
+          </BotonKora>
         )
       }
     >
@@ -205,12 +205,12 @@ function FormMover({
         <input name="nota" maxLength={120} className={estiloCampo} />
       </label>
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch
+      <BotonKora
         type="submit"
         disabled={pendiente || !desde || !hacia || desde === hacia}
       >
         {pendiente ? t.guardando : m.guardar}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }
@@ -227,9 +227,9 @@ export function MoverDinero({
       id="mover-dinero"
       titulo={t.mover.titulo}
       boton={(abrir) => (
-        <BotonPunch type="button" variante="secundario" onClick={abrir}>
+        <BotonKora type="button" variante="secundario" onClick={abrir}>
           {t.mover.boton}
-        </BotonPunch>
+        </BotonKora>
       )}
     >
       {(cerrar) => <FormMover cuentas={cuentas} cerrar={cerrar} />}

@@ -17,7 +17,7 @@ export type PedidoGuardado = {
   fecha: number;
 };
 
-const EVENTO = "lote:mis-pedidos";
+const EVENTO = "kora:mis-pedidos";
 const CLAVE = "lote_mis_pedidos_v1";
 export const MAX_PEDIDOS = 30;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
-import { BotonPunch, TARJETA_PUNCH, estiloBotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora, TARJETA_KORA, estiloBotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { textos } from "@/lib/textos";
@@ -86,9 +86,9 @@ export function ZonaCarga({
           </p>
           <p className="max-w-sm text-sm text-texto-2">{t.zonaTexto}</p>
         </div>
-        <BotonPunch type="button" disabled={pendiente} onClick={() => input.current?.click()}>
+        <BotonKora type="button" disabled={pendiente} onClick={() => input.current?.click()}>
           {t.elegir}
-        </BotonPunch>
+        </BotonKora>
         <input ref={input} type="file" accept={ACEPTA} hidden onChange={alElegir} aria-labelledby={`${id}-t`} />
       </div>
 
@@ -101,7 +101,7 @@ export function Ayuda() {
   const g = t.guiaVariantes;
   const opcionales = CAMPOS.filter((c) => !REQUERIDOS.includes(c));
   return (
-    <aside className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <aside className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <div>
         <h2 className="text-base font-semibold text-teal-oscuro">{t.columnasTitulo}</h2>
         <p className="mt-1 text-texto-2">{t.columnasAyuda}</p>
@@ -158,7 +158,7 @@ export function Ayuda() {
           ))}
         </dl>
       </details>
-      <a href="/plantilla-productos.csv" download className={`${estiloBotonPunch("secundario")} mt-auto self-start`}>
+      <a href="/plantilla-productos.csv" download className={`${estiloBotonKora("secundario")} mt-auto self-start`}>
         {t.plantilla}
       </a>
     </aside>

@@ -1,4 +1,4 @@
-import { estiloBotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { enlaceWhatsApp } from "@/features/catalog/enlaces";
 import { formatearFecha } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -17,7 +17,7 @@ const iniciales = (nombre: string) =>
 export function ClientePedido({ pedido: p, cliente }: { pedido: Pedido; cliente: string }) {
   const whatsapp = enlaceWhatsApp(p.contacto, t.detalle.mensajeCliente(cliente.split(" ")[0], p.codigo));
   return (
-    <section aria-label={t.detalle.cliente} className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section aria-label={t.detalle.cliente} className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ficha-rosa font-bold text-chip-texto-rosa">
           {iniciales(cliente)}
@@ -34,7 +34,7 @@ export function ClientePedido({ pedido: p, cliente }: { pedido: Pedido; cliente:
         <p className="text-sm font-semibold">{t.detalle.venceEn(formatearFecha(p.venceEn))}</p>
       )}
       {whatsapp && (
-        <a href={whatsapp} target="_blank" rel="noreferrer" className={`${estiloBotonPunch("secundario")} w-full justify-center`}>
+        <a href={whatsapp} target="_blank" rel="noreferrer" className={`${estiloBotonKora("secundario")} w-full justify-center`}>
           {t.detalle.escribirle}
         </a>
       )}

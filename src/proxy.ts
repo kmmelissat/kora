@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Rutas que se ven sin sesión: la landing (solo la raíz exacta), entrar, el retorno de Google/correo, las páginas públicas y las tareas
 // programadas (/api/cron, que se protegen con su propio secreto). El .html de Google es la prueba de propiedad del sitio.
-const PUBLICAS = ["/", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/twitter-image", "/apple-icon", "/login", "/auth", "/c", "/marketplace", "/p", "/privacidad", "/terminos", "/ayuda", "/invitacion", "/api/cron", "/google908b9959a318b99d.html"];
+const PUBLICAS = ["/", "/landing-nueva", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/twitter-image", "/apple-icon", "/login", "/auth", "/c", "/marketplace", "/p", "/privacidad", "/terminos", "/ayuda", "/invitacion", "/api/cron", "/google908b9959a318b99d.html"];
 
 const esPublica = (ruta: string) =>
   PUBLICAS.some((p) => ruta === p || ruta.startsWith(`${p}/`));

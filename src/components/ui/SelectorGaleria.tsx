@@ -7,7 +7,7 @@ import { urlFoto } from "@/lib/fotos";
 import { subirFotos } from "@/lib/subirFotos";
 import { createClient } from "@/lib/supabase/client";
 import { textos } from "@/lib/textos";
-import { BotonPunch, estiloBotonPunch } from "./BotonesPunch";
+import { BotonKora, estiloBotonKora } from "./BotonesKora";
 import { Icon } from "./Icon";
 import { Ventana } from "./Ventana";
 
@@ -170,7 +170,7 @@ export function SelectorGaleria({
         type="button"
         disabled={Boolean(onElegir) && maximo <= 0}
         onClick={() => void abrir()}
-        className={`${estiloBotonPunch("secundario")} ${className}`}
+        className={`${estiloBotonKora("secundario")} ${className}`}
       >
         <Icon nombre="camara" className="size-4" />
         {etiqueta}
@@ -263,9 +263,9 @@ export function SelectorGaleria({
             </ul>
           )}
           {todas && todas.length > visibles && !encima && (
-            <BotonPunch type="button" className="self-center" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
+            <BotonKora type="button" className="self-center" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
               {t.verMas(todas.length - visibles)}
-            </BotonPunch>
+            </BotonKora>
           )}
           {fotos?.length === 0 && !encima && <p className="text-center text-sm text-texto-2">{t.vacia}</p>}
         </div>
@@ -273,17 +273,17 @@ export function SelectorGaleria({
           <p className="text-sm text-texto-2">{onElegir ? t.elegidas(elegidas.length) : fotos ? t.cuantas(fotos.length) : ""}</p>
           {onElegir ? (
             <div className="flex items-center gap-2">
-              <BotonPunch type="button" variante="secundario" onClick={() => ventana.current?.close()}>
+              <BotonKora type="button" variante="secundario" onClick={() => ventana.current?.close()}>
                 {t.cancelar}
-              </BotonPunch>
-              <BotonPunch type="button" disabled={!reemplazar && !elegidas.length} onClick={usar}>
+              </BotonKora>
+              <BotonKora type="button" disabled={!reemplazar && !elegidas.length} onClick={usar}>
                 {reemplazar ? t.listo : t.usar(elegidas.length)}
-              </BotonPunch>
+              </BotonKora>
             </div>
           ) : (
-            <BotonPunch type="button" onClick={() => ventana.current?.close()}>
+            <BotonKora type="button" onClick={() => ventana.current?.close()}>
               {t.cerrar}
-            </BotonPunch>
+            </BotonKora>
           )}
         </div>
       </Ventana>

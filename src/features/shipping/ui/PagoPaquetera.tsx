@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { Select } from "@/components/ui/Select";
 import { useAvisarListo } from "@/components/ui/Toast";
@@ -56,9 +56,9 @@ function FormPago({ pedidoId, costo, pago, cuentas, cerrar }: { pedidoId: string
         </Select>
       </label>
       <MensajeError>{estado.error}</MensajeError>
-      <BotonPunch type="submit" disabled={pendiente}>
+      <BotonKora type="submit" disabled={pendiente}>
         {pendiente ? t.guardando : t.anotar}
-      </BotonPunch>
+      </BotonKora>
     </form>
   );
 }
@@ -81,9 +81,9 @@ export function PagoPaquetera({ pedidoId, costo, pago, cuentas }: { pedidoId: st
           id="pago-paquetera"
           titulo={t.titulo}
           boton={(abrir) => (
-            <BotonPunch type="button" variante="secundario" onClick={abrir}>
+            <BotonKora type="button" variante="secundario" onClick={abrir}>
               {pago ? t.corregir : t.anotar}
-            </BotonPunch>
+            </BotonKora>
           )}
         >
           {(cerrar) => <FormPago pedidoId={pedidoId} costo={costo} pago={pago} cuentas={cuentas} cerrar={cerrar} />}

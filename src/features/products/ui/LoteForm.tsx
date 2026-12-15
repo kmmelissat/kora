@@ -138,7 +138,7 @@ export function LoteForm({ negocioId, cuentas, tarjetas = [] }: { negocioId: str
                         maxLength={120}
                         value={nombres[ruta] ?? ""}
                         onChange={(ev) => ponerNombre(ruta, ev.target.value)}
-                        lotito={sugeridos.has(ruta)}
+                        kori={sugeridos.has(ruta)}
                       />
                       <div className="flex flex-col gap-1">
                         <CampoDinero

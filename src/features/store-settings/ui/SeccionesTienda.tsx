@@ -16,8 +16,6 @@ export type IdSeccion = (typeof SECCIONES)[number]["id"];
 
 /** `/ajustes/tienda` o `/ajustes/tienda?seccion=pagos`. Si el valor no cuadra, cae en tu tienda. */
 export function idSeccion(valor: unknown): IdSeccion {
-  // «lotito» era la pestaña de Kora; ahora vive en Ventas
-  if (valor === "lotito") return "ventas";
   return SECCIONES.some((s) => s.id === valor) ? (valor as IdSeccion) : "tienda";
 }
 

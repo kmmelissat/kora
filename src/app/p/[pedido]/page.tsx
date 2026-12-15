@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { BarraTienda } from "@/features/catalog/ui/BarraTienda";
 import { BOTON_CONTORNO, EscribirALaTienda } from "@/features/catalog/ui/EscribirALaTienda";
 import { MarcaTienda } from "@/features/catalog/ui/MarcaTienda";
@@ -99,7 +99,7 @@ async function Seguimiento({ params, searchParams }: Pick<PageProps<"/p/[pedido]
         )}
 
         <section aria-label={t.estado} className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 sm:text-left">
-          {cancelado ? <LotitoMas nombre="saluda" className="size-30 shrink-0" /> : <IlustracionPedido clave={clave} codigo={s.codigo} />}
+          {cancelado ? <PoseKori nombre="saluda" className="size-30 shrink-0" /> : <IlustracionPedido clave={clave} codigo={s.codigo} />}
           <div className="min-w-0 flex-1">
             <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{cancelado ? t.cancelaste : t.titulos[clave]}</h2>
             {(cancelado || siguiente) && <p className="mt-1 text-texto-2">{cancelado ? t.cancelado : t.siguiente[siguiente!]}</p>}

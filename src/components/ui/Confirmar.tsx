@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BotonPunch } from "./BotonesPunch";
+import { BotonKora } from "./BotonesKora";
 import { textos } from "@/lib/textos";
 
 export type OpcionesConfirmar = {
@@ -101,17 +101,17 @@ function Modal({ abierto, cerrar }: { abierto: Abierto; cerrar: (r: boolean | st
           </fieldset>
         )}
         <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <BotonPunch type="button" variante="secundario" autoFocus={abierto.peligro} onClick={() => cerrar(false)}>
+          <BotonKora type="button" variante="secundario" autoFocus={abierto.peligro} onClick={() => cerrar(false)}>
             {abierto.cancelar ?? textos.comun.cancelar}
-          </BotonPunch>
-          <BotonPunch
+          </BotonKora>
+          <BotonKora
             type="button"
             variante={abierto.peligro ? "peligro" : "primario"}
             autoFocus={!abierto.peligro}
             onClick={() => cerrar(abierto.opciones ? elegido : true)}
           >
             {abierto.confirmar ?? textos.comun.confirmar}
-          </BotonPunch>
+          </BotonKora>
         </div>
       </div>
     </dialog>

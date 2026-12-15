@@ -1,8 +1,7 @@
-# Lote — especificación base de la app
+# Kora — especificación base de la app
 
 > Este archivo es la fuente de verdad del producto. Claude Code lo lee antes de construir cualquier cosa. Si algo no está acá, se pregunta; no se inventa.
-> Nombre: **Lote**. Viene de cómo compran los emprendedores entrevistados (lotes pequeños de ropa, tandas de piezas). "La app" = Lote. El nombre vive en un solo archivo de textos para poder cambiarlo fácil.
-> Ojo: en El Salvador "lote" también es un terreno. Por eso el logo, el eslogan y los textos siempre lo acompañan de productos, nunca de bienes raíces. Eslogan: "Tu tienda en línea y tus cuentas claras." (antes, en la etapa de investigación: "Tu inventario, apartado y cuadrado."; ver el posicionamiento en la sección 1).
+> Nombre: **Kora**, con Kori (una moneda lima) como personaje. El nombre vive en un solo archivo de textos. Eslogan: "Tu tienda en línea y tus cuentas claras."
 
 ## 1. Qué es
 
@@ -12,7 +11,7 @@ Cada producto tiene su ficha con cantidad, estado, costo real y ganancia. Una pi
 
 Propuesta de valor (investigación): "Saber en todo momento qué tenés, qué está apartado y cuánto ganás con cada producto, sin llevar el control dos veces."
 
-**Posicionamiento actual (2 de noviembre de 2026).** Lote ya no es solo un inventario con estados: es el negocio completo, en dos mitades.
+**Posicionamiento actual (2 de noviembre de 2026).** Kora ya no es solo un inventario con estados: es el negocio completo, en dos mitades.
 - **Afuera, tu tienda en línea:** la vitrina con enlace propio (`/c/<tu-tienda>`), el catálogo y el Marketplace. La vendedora decide si sus clientes pueden **comprar**, apartar o solo ver y escribirle. La meta de la tienda es **vender**; apartar es la alternativa, no la promesa.
 - **Adentro, tus cuentas claras:** inventario, pedidos, cobros, gastos, ganancia por producto y balance (dónde está su plata, qué le deben, qué debe y cuánto vale el negocio hoy; ver [GESTION.md](GESTION.md)).
 - El hilo que las une es el de siempre: **sin llevar el control dos veces**. "Cuadrado" se queda como juego de palabras (cuentas que cuadran).
@@ -20,7 +19,7 @@ Propuesta de valor (investigación): "Saber en todo momento qué tenés, qué es
 
 Referencia: Treinta (ventas, inventario, fiados, catálogo, reportes), adaptada a Instagram, a piezas únicas y con IA.
 
-Usuario principal: emprendedor joven que vende por redes sociales desde el celular (Ternuritos, Koa, Capo). Siguiente etapa: negocios con local y equipo (Mims, MG Vinyls); ver la sección 18 sobre cómo crece Lote.
+Usuario principal: emprendedor joven que vende por redes sociales desde el celular (Ternuritos, Koa, Capo). Siguiente etapa: negocios con local y equipo (Mims, MG Vinyls); ver la sección 18 sobre cómo crece Kora.
 
 ## 2. Los cuatro ganchos (por qué alguien la usaría)
 
@@ -201,7 +200,7 @@ Para ver y corregir, no para trabajar ahí. Lista de productos, pedidos, cliente
 ### 4.15 Tienda web, API y otras conexiones (P3)
 
 - **`StoreAdapter`:** conecta una tienda en línea. Primero la que use MG Vinyls (a confirmar; candidatas Shopify y WooCommerce).
-- **Lote es la fuente de verdad del inventario:** cuando algo se vende en cualquier canal (tienda web, mostrador, Instagram), baja en todos. Los pedidos de la tienda web entran como pedidos de Lote.
+- **Kora es la fuente de verdad del inventario:** cuando algo se vende en cualquier canal (tienda web, mostrador, Instagram), baja en todos. Los pedidos de la tienda web entran como pedidos de Kora.
 - **Conflictos:** si se vende lo mismo en dos canales casi a la vez, gana el primer pedido registrado y a la persona del otro se le avisa al instante.
 - **API y webhooks:** API REST en `/api/v1` con claves por negocio (permiso de lectura o escritura) y webhooks salientes (pedido creado, stock cambiado).
 - La sincronización inicial se hace con la importación.
@@ -616,7 +615,7 @@ Se conectan así a las métricas del tablero:
 
 Se construye en este orden; cada paso deja algo que funciona de punta a punta.
 
-**Trámites que se empiezan desde el día uno porque tardan:** aprobación de las plantillas de WhatsApp y verificación en Meta (sección 5.3), acceso a la API de la paquetera (Boxful u otra), y revisar dominio y usuario de Instagram de Lote.
+**Trámites que se empiezan desde el día uno porque tardan:** aprobación de las plantillas de WhatsApp y verificación en Meta (sección 5.3), acceso a la API de la paquetera (Boxful u otra), y revisar dominio y usuario de Instagram de Kora.
 
 1. Proyecto base: tokens de diseño, `components/ui`, autenticación, crear negocio, con la membresía de usuarios (`miembro`, rol dueño) y la ubicación principal desde el inicio (sección 18.2).
 2. `domain/`: reglas de estado, ganancia, reparto de costos, saldos y abonos, con pruebas.
@@ -674,7 +673,7 @@ La app es parte de un servicio. Esto es lo que lo rodea y también hay que const
 - A la IA solo se le manda el texto necesario, y se avisa antes de enviarle un chat.
 
 **Modelo de ingresos (propuesta para validar).**
-- Plan gratis: un usuario, límite de productos activos y de apartados desde la vitrina por mes, vitrina con marca de Lote.
+- Plan gratis: un usuario, límite de productos activos y de apartados desde la vitrina por mes, vitrina con marca de Kora.
 - Plan de pago, con mensualidad baja: sin límites, vitrina sin marca, paquetera integrada, importación avanzada, resumen semanal y ayudante.
 - Plan para negocios con equipo: varios usuarios y roles, mostrador, ubicaciones, compras, reportes completos, tienda web, facturación y API.
 - Los precios y límites exactos se definen con los entrevistados: Koa y Ternuritos pagarían poco; Mims y MG Vinyls, una mensualidad razonable si reemplaza el sistema viejo.
@@ -683,7 +682,7 @@ La app es parte de un servicio. Esto es lo que lo rodea y también hay que const
 
 ## 16. Por decidir
 
-- Logo y eslogan final de Lote. Revisar dominio y usuario de Instagram (el nombre solo puede estar tomado; alternativas: Lotecito, Mi Lote, Lote Uno).
+- Revisar dominio y usuario de Instagram (el nombre solo puede estar tomado; alternativas: Lotecito, Mi Kora, Kora Uno).
 - Canal de WhatsApp para la demo: número de prueba de Meta o sandbox de Twilio.
 - Paquetera: Boxful u otra, y si se consigue acceso a su API o una alianza.
 - Plan gratis y de pago: límites y precio.
@@ -707,7 +706,7 @@ Versión en texto (Mermaid) de los mapas visuales. Sirven de referencia rápida;
 ```mermaid
 sequenceDiagram
   participant V as Vendedora
-  participant L as Lote
+  participant L as Kora
   participant C as Cliente
   participant P as Paquetera
   V->>L: 1. Manda la foto con "chaqueta negra M, 25, costó 10"
@@ -818,7 +817,7 @@ flowchart TB
   C["Cliente<br/>vitrina, apartar, seguimiento"] <--> PP["Páginas públicas Next.js<br/>/c y /p con límite de intentos"]
   P["Paquetera<br/>Boxful u otra"] <--> CR["CarrierAdapter<br/>cotizar, crear guía, rastrear<br/>envío manual como respaldo"]
 
-  subgraph NUCLEO["Núcleo de Lote, en el servidor"]
+  subgraph NUCLEO["Núcleo de Kora, en el servidor"]
     AS["Asistente<br/>entiende el mensaje y elige la acción"] -->|valida| DO["domain/<br/>estados, saldos, ganancia<br/>funciones puras con pruebas"]
     DO -->|registra| AC["Acciones<br/>reversibles e idempotentes"]
   end
@@ -837,9 +836,9 @@ flowchart TB
 
 La IA nunca calcula dinero: propone, y `domain/` hace las cuentas.
 
-## 18. Cómo crece Lote
+## 18. Cómo crece Kora
 
-Lote nace para quien vende por redes sociales y WhatsApp, y crece con el negocio. Las funciones de todas las etapas están en este documento; la etapa decide el orden en que se construyen.
+Kora nace para quien vende por redes sociales y WhatsApp, y crece con el negocio. Las funciones de todas las etapas están en este documento; la etapa decide el orden en que se construyen.
 
 ### 18.1 La escalera
 

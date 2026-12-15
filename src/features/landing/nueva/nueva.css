@@ -1,0 +1,187 @@
+/* SplitText: que la máscara de cada línea no corte las colas de las letras */
+.ln-linea-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* La historia: apilada por defecto (celular, sin JS, menos movimiento) */
+.ln-escena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 5rem 1.25rem;
+}
+.ln-escena:first-child {
+  padding-top: 7rem;
+}
+.ln-cabeza {
+  text-align: center;
+}
+.ln-pantalla {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.ln-fotos {
+  display: flex;
+  width: 100%;
+  max-width: 70rem;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.6vw, 1.25rem);
+}
+.ln-foto {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.ln-foto-2 {
+  flex: 1.35;
+}
+.ln-foto-1,
+.ln-foto-3 {
+  margin-bottom: 2rem;
+}
+@media (max-width: 640px) {
+  .ln-foto-0,
+  .ln-foto-4 {
+    display: none;
+  }
+}
+.ln-mensajes {
+  display: grid;
+  width: 100%;
+  max-width: 62rem;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .ln-mensajes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .ln-mensajes li:nth-child(3n + 2) {
+    translate: 0 2.5rem;
+  }
+}
+.ln-navegador {
+  overflow: hidden;
+  max-height: 34rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 1.5rem;
+  background: var(--color-superficie);
+  box-shadow: 0 2rem 5rem rgb(30 20 88 / 0.14);
+}
+.ln-pedidos {
+  width: 26rem;
+  max-width: 100%;
+}
+.ln-viajera {
+  display: none;
+}
+
+/* Fijada: las escenas se enciman y GSAP muestra una */
+.ln-historia[data-fijo] {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+[data-fijo] .ln-escena {
+  position: absolute;
+  inset: 0;
+  gap: 2.5rem;
+  padding: 6.5rem 1.25rem 2rem;
+}
+[data-fijo] .ln-pantalla {
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+}
+[data-fijo] .ln-pantalla > * {
+  flex-shrink: 0;
+}
+[data-fijo] .ln-viajera {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 1.5rem 3rem rgb(30 20 88 / 0.18);
+}
+.ln-historia[data-fijo] img.ln-oculta {
+  opacity: 0;
+}
+
+/* Funciones: tarjetas que se apilan, cada una con la parte importante de la pantalla ampliada */
+.ln-carta {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border-radius: 2rem;
+  box-shadow: 0 -0.5rem 2rem rgb(30 20 88 / 0.08);
+}
+.ln-carta-texto {
+  padding: 1.75rem 1.5rem;
+}
+.ln-lupa {
+  height: 23rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.5rem 0 0 1.25rem;
+}
+/* --ancho es el de la pantalla real; --lupa, cuánto se amplía */
+.ln-foco {
+  --ancho: 17rem;
+  --lupa: 1.2;
+  width: var(--ancho);
+  zoom: var(--lupa);
+    color: var(--color-texto);
+}
+/* El inventario: primero lo que vale, una tarjeta por fila */
+.ln-foco-inventario section {
+  display: flex;
+  flex-direction: column-reverse;
+}
+/* Envíos: se salta los pasos ya hechos y queda en el que toca */
+.ln-foco-envios {
+  margin-top: -8rem;
+}
+.ln-lupa:has(.ln-foco-envios) {
+  mask-image: linear-gradient(transparent, #000 3rem);
+}
+@media (min-width: 1024px) {
+  .ln-carta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    height: 38rem;
+  }
+  .ln-carta-texto {
+    align-self: center;
+    padding: 2rem 0 2rem 3rem;
+  }
+  .ln-lupa {
+    height: 100%;
+    padding: 3.5rem 0 0 2.5rem;
+  }
+  .ln-foco {
+    --ancho: 22rem;
+    --lupa: 1.6;
+  }
+}
+@media (min-width: 1280px) {
+  .ln-foco {
+    --lupa: 2;
+  }
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .ln-carta {
+    position: sticky;
+  }
+}

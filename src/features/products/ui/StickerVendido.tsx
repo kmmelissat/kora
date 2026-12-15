@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { useToast } from "@/components/ui/Toast";
 import { textos } from "@/lib/textos";
 import { ALTO, ANCHO, dibujarSticker, type Colores } from "../sticker";
@@ -70,7 +70,7 @@ export function StickerVendido({ foto, nombre, codigo, negocio }: Props) {
   }
 
   return (
-    <section className={`${TARJETA_PUNCH} flex flex-col gap-3`}>
+    <section className={`${TARJETA_KORA} flex flex-col gap-3`}>
       <h2 className="text-[15px] font-semibold">{t.titulo}</h2>
       <p className="text-sm text-texto-2">{t.ayuda}</p>
       <div className="flex items-center gap-4">

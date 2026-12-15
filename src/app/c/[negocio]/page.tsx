@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Icon } from "@/components/ui/Icon";
-import { LotitoMas } from "@/components/ui/LotitoMas";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { CatalogoVitrina } from "@/features/catalog/ui/CatalogoVitrina";
 import { SelloVerificada } from "@/features/catalog/ui/FranjaDatos";
 import { partesEnvio } from "@/features/catalog/ui/ResumenEnvio";
@@ -181,7 +181,7 @@ async function Vitrina({ params }: Pick<PageProps<"/c/[negocio]">, "params">) {
 
       {!productos.length ? (
         <div className="flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-teal-oscuro/40 bg-superficie px-6 py-12 text-center">
-          <LotitoMas nombre="asoma" className="w-24" />
+          <PoseKori nombre="asoma" className="w-24" />
           <h2 className="text-lg font-bold">{t.vacioTitulo}</h2>
           <p className="max-w-sm text-texto-2">{t.vacioTexto}</p>
         </div>

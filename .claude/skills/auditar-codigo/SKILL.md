@@ -1,9 +1,9 @@
 ---
 name: auditar-codigo
-description: Audita buenas prácticas de código en Lote (Next.js App Router) — DRY, modularidad, arquitectura por features, fronteras entre capas, Server/Client Components, componentes grandes, tipos y pruebas. Úsala cuando se pida auditar, revisar calidad, buscar duplicación o evaluar la arquitectura de una feature, carpeta o rama. Solo lee; no modifica código.
+description: Audita buenas prácticas de código en Kora (Next.js App Router) — DRY, modularidad, arquitectura por features, fronteras entre capas, Server/Client Components, componentes grandes, tipos y pruebas. Úsala cuando se pida auditar, revisar calidad, buscar duplicación o evaluar la arquitectura de una feature, carpeta o rama. Solo lee; no modifica código.
 ---
 
-# Auditar código (Lote / Next.js)
+# Auditar código (Kora / Next.js)
 
 Auditoría **de solo lectura**. Entrega un informe priorizado; no edites archivos salvo que la usuaria lo pida después.
 

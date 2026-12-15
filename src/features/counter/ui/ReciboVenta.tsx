@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { Recibo } from "../mostrador";
-import { BotonPunch, EnlacePunch } from "@/components/ui/BotonesPunch";
+import { BotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
 
 const t = textos.mostrador;
 
@@ -37,7 +37,7 @@ export function ModalDeRecibo({ recibo, alCerrar }: { recibo: Recibo | null; alC
             <Icon nombre="check" className="size-7" />
           </span>
           <h2 className="text-xl font-semibold">{r.titulo[recibo.clase]}</h2>
-          <p className="text-texto-2">{r.monito[recibo.clase]}</p>
+          <p className="text-texto-2">{r.mensaje[recibo.clase]}</p>
           <dl className="w-full rounded-2xl border border-linea bg-gris-50 p-4">
             <div className="flex justify-between">
               <dt className="text-texto-2">{r.pedido(recibo.codigo)}</dt>
@@ -59,12 +59,12 @@ export function ModalDeRecibo({ recibo, alCerrar }: { recibo: Recibo | null; alC
               {t.problemas[p as keyof typeof t.problemas]}
             </p>
           ))}
-          <BotonPunch onClick={alCerrar} className="w-full">
+          <BotonKora onClick={alCerrar} className="w-full">
             {r.nueva}
-          </BotonPunch>
-          <EnlacePunch href={`/pedidos/${recibo.codigo}`} className="w-full">
+          </BotonKora>
+          <EnlaceKora href={`/pedidos/${recibo.codigo}`} className="w-full">
             {r.verPedido}
-          </EnlacePunch>
+          </EnlaceKora>
         </div>
       )}
     </dialog>

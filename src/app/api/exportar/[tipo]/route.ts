@@ -14,7 +14,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/expo
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="lote-${tipo}-${dia}.csv"`,
+      "Content-Disposition": `attachment; filename="kora-${tipo}-${dia}.csv"`,
       "Cache-Control": "no-store",
     },
   });

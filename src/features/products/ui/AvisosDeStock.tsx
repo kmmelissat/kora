@@ -1,4 +1,4 @@
-import { estiloBotonPunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { formatearFecha } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -10,7 +10,7 @@ const t = textos.productos.avisos;
 export function AvisosDeStock({ avisos, producto }: { avisos: AvisoDeStock[]; producto: string }) {
   if (!avisos.length) return null;
   return (
-    <section className={`${TARJETA_PUNCH} flex flex-col gap-4`}>
+    <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <EncabezadoTarjeta icono="campana" color="amarillo" titulo={t.titulo(avisos.length)} ayuda={t.ayuda} />
       <ul className="flex flex-col gap-2">
         {avisos.map((a) => {
@@ -29,7 +29,7 @@ export function AvisosDeStock({ avisos, producto }: { avisos: AvisoDeStock[]; pr
                   href={`https://wa.me/${digitos}?text=${mensaje}`}
                   target="_blank"
                   rel="noreferrer"
-                  className={estiloBotonPunch("secundario")}
+                  className={estiloBotonKora("secundario")}
                 >
                   {t.escribir}
                 </a>

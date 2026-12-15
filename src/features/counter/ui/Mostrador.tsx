@@ -9,7 +9,7 @@ import {
 } from "react";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { BarraGuardar } from "@/components/ui/BarraGuardar";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { CampoDescuento } from "@/components/ui/CampoDescuento";
 import { Icon } from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/Toast";
@@ -656,9 +656,9 @@ export function Mostrador({
               <span className="block font-medium">{t.paso.ver(unidades)} ⌃</span>
               <span className="block text-lg font-bold tabular-nums">{formatearDolares(totalAPagar)}</span>
             </button>
-            <BotonPunch type="button" onClick={enCobro ? cobrar : () => setPaso("cobro")} disabled={enCobro ? cobrando || bloqueo !== null : false}>
+            <BotonKora type="button" onClick={enCobro ? cobrar : () => setPaso("cobro")} disabled={enCobro ? cobrando || bloqueo !== null : false}>
               {textoDelBoton}
-            </BotonPunch>
+            </BotonKora>
           </BarraGuardar>
           <HojaInferior abierta={hoja} cerrar={() => setHoja(false)} titulo={t.carrito}>
             <div className="pb-4">{barra}</div>

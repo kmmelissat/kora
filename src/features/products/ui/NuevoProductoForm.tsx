@@ -16,9 +16,9 @@ import { dolaresTexto, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { nuevoProducto, type EstadoNuevo } from "../actions/nuevo";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
-import { CartelLotito } from "./CartelLotito";
+import { CartelKori } from "./CartelKori";
 import { BloqueForm } from "./BloqueForm";
-import { useFichaLotito } from "./useFichaLotito";
+import { useFichaKori } from "./useFichaKori";
 import { DetallesProducto } from "./DetallesProducto";
 import {
   atajosDeFormulario,
@@ -27,8 +27,8 @@ import {
   Cantidad,
   Etiqueta,
   estiloCampo,
-  MARCA_LOTITO,
-  TRABAJANDO_LOTITO,
+  MARCA_KORI,
+  TRABAJANDO_KORI,
 } from "./campos";
 import { LugarDeCompra } from "./LugarDeCompra";
 import { SelectorCategoria } from "./SelectorCategoria";
@@ -36,11 +36,11 @@ import { VistaPreviaProducto } from "./VistaPreviaProducto";
 import { EditorVariantes } from "./EditorVariantes";
 import { combinaciones, estadoDesdeVariantes, estadoVacio, filaDe, type DatosFila, type EstadoEditor } from "../editorVariantes";
 import { ZonaFotos } from "./ZonaFotos";
-import { BotonPunch, EnlacePunch, TARJETA_PUNCH } from "@/components/ui/BotonesPunch";
+import { BotonKora, EnlaceKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 
 const t = textos.productos.form;
-const l = t.lotito;
+const l = t.kori;
 
 const campoCosto = ["compra", "envio", "importacion", "mano_obra", "otro"] as const;
 /** Los costos que se piden además del principal: quien produce suma su mano de obra y no importa; quien revende, al revés. */
@@ -155,17 +155,17 @@ export function NuevoProductoForm({
     ficha: { nombre, categoria, marca, descripcion, condicion, detalles },
     setCondicion,
     setDetalles,
-    deLotito,
-    estadoLotito,
-    extrasLotito,
-    hayLotito,
+    deKori,
+    estadoKori,
+    extrasKori,
+    hayKori,
     brillo,
     cambiarFotos,
     editar,
-    deshacerLotito,
+    deshacerKori,
     estaAbierto,
     alternar,
-  } = useFichaLotito({
+  } = useFichaKori({
     fotoInicial: editando ? (modo.fotos[0] ?? null) : null,
     v,
     variantesIniciales,
@@ -257,15 +257,15 @@ export function NuevoProductoForm({
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <div className={`${TARJETA_PUNCH} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
+          <div className={`${TARJETA_KORA} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
             <BloqueForm numero={1} titulo={b.foto.titulo} ayuda={b.foto.ayuda} tono="celeste" listo={rutas.length > 0}>
-              <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotosYVariantes} conLotito variantesDe={variantesDeFotos} />
+              <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotosYVariantes} conKori variantesDe={variantesDeFotos} />
               <input type="hidden" name="fotos" value={JSON.stringify(rutas)} />
-              <CartelLotito
-                estado={estadoLotito}
+              <CartelKori
+                estado={estadoKori}
                 accion={
-                  hayLotito && estadoLotito === "listo" ? (
-                    <button type="button" onClick={deshacerLotito} className="font-medium text-teal underline">
+                  hayKori && estadoKori === "listo" ? (
+                    <button type="button" onClick={deshacerKori} className="font-medium text-teal underline">
                       {l.deshacer}
                     </button>
                   ) : undefined
@@ -282,7 +282,7 @@ export function NuevoProductoForm({
                   placeholder={t.nombrePlaceholder}
                   value={nombre}
                   onChange={(ev) => editar("nombre")(ev.target.value)}
-                  lotito={deLotito.has("nombre")}
+                  kori={deKori.has("nombre")}
                   trabajando={brillo("nombre")}
                   error={e.nombre}
                 />
@@ -291,7 +291,7 @@ export function NuevoProductoForm({
                   valor={categoria}
                   onCambio={editar("categoria")}
                   error={e.categoria}
-                  lotito={deLotito.has("categoria")}
+                  kori={deKori.has("categoria")}
                   trabajando={brillo("categoria")}
                 />
               </div>
@@ -328,7 +328,7 @@ export function NuevoProductoForm({
                 </>
               )}
               <div className="flex flex-col gap-1.5">
-                <Etiqueta htmlFor={`${id}-descripcion`} lotito={deLotito.has("descripcion")}>
+                <Etiqueta htmlFor={`${id}-descripcion`} kori={deKori.has("descripcion")}>
                   {t.descripcionCampo}
                 </Etiqueta>
                 <textarea
@@ -337,20 +337,20 @@ export function NuevoProductoForm({
                   rows={3}
                   value={descripcion}
                   onChange={(ev) => editar("descripcion")(ev.target.value)}
-                  className={`${estiloCampo} h-auto py-3 ${brillo("descripcion") ? TRABAJANDO_LOTITO : ""} ${deLotito.has("descripcion") ? MARCA_LOTITO : ""}`}
+                  className={`${estiloCampo} h-auto py-3 ${brillo("descripcion") ? TRABAJANDO_KORI : ""} ${deKori.has("descripcion") ? MARCA_KORI : ""}`}
                 />
               </div>
             </BloqueForm>
           </div>
 
-          <div className={`${TARJETA_PUNCH} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
+          <div className={`${TARJETA_KORA} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
             <BloqueForm
               numero={3}
               titulo={b.masInfo.titulo}
               ayuda={b.masInfo.ayuda}
               tono="lila"
               opcional
-              lotito={deLotito.has("marca") || extrasLotito.detalles || extrasLotito.condicion}
+              kori={deKori.has("marca") || extrasKori.detalles || extrasKori.condicion}
               resumen={[marca.trim(), condicion === "usado" ? t.usado : t.nuevo].filter(Boolean).join(" · ")}
               abierto={estaAbierto("masInfo")}
               onAlternar={() => alternar("masInfo")}
@@ -363,7 +363,7 @@ export function NuevoProductoForm({
                   placeholder={t.marcaPlaceholder}
                   value={marca}
                   onChange={(ev) => editar("marca")(ev.target.value)}
-                  lotito={deLotito.has("marca")}
+                  kori={deKori.has("marca")}
                   trabajando={brillo("marca")}
                 />
                 <fieldset className="flex flex-col gap-1.5">
@@ -407,16 +407,16 @@ export function NuevoProductoForm({
               ayuda={b.variantes.ayuda}
               tono="verde"
               opcional
-              lotito={extrasLotito.variantes && conVariantes}
+              kori={extrasKori.variantes && conVariantes}
               resumen={conVariantes ? t.variantesChip(resumen.cuantas) : b.variantes.sin}
               abierto={estaAbierto("variantes", true, Boolean(e.variantes))}
               onAlternar={() => alternar("variantes", true, Boolean(e.variantes))}
             >
               {conVariantes ? (
                 <>
-                  {extrasLotito.variantes && <p className="text-sm font-medium">{l.variantesVistas}</p>}
+                  {extrasKori.variantes && <p className="text-sm font-medium">{l.variantesVistas}</p>}
                   <EditorVariantes
-                    deLotito={extrasLotito.variantes}
+                    deKori={extrasKori.variantes}
                     negocioId={negocioId}
                     fotosProducto={rutas}
                     estado={editor}
@@ -427,19 +427,19 @@ export function NuevoProductoForm({
                   {variantesIniciales ? (
                     <p className="text-sm text-texto-2">{t.tipo.bloqueado}</p>
                   ) : (
-                    <BotonPunch type="button" variante="secundario" className="self-start" onClick={() => setTipo("simple")}>
+                    <BotonKora type="button" variante="secundario" className="self-start" onClick={() => setTipo("simple")}>
                       <Icon nombre="x" className="size-4" />
                       {t.tarjetas.quitarVariantes}
-                    </BotonPunch>
+                    </BotonKora>
                   )}
                 </>
               ) : (
                 <>
                   <p className="text-sm text-texto-2">{t.tarjetas.variantesTexto}</p>
-                  <BotonPunch type="button" variante="secundario" className="self-start" onClick={pasarAVariantes}>
+                  <BotonKora type="button" variante="secundario" className="self-start" onClick={pasarAVariantes}>
                     <Icon nombre="mas" className="size-4" />
                     {t.tarjetas.agregarVariantes}
-                  </BotonPunch>
+                  </BotonKora>
                 </>
               )}
             </BloqueForm>
@@ -469,10 +469,10 @@ export function NuevoProductoForm({
                   <p className="min-h-12 flex-1 content-center" aria-live="polite">
                     {t.precioSugerido}: <strong>{formatearDolares(sugerido)}</strong>
                   </p>
-                  <BotonPunch type="button" variante="secundario" onClick={() => setPrecio(dolaresTexto(sugerido))}>
+                  <BotonKora type="button" variante="secundario" onClick={() => setPrecio(dolaresTexto(sugerido))}>
                     <Icon nombre="check" className="size-4" />
                     {t.usarPrecio}
-                  </BotonPunch>
+                  </BotonKora>
                 </div>
               )}
             </BloqueForm>
@@ -491,7 +491,7 @@ export function NuevoProductoForm({
 
       {/* En el código el principal va primero (es el que dispara Enter); `order` lo deja a la derecha */}
       <BarraFormulario className="max-md:grid max-md:grid-cols-2 max-md:gap-2">
-        <BotonPunch type="submit" disabled={pendiente} className="order-3">
+        <BotonKora type="submit" disabled={pendiente} className="order-3">
           <Icon nombre="check" className="size-4" />
           {editando || pendiente ? (
             guardarTexto
@@ -501,18 +501,18 @@ export function NuevoProductoForm({
               <span className="max-md:hidden">{guardarTexto}</span>
             </>
           )}
-        </BotonPunch>
+        </BotonKora>
         {editando ? (
-          <EnlacePunch href={`/productos/${modo.codigo}`} variante="secundario" className="order-2">
+          <EnlaceKora href={`/productos/${modo.codigo}`} variante="secundario" className="order-2">
             <Icon nombre="x" className="size-4" />
             {e2.cancelar}
-          </EnlacePunch>
+          </EnlaceKora>
         ) : (
-          <BotonPunch type="submit" name="otro" value="1" variante="secundario" disabled={pendiente} className="order-2">
+          <BotonKora type="submit" name="otro" value="1" variante="secundario" disabled={pendiente} className="order-2">
             <Icon nombre="mas" className="size-4" />
             <span className="md:hidden">{t.guardarOtroCorto}</span>
             <span className="max-md:hidden">{t.guardarOtro}</span>
-          </BotonPunch>
+          </BotonKora>
         )}
       </BarraFormulario>
     </form>

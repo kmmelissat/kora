@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Pestanas } from "@/components/nav/Pestanas";
-import { estiloBotonPunch, EnlacePunch } from "@/components/ui/BotonesPunch";
+import { estiloBotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
-import { TablaPunch, type ColumnaTabla } from "@/components/ui/TablaPunch";
+import { TablaKora, type ColumnaTabla } from "@/components/ui/TablaKora";
 import { enlaceWhatsApp } from "@/features/catalog/enlaces";
 import { formatearDolares, formatearFecha } from "@/lib/formato";
 import { conBusqueda } from "@/lib/ruta";
@@ -52,7 +52,7 @@ function Debe({ c, negocio }: { c: ClienteConResumen; negocio: string }) {
         {formatearDolares(c.resumen.saldo)}
       </span>
       {cobro && (
-        <a href={cobro} target="_blank" rel="noopener noreferrer" className={`${estiloBotonPunch("secundario")} relative z-10 h-9! px-3 md:h-8!`}>
+        <a href={cobro} target="_blank" rel="noopener noreferrer" className={`${estiloBotonKora("secundario")} relative z-10 h-9! px-3 md:h-8!`}>
           <Icon nombre="chat" className="size-4" />
           {t.cobrar}
         </a>
@@ -154,18 +154,18 @@ export function ListaClientes({
 
       {!clientes.length ? (
         <EmptyState
-          monito={null}
+          kori={null}
           titulo={sinFiltro ? t.alDia : undefined}
           texto={sinFiltro ? t.sinDeudores : t.sinResultados}
           accion={
-            <EnlacePunch href="/clientes" variante="secundario">
+            <EnlaceKora href="/clientes" variante="secundario">
               <Icon nombre="x" className="size-4" />
               {t.limpiar}
-            </EnlacePunch>
+            </EnlaceKora>
           }
         />
       ) : (
-        <TablaPunch
+        <TablaKora
           etiqueta={t.titulo}
           columnas={columnas}
           filas={clientes}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 
 /** Ícono de ayuda que explica algo: se abre al pasar el mouse, al enfocar con teclado o al tocarlo en el celular. */
-export function InfoPunch({ etiqueta, children, className = "" }: { etiqueta: string; children: ReactNode; className?: string }) {
+export function InfoKora({ etiqueta, children, className = "" }: { etiqueta: string; children: ReactNode; className?: string }) {
   return (
     <span className={`group relative inline-flex ${className}`}>
       <button

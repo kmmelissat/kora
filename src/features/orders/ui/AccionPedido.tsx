@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { useElegir } from "@/components/ui/Confirmar";
 import type { NombreIcono } from "@/components/ui/Icon";
@@ -93,10 +93,10 @@ export function AccionPedido({
 
   if (grande)
     return (
-      <BotonPunch type="button" disabled={pendiente} onClick={avanzar}>
+      <BotonKora type="button" disabled={pendiente} onClick={avanzar}>
         <Icon nombre={ICONO_DEL_PASO[paso]} className="size-5 shrink-0" />
         {t.acciones[paso]}
-      </BotonPunch>
+      </BotonKora>
     );
 
   return (

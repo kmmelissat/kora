@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { TARJETA_KORA } from "@/components/ui/tarjeta";
 import { textos } from "@/lib/textos";
 import { asociarCodigoDeBarras } from "../actions/vender";
@@ -51,9 +51,9 @@ function AsociarCodigo({
       {!puedeGestionar ? (
         <>
           <p className="text-sm">{b.soloGestion}</p>
-          <BotonPunch variante="secundario" onClick={cerrar}>
+          <BotonKora variante="secundario" onClick={cerrar}>
             {b.descartar}
-          </BotonPunch>
+          </BotonKora>
         </>
       ) : (
         <>
@@ -82,16 +82,16 @@ function AsociarCodigo({
           </ul>
           {error && <p className="text-sm text-error">{error}</p>}
           <div className="flex gap-2">
-            <BotonPunch
+            <BotonKora
               onClick={asociar}
               disabled={!elegido || pendiente}
               className="flex-1"
             >
               {pendiente ? b.asociando : b.asociar}
-            </BotonPunch>
-            <BotonPunch variante="secundario" onClick={cerrar}>
+            </BotonKora>
+            <BotonKora variante="secundario" onClick={cerrar}>
               {b.descartar}
-            </BotonPunch>
+            </BotonKora>
           </div>
         </>
       )}

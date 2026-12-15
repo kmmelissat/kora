@@ -7,7 +7,7 @@ import { cookieCarrito, lineasDe, MAX_CANTIDAD, MAX_LINEAS, type LineaCarrito } 
 
 export type { LineaCarrito } from "./carritoReglas";
 
-const EVENTO = "lote:carrito";
+const EVENTO = "kora:carrito";
 const clave = (slug: string) => `lote_carrito_${slug}_v1`;
 
 function crudo(slug: string): string {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/Toast";
@@ -64,20 +64,20 @@ export function CodigoDeBarrasForm({
           error={error}
         />
         <div className="flex flex-wrap items-center gap-3">
-          <BotonPunch
+          <BotonKora
             type="submit"
             disabled={pendiente || !codigo.trim() || codigo.trim() === guardado}
           >
             {pendiente ? t.guardando : t.guardar}
-          </BotonPunch>
+          </BotonKora>
           {guardado && (
-            <BotonPunch
+            <BotonKora
               variante="secundario"
               disabled={pendiente}
               onClick={() => void guardar(null)}
             >
               {t.quitar}
-            </BotonPunch>
+            </BotonKora>
           )}
         </div>
       </form>

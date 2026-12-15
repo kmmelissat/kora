@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BotonPunch } from "@/components/ui/BotonesPunch";
+import { BotonKora } from "@/components/ui/BotonesKora";
 import { textos } from "@/lib/textos";
 
 const t = textos.seguimiento;
@@ -26,9 +26,9 @@ export function CopiarGuia({ guia, paquetera }: { guia: string; paquetera: strin
         <p className="text-sm font-medium text-texto-2">{paquetera ? t.guiaDe(paquetera) : t.guia}</p>
         <p className="break-all font-logo text-2xl font-semibold tracking-wide">{guia}</p>
       </div>
-      <BotonPunch type="button" variante="secundario" onClick={copiar}>
+      <BotonKora type="button" variante="secundario" onClick={copiar}>
         <span aria-live="polite">{copiada ? t.guiaCopiada : t.copiarGuia}</span>
-      </BotonPunch>
+      </BotonKora>
     </div>
   );
 }
