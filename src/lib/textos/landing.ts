@@ -46,10 +46,10 @@ export const landing = {
   como: {
     titulo: "De la foto a la venta",
     pasos: [
-      { titulo: "Subí una foto", texto: "Kora arma la ficha. Vos revisás y ponés el precio.", antes: "Sin escribir cada descripción a mano.", palabra: "Subí", etiquetas: ["📸 Foto lista", "✨ Ficha armada"] },
-      { titulo: "Compartí tu enlace", texto: "Pegalo en tu bio y te compran sin tener que escribirte.", antes: "Se acabó el “¿todavía lo tenés?”.", palabra: "Vendé", etiquetas: ["🔗 En tu bio", "¡Lo quiero! 💜"] },
-      { titulo: "Cobrá y enviá", texto: "Seguí cada pedido, de pendiente a entregado.", antes: "Se acabó el “¿dónde lo anoté?”.", palabra: "Enviá", etiquetas: ["💸 Pagado $15", "📦 Va en camino"] },
-      { titulo: "Mirá lo que ganaste", texto: "La cuenta se hace sola, con tus costos reales.", antes: "Se acabó el “¿y cuánto gané?”.", palabra: "Ganá", etiquetas: ["🤑 +$15", "📈 Mejor mes"] },
+      { titulo: "Subí una foto", texto: "Kora arma la ficha. Vos revisás y ponés el precio.", antes: "Sin escribir cada descripción a mano.", palabra: "Subí" },
+      { titulo: "Compartí tu enlace", texto: "Pegalo en tu bio y te compran sin tener que escribirte.", antes: "Se acabó el “¿todavía lo tenés?”.", palabra: "Vendé" },
+      { titulo: "Cobrá y enviá", texto: "Seguí cada pedido, de pendiente a entregado.", antes: "Se acabó el “¿dónde lo anoté?”.", palabra: "Enviá" },
+      { titulo: "Mirá lo que ganaste", texto: "La cuenta se hace sola, con tus costos reales.", antes: "Se acabó el “¿y cuánto gané?”.", palabra: "Ganá" },
     ],
     telefono: {
       producto: "Blusa lila",
@@ -80,11 +80,6 @@ export const landing = {
       ventas: [["Blusa lila", "+$5"], ["Falda midi", "+$8"]],
     },
   },
-  enredo: {
-    antes: "Demasiadas cosas en la cabeza",
-    cosas: ["¿Quién me debe?", "¿Cuánto me costó?", "¿Ya envié ese?", "¿Todavía hay en M?", "“¿Precio?” otra vez", "¿Me pagó o no?", "¿Gané o perdí?", "¿Dónde lo anoté?"],
-    despues: "como para vender en paz.",
-  },
   pila: {
     vistas: {
       tienda: { nombre: "Blusa lila", tallas: ["S", "M", "L"], precio: "$15", elegir: "Elegí tu talla", boton: "Comprar", apartar: "Apartar", sello: "Apartado", apartada: (talla: string) => `Apartaste la talla ${talla}` },
@@ -107,28 +102,6 @@ export const landing = {
       { id: "cuentas", pestana: "Cuentas", titulo: "Cuánto ganaste de verdad", texto: "La resta la hace el programa.", puntos: ["Ganancia por producto", "Gastos, también los de cada mes", "Deudas y tarjetas", "Balance general"] },
       { id: "kori", pestana: "Kori", titulo: "Se lo decís a Kori", texto: "Escribís como a cualquier persona.", puntos: ["Anota ventas y gastos", "Responde quién te debe", "Cambia precios si le pedís", "Todo se puede deshacer"] },
     ],
-  },
-  cuentas: {
-    titulo: "¿Cuánto ganaste",
-    remate: "de verdad?",
-    frases: ["Vendiste la blusa en $15. Se siente como $15…", "…pero a vos te costó $8.", "Y el envío fueron otros $2.", "Te quedan $5. Kora hace esa resta en cada venta."],
-    kori: "Y se anota escribiéndole a Kori: «Vendí una blusa en $15».",
-    tuya: {
-      titulo: "Probá con una venta tuya",
-      campos: [{ nombre: "La vendés en", inicial: 15, tope: 100 }, { nombre: "Te costó", inicial: 8, tope: 100 }, { nombre: "Envío que pagás vos", inicial: 2, tope: 15 }],
-      gana: "Ganás",
-      tablas: "Salís tablas",
-      pierde: "Estás perdiendo",
-    },
-    producto: "Blusa lila",
-    rotulos: { vendiste: "Vendiste", quedan: "Quedan", ganaste: "Ganaste" },
-    etiquetas: [
-      { id: "venta", texto: "Compra nueva", monto: "+$15" },
-      { id: "costo", texto: "Te costó", monto: "−$8" },
-      { id: "envio", texto: "Envío", monto: "−$2" },
-    ],
-    debe: { titulo: "Karla te debe", antes: "$8", monto: "$0", abonado: "Abonó $10 de $18", pagado: "Pagó completo ✓", sello: "Pagado" },
-    queda: { titulo: "Te queda, ya restado todo", monto: "$1,405", texto: "Dinero, inventario y deudas en un solo número." },
   },
   mercado: {
     titulo: "Tu tienda también",
@@ -236,7 +209,7 @@ export const landing = {
     beta: "Kora está en beta",
     correo: "kmmelissat@gmail.com",
     lema: "Tu tienda en línea y tus cuentas claras.",
-    producto: { titulo: "Producto", como: "Cómo funciona", cuentas: "Tus cuentas", precios: "Precios", marketplace: "Marketplace" },
+    producto: { titulo: "Producto", como: "Cómo funciona", precios: "Precios", marketplace: "Marketplace" },
     cuenta: { titulo: "Tu cuenta", entrar: "Entrar", escribinos: "Escribinos" },
     legal: "Legal",
   },

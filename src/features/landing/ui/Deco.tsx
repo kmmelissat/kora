@@ -1,4 +1,4 @@
-const PIEZAS = { monedas: ["$", "$", "$"], codigo: [""], ondas: [""], dudas: ["?", "¿", "?", "?"], rayos: [""] };
+const PIEZAS = { codigo: [""], ondas: [""], dudas: ["?", "¿", "?", "?"], rayos: [""] };
 
 /** El dibujo de fondo de cada sección: todos suaves y movidos por el scroll, ninguno igual a otro. */
 export function Deco({ tipo }: { tipo: keyof typeof PIEZAS }) {

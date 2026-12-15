@@ -26,11 +26,9 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
     <HeroAnimaciones
       className={`${anton.variable} relative flex flex-col overflow-hidden grano-fondo bg-[#1e1458] pt-[5.5rem] text-tinta-12 lg:min-h-svh`}
       barra={
-        <nav data-anim="nav" aria-label={t.menu} className="group/nav text-white data-[flota]:text-tinta-12 fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white data-[flota]:bg-white/80 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[0_12px_30px_rgba(42,26,138,0.22)] data-[flota]:backdrop-blur-md lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
+        <nav data-anim="nav" aria-label={t.menu} className="text-white fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white/25 data-[flota]:bg-[#2a1a8a]/70 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_30px_rgba(14,10,50,0.25)] data-[flota]:backdrop-blur-xl data-[flota]:backdrop-saturate-150 lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
           <Link href="/" aria-label={textos.nombre} className="mr-auto flex md:mr-0 md:flex-1">
-            <Logo claro className="group-data-[flota]/nav:hidden" />
-            {/* La burbuja es siempre clara: sin la versión de modo oscuro del logo */}
-            <Logo className="hidden! group-data-[flota]/nav:inline-flex! [&>img:nth-child(1)]:dark:block [&>img:nth-child(2)]:dark:hidden" />
+            <Logo claro />
           </Link>
           <div className="flex items-center gap-4 text-sm lg:gap-12 lg:text-base">
             <a href="#como" className="hover:underline max-md:hidden">{t.comoFunciona}</a>
@@ -38,7 +36,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
             {!conSesion && <Link href="/login" className="hover:underline">{t.entrar}</Link>}
           </div>
           <div className="flex justify-end md:flex-1">
-            <Link href={entrada} className="rounded-full bg-[#c8f169] px-4 py-2.5 text-sm font-bold text-tinta-12 group-data-[flota]/nav:bg-tinta-12 group-data-[flota]/nav:text-white transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
+            <Link href={entrada} className="rounded-full bg-[#c8f169] px-4 py-2.5 text-sm font-bold text-tinta-12 transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
               {conSesion ? t.irAlPanel : t.empezar}
             </Link>
           </div>
@@ -76,7 +74,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           </div>
 
           {/* Ella, saliéndose de su arco */}
-          <div className="@container pointer-events-none relative col-span-2 aspect-[520/776] lg:absolute lg:z-10 lg:left-[39.943%] lg:top-[1.523%] lg:h-[98.477%] lg:w-[37.356%]">
+          <div className="@container pointer-events-none relative col-span-2 aspect-[520/776] max-lg:mx-auto max-lg:w-[78%] lg:absolute lg:z-10 lg:left-[39.943%] lg:top-[1.523%] lg:h-[98.477%] lg:w-[37.356%]">
             <div data-anim="pieza" className="grano-fondo absolute left-[11.538cqw] top-[19.231cqw] bottom-0 w-[76.923cqw] overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#7c5cff,#6ec8ff_50%,#7ff0d8)] shadow-[0_14px_30px_rgba(42,26,138,0.18)]">
               <div className="absolute left-1/2 top-[50%] size-[110cqw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(255,255,255,0.55),transparent)]" />
             </div>
@@ -94,7 +92,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           </div>
 
           {/* 1. Te preguntan */}
-          <div data-anim="pieza" className={`${TARJETA} grano-fondo aspect-[292/244] bg-[linear-gradient(140deg,#fff,#e4deff)] lg:absolute lg:bottom-0 lg:left-0 lg:h-[30.964%] lg:w-[20.977%]`}>
+          <div data-anim="pieza" className={`${TARJETA} max-lg:hidden grano-fondo aspect-[292/244] bg-[linear-gradient(140deg,#fff,#e4deff)] lg:absolute lg:bottom-0 lg:left-0 lg:h-[30.964%] lg:w-[20.977%]`}>
             <Image data-anim="kori" src="/kora/kori-saludo.svg" alt="" width={420} height={420} unoptimized className="pointer-events-none absolute right-[2cqw] top-[1cqw] w-[27cqw]" />
             <p className="absolute left-[8.219cqw] top-[7.5cqw] text-[4.795cqw] font-bold text-[#5c6975]">{chat.titulo}</p>
             <p data-anim="burbuja" className="absolute left-[8.219cqw] top-[20.548cqw] flex h-[17.123cqw] items-center whitespace-nowrap rounded-[6.849cqw] bg-[#eceef5] px-[6.164cqw] text-[5.822cqw]">{chat.pregunta}</p>
@@ -103,7 +101,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           </div>
 
           {/* 2. La blusa que te preguntaron */}
-          <div data-anim="pieza" className={`${TARJETA} aspect-[292/244] bg-[#8fd3e0] lg:absolute lg:bottom-0 lg:left-[22.126%] lg:h-[30.964%] lg:w-[20.977%]`}>
+          <div data-anim="pieza" className={`${TARJETA} max-lg:hidden aspect-[292/244] bg-[#8fd3e0] lg:absolute lg:bottom-0 lg:left-[22.126%] lg:h-[30.964%] lg:w-[20.977%]`}>
             <Image src="/landing/hero/blusa.png" alt={producto.foto} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover object-[50%_35%]" />
             <div className="absolute inset-x-[5cqw] bottom-[5cqw] flex items-center justify-between rounded-[5cqw] bg-white px-[6cqw] py-[3cqw]">
               <p className="leading-tight">
@@ -137,7 +135,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           </div>
 
           {/* 4. Enviado */}
-          <div data-anim="pieza" className={`${TARJETA} grano-fondo col-span-2 aspect-[360/254] bg-[linear-gradient(140deg,#0e9f92,#2fd0c0_50%,#8fe8ff)] lg:absolute lg:right-0 lg:top-[51.777%] lg:h-[32.234%] lg:w-[25.862%]`}>
+          <div data-anim="pieza" className={`${TARJETA} max-lg:hidden grano-fondo col-span-2 aspect-[360/254] bg-[linear-gradient(140deg,#0e9f92,#2fd0c0_50%,#8fe8ff)] lg:absolute lg:right-0 lg:top-[51.777%] lg:h-[32.234%] lg:w-[25.862%]`}>
             <p className="absolute left-[8.219cqw] top-[6cqw] font-heading text-[7.534cqw]">{pedido.titulo}</p>
             <p className={`${ANTON} absolute left-[8.219cqw] top-[16cqw] whitespace-nowrap text-[17cqw] leading-[1.4] text-white`}>{pedido.estado} <span data-anim="check" className="ml-[0.12em] inline-grid size-[0.95em] place-items-center rounded-full bg-[#c8f169] align-[-0.1em] shadow-[0_0.08em_0_rgba(14,31,43,0.25)]">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[62%] fill-none stroke-tinta-12 stroke-[3.5] [stroke-linecap:round] [stroke-linejoin:round]">
@@ -154,7 +152,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           </div>
 
           {/* Compartir */}
-          <Link href={entrada} data-anim="pieza" className={`${TARJETA} grano-fondo group col-span-2 block aspect-[360/110] bg-[linear-gradient(163deg,#e4ff8f,#c8f169_50%,#7fe7b0)] lg:absolute lg:bottom-0 lg:right-0 lg:h-[13.959%] lg:w-[25.862%]`}>
+          <Link href={entrada} data-anim="pieza" className={`${TARJETA} max-lg:hidden grano-fondo group col-span-2 block aspect-[360/110] bg-[linear-gradient(163deg,#e4ff8f,#c8f169_50%,#7fe7b0)] lg:absolute lg:bottom-0 lg:right-0 lg:h-[13.959%] lg:w-[25.862%]`}>
             <span className="flex h-full items-center justify-between px-[7.778cqw]">
               <span className="leading-snug">
                 <span className="block font-heading text-[6.667cqw]">{compartir.titulo}</span>

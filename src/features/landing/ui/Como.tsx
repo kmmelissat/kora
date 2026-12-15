@@ -28,7 +28,7 @@ function Tallas() {
 
 /**
  * Los cuatro pasos alrededor de un teléfono. Al bajar, `Animaciones` pone el paso activo en `data-paso` y el CSS
- * cambia el color, la palabra, el texto y las etiquetas; sin JS o con "menos movimiento" se leen los cuatro pasos.
+ * cambia el color, la palabra, y el texto; sin JS o con "menos movimiento" se leen los cuatro pasos.
  */
 export function Como() {
   return (
@@ -55,14 +55,6 @@ export function Como() {
       </ol>
 
       <div className="escenario" aria-hidden="true">
-        {t.pasos.map((p) => (
-          <div key={p.palabra} className="etiquetas">
-            {p.etiquetas.map((e) => (
-              <span key={e}>{e}</span>
-            ))}
-          </div>
-        ))}
-
         <div className="movil">
           {CAPAS.map((z) => (
             <div key={z} className="canto" style={{ transform: `translateZ(${z}px)` }} />

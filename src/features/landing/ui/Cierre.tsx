@@ -41,7 +41,6 @@ export function Cierre({ entrada, empezar }: { entrada: "/inicio" | "/login"; em
           <nav aria-label={pie.producto.titulo}>
             <b>{pie.producto.titulo}</b>
             <a href="#como">{pie.producto.como}</a>
-            <a href="#cuentas">{pie.producto.cuentas}</a>
             <a href="#precios">{pie.producto.precios}</a>
             <Link href="/marketplace">{pie.producto.marketplace}</Link>
           </nav>

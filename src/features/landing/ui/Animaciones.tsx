@@ -7,7 +7,6 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useRef, type ReactNode } from "react";
-import { armarHilo } from "./hilo";
 import { armarPuente } from "./puente";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -112,59 +111,6 @@ export function Animaciones({ children }: { children: ReactNode }) {
             },
           });
         });
-        // Las cuentas: una venta a la que el scroll le resta el costo y el envío (corre sola al llegar, sin fijar la pantalla).
-        const caja = uno("#cuentas");
-        const frases = todos(".cv-frases p");
-        const cifra = uno(".cv-gana b");
-        const rotulo = uno(".cv-gana span");
-        const debe = uno(".cv-debe strong");
-        const abono = uno(".cv-debe span[data-antes]");
-        const [debia, saldado, abonado, pagado] = [debe.dataset.antes!, debe.textContent, abono.dataset.antes!, abono.textContent];
-        const gana = { v: 15 };
-        gsap.set(frases, { autoAlpha: 0 });
-        gsap.set(frases[0], { autoAlpha: 1 });
-        gsap.set(".cv-costo, .cv-envio", { autoAlpha: 0 });
-        gsap.set(".cv-card", { autoAlpha: 0, x: ancho ? 80 : 0, y: ancho ? 0 : 40 });
-        const venta = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
-          scrollTrigger: { trigger: ancho ? caja : ".cv-foto", start: "top 55%" },
-          onUpdate: () => {
-            const v = Math.round(gana.v);
-            const listo = venta.progress() > 0.93;
-            cifra.textContent = `$${v}`;
-            rotulo.textContent = (v <= 5 ? cifra.dataset.ganaste : v < 15 ? cifra.dataset.quedan : cifra.dataset.vendiste)!;
-            debe.textContent = listo ? saldado : debia;
-            abono.textContent = listo ? pagado : abonado;
-          },
-        });
-        const frase = (i: number) => venta.to(frases[i - 1], { autoAlpha: 0, y: -16, duration: 0.3 }, "+=.5").fromTo(frases[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3 });
-        const resta = (etiqueta: string, v: number, giro: number) =>
-          venta
-            .fromTo(etiqueta, { autoAlpha: 0, scale: 2, y: -60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, "<")
-            .to(gana, { v, duration: 0.5 }, "<.3")
-            .to(".cv-marco", { rotation: giro, duration: 0.15, yoyo: true, repeat: 1 }, "<");
-        venta.from(".cv-venta", { scale: 0, duration: 0.6, ease: "back.out(2)" });
-        venta.timeScale(1.5);
-        frase(1);
-        resta(".cv-costo", 7, -2);
-        frase(2);
-        resta(".cv-envio", 5, 2);
-        frase(3);
-        venta
-          .to(".cv-etq", { autoAlpha: 0, scale: 0.4, y: 120, stagger: 0.05, duration: 0.5 }, "<")
-          .to(".cv-gana", { scale: 1.14, duration: 0.25, yoyo: true, repeat: 1 }, ">-.2")
-          .to(".cv-card", { autoAlpha: 1, x: 0, y: 0, stagger: 0.3, duration: 0.6 }, "+=.2")
-          .fromTo(".cv-barra i", { width: "55%" }, { width: "100%", duration: 0.6 }, "+=.3")
-          .fromTo(".cv-sello", { autoAlpha: 0, scale: 3 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.in" })
-          .to({}, { duration: 0.6 });
-        limpiar.push(() => {
-          cifra.textContent = "$5";
-          rotulo.textContent = cifra.dataset.ganaste!;
-          debe.textContent = saldado;
-          abono.textContent = pagado;
-        });
-
-
         // Lo de abajo se mueve con el scroll: la palabra gigante corre y las piezas llegan a su lugar.
         const conScroll = (trigger: string, end = "top 35%") => ({ trigger, start: "top bottom", end, scrub: 0.3 });
         // Marketplace: se escribe la búsqueda, caen los productos, resalta el tuyo y se puede tocar.
@@ -188,21 +134,11 @@ export function Animaciones({ children }: { children: ReactNode }) {
             { opacity: 1, duration: 0.05, ease: "none", stagger: (_, el: HTMLElement) => (4 - Number(el.dataset.fila)) * 0.2 + gsap.utils.random(0, 0.45), scrollTrigger: { trigger: franja, start: "top bottom", end: "bottom 40%", scrub: true } },
           );
         });
-        // El enredo: el hilo se desenreda con el scroll y, ya recto, entra el remate.
-        const hilo = armarHilo(uno("#enredo"));
-        limpiar.push(hilo.limpiar);
-        const madeja = { p: 0 };
-        hilo.pintar(0);
-        gsap
-          .timeline({ scrollTrigger: { trigger: "#enredo", start: "top 30%", end: "bottom bottom", scrub: 0.3, onRefresh: () => hilo.pintar(madeja.p) } })
-          .to(madeja, { p: 1, duration: 3, ease: "none", onUpdate: () => hilo.pintar(madeja.p) })
-          .from(".en-despues", { y: 40, autoAlpha: 0, duration: 0.5 }, 2.6)
-          .to({}, { duration: 0.4 });
         // Lo que muestra cada tarjeta entra pieza por pieza.
         todos(".pi-carta").forEach((carta) => gsap.from(carta.querySelectorAll(".pi-pieza"), { y: 50, scale: 0.8, autoAlpha: 0, stagger: 0.12, duration: 0.5, ease: "back.out(1.8)", scrollTrigger: { trigger: carta, start: "top 70%" } }));
         // Las carpetas: llegan un poco ladeadas, se enderezan al archivarse y la de abajo se oscurece.
         const carpetas = todos(".pi-carpeta");
-        carpetas.forEach((carpeta, i) => {
+        if (ancho) carpetas.forEach((carpeta, i) => {
           const marca = carpeta.previousElementSibling!;
           gsap.fromTo(carpeta, { rotation: i % 2 ? 3 : -3 }, { rotation: 0, ease: "none", scrollTrigger: { trigger: marca, start: "top bottom", end: "top 40%", scrub: true } });
           const siguiente = carpetas[i + 1]?.previousElementSibling;
@@ -211,15 +147,14 @@ export function Animaciones({ children }: { children: ReactNode }) {
         // Cada fondo se mueve a su manera mientras su sección cruza la pantalla.
         const fondo = (sel: string, desde: gsap.TweenVars, hasta: gsap.TweenVars) =>
           todos(sel).forEach((el) => gsap.fromTo(el, desde, { ...hasta, ease: "none", scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: 0.3 } }));
-        fondo(".deco-monedas i", { y: 160, rotation: -40 }, { y: -160, rotation: 40 });
         fondo(".deco-codigo i", { xPercent: 0 }, { xPercent: -30 });
         fondo(".deco-ondas i", { scale: 0.55 }, { scale: 1.25 });
         fondo(".deco-dudas i", { y: 120, rotation: -25 }, { y: -120, rotation: 25 });
         fondo(".deco-rayos i", { rotation: 0 }, { rotation: 90 });
-        gsap.fromTo(".plan-card", { y: (i) => [160, 320, 240][i], rotation: (i) => [-9, 4, 10][i] }, { y: 0, rotation: 0, ease: "none", scrollTrigger: conScroll(".tres") });
+        if (ancho) gsap.fromTo(".plan-card", { y: (i) => [160, 320, 240][i], rotation: (i) => [-9, 4, 10][i] }, { y: 0, rotation: 0, ease: "none", scrollTrigger: conScroll(".tres") });
         gsap.fromTo("#preguntas details", { x: (i) => 160 + i * 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "none", stagger: 0.05, scrollTrigger: conScroll("#preguntas", "top 30%") });
         // Títulos: suben línea por línea desde una máscara. `autoSplit` vuelve a partir si cambia la fuente o el ancho.
-        todos("h2.titulo, #cuentas h2, .cta h2").forEach((h) =>
+        todos("h2.titulo, .cta h2").forEach((h) =>
           SplitText.create(h, {
             type: "lines",
             mask: "lines",

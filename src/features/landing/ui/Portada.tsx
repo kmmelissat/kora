@@ -2,8 +2,6 @@ import { textos } from "@/lib/textos";
 import { Animaciones } from "./Animaciones";
 import { Cierre } from "./Cierre";
 import { Como } from "./Como";
-import { Cuentas } from "./Cuentas";
-import { Enredo } from "./Enredo";
 import { Hero } from "./Hero";
 import { Mercado } from "./Mercado";
 import { Pila } from "./Pila";
@@ -23,14 +21,8 @@ export function Portada({ conSesion }: { conSesion: boolean }) {
       <Animaciones>
         <Como />
 
-        <Enredo />
-
-        <Pixeles color="#4b30d9" orden={11} />
-        <Cuentas />
-
         <Pila />
 
-        <Pixeles color="#c8f169" orden={13} />
         <Precios entrada={entrada} empezar={empezar} />
 
         <Mercado />
