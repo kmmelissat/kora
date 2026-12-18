@@ -23,28 +23,33 @@ export async function imagenOg(contenido: ReactElement): Promise<Response> {
   });
 }
 
+// Los tokens de globals.css (lima y tinta) en hexadecimal: el dibujante de imágenes no lee variables CSS.
 export const COLOR = {
-  tealOscuro: "#0e1f2b",
-  teal: "#0b6b62",
-  crema: "#f9fafa",
-  limon: "#c8f169",
-  rosa: "#f194b4",
-  rosaPalido: "#fdeaf1",
-  celeste: "#5cc8ff",
-  mango: "#19b5a5",
+  tinta: "#0e1f2b",
+  tintaSuave: "#3f505c",
+  tintaBorde: "#d9dfe3",
+  fondo: "#f9fafa",
+  fondoSuave: "#f2f4f5",
+  lima: "#c8f169",
+  limaSuave: "#edf2e0",
+  limaClara: "#e4eecd",
+  limaOscuro: "#4c6212",
+  rojoSuave: "#fde2e2",
   blanco: "#ffffff",
-  texto2: "#3f505c",
 };
+
+/** Cal Sans para títulos y DM Sans para el resto, como en la app. */
+export const FUENTE = { titulo: "Cal Sans", texto: "DM Sans" };
 
 const fuente = (archivo: string) => readFile(join(process.cwd(), "assets/fuentes", archivo));
 
 let fuentes: ReturnType<typeof cargarFuentes> | null = null;
 async function cargarFuentes() {
-  const [jakarta500, jakarta700, fredoka] = await Promise.all([fuente("jakarta-500.ttf"), fuente("jakarta-700.ttf"), fuente("fredoka-600.ttf")]);
+  const [dm500, dm700, cal] = await Promise.all([fuente("dmsans-500.ttf"), fuente("dmsans-700.ttf"), fuente("calsans-400.ttf")]);
   return [
-    { name: "Jakarta", data: jakarta500, weight: 500 as const, style: "normal" as const },
-    { name: "Jakarta", data: jakarta700, weight: 700 as const, style: "normal" as const },
-    { name: "Fredoka", data: fredoka, weight: 600 as const, style: "normal" as const },
+    { name: FUENTE.texto, data: dm500, weight: 500 as const, style: "normal" as const },
+    { name: FUENTE.texto, data: dm700, weight: 700 as const, style: "normal" as const },
+    { name: FUENTE.titulo, data: cal, weight: 400 as const, style: "normal" as const },
   ];
 }
 
@@ -61,6 +66,12 @@ let logo: Promise<string> | null = null;
 /** El logo completo (moneda y palabra), listo para un <img>. */
 export function logoOg(): Promise<string> {
   return (logo ??= readFile(join(process.cwd(), "public/kora/logo.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
+}
+
+let logoBlanco: Promise<string> | null = null;
+/** El logo en blanco, para fondos oscuros. */
+export function logoBlancoOg(): Promise<string> {
+  return (logoBlanco ??= readFile(join(process.cwd(), "public/kora/logo-blanco.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
 }
 
 /**
@@ -89,8 +100,8 @@ export function LogoOg({ logo, escala = 1 }: { logo: string; escala?: number }) 
   );
 }
 
-/** Una foto pegada como sticker: borde blanco grueso, sombra dura y un giro. Sin foto, un cuadro limón con el isotipo. */
-export function StickerOg({ foto, lado, giro, iso, sombra = COLOR.tealOscuro }: { foto: string | null; lado: number; giro: number; iso: string; sombra?: string }) {
+/** Una foto en una tarjeta amplia: borde blanco, esquinas grandes y sombra suave. Sin foto, un cuadro lima con Kori. */
+export function TarjetaFotoOg({ foto, lado, giro, iso }: { foto: string | null; lado: number; giro: number; iso: string }) {
   return (
     <div
       style={{
@@ -99,16 +110,16 @@ export function StickerOg({ foto, lado, giro, iso, sombra = COLOR.tealOscuro }: 
         justifyContent: "center",
         width: lado,
         height: lado,
-        background: COLOR.limon,
+        background: COLOR.lima,
         border: `8px solid ${COLOR.blanco}`,
-        borderRadius: 28,
-        boxShadow: `10px 10px 0 0 ${sombra}`,
+        borderRadius: 44,
+        boxShadow: "0 18px 40px rgba(14, 31, 43, 0.22)",
         transform: `rotate(${giro}deg)`,
         overflow: "hidden",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {foto ? <img src={foto} width={lado - 16} height={lado - 16} alt="" style={{ objectFit: "cover" }} /> : <img src={iso} width={lado / 2.5} height={lado / 2.5} alt="" />}
+      {foto ? <img src={foto} width={lado - 16} height={lado - 16} alt="" style={{ objectFit: "cover" }} /> : <img src={iso} width={lado / 1.6} height={lado / 1.6} alt="" />}
     </div>
   );
 }
@@ -116,7 +127,7 @@ export function StickerOg({ foto, lado, giro, iso, sombra = COLOR.tealOscuro }: 
 /** Si la tienda o el producto ya no existen: la marca sola, para que el enlace igual se vea bien. */
 export function VaciaOg({ logo }: { logo: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COLOR.crema }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COLOR.fondo }}>
       <LogoOg logo={logo} escala={3} />
     </div>
   );

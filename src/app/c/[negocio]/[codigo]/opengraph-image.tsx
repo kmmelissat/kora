@@ -2,7 +2,7 @@ import { nombreBase } from "@/domain";
 import { colorDeMarca } from "@/features/catalog/marca";
 import { listarProductosPublicos, obtenerNegocioPublico, obtenerProductoPublico } from "@/features/catalog/repositorio";
 import { formatearDolares } from "@/lib/formato";
-import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, logoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
+import { COLOR, FUENTE, fotoOg, isoOg, imagenOg, LogoOg, logoOg, TarjetaFotoOg, TAMANO_OG, VaciaOg } from "@/lib/og";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
@@ -39,19 +39,19 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
   const [foto, logo] = await Promise.all([fotoOg(p.fotos[0], 460), fotoOg(negocio.logo, 120)]);
 
   return imagenOg(
-      <div style={{ display: "flex", width: "100%", height: "100%", background: COLOR.crema, fontFamily: "Jakarta", color: COLOR.tealOscuro }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: COLOR.fondo, fontFamily: FUENTE.texto, color: COLOR.tinta }}>
         {/* Una franja del color de la tienda: cada vitrina se ve suya */}
         <div style={{ display: "flex", position: "absolute", left: 0, top: 0, bottom: 0, width: 28, background: marca }} />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 560, paddingLeft: 40 }}>
-          <StickerOg foto={foto} lado={460} giro={-3} iso={iso} sombra={COLOR.rosa} />
+          <TarjetaFotoOg foto={foto} lado={460} giro={-3} iso={iso} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "56px 64px 48px 24px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {logo ? (
                
-              <img src={logo} width={56} height={56} alt="" style={{ borderRadius: 28, border: `3px solid ${COLOR.tealOscuro}` }} />
+              <img src={logo} width={56} height={56} alt="" style={{ borderRadius: 28, border: `3px solid ${COLOR.blanco}` }} />
             ) : (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: 28, background: marca, color: COLOR.blanco, fontSize: 28, fontWeight: 700 }}>
                 {negocio.nombre.charAt(0).toUpperCase()}
@@ -61,23 +61,20 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <div style={{ display: "block", fontSize: 58, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1, lineClamp: 3 }}>{nombreBase(p.nombre, p.variante)}</div>
+            <div style={{ display: "block", fontFamily: FUENTE.titulo, fontSize: 62, lineHeight: 1.08, letterSpacing: -1, lineClamp: 3 }}>{nombreBase(p.nombre, p.variante)}</div>
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "baseline",
                   gap: 10,
-                  background: COLOR.limon,
-                  border: `4px solid ${COLOR.tealOscuro}`,
+                  background: COLOR.lima,
                   borderRadius: 999,
-                  boxShadow: `6px 6px 0 0 ${COLOR.tealOscuro}`,
-                  padding: "6px 28px",
-                  transform: "rotate(-2deg)",
+                  padding: "8px 32px",
                 }}
               >
                 {bajo !== alto && <span style={{ fontSize: 26, fontWeight: 500 }}>{textos.explorar.desdeEtiqueta}</span>}
-                <span style={{ fontSize: 52, fontWeight: 700 }}>{formatearDolares(bajo)}</span>
+                <span style={{ fontFamily: FUENTE.titulo, fontSize: 54 }}>{formatearDolares(bajo)}</span>
               </div>
               <span
                 style={{
@@ -86,8 +83,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
                   fontWeight: 700,
                   padding: "6px 18px",
                   borderRadius: 999,
-                  border: `3px solid ${COLOR.tealOscuro}`,
-                  background: quedan > 0 ? COLOR.blanco : COLOR.rosa,
+                  background: quedan > 0 ? COLOR.fondoSuave : COLOR.rojoSuave,
                 }}
               >
                 {quedan > 0 ? (grupo.length > 1 ? t.ogOpciones(grupo.length) : t.ogDisponibles(quedan)) : t.ogAgotado}
@@ -96,7 +92,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: 24, color: COLOR.texto2 }}>{`${dominio}/c/${slug}`}</span>
+            <span style={{ fontSize: 24, color: COLOR.tintaSuave }}>{`${dominio}/c/${slug}`}</span>
             <LogoOg logo={await logoOg()} escala={0.9} />
           </div>
         </div>
