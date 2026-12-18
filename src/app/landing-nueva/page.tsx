@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { preload } from "react-dom";
 import { Pie } from "@/components/ui/Pie";
 import { Landing } from "@/features/landing/nueva/Landing";
-import { FOTO } from "@/features/landing/nueva/tipos";
 import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createClient } from "@/lib/supabase/server";
@@ -31,8 +29,6 @@ const datosEstructurados = {
 };
 
 export default async function LandingNueva() {
-  // La foto más grande de la primera pantalla
-  preload(FOTO, { as: "image", fetchPriority: "high" });
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 

@@ -1,11 +1,11 @@
 # Kora — especificación base de la app
 
-> Este archivo es la fuente de verdad del producto. Claude Code lo lee antes de construir cualquier cosa. Si algo no está acá, se pregunta; no se inventa.
+> Este archivo es la fuente de verdad del producto. Claude Code lo lee antes de construir cualquier cosa. Si algo no está acá, se pregunta; no se inventa. Qué está hecho hoy y dónde vive: [FEATURES.md](FEATURES.md). La marca: [BRANDING.md](BRANDING.md). Revisado el 14 de diciembre de 2026.
 > Nombre: **Kora**, con Kori (una moneda lima) como personaje. El nombre vive en un solo archivo de textos. Eslogan: "Tu tienda en línea y tus cuentas claras."
 
 ## 1. Qué es
 
-Un asistente para emprendedores que venden por redes sociales (Instagram, Facebook, WhatsApp). Se maneja **por chat de WhatsApp** (sin abrir otra app), y tiene un **panel web/PWA** para ver y corregir, y una **vitrina pública** con enlace que se actualiza sola.
+Un asistente para emprendedores que venden por redes sociales (Instagram, Facebook, WhatsApp). Tiene un **panel web/PWA**, una **vitrina pública** con enlace que se actualiza sola, el **Marketplace** y a **Kori**, el asistente, que hoy responde en el chat del panel; la meta es que también atienda **por WhatsApp** (sin abrir otra app).
 
 Cada producto tiene su ficha con cantidad, estado, costo real y ganancia. Una pieza única es un producto con cantidad 1; un producto normal es el mismo con cantidad N. Los pedidos cubren todo el camino: apartado (también desde la vitrina, sin que el cliente tenga que escribirte), cobro con abonos, envío con paquetera y entrega. La IA evita el doble registro: lee fotos, mensajes y comprobantes, y registra o propone la acción.
 
@@ -13,7 +13,7 @@ Propuesta de valor (investigación): "Saber en todo momento qué tenés, qué es
 
 **Posicionamiento actual (2 de noviembre de 2026).** Kora ya no es solo un inventario con estados: es el negocio completo, en dos mitades.
 - **Afuera, tu tienda en línea:** la vitrina con enlace propio (`/c/<tu-tienda>`), el catálogo y el Marketplace. La vendedora decide si sus clientes pueden **comprar**, apartar o solo ver y escribirle. La meta de la tienda es **vender**; apartar es la alternativa, no la promesa.
-- **Adentro, tus cuentas claras:** inventario, pedidos, cobros, gastos, ganancia por producto y balance (dónde está su plata, qué le deben, qué debe y cuánto vale el negocio hoy; ver [GESTION.md](GESTION.md)).
+- **Adentro, tus cuentas claras:** inventario, pedidos, cobros, gastos, ganancia por producto y balance (dónde está su dinero, qué le deben, qué debe y cuánto vale el negocio hoy; ver [GESTION.md](GESTION.md)).
 - El hilo que las une es el de siempre: **sin llevar el control dos veces**. "Cuadrado" se queda como juego de palabras (cuentas que cuadran).
 - "Vitrina" es el nombre interno y del panel; de cara a quien llega a la landing se dice **"tienda en línea"**. No se promete dominio propio ni sitio aparte: la tienda en línea **es** la vitrina.
 
@@ -25,7 +25,7 @@ Usuario principal: emprendedor joven que vende por redes sociales desde el celul
 
 Salen de lo que la usuaria dijo que le daría hueva o ganas.
 
-1. **No abrir otra app.** Todo se hace desde WhatsApp, donde ya está.
+1. **No abrir otra app.** La meta es hacer todo desde WhatsApp, donde ya está. Hoy solo salen avisos; el chat vive en el panel.
 2. **Se llena sola.** Foto y una línea crean el producto; el chat y los comprobantes registran lo demás.
 3. **Vende más.** Vitrina con enlace siempre al día, enlace por producto, texto listo para publicar.
 4. **Se siente como juego.** Resumen semanal estilo "Wrapped", sticker "VENDIDO" para stories, ganancia que sube.
@@ -58,7 +58,9 @@ Prioridad: P0 imprescindible, P1 importante, P2 si sobra tiempo, P3 etapa 3 (neg
 - **Importar lo que ya tenés** (P0): ver 4.8.
 - **Lote de fotos** (P1): 10 fotos con "lote, costó $60 en total" crea 10 productos y reparte el costo.
 - **Repetir producto** (P1): "otra igual" o "como la anterior" copia precio, costo y categoría.
-- **Variantes** (P1): un producto con opciones (talla, tono, color), cada una con su stock. Un solo nivel, sin combinaciones.
+- **Variantes** (P1): un producto con opciones (talla, tono, color) y cruce modelo × color (hasta 30 combinaciones), cada una con su stock, precio y costo.
+- **Categorías fijas** (P1): dos niveles (rubro > categoría) definidos por Kora; el producto elige una, nadie la inventa.
+- **Mi galería** (P1): las fotos que sube el negocio quedan guardadas para reutilizarlas.
 - **Audio** (P2): hablar en vez de escribir (transcripción en el servidor).
 - **Desde un post de Instagram** (P2): compartir la publicación para crear el producto. Depende de lo que Instagram permita.
 
@@ -69,10 +71,10 @@ Prioridad: P0 imprescindible, P1 importante, P2 si sobra tiempo, P3 etapa 3 (neg
 - **Bloqueo de doble promesa** (P0): si se quiere apartar algo no disponible, avisa para quién está. Lanza el evento `double_promise_blocked`.
 - **Pedidos con estados** (P0): pendiente, pagado, preparando, enviado, entregado, cancelado. Devuelto (P2) cuando se devuelve un pedido entregado.
 - **Pedido con varios productos** (P0): un pedido puede llevar varios productos y cantidades.
-- **Reenviar el chat del cliente** (P1): la IA propone las acciones y se confirman con un botón.
 - **Apartados que se enfrían** (P1): aviso "Ana apartó la chaqueta hace 3 días y no ha pagado. ¿La liberás?" con plazo configurable.
 - **Respuesta sugerida** (P1): mensaje corto en el tono del negocio para "¿sigue disponible?", precio, medidas, envío.
-- **Descuentos y combos** (P2): descuento en un pedido (monto o porcentaje) y combos tipo 2x1.
+- **Descuentos, ofertas y combos** (P2): descuento en un pedido (monto o porcentaje), ofertas con fechas, packs y "llevá y pagá" (2x1, 3x2).
+- **Comprar desde la tienda en línea** (P0): el cliente compra en tres pasos (datos, entrega, pago) o aparta sin pagar; no necesita cuenta.
 
 ### 4.3 Cobrar
 
@@ -89,7 +91,9 @@ Prioridad: P0 imprescindible, P1 importante, P2 si sobra tiempo, P3 etapa 3 (neg
 - **Vitrina pública** (P0): `/c/[negocio]`, siempre al día. Lo vendido sale, lo apartado se marca, el stock se muestra ("quedan 3").
 - **Enlace por producto** (P0): `/c/[negocio]/[codigo]`, para mandar al que pregunta "¿sigue disponible?".
 - **Apartar desde la vitrina** (P0): botón "Apartar" en el producto. Pide nombre, WhatsApp o @usuario, la opción si hay variantes, y que acepte que le escriban por WhatsApp. Crea un apartado con plazo (24 horas por defecto, configurable), baja la disponibilidad al instante y muestra al cliente una pantalla con los datos de pago, el total y el tiempo restante. La vendedora recibe un aviso por WhatsApp con botones "Confirmar" y "Liberar". Si no se paga a tiempo, el apartado vence solo y el producto vuelve a estar disponible. Cuidado contra abuso: máximo de apartados activos por contacto, límite de intentos por dispositivo, y la vendedora puede apagar la función.
-- **Carrito de varios productos** (P1): apartar varios en un solo pedido.
+- **Carrito de varios productos** (P1): comprar o apartar varios de una tienda en un solo pedido.
+- **Marketplace** (P1): los productos de las tiendas que quieran aparecer, con categorías, buscador y filtros.
+- **Reseñas** (P1): el cliente reseña lo que recibió; la tienda decide cuáles publicar.
 - **Botón de pedir por chat** (P0): abre WhatsApp o Instagram con el mensaje armado, para quien prefiera escribir.
 - **Texto sugerido para el post** (P1): al crear un producto, deja listo el texto para publicar.
 - **Sticker "VENDIDO"** (P1): imagen generada con la foto del producto para las stories.
@@ -100,12 +104,14 @@ Prioridad: P0 imprescindible, P1 importante, P2 si sobra tiempo, P3 etapa 3 (neg
 - **Costo real** (P0): compra, envío, importación, otros. Con reparto del envío entre varios productos (caso Capo).
 - **Gastos generales** (P0): empaque, publicidad, transporte, local, comisiones, otros. Se registran por chat ("gasté $5 en bolsas") o con un formulario corto, con categoría y fecha. Un gasto puede ligarse a un pedido (ej. el empaque de ese pedido).
 - **Ganancia real** (P0): la pantalla muestra dos números: "Ganancia de productos" y "Ganancia después de gastos". Ver la fórmula en la sección 10.
-- **Gastos recurrentes** (P2): alquiler, plan de datos, suscripciones.
+- **Balance** (P1): activos, pasivos, patrimonio y utilidad del periodo; cuentas, tarjetas de crédito, deudas con abonos, y cobros y pagos pendientes (ver [GESTION.md](GESTION.md)).
+- **Movimientos** (P1): el libro de ingresos, gastos y costos, con filtros.
+- **Gastos fijos** (P2): se anotan una vez y se registran solos cada mes.
 - **Precio sugerido** (P1): con el costo y el margen deseado, propone un precio.
 - **Resumen semanal estilo Wrapped** (P1): lo vendido, el mejor producto, lo apartado, la ganancia.
 - **Preguntas en lenguaje natural** (P1): "¿cuánto gané con la chaqueta?", "¿qué tengo apartado?", "¿quién me debe?".
 - **Poco stock** (P1): aviso cuando un producto baja de un número que la persona elige (por defecto 2).
-- **Productos dormidos** (P2): los que llevan más de 30 días sin moverse.
+- **Productos que no se mueven** (P2): los que llevan más de 30 días sin venderse.
 - **Gastos de feria o evento** (P2).
 
 ### 4.6 Envíos
@@ -163,14 +169,14 @@ Para ver y corregir, no para trabajar ahí. Lista de productos, pedidos, cliente
 - **Actividad por persona** (P2): lista de acciones y ventas de cada miembro.
 - **Quitar acceso** (P1): la dueña puede sacar a alguien al instante.
 
-### 4.11 Mostrador o punto de venta (P3)
+### 4.11 Vender (punto de venta)
 
-- **Pantalla Mostrador:** pensada para vender en persona. Búsqueda por nombre, código o código de barras, carrito, cantidad, descuento, método de pago y cobrar. Una venta en tres toques.
-- **Código de barras:** escanear con la cámara del celular o con un lector USB o Bluetooth (funciona como teclado). Al escanear un código nuevo, se ofrece asociarlo a un producto. Imprimir etiquetas con código de barras.
-- **Recibo:** digital por WhatsApp o imprimible.
-- **Cierre de caja:** se abre con el efectivo inicial. Al cerrar muestra las ventas en efectivo, las transferencias, los gastos del día y la diferencia contra lo contado.
-- **Sin internet:** se puede seguir vendiendo y se sincroniza al volver la conexión.
-- Una venta de mostrador descuenta de la existencia de su ubicación y crea un pedido entregado y pagado (origen `mostrador`).
+- **Pantalla Vender** (`/vender`): POS rápido para todas las tiendas. Búsqueda por nombre, código o código de barras, carrito, cantidad, descuento, método de pago y cobrar; también apartar o crear un pedido. Una venta en tres toques. En el código se llama `counter`.
+- **Código de barras:** escanear con la cámara o con un lector USB o Bluetooth. Un código desconocido se puede asociar a un producto. Imprimir etiquetas (P3).
+- **Recibo:** en pantalla; por WhatsApp o impreso (P3).
+- **Caja** (`/vender/caja`, solo si "Vendo en persona" está prendido): se abre con el efectivo inicial y al cerrar muestra si sobra o falta.
+- **Sin internet** (P3): seguir vendiendo y sincronizar al volver la conexión.
+- Una venta en persona descuenta la existencia y crea un pedido entregado y pagado (origen `mostrador`).
 
 ### 4.12 Ubicaciones, inventario y traslados
 
@@ -218,11 +224,11 @@ Para ver y corregir, no para trabajar ahí. Lista de productos, pedidos, cliente
 
 ### 4.18 Fuera de alcance
 
-Lectura automática de DMs de Instagram (depende de lo que permita su API), app nativa, modo oscuro y combinaciones de variantes (talla por color).
+Lectura automática de DMs de Instagram (depende de lo que permita su API), app nativa y combinaciones de variantes más allá de modelo × color. Pegar el chat de un cliente para armar pedidos existió y se quitó el 30 de octubre.
 
 ## 5. Asistente por chat
 
-Es el corazón del producto. Un solo motor (`features/assistant`) recibe un mensaje, lo entiende, ejecuta la acción y responde. Los canales son adaptadores intercambiables:
+Es **Kori**. Un solo motor (`features/assistant`) recibe un mensaje, lo entiende, ejecuta la acción y responde. Los canales son adaptadores intercambiables:
 
 - **WhatsApp** (canal principal). Para la demo: número de prueba de la API de WhatsApp Cloud de Meta o sandbox de Twilio. Producción requiere verificación del negocio en Meta.
 - **Chat dentro del panel** (respaldo y misma lógica). Si WhatsApp no está disponible, el chat del panel funciona igual. Se construye primero.
@@ -248,6 +254,8 @@ Un `ChannelAdapter` define: recibir mensaje (texto, imagen, audio), enviar respu
 | devolver | "Ana devolvió la chaqueta" | Devuelve al stock y ajusta ventas y ganancia |
 | trasladar | "pasá 10 llaveros del local a la bodega" | Mueve existencia entre ubicaciones |
 | comprar | "llegó el pedido de Capo: 10 llaveros a $1 y $5 de envío" | Registra la compra, suma existencia y actualiza el costo promedio |
+| marcar_entregado | "ya se entregó el pedido de Ana" | Pedido a entregado; si era contra entrega, cobra el saldo |
+| cambiar_precio | "subile el precio a las fundas a $8" | Cambia el precio y avisa la ganancia por unidad |
 | consultar | "¿qué tengo apartado?", "¿cuánto gané esta semana?" | Respuesta solo lectura |
 | deshacer | "deshacer" | Revierte la última acción |
 | ayuda | "ayuda" | Lista corta de lo que se puede decir |
@@ -274,59 +282,36 @@ WhatsApp Business solo deja responder libremente dentro de las 24 horas siguient
 
 ## 6. Estilo y colores
 
-Tono: cálido, juvenil y con carácter. Teal profundo para dar confianza, y rosa y ámbar para darle personalidad. Mucho aire y la foto del producto como protagonista.
+La marca se describe en [BRANDING.md](BRANDING.md) y los tokens viven en `src/app/globals.css` (se ven en `/design-system`). Si algo difiere, manda el código.
 
-Paleta:
-- Dark Teal `#003844`
-- Stormy Teal `#006C67`
-- Pink Mist `#F194B4`
-- Amber Flame `#FFB100`
-- Pearl Beige `#FFEBC6`
+- **Nombre:** Kora; el logotipo va en minúsculas (`kora`) en Cal Sans.
+- **Personaje:** Kori, una moneda lima, 2D, con contorno tinta.
+- **Tipografía:** Cal Sans en títulos (solo peso 400), DM Sans en texto.
 
-Cómo se usa:
-- Fondo: `#FFF7E8`
-- Superficie (tarjetas): `#FFFFFF`
-- Texto: Dark Teal
-- Texto secundario: `#4A6B73`
-- Primario (botones, pestaña activa, enlaces): Stormy Teal, con texto blanco
-- Acento: Amber Flame para el botón "+" (ícono en Dark Teal)
-- Pink Mist: acento de marca en detalles, ilustraciones, estados vacíos y el chip "Sugerido" de lo que propone la IA
-- Pearl Beige: fondos de chips y de bloques destacados
-- Bordes y divisores: `#EADFC8`
+| Token | Color | Para qué |
+|---|---|---|
+| `violeta-9` | `#5B3DF5` | Primario: botones y enlaces, texto blanco |
+| `turquesa-9` | `#19B5A5` | Color de marca |
+| `lima-9` | `#C8F169` | Acento, con texto `lima-12` |
+| `celeste-9` | `#5CC8FF` | Información |
+| `tinta-12` | `#0E1F2B` | Texto |
+| `tinta-1` | `#F9FAFA` | Fondo |
+| `peligro-10` | `#C0423B` | Errores y acciones destructivas |
 
-Contraste: Pink Mist y Amber Flame no sirven para texto sobre claro. Se usan como relleno, con texto o ícono en Dark Teal encima. Para texto de color se usan variantes oscuras (`#7A5200` para ámbar y `#9C3A60` para rosa).
-
-Estados de producto (siempre color + texto + ícono, nunca solo color):
-- Disponible: texto `#006C67`, fondo `#DDEFEE`
-- Apartado: texto `#7A5200`, fondo `#FFEBC6`
-- Vendido: texto `#4A6B73`, fondo `#E6EEEF`
-- Poco stock: mismo estilo que apartado, con el texto "Quedan N"
-
-Estados de pedido (con texto e ícono):
-- Pendiente: texto `#7A5200`, fondo `#FFEBC6`
-- Pagado: texto `#9C3A60`, fondo `#FCE4EC`
-- Preparando: texto `#006C67`, fondo `#DDEFEE`
-- Enviado: texto `#003844`, fondo `#DCE8EA`
-- Entregado: chip lleno en `#006C67`, texto blanco e ícono de check
-- Cancelado / error: `#B3261E` (único color fuera de la paleta, reservado para errores)
-
-Todas las combinaciones de texto cumplen contraste de al menos 4.5 a 1.
-
-Modo oscuro: fuera del alcance por ahora.
-
-Tipografía: Plus Jakarta Sans (Google Fonts). Títulos 700, texto 400/500.
-
-Componentes: tarjetas de 16 px de radio, chips redondeados, botones de 48 px de alto, áreas táctiles de al menos 44 px, foto del producto siempre protagonista.
+- **Formas:** botones píldora y tarjetas amplias tipo iOS; gradientes con grano solo en publicidad.
+- **Dos registros:** la landing, las vitrinas y el Marketplace son juguetones; el panel es sobrio.
+- **Estados** de producto y de pedido: siempre color, texto e ícono.
+- **Voz:** de vos, cercana y sin tecnicismos. "Dinero", nunca "plata".
+- **Modo oscuro:** el panel lo ofrece (claro, oscuro o como el sistema); falta revisarlo en todas las pantallas.
+- La vitrina usa además el color que elige cada tienda.
 
 ### 6.1 Que no se vea "hecho con IA"
 
-- Sin degradados morados o azules, sin brillos, sin íconos de chispas por todos lados y sin emojis decorativos en la interfaz.
-- La IA no es la protagonista: se integra en el flujo. Los botones dicen lo que hacen ("Completar con la foto", "Revisar mensaje"), no "Generar con IA". Lo que propone la IA lleva un chip pequeño "Sugerido" y siempre es editable.
-- Sin chatbot flotante y sin "Powered by AI". El chat del panel es una pantalla normal, no un globo.
-- Textos en español salvadoreño natural (voseo: "subí", "tenés"), frases cortas, sin frases de relleno ("potencia tu negocio"). Los textos se escriben a mano, también los de estados vacíos y errores, y los mensajes del asistente por WhatsApp.
-- Visual simple: la foto manda. Tarjetas con borde o una sola sombra suave (sin glassmorphism), radios y espaciados consistentes, una sola familia tipográfica, ilustraciones mínimas.
-- Datos reales en la demo: productos de verdad, con fotos propias. Nada de "Producto 1", lorem ipsum ni fotos de stock.
-- Animaciones solo funcionales: transiciones cortas (150 a 200 ms) que confirman una acción.
+- Sin degradados morados o azules de relleno, sin brillos ni íconos de chispas por todos lados y sin emojis decorativos.
+- La IA no es la protagonista: los botones dicen lo que hacen ("Completar con la foto"), no "Generar con IA". Lo que propone es siempre editable. Sin "Powered by AI".
+- Textos en español salvadoreño natural, frases cortas, sin relleno ("potencia tu negocio"), escritos a mano.
+- La foto del producto manda. Datos reales en la demo, nada de "Producto 1" ni lorem ipsum.
+- En el panel, animaciones solo funcionales (150 a 200 ms). La landing puede tener más movimiento.
 
 ### 6.2 Accesibilidad
 
@@ -335,7 +320,7 @@ Meta: WCAG 2.2 nivel AA.
 - Contraste de texto de al menos 4.5 a 1, y de al menos 3 a 1 en íconos y bordes de controles.
 - Nada se comunica solo con color: estados con color, texto e ícono.
 - Áreas táctiles de al menos 44 × 44 px, con espacio entre ellas.
-- Todo se puede usar con teclado en escritorio, con foco visible (anillo de 2 px en Stormy Teal) y orden lógico. Las hojas inferiores y diálogos atrapan el foco, cierran con Esc y devuelven el foco a quien los abrió.
+- Todo se puede usar con teclado en escritorio, con foco visible (anillo visible con el token `ring`) y orden lógico. Las hojas inferiores y diálogos atrapan el foco, cierran con Esc y devuelven el foco a quien los abrió.
 - HTML semántico (`button`, `nav`, `main`, títulos en orden, listas) y `<html lang="es">`.
 - Todo campo tiene su etiqueta visible (no solo placeholder). Los errores se muestran en texto junto al campo y se asocian con `aria-describedby`.
 - Confirmaciones como "Producto marcado como vendido" se anuncian con `aria-live`.
@@ -347,47 +332,36 @@ Meta: WCAG 2.2 nivel AA.
 
 ## 7. Navegación
 
-Barra inferior con 4 pestañas y un botón central "+":
-- Inicio
-- Productos
-- (+) Acción rápida: nuevo producto / registrar venta / hablar con el asistente / pegar chat
-- Pedidos
-- Ganancia
+El panel tiene una barra lateral que se recoge a íconos (en celular es un cajón) y una barra de arriba con buscador (⌘K), avisos y cuenta. Kori también está en una burbuja en todo el panel.
 
-Ajustes se abre desde el avatar arriba a la derecha en Inicio. La vitrina pública y el seguimiento público no tienen barra inferior.
+- **Vender:** Inicio, Vender, Productos, Pedidos, Clientes.
+- **Dinero:** Movimientos, Balance.
+- **Tu negocio:** Kori, Mi tienda (solo dueña), vitrina y Marketplace.
 
-Mapa:
+Las páginas públicas no llevan el menú del panel.
 
-    Login → Crear negocio → Vincular WhatsApp → Inicio
-    Inicio ─ Productos ─ Detalle de producto ─ Editar producto
-          │           ├ Nuevo producto (foto → ficha con IA)
-          │           └ Inventario (conteo y traslados) | Compras y proveedores
-          ├ (+) ─ Nuevo producto | Registrar venta o apartado | Mostrador | Asistente (chat) | Pegar chat de cliente
-          ├ Pedidos ─ Detalle de pedido (cobro y envío) | Clientes
-          ├ Ganancia ─ Resumen semanal | Reportes | Gastos | Preguntarle a la app
-          └ Ajustes ─ Vitrina (enlace y apariencia) | WhatsApp | Datos de pago | Envíos y paquetera | Importar y exportar | Equipo y roles | Ubicaciones | Tienda web | Facturación | API | Plan y privacidad
-    Público: /c/[negocio] (vitrina)  ·  /c/[negocio]/[codigo] (producto y apartar)  ·  /c/[negocio]/apartado/[id] (confirmación con datos de pago)  ·  /p/[pedido] (seguimiento)
+    Login → Crear negocio → Inicio
+    Público: /c/[tienda]  ·  /c/[tienda]/[codigo] (/comprar, /apartar)  ·  /c/[tienda]/carrito  ·  /p/[pedido]  ·  /marketplace
+
+El mapa completo de rutas y carpetas está en [FEATURES.md](FEATURES.md#mapa-del-repo).
 
 ### 7.1 Responsive
 
-Prioridad: móvil. Una sola app que se adapta, no dos versiones.
+Prioridad: móvil. Una sola app que se adapta.
 
-- Móvil (hasta 767 px): barra inferior con pestañas y botón "+". Es la experiencia principal y la que se diseña primero.
-- Escritorio (desde 768 px): la barra inferior pasa a un menú lateral. Contenido centrado con ancho máximo (unos 1100 px). Listas con más columnas. Formularios y hojas inferiores se abren como paneles o diálogos centrados.
-- Vitrina y seguimiento públicos: cuadrícula de 2 columnas en móvil y de 3 a 4 en escritorio.
-- Equipo en un local (P3): el mostrador, los reportes y las compras se usan sobre todo en escritorio, con dos paneles (lista a la izquierda, detalle a la derecha).
+- Móvil: una columna, barra lateral como cajón, botones de 44 px.
+- Escritorio: barra lateral fija y panel de contenido; listas como tablas.
+- Vitrina y seguimiento: 2 columnas en móvil, 3 a 4 en escritorio.
 
 ## 8. Pantallas
 
-**1. Login y crear negocio.** Entrar con Google o correo. Pide solo nombre del negocio y usuario de Instagram. Después, vincular WhatsApp (código de verificación). Termina en Inicio con un primer paso: "Mandá la foto de tu primer producto".
+**1. Login y crear negocio.** Entrar con Google o correo. Tres pantallas: el negocio y vos (con el trato); qué hacés, rubro y frase; cómo vendés y tienda en línea. Solo el nombre es obligatorio. Vincular WhatsApp queda pendiente.
 
 **2. Inicio.**
-- Contadores: disponibles, apartados, vendidos.
-- Pedidos que requieren acción (pendiente de pago, por enviar).
-- Apartados que se enfrían.
-- Ganancia de la semana.
-- Accesos rápidos: nuevo producto, registrar venta, hablar con el asistente.
-- Estado vacío con una sola acción clara.
+- Selector de periodo (el mes por defecto).
+- Vendiste, Ganancia, Gastos y Pedidos, con el cambio contra el periodo anterior.
+- Gráfico de ventas y gastos, "Para atender hoy" y pedidos recientes.
+- Estado vacío con una sola acción: registrar venta.
 
 **3. Productos.**
 - Lista con foto, nombre, código, precio, chip de estado, cantidad disponible y ganancia estimada.
@@ -414,12 +388,9 @@ Prioridad: móvil. Una sola app que se adapta, no dos versiones.
 - Confirmar crea el pedido y actualiza el producto.
 - Si no hay disponibilidad: "Ya está apartada para @ana". Esta pantalla evita la doble promesa.
 
-**7. Asistente (chat).** Misma conversación que por WhatsApp, dentro del panel: caja de texto, adjuntar foto, botones de respuesta rápida. Muestra las acciones aplicadas con "Deshacer".
+**7. Kori (chat).** Misma conversación que por WhatsApp, dentro del panel: caja de texto, adjuntar foto, botones de respuesta rápida. Muestra las acciones aplicadas con "Deshacer".
 
-**8. Pegar chat de cliente.**
-- Se pega texto de una conversación o se sube una captura.
-- La IA propone acciones: "Apartar chaqueta negra para @ana", "Marcar pagado el pedido de @luis".
-- Cada acción tiene Confirmar o Descartar. Nada se aplica sin confirmación.
+**8. Vender y caja.** Ver 4.11.
 
 **9. Pedidos.**
 - Pestañas por estado: pendiente, pagado, preparando, enviado, entregado.
@@ -433,14 +404,11 @@ Prioridad: móvil. Una sola app que se adapta, no dos versiones.
 - Botón para copiar el mensaje con el enlace de seguimiento.
 - Si vino de la vitrina, muestra el tiempo que le queda al apartado y botones "Confirmar" y "Liberar".
 
-**11. Ganancia.**
-- Por periodo (semana, mes): vendido, costo de productos, gastos, ganancia de productos y ganancia después de gastos. Lo por cobrar aparece aparte.
-- Ranking de productos por ganancia.
-- Aviso si hay ventas sin costo registrado.
-- Resumen semanal estilo Wrapped.
-- Campo "Preguntale a la app".
+**11. Balance y Movimientos.**
+- Balance: patrimonio, activos, pasivos y utilidad del periodo; cobros y pagos pendientes; estado de resultados.
+- Movimientos: libro de ingresos, gastos y costos, con filtros y gráfico.
 
-**12. Ajustes.** Perfil del negocio, enlace de la vitrina, logo y color, WhatsApp vinculado, datos de pago, tarifas de envío y paquetera, plazo para apartados y límite por contacto, aviso de poco stock, importar y exportar, equipo y roles, ubicaciones, tienda web, facturación, API, plan, privacidad, cerrar sesión.
+**12. Ajustes.** Mi tienda (pestañas Negocio, Tienda en línea, Apariencia, Ventas, Pagos y Envíos), equipo y roles, reseñas y exportar. Ubicaciones, tienda web, facturación, API y plan llegan con sus etapas.
 
 **13. Vitrina pública** (`/c/[negocio]`).
 - Cuadrícula de fotos con precio y chip de disponibilidad en tiempo real ("Disponible", "Apartado", "Quedan 3").
@@ -448,7 +416,7 @@ Prioridad: móvil. Una sola app que se adapta, no dos versiones.
 - Botón "Pedir por WhatsApp / Instagram" que abre el chat con el mensaje armado.
 - Presentación cuidada: es parte de lo que venden (Koa y Capo).
 
-**14. Producto público** (`/c/[negocio]/[codigo]`). Fotos, precio, variantes, disponibilidad, "Apartar" y "Pedir por chat". Al apartar: formulario corto (nombre, contacto, variante, dirección de envío si hace falta, casilla para que le escriban por WhatsApp), y luego la pantalla de confirmación con total, datos de pago y tiempo restante.
+**14. Producto público** (`/c/[negocio]/[codigo]`). Fotos, precio, variantes, disponibilidad, "Comprar ahora", "Apartar" (según lo que permita la tienda) y "Pedir por chat". Al apartar: formulario corto (nombre, contacto, variante, dirección de envío si hace falta, casilla para que le escriban por WhatsApp), y luego la pantalla de confirmación con total, datos de pago y tiempo restante.
 
 **15. Seguimiento público** (`/p/[pedido]`). El cliente ve el estado y el número de seguimiento sin escribir al vendedor (caso de Capo).
 
@@ -458,7 +426,7 @@ Prioridad: móvil. Una sola app que se adapta, no dos versiones.
 
 **18. Importar.** Subir archivo, revisar el mapeo de columnas que propone la app, vista previa con errores marcados, confirmar y opción de deshacer la importación.
 
-**19. Mostrador (P3).** Búsqueda o escaneo, carrito, descuento, método de pago, cobrar, recibo y cierre de caja.
+**19. Marketplace** (`/marketplace`). Categorías, buscador, filtros, ofertas, tiendas, carritos, mis pedidos y cuenta de comprador.
 
 **20. Inventario (P2 conteo, P3 traslados).** Elegir ubicación, contar, ver diferencias y ajustar con motivo. Traslados entre ubicaciones con historial.
 
@@ -478,7 +446,6 @@ Principio: la IA propone y la persona confirma lo delicado, y se integra en el f
 
 - **Entender mensaje.** Entrada: texto del chat. Salida: intención y parámetros (JSON validado con zod). No ejecuta nada por sí misma.
 - **Foto a ficha.** Entrada: imagen. Salida: nombre, descripción, categoría, talla o tono si se ve. El costo y el precio los pone la persona.
-- **Chat de cliente a acciones.** Entrada: texto o captura. Salida: lista de acciones propuestas con producto y cliente. Requiere confirmación.
 - **Comprobante.** Entrada: captura de transferencia. Salida: monto, fecha, referencia. El código compara con el pedido.
 - **Dirección.** Entrada: texto pegado del chat. Salida: departamento, municipio, dirección, referencia y teléfono en campos, para confirmar.
 - **Importación.** Entrada: columnas de un CSV o Excel. Salida: a qué campo corresponde cada una (se confirma antes de crear nada).
@@ -486,7 +453,7 @@ Principio: la IA propone y la persona confirma lo delicado, y se integra en el f
 - **Preguntas en lenguaje natural.** Solo lectura, con funciones predefinidas (ganancia por producto, productos por estado, pedidos pendientes). Sin consultas libres a la base.
 - **Resumen semanal.** Texto sobre cifras ya calculadas.
 
-Limitaciones: la lectura automática de DMs de Instagram depende de lo que permita su API; por ahora la persona pega o reenvía la conversación. Si la IA no está segura, pregunta; no adivina.
+Limitaciones: la lectura automática de DMs de Instagram depende de lo que permita su API; no se hace. Si la IA no está segura, pregunta; no adivina.
 
 ## 10. Reglas de estado
 
@@ -533,7 +500,7 @@ Estas reglas viven en un solo lugar (`domain/`), con pruebas, y las usan la UI, 
 - `costo_producto`: producto_id, tipo (compra, envío, importación, otro), monto, por_unidad (bool).
 - `cliente`: id, negocio_id, nombre, contacto, notas, acepta_whatsapp (bool), creado_en.
 - `pedido`: id, negocio_id, cliente_id, canal, origen (vitrina, whatsapp, panel, mostrador, tienda_web), atendido_por, estado, descuento, envio_cobrado, envio_absorbido, total, saldo, vence_en, creado_en.
-- `pago`: id, pedido_id, monto, metodo (transferencia, efectivo, contra_entrega), fecha, comprobante.
+- `pago`: id, pedido_id, monto, metodo (transferencia, que en pantalla es "cuenta digital"; efectivo; contra_entrega), fecha, comprobante.
 - `envio`: pedido_id, modo (retiro, propio, paquetera), paquetera, guia, departamento, municipio, direccion, referencia, costo_real, estado, etiqueta_url, monto_contra_entrega.
 - `gasto`: id, negocio_id, categoria, monto, fecha, pedido_id (opcional), recurrente (bool).
 - `metodo_pago_negocio`: negocio_id, tipo, datos, activo.
@@ -575,9 +542,9 @@ Se conectan así a las métricas del tablero:
 ## 13. Stack
 
 - Next.js + TypeScript + Tailwind, como PWA instalable.
-- Base de datos, autenticación y almacenamiento de fotos: Supabase (rápido de montar), o MongoDB si se prefiere el stack conocido.
-- IA: Claude API (visión para foto a ficha, comprobantes y chat de cliente).
-- WhatsApp: API de WhatsApp Cloud (Meta) o Twilio, detrás de `ChannelAdapter`.
+- Base de datos, autenticación y almacenamiento de fotos: Supabase.
+- IA: OpenAI (`gpt-4.1-mini` por defecto; visión para foto a ficha y comprobantes).
+- WhatsApp: API de WhatsApp Cloud (Meta), detrás de `ChannelAdapter`.
 - Paquetera: detrás de `CarrierAdapter` (Boxful primero si se consigue acceso; adaptador manual como respaldo).
 - Tareas programadas: Vercel Cron o Supabase (pg_cron / Edge Functions) para vencer apartados, avisos con plantilla y resumen semanal.
 - Analítica: Mixpanel.
@@ -586,7 +553,7 @@ Se conectan así a las métricas del tablero:
 ### 13.1 Buenas prácticas de código
 
 **Modularidad**
-- Carpetas por funcionalidad: `features/products`, `features/orders`, `features/payments`, `features/shipping`, `features/customers`, `features/expenses`, `features/import`, `features/team`, `features/pos`, `features/inventory`, `features/purchases`, `features/reports`, `features/integrations`, `features/billing`, `features/catalog`, `features/assistant`, `features/ai`, `features/analytics`. Cada una con sus componentes, hooks, servicios y tipos.
+- Carpetas por funcionalidad: `features/products`, `features/orders`, `features/payments`, etc. Cada una con su repositorio, `ui/`, `actions/` y lógica (lista actual en el README).
 - UI compartida en `components/ui` (Button, Chip, Sheet, Card, Field).
 - La lógica de negocio vive fuera de los componentes, en funciones puras en `domain/`: ganancia (de productos y después de gastos), reglas de estado, reparto de costos, costo promedio, saldos y abonos, vencimiento de apartados. Con pruebas.
 - Capa de datos aislada (repositorios): la UI nunca llama directo a la base de datos. Cambiar de Supabase a Mongo solo toca esa capa.
@@ -639,7 +606,7 @@ Lo que sigue es la etapa 2 y 3 (sección 18). Se construye en este orden, y lo q
 17. Equipo y roles: invitar, permisos por rol, asistente por WhatsApp para cada persona, actividad por persona.
 18. Marca, categoría y condición, conteo de inventario y reportes básicos (lo más vendido, interés contra ventas).
 19. Ubicaciones, existencia por ubicación y traslados.
-20. Mostrador, código de barras, recibo y cierre de caja, con venta sin conexión.
+20. Vender: código de barras y caja (hechos); recibo, etiquetas y venta sin conexión.
 21. Compras y proveedores, cuentas por pagar y reposición sugerida.
 22. Reportes completos: margen, por ubicación y por persona, inventario valorizado.
 23. API y webhooks, y tienda web con `StoreAdapter`.
@@ -732,51 +699,17 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  E["Entrar y crear negocio<br/>vincular WhatsApp"] --> I[Inicio]
-  I --> PR[Productos]
-  I --> MAS["(+) Acción rápida"]
-  I --> PE[Pedidos]
-  I --> GA[Ganancia]
-  I -.-> AJ["Ajustes (avatar)"]
-
-  PR --> PR1["Detalle de producto: reponer, editar, enlace"]
-  PR --> PR2["Nuevo producto: foto, ficha, costo, variantes"]
-  PR --> PR3["Inventario: conteo y traslados"]
-  PR --> PR4["Compras y proveedores"]
-
-  MAS --> M1[Nuevo producto]
-  MAS --> M2[Registrar venta o apartado]
-  MAS --> M5[Mostrador]
-  MAS --> M3["Asistente (chat)"]
-  MAS --> M4[Pegar chat de cliente]
-
-  PE --> PE1["Detalle de pedido: cobro, abonos, envío, guía"]
-  PE --> PE2["Clientes: historial y quién me debe"]
-
-  GA --> G1[Resumen semanal]
-  GA --> G4[Reportes]
-  GA --> G2[Gastos]
-  GA --> G3[Preguntarle a la app]
-
-  AJ --> A1["Vitrina: enlace, logo y color"]
-  AJ --> A2[WhatsApp vinculado]
-  AJ --> A3[Datos de pago]
-  AJ --> A4["Envíos: tarifas y paquetera"]
-  AJ --> A5[Importar y exportar]
-  AJ --> A7[Equipo y roles]
-  AJ --> A8[Ubicaciones]
-  AJ --> A9[Tienda web]
-  AJ --> A10[Facturación]
-  AJ --> A11[API]
-  AJ --> A6[Plan y privacidad]
-
-  subgraph PUB["Páginas públicas, sin barra inferior"]
-    U1["/c/negocio: vitrina"]
-    U2["/c/negocio/codigo: producto y apartar"]
-    U3["/c/negocio/apartado/id: datos de pago"]
-    U4["/p/pedido: seguimiento"]
-  end
-  A1 -.-> U1
+  E["Entrar y crear negocio"] --> I[Inicio]
+  I --> V["Vender y caja"]
+  I --> PR["Productos: nuevo, lote, importar, promociones"]
+  I --> PE["Pedidos: cobro y envío"]
+  I --> CL[Clientes]
+  I --> DI["Movimientos y Balance"]
+  I --> K[Kori]
+  I --> AJ["Ajustes: Mi tienda, equipo, reseñas, exportar"]
+  AJ -.-> VI["Vitrina /c/tienda"]
+  VI --> SE["Seguimiento /p/pedido"]
+  MK[Marketplace] --> VI
 ```
 
 ### 17.3 Estados
@@ -829,7 +762,7 @@ flowchart TB
   AP["API v1<br/>claves por negocio"] <--> DO
 
   AC --> DB[("Base de datos<br/>usuarios, fotos, repositorios")]
-  AS <--> IA["Claude API<br/>visión y texto, ai/provider"]
+  AS <--> IA["OpenAI<br/>visión y texto, ai/provider"]
   NUCLEO --> JOB["Tareas programadas<br/>vencer apartados, avisos, resumen"]
   NUCLEO --> MX["Mixpanel<br/>un solo track"]
 ```
@@ -846,7 +779,7 @@ Kora nace para quien vende por redes sociales y WhatsApp, y crece con el negocio
 
 **Etapa 2: crecés.** Ayudante con permisos (4.10), conteo de inventario (4.12), reportes básicos (4.14), más volumen, paquetera integrada, fiado y clientes frecuentes (4.7). Es lo marcado P1 y P2.
 
-**Etapa 3: tenés local y equipo.** Mims, MG Vinyls. Es lo marcado P3: roles completos (4.10), mostrador y código de barras (4.11), varias ubicaciones y traslados (4.12), compras y proveedores (4.13), reportes completos (4.14), tienda web y API (4.15), facturación electrónica (4.16) y pagos en línea (4.17).
+**Etapa 3: tenés local y equipo.** Mims, MG Vinyls. Es lo marcado P3: roles completos (4.10), venta sin conexión, recibo y etiquetas (4.11), varias ubicaciones y traslados (4.12), compras y proveedores (4.13), reportes completos (4.14), tienda web y API (4.15), facturación electrónica (4.16) y pagos en línea (4.17).
 
 ### 18.2 Cómo se construye
 

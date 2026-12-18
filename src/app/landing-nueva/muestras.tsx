@@ -1,4 +1,8 @@
-import { Toldo } from "@/components/ui/Toldo";
+import type { ReactNode } from "react";
+import { ListaMenuVertical } from "@/components/nav/ListaMenuVertical";
+import { ajustesEscritorio, pestanas } from "@/components/nav/menu";
+import { Logo } from "@/components/ui/Logo";
+import { PedidosRecientes } from "@/features/home/ui/PedidosRecientes";
 import { MarcaTienda } from "@/features/catalog/ui/MarcaTienda";
 import { TarjetaDeVitrina } from "@/features/catalog/ui/TarjetaDeVitrina";
 import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
@@ -22,12 +26,12 @@ const AHORA = new Date("2026-12-14T16:00:00Z");
 const foto = (n: string) => `/landing/nueva/${n}.webp`;
 
 const catalogo = [
-  { codigo: 12, nombre: e.nombre, fotos: [FOTO], precio: PRECIO, quedan: 3 },
-  { codigo: 8, nombre: "Aretes de perla", fotos: [foto("aretes")], precio: 700, quedan: 9 },
-  { codigo: 15, nombre: "Bolsa de manta", fotos: [foto("bolsa")], precio: 1800, quedan: 5 },
-  { codigo: 9, nombre: "Vela de soya", fotos: [foto("vela")], precio: 1000, quedan: 7 },
-  { codigo: 21, nombre: "Maceta pintada", fotos: [foto("maceta")], precio: 1200, quedan: 2 },
-  { codigo: 17, nombre: "Diadema con nudo", fotos: [foto("diadema")], precio: 500, quedan: 8 },
+  { codigo: 12, nombre: e.nombre, categoria: "Hogar", fotos: [FOTO], precio: PRECIO, quedan: 3 },
+  { codigo: 8, nombre: "Aretes de perla", categoria: "Accesorios", fotos: [foto("aretes")], precio: 700, quedan: 9 },
+  { codigo: 15, nombre: "Bolsa de manta", categoria: "Accesorios", fotos: [foto("bolsa")], precio: 1800, quedan: 5 },
+  { codigo: 9, nombre: "Vela de soya", categoria: "Hogar", fotos: [foto("vela")], precio: 1000, quedan: 7 },
+  { codigo: 21, nombre: "Maceta pintada", categoria: "Hogar", fotos: [foto("maceta")], precio: 1200, quedan: 2 },
+  { codigo: 17, nombre: "Diadema con nudo", categoria: "Accesorios", fotos: [foto("diadema")], precio: 500, quedan: 8 },
 ];
 
 const tarjeta = (p: (typeof catalogo)[number], prioridad: boolean) => (
@@ -42,7 +46,7 @@ const tarjeta = (p: (typeof catalogo)[number], prioridad: boolean) => (
     p={{
       codigo: p.codigo,
       nombre: p.nombre,
-      categoria: null,
+      categoria: p.categoria,
       fotos: p.fotos,
       precioMinimo: p.precio,
       precioMaximo: p.precio,
@@ -62,8 +66,7 @@ const tarjeta = (p: (typeof catalogo)[number], prioridad: boolean) => (
 const vitrina = (prioridad: boolean) => (
   <MarcaTienda color={null}>
     <div className="bg-superficie text-texto">
-      <Toldo className="h-7" rayas={22} />
-      <div className="px-4 pt-5 pb-4">
+      <div className="px-4 py-5">
         <p className="font-heading text-2xl">{e.tienda}</p>
         <p className="text-sm text-texto-2">{e.frase}</p>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">{catalogo.map((p, i) => tarjeta(p, prioridad && i < 3))}</div>
@@ -112,7 +115,59 @@ const cifra = (etiqueta: string, valor: string, corto: string, sube: boolean, ic
   />
 );
 
+const grafico = (
+  <GraficoPeriodo
+    subtitulo="Diciembre, por semana"
+    puntos={[
+      { etiqueta: "1–7", vendido: 128, gastos: 61, pedidos: 9 },
+      { etiqueta: "8–14", vendido: 164, gastos: 70, pedidos: 11 },
+      { etiqueta: "15–21", vendido: 141, gastos: 48, pedidos: 9 },
+      { etiqueta: "22–28", vendido: 179, gastos: 75, pedidos: 12 },
+    ]}
+  />
+);
+
+/** La app por dentro: el menú lateral y una pantalla, con los componentes reales y datos de ejemplo. */
+const marcoApp = (ruta: "/inicio" | "/pedidos", titulo: string, subtitulo: string, contenido: ReactNode) => (
+  <div className="flex min-h-full bg-fondo text-texto">
+    <aside className="flex w-60 shrink-0 flex-col gap-4 border-r border-linea bg-superficie p-4">
+      <Logo />
+      <ListaMenuVertical items={[...pestanas, ...ajustesEscritorio]} ruta={ruta} porAtender={3} slug="barro-y-sol" esDuena />
+    </aside>
+    <div className="flex min-w-0 flex-1 flex-col gap-4 p-6">
+      <div>
+        <h2 className="text-2xl font-semibold">{titulo}</h2>
+        <p className="text-sm text-texto-2">{subtitulo}</p>
+      </div>
+      {contenido}
+    </div>
+  </div>
+);
+
+const nuevoPedido = pedido(17, "Dani", 0, { canal: "vitrina", estado: "pendiente", venceEn: new Date("2026-12-15T16:00:00Z"), saldo: PRECIO });
+
+const heroInicio = marcoApp(
+  "/inicio",
+  "Inicio",
+  "Así va diciembre en Barro y Sol.",
+  <>
+    <div className="grid grid-cols-3 gap-3">
+      {cifra("Ganancia", "$274", "+12%", true, "moneda")}
+      {cifra("Vendiste", "$612", "+18%", true, "moneda")}
+      {cifra("Pedidos", "41", "+6", true, "caja")}
+    </div>
+    {grafico}
+    <PedidosRecientes pedidos={[nuevoPedido, ...pedidos.slice(0, 3)]} />
+  </>,
+);
+
+const heroPedidos = marcoApp("/pedidos", "Pedidos", "Todo lo que te han comprado y apartado.", <ListaPedidos pedidos={[nuevoPedido, ...pedidos.slice(0, 4)]} ahora={AHORA} puedeVender={false} mostrarEstado />);
+
 export const muestras: Muestras = {
+  heroTienda: <div className="h-full bg-superficie text-texto">{vitrina(true)}</div>,
+  heroPedidos,
+  heroInicio,
+  producto: <MarcaTienda color={null}>{tarjeta(catalogo[0], true)}</MarcaTienda>,
   // Los recortes de "Funciones": la parte que importa de cada pantalla, que después se amplía
   catalogo: (
     <MarcaTienda color={null}>

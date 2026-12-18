@@ -7,17 +7,24 @@ export const landingNueva = {
   menu: { funciones: "Funciones", precios: "Precios", preguntas: "Preguntas" },
   unirme: "Unirme a la lista de espera",
   unirmeCorto: "Lista de espera",
+  aviso: { titulo: "Nuevo pedido #17", texto: "Dani compró en tu tienda" },
+  vende: {
+    titulo: "Vendé",
+    texto: "Compartís un enlace y tus clientes compran o apartan sin crear cuenta.",
+    pasos: "Recorrido",
+    lista: ["Vendé", "Cobrá", "Ganá"],
+  },
   // Las cinco escenas del inicio, en orden
   hero: {
     etiqueta: "Para quienes venden por Instagram y WhatsApp",
     titulo: "Tu tienda en línea y tus cuentas claras",
-    ver: "Ver cómo funciona",
-    nota: "Precios de lanzamiento desde $0",
-    fotos: "Productos de una tienda de ejemplo",
+    lineas: ["Tu tienda", "en línea y tus", "cuentas claras"],
+    persona: "Vendedora sonriente entregando un paquete",
+    urls: ["kora.app/c/barro-y-sol", "kora.app/pedidos", "kora.app/inicio"],
   },
   escenas: {
     desorden: { titulo: "Vender por chat se desordena rápido", texto: "Precios que repetís, apartados de memoria y pagos sin anotar." },
-    enlace: { titulo: "Compartí un solo enlace", texto: "Tus clientes ven precios y existencias, y compran o apartan sin crear cuenta." },
+    enlace: { titulo: "Tu tienda, lista para compartir", texto: "Un solo enlace con tus productos, precios y existencias. Tus clientes compran o apartan sin crear cuenta." },
     pedidos: { titulo: "Cada pedido, en su lugar", texto: "Quién pagó, quién debe y qué falta enviar." },
     ganancia: { titulo: "Sabé cuánto ganás en cada venta", texto: "Anotás el costo una vez y Kora calcula el resto." },
   },
@@ -47,8 +54,8 @@ export const landingNueva = {
   },
   preguntasCliente: ["¿Todavía lo tenés?", "¿Cuánto cuesta?", "¿Hacés envíos?", "Apartame uno 🙏", "¿Aceptás transferencia?", "¿Ya va en camino?", "¿Hay en otro color?", "Mañana te pago"],
   orden: {
-    antes: "Así se vende hoy",
-    despues: "Así se ve con Kora",
+    antes: "Antes",
+    despues: "Con Kora",
     texto: "El mismo día, los mismos clientes. Bajá y mirá cómo se acomoda.",
     notas: [
       { quien: "Ana", dice: "¿Todavía hay la taza?", orden: "Apartada para Ana", estado: "Vence en 5 h" },
@@ -71,7 +78,7 @@ export const landingNueva = {
     ],
   },
   kori: {
-    titulo: "¿Con las manos ocupadas? Escribile a Kora",
+    titulo: "¿Con las manos ocupadas? Escribile a Kori",
     texto: "Dentro de la app, en un chat. Los montos los calcula el sistema y todo se puede deshacer.",
     deshacer: "Deshacer",
     mensajes: [

@@ -184,7 +184,7 @@ Todo lo que [app.md](app.md) pide y la app todavía no tiene. Entre paréntesis,
 - ❌ **Pagos en línea con tarjeta** (4.17): enlace de pago desde el mensaje de cobro. En la compra de la vitrina la tarjeta aparece como "Próximamente".
 
 ### Fuera de alcance, a propósito
-- ❌ Leer los mensajes directos de Instagram automáticamente, app nativa, modo oscuro y combinaciones de variantes más allá de modelo × color (4.18).
+- ❌ Leer los mensajes directos de Instagram automáticamente, app nativa y combinaciones de variantes más allá de modelo × color (4.18).
 - ❌ Pegar el chat de un cliente para que Kori arme los pedidos: existió y se quitó el 30 de octubre.
 
 ## Mapa del repo
