@@ -10,7 +10,6 @@ import { SelectorFecha } from "@/components/ui/SelectorFecha";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { useToast } from "@/components/ui/Toast";
 import {
-  aDolares,
   hoyEnElSalvador,
   leerDescuento,
   leerDolares,
@@ -19,7 +18,7 @@ import {
   type Descuento,
 } from "@/domain";
 import { soloNumero } from "@/lib/entrada";
-import { formatearDia, formatearDolares } from "@/lib/formato";
+import { dolaresTexto, formatearDia, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { programarOferta, quitarOferta } from "../actions/ofertas";
 import type { OfertaProducto } from "../repositorio";
@@ -100,7 +99,7 @@ export function OfertaProducto({
   const tipo: Descuento["tipo"] = descuento?.tipo ?? "monto";
   const textoRebaja = descuento
     ? descuento.tipo === "monto"
-      ? aDolares(descuento.valor).toFixed(2)
+      ? dolaresTexto(descuento.valor)
       : String(descuento.valor)
     : valor;
   const nuevos = descuento

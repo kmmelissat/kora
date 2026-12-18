@@ -14,7 +14,9 @@
     "imagenes-pasos": "node --env-file=.env.local scripts/imagenes-pasos.mts",
     "imagenes-landing": "node --env-file=.env.local scripts/imagenes-landing.mts",
     "fotos-sueltas": "node --env-file=.env.local scripts/fotos-sueltas.mts",
-    "esquema": "node scripts/esquema-actual.mts"
+    "esquema": "node scripts/esquema-actual.mts",
+    "diagramas": "ACTUALIZAR_DIAGRAMAS=1 vitest run src/domain/transicionesPedido",
+    "capturas": "node scripts/capturas.mts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -47,6 +49,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
+    "playwright": "1.63.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.0.5"

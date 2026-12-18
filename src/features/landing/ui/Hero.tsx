@@ -24,9 +24,9 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
 
   return (
     <HeroAnimaciones
-      className={`${anton.variable} relative flex flex-col overflow-hidden grano-fondo bg-[#1e1458] pt-[5.5rem] text-tinta-12 lg:min-h-svh`}
+      className={`${anton.variable} relative flex flex-col overflow-hidden grano-fondo bg-violeta-12 pt-[5.5rem] text-tinta-12 lg:min-h-svh`}
       barra={
-        <nav data-anim="nav" aria-label={t.menu} className="text-white fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white/25 data-[flota]:bg-[#2a1a8a]/70 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_30px_rgba(14,10,50,0.25)] data-[flota]:backdrop-blur-xl data-[flota]:backdrop-saturate-150 lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
+        <nav data-anim="nav" aria-label={t.menu} className="text-white fixed inset-x-0 top-0 z-50 mx-auto flex h-[5.5rem] w-full max-w-[calc(var(--ancho)+3rem)] items-center justify-between gap-3 rounded-full border border-transparent px-4 transition-[top,height,width,max-width,padding,background-color,border-color,box-shadow] duration-600 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none data-[flota]:top-3 data-[flota]:h-16 data-[flota]:w-[calc(100%-1.5rem)] data-[flota]:max-w-[760px] data-[flota]:border-white/25 data-[flota]:bg-violeta-hondo/70 data-[flota]:px-3 data-[flota]:pl-5 data-[flota]:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_30px_rgba(14,10,50,0.25)] data-[flota]:backdrop-blur-xl data-[flota]:backdrop-saturate-150 lg:px-6 lg:data-[flota]:px-3 lg:data-[flota]:pl-6 data-[flota]:pr-[9.5px] lg:data-[flota]:pr-[4.25px]">
           <Link href="/" aria-label={textos.nombre} className="mr-auto flex md:mr-0 md:flex-1">
             <Logo claro />
           </Link>
@@ -36,7 +36,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
             {!conSesion && <Link href="/login" className="hover:underline">{t.entrar}</Link>}
           </div>
           <div className="flex justify-end md:flex-1">
-            <Link href={entrada} className="rounded-full bg-[#c8f169] px-4 py-2.5 text-sm font-bold text-tinta-12 transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
+            <Link href={entrada} className="rounded-full bg-lima-9 px-4 py-2.5 text-sm font-bold text-tinta-12 transition-transform hover:-translate-y-0.5 lg:px-6 lg:py-3.5 lg:text-base">
               {conSesion ? t.irAlPanel : t.empezar}
             </Link>
           </div>
@@ -57,7 +57,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
                 <span className={`${ANTON} block whitespace-nowrap text-[19cqw] leading-[1.12]`}>
                   {[poster.antes, poster.despues].map((linea, i) => (
                     // El relleno de arriba le deja lugar a la tilde de LÍNEA dentro de la máscara
-                    <span key={linea} className={`-mt-[0.2em] block overflow-hidden pt-[0.2em] ${i ? "text-[#c8f169]" : ""}`}>
+                    <span key={linea} className={`-mt-[0.2em] block overflow-hidden pt-[0.2em] ${i ? "text-lima-9" : ""}`}>
                       <span data-anim="linea" className="block">{linea} </span>
                     </span>
                   ))}
@@ -66,7 +66,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
               </h1>
               <div className="flex flex-col items-start gap-[3cqw]">
                 <p className="text-[max(0.8rem,3.5cqw)] leading-[1.35] text-white/90">{poster.bajada}</p>
-                <Link href={entrada} className="rounded-full bg-[#c8f169] px-[6cqw] py-[3.2cqw] text-[max(0.85rem,3.2cqw)] font-bold text-tinta-12 transition-transform hover:-translate-y-0.5">
+                <Link href={entrada} className="rounded-full bg-lima-9 px-[6cqw] py-[3.2cqw] text-[max(0.85rem,3.2cqw)] font-bold text-tinta-12 transition-transform hover:-translate-y-0.5">
                   {conSesion ? t.irAlPanel : h.crear} ↗
                 </Link>
               </div>
@@ -85,7 +85,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
               <span data-anim="moneda-origen" className="grid size-[10cqw] place-items-center rounded-[3cqw] bg-violeta-9 font-heading text-[5cqw] text-white">$</span>
               <span className="leading-tight">
                 <b className="block text-[3.6cqw]">{venta.titulo}</b>
-                <span className="block text-[3cqw] text-[#5c6975]">{venta.texto}</span>
+                <span className="block text-[3cqw] text-pizarra">{venta.texto}</span>
               </span>
               <b className={`${ANTON} text-[6.5cqw] font-normal text-turquesa-11`}>{venta.monto}</b>
             </div>
@@ -94,19 +94,19 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           {/* 1. Te preguntan */}
           <div data-anim="pieza" className={`${TARJETA} max-lg:hidden grano-fondo aspect-[292/244] bg-[linear-gradient(140deg,#fff,#e4deff)] lg:absolute lg:bottom-0 lg:left-0 lg:h-[30.964%] lg:w-[20.977%]`}>
             <Image data-anim="kori" src="/kora/kori-saludo.svg" alt="" width={420} height={420} unoptimized className="pointer-events-none absolute right-[2cqw] top-[1cqw] w-[27cqw]" />
-            <p className="absolute left-[8.219cqw] top-[7.5cqw] text-[4.795cqw] font-bold text-[#5c6975]">{chat.titulo}</p>
-            <p data-anim="burbuja" className="absolute left-[8.219cqw] top-[20.548cqw] flex h-[17.123cqw] items-center whitespace-nowrap rounded-[6.849cqw] bg-[#eceef5] px-[6.164cqw] text-[5.822cqw]">{chat.pregunta}</p>
+            <p className="absolute left-[8.219cqw] top-[7.5cqw] text-[4.795cqw] font-bold text-pizarra">{chat.titulo}</p>
+            <p data-anim="burbuja" className="absolute left-[8.219cqw] top-[20.548cqw] flex h-[17.123cqw] items-center whitespace-nowrap rounded-[6.849cqw] bg-niebla px-[6.164cqw] text-[5.822cqw]">{chat.pregunta}</p>
             <p data-anim="burbuja" className="absolute right-[8.219cqw] top-[42.466cqw] flex h-[17.123cqw] items-center whitespace-nowrap rounded-[6.849cqw] bg-tinta-12 px-[6.164cqw] text-[5.822cqw] text-white">{chat.respuesta} ↗</p>
-            <p className="absolute bottom-[6cqw] left-[8.219cqw] text-[5.137cqw] text-[#5c6975]">{chat.pie}</p>
+            <p className="absolute bottom-[6cqw] left-[8.219cqw] text-[5.137cqw] text-pizarra">{chat.pie}</p>
           </div>
 
           {/* 2. La blusa que te preguntaron */}
-          <div data-anim="pieza" className={`${TARJETA} max-lg:hidden aspect-[292/244] bg-[#8fd3e0] lg:absolute lg:bottom-0 lg:left-[22.126%] lg:h-[30.964%] lg:w-[20.977%]`}>
+          <div data-anim="pieza" className={`${TARJETA} max-lg:hidden aspect-[292/244] bg-agua lg:absolute lg:bottom-0 lg:left-[22.126%] lg:h-[30.964%] lg:w-[20.977%]`}>
             <Image src="/landing/hero/blusa.png" alt={producto.foto} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover object-[50%_35%]" />
             <div className="absolute inset-x-[5cqw] bottom-[5cqw] flex items-center justify-between rounded-[5cqw] bg-white px-[6cqw] py-[3cqw]">
               <p className="leading-tight">
                 <span className="block font-heading text-[6.5cqw]">{producto.nombre}</span>
-                <span className="text-[4.8cqw] text-[#5c6975]">{producto.quedan}</span>
+                <span className="text-[4.8cqw] text-pizarra">{producto.quedan}</span>
               </p>
               <p className={`${ANTON} text-[11cqw] leading-tight text-violeta-9`}>{producto.precio}</p>
             </div>
@@ -116,16 +116,16 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           <div data-anim="pieza" className={`${TARJETA} grano-fondo col-span-2 aspect-[360/392] bg-[linear-gradient(145deg,#0e1f2b,#1c1f5e_50%,#3b22a8)] lg:absolute lg:right-0 lg:top-0 lg:h-[49.746%] lg:w-[25.862%]`}>
             <div className="absolute inset-[6cqw] flex flex-col rounded-[5cqw] bg-white p-[6cqw]">
               <p className="font-heading text-[7cqw] leading-tight">{recibo.titulo}</p>
-              <p className="text-[4.2cqw] text-[#5c6975]">{recibo.detalle}</p>
+              <p className="text-[4.2cqw] text-pizarra">{recibo.detalle}</p>
               <dl className="mt-[5cqw] flex flex-col gap-[2.5cqw] text-[5cqw]">
                 {recibo.renglones.map((r) => (
                   <div key={r.nombre} data-anim="renglon" className="flex justify-between">
-                    <dt className="text-[#5c6975]">{r.nombre}</dt>
+                    <dt className="text-pizarra">{r.nombre}</dt>
                     <dd className="font-bold">{r.valor}</dd>
                   </div>
                 ))}
               </dl>
-              <div data-anim="moneda-destino" className="mt-auto flex items-center justify-between rounded-[4cqw] bg-[#c8f169] px-[4cqw] py-[1.5cqw]">
+              <div data-anim="moneda-destino" className="mt-auto flex items-center justify-between rounded-[4cqw] bg-lima-9 px-[4cqw] py-[1.5cqw]">
                 <p className="font-heading text-[6.5cqw]">{recibo.total}</p>
                 <p className={`${ANTON} text-[17cqw] leading-[1.25]`}>
                   $<span data-anim="monto" data-monto={recibo.monto}>{recibo.monto}</span>
@@ -137,7 +137,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
           {/* 4. Enviado */}
           <div data-anim="pieza" className={`${TARJETA} max-lg:hidden grano-fondo col-span-2 aspect-[360/254] bg-[linear-gradient(140deg,#0e9f92,#2fd0c0_50%,#8fe8ff)] lg:absolute lg:right-0 lg:top-[51.777%] lg:h-[32.234%] lg:w-[25.862%]`}>
             <p className="absolute left-[8.219cqw] top-[6cqw] font-heading text-[7.534cqw]">{pedido.titulo}</p>
-            <p className={`${ANTON} absolute left-[8.219cqw] top-[16cqw] whitespace-nowrap text-[17cqw] leading-[1.4] text-white`}>{pedido.estado} <span data-anim="check" className="ml-[0.12em] inline-grid size-[0.95em] place-items-center rounded-full bg-[#c8f169] align-[-0.1em] shadow-[0_0.08em_0_rgba(14,31,43,0.25)]">
+            <p className={`${ANTON} absolute left-[8.219cqw] top-[16cqw] whitespace-nowrap text-[17cqw] leading-[1.4] text-white`}>{pedido.estado} <span data-anim="check" className="ml-[0.12em] inline-grid size-[0.95em] place-items-center rounded-full bg-lima-9 align-[-0.1em] shadow-[0_0.08em_0_rgba(14,31,43,0.25)]">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[62%] fill-none stroke-tinta-12 stroke-[3.5] [stroke-linecap:round] [stroke-linejoin:round]">
                   <path data-anim="trazo" pathLength={1} d="M4.5 12.5l5 5L19.5 7" className="[stroke-dasharray:1]" />
                 </svg>
@@ -166,7 +166,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
             <span key={i} data-anim="moneda" aria-hidden="true" className="invisible absolute left-0 top-0 z-20 size-10 max-lg:hidden">
               {/* La cara gira sola: el canto oscuro y el brillo le dan grosor */}
               <span data-anim="cara" className="grid size-full place-items-center rounded-full border-2 border-tinta-12 bg-[radial-gradient(circle_at_32%_28%,#f6ffd6,#c8f169_45%,#8fc52c)] shadow-[3px_2px_0_#3f5c0c,0_10px_16px_-4px_rgba(14,31,43,0.35)]">
-                <span className="grid size-[72%] place-items-center rounded-full border-2 border-[#5f8417]/60 font-heading text-lg leading-none text-[#2f4a05] [text-shadow:0_1px_0_#f6ffd6]">$</span>
+                <span className="grid size-[72%] place-items-center rounded-full border-2 border-oliva/60 font-heading text-lg leading-none text-musgo [text-shadow:0_1px_0_#f6ffd6]">$</span>
               </span>
             </span>
           ))}

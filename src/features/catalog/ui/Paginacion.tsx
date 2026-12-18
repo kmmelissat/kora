@@ -1,4 +1,5 @@
 import type { Route } from "next";
+import { conAncla } from "@/lib/ruta";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { textos } from "@/lib/textos";
@@ -33,7 +34,7 @@ export function Paginacion({
   if (pagina === 1 && !haySiguiente) return null;
   const ir = (p: number) => {
     const e = enlace(p);
-    return { ...e, href: `${e.href}#todos` as Route };
+    return { ...e, href: conAncla("todos", e.href) };
   };
   const visto = total === null ? null : rango(pagina, porPagina, total);
 

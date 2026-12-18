@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    // TEMPORAL: se acabó la cuota de optimización de imágenes de Vercel. Quitar esta línea para volver a optimizar.
+    // TEMPORAL (2026-12-13, hasta que vuelva la cuota de optimización de imágenes de Vercel): quitar esta línea para volver a optimizar.
     unoptimized: true,
     // Solo las fotos públicas de productos de nuestro Supabase.
     remotePatterns: [

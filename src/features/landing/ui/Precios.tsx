@@ -6,9 +6,11 @@ import { textos } from "@/lib/textos";
 import { Deco } from "./Deco";
 import { anton, caveat } from "./fuente";
 import { Rodillo } from "./Rodillo";
+import { formatearDolaresSueltos } from "@/lib/formato";
+import { ahorroAnual, dolaresDelPlan, mensualDelAnual } from "../precios";
 
 const t = textos.landing.precios;
-const pesos = (v: number, decimales: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}`;
+const pesos = formatearDolaresSueltos;
 const centavos = (v: number) => (v % 1 ? 2 : 0);
 
 /** Los tres planes. La entrada la mueve `Animaciones`; al cambiar a anual ruedan los números y sale el ahorro. */
@@ -53,11 +55,11 @@ export function Precios({ entrada, empezar }: { entrada: "/inicio" | "/login"; e
                     <svg viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true">
                       <path pathLength="1" d="M22 12C60 2 128 4 148 17c16 12-2 31-40 37-40 6-92 2-101-15C0 24 24 9 74 7c22-1 42 1 56 6" />
                     </svg>
-                    {t.ahorro((p.mensual * 12 - p.anual).toFixed(2))}
+                    {t.ahorro(dolaresDelPlan(ahorroAnual(p)))}
                   </span>
                 )}
               </div>
-              <p className="luego">{!precio ? t.paraSiempre : anual ? t.equivale((p.anual / 12).toFixed(2)) : t.despues(p.despues)}</p>
+              <p className="luego">{!precio ? t.paraSiempre : anual ? t.equivale(dolaresDelPlan(mensualDelAnual(p))) : t.despues(p.despues)}</p>
               <ul>
                 {p.lista.map((x) => (
                   <li key={x}>{x}</li>

@@ -12,12 +12,8 @@ import {
   YAxis,
   type TooltipContentProps,
 } from "recharts";
-import {
-  agruparPorSemana,
-  DIAS_MINIMOS_PARA_DIARIO,
-  type DiaDeDinero,
-} from "@/domain";
-import { formatearDolares } from "@/lib/formato";
+import { aCentavos, agruparPorSemana, type DiaDeDinero, DIAS_MINIMOS_PARA_DIARIO } from "@/domain";
+import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 
 const t = textos.gestion.grafico;
@@ -35,10 +31,10 @@ const diaCompleto = (fecha: string) =>
     month: "short",
     timeZone: "UTC",
   });
-const dolares = (v: number) => formatearDolares(Math.round(v * 100));
+const dolares = (v: number) => formatearDolares(aCentavos(v));
 const rotulo = (v: unknown) =>
   typeof v === "number" && v > 0
-    ? `$${v.toLocaleString("en-US", { maximumFractionDigits: 0 })}`
+    ? formatearDolaresSueltos(v)
     : "";
 
 type Punto = {
@@ -158,7 +154,7 @@ export function GraficoEntraSale({
                   tickLine={false}
                   axisLine={false}
                   tick={{ fontSize: 11, fill: "var(--color-texto-2)" }}
-                  tickFormatter={(v: number) => `$${v.toLocaleString("en-US")}`}
+                  tickFormatter={(v: number) => formatearDolaresSueltos(v)}
                 />
                 <Tooltip
                   cursor={{ fill: "var(--color-gris-50)" }}

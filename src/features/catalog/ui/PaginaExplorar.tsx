@@ -1,4 +1,4 @@
-import type { Route } from "next";
+import { conAncla } from "@/lib/ruta";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
@@ -38,7 +38,7 @@ import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
-import { leerDolares } from "@/domain";
+import { leerDolares, porcentajeDescuento } from "@/domain";
 import { esDepartamento } from "@/lib/departamentos";
 
 const t = textos.explorar;
@@ -56,7 +56,7 @@ function itemRotador(p: ProductoExplorar): ItemRotador {
     nombre: p.nombre,
     precio: formatearDolares(p.precioMinimo),
     anterior: p.precioAnterior ? formatearDolares(p.precioAnterior) : null,
-    descuento: p.precioAnterior ? Math.round((1 - p.precioMinimo / p.precioAnterior) * 100) : undefined,
+    descuento: p.precioAnterior ? porcentajeDescuento(p.precioAnterior, p.precioMinimo) : undefined,
   };
 }
 const MINIMO_FILA = 4;
@@ -251,7 +251,7 @@ export async function PaginaExplorar({
               tiendasConOferta={tiendasConOferta}
               verOfertas={enlaceExplorar({ ...limpio, oferta: true }).href}
               nuevos={visibles.flatMap((p) => (p.foto ? [itemRotador(p)] : [])).slice(0, 5)}
-              verNuevos={"#nuevos" as Route}
+              verNuevos={conAncla("nuevos")}
               tienda={tiendaMomento ?? tiendas[0] ?? null}
             />
           ) : undefined

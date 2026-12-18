@@ -121,6 +121,7 @@ export function Animaciones({ children }: { children: ReactNode }) {
         gsap
           .timeline({ scrollTrigger: { trigger: ".me-ventana", start: "top 70%" } })
           .from(".me-ventana", { y: 80, rotation: 4, autoAlpha: 0, duration: 0.6, ease: "power3.out" })
+          // eslint-disable-next-line kora/montos-en-dominio -- cuántas letras van escritas en la animación, no es dinero
           .fromTo(teclas, { n: 0 }, { n: busqueda.length, duration: 0.7, ease: "none", onUpdate: () => void (buscado.textContent = busqueda.slice(0, Math.round(teclas.n))) }, "<.3")
           .from(".me-categorias li", { scale: 0, stagger: 0.06, duration: 0.3, ease: "back.out(2)" }, "<.2")
           .from(".me-productos figure", { y: 90, scale: 0.6, rotation: (i) => [-12, 8, -8, 12][i], autoAlpha: 0, stagger: 0.1, duration: 0.55, ease: "back.out(1.6)" })

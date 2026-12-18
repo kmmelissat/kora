@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { textos } from "@/lib/textos";
 import { anton } from "./fuente";
+import { formatearDolaresSueltos } from "@/lib/formato";
 
 const t = textos.landing.kori;
-const pesos = (monto: number) => `${monto < 0 ? "−" : "+"}$${Math.abs(monto)}`;
+const pesos = (monto: number) => (monto < 0 ? "−" : "+") + formatearDolaresSueltos(Math.abs(monto));
 
 /** Kori: lo que se le escribe cae como un renglón en las cuentas del día. `Animaciones` lo cuenta paso a paso. */
 export function Kori() {

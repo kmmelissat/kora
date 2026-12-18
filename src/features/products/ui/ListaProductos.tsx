@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { BotonKora } from "@/components/ui/BotonesKora";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
-import { pocoStock } from "@/domain";
+import { pocoStock, porcentaje } from "@/domain";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -93,7 +93,7 @@ function Ganancia({ p }: { p: Producto }) {
   // Sin costo no hay ganancia que mostrar: se avisa, igual que en Inicio, y el aviso lleva a ponerlo.
   if (p.costoUnitario === null) return <AgregarCosto codigo={p.codigo} />;
   const ganancia = p.precio - p.costoUnitario;
-  const margen = p.precio > 0 ? Math.round((ganancia / p.precio) * 100) : 0;
+  const margen = porcentaje(ganancia, p.precio) ?? 0;
   return (
     <span className="flex items-baseline gap-1.5">
       <span className={`font-semibold ${ganancia < 0 ? "text-error" : "text-teal"}`}>

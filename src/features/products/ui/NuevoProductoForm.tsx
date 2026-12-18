@@ -38,6 +38,7 @@ import { combinaciones, estadoDesdeVariantes, estadoVacio, filaDe, type DatosFil
 import { ZonaFotos } from "./ZonaFotos";
 import { BotonKora, EnlaceKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
+import { porcentaje } from "@/domain";
 
 const t = textos.productos.form;
 const l = t.kori;
@@ -199,7 +200,7 @@ export function NuevoProductoForm({
 
   const precioCentavos = leerDolares(precio);
   const ganancia = precioCentavos === null || costo === null ? null : precioCentavos - costo;
-  const margenReal = ganancia !== null && precioCentavos ? Math.round((ganancia / precioCentavos) * 100) : null;
+  const margenReal = ganancia !== null && precioCentavos ? porcentaje(ganancia, precioCentavos) : null;
   const sugerido = costo === null ? null : precioSugerido(costo, Number(margen.replace(",", ".")));
   const unidades = Number.isInteger(Number(cantidad)) && Number(cantidad) > 0 ? Number(cantidad) : 1;
   const resumen = resumenVariantes(editor);

@@ -14,6 +14,7 @@ import { AvisameCuandoHaya } from "./AvisameCuandoHaya";
 import { etiquetaDeOpcion, tituloDe } from "../opciones";
 import { enlaceFacebook, enlaceInstagram, enlaceTiktok, enlaceWhatsApp, mensajePedirProducto } from "../enlaces";
 import { useFotosElegidas } from "./FotosPorVariante";
+import { porcentajeDescuento } from "@/domain";
 
 const t = textos.vitrina.compra;
 
@@ -107,7 +108,7 @@ export function ZonaDeCompra({
   const precio = seleccionada ? seleccionada.precio : desde;
   // El precio de antes solo se muestra si de verdad era más alto
   const anterior = seleccionada ? seleccionada.precioAnterior : dims === 0 ? (variantes[0]?.precioAnterior ?? null) : null;
-  const oferta = anterior && anterior > precio ? { antes: anterior, porcentaje: Math.round(((anterior - precio) / anterior) * 100) } : null;
+  const oferta = anterior && anterior > precio ? { antes: anterior, porcentaje: porcentajeDescuento(anterior, precio) } : null;
   const faltan = filas.filter((_, i) => elegido[i] === null).map((f) => f.titulo.toLowerCase());
 
   // Las dos pantallas llevan el código de la variante elegida y la cantidad

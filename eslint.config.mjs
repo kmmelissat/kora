@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import kora from "./eslint/reglas-kora.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -13,6 +14,31 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Reglas de Kora (eslint/reglas-kora.mjs). Lo que antes estaba solo escrito en CLAUDE.md, ahora lo revisa el lint.
+  {
+    files: ["**/*.{ts,tsx,mts,mjs}"],
+    plugins: { kora },
+    rules: { "kora/temporal-con-fecha": "warn" },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.ts"],
+    rules: {
+      "kora/voseo": "error",
+      "kora/dinero": "error",
+      "kora/colores-de-marca": "error",
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/lib/ruta.ts"],
+    rules: { "kora/ruta-tipada": "error" },
+  },
+  // Las pantallas muestran montos, no los calculan: el cálculo va en src/domain y el formato en lib/formato.ts.
+  {
+    files: ["src/app/**/*.tsx", "src/features/**/ui/**/*.{ts,tsx}", "src/components/**/*.tsx"],
+    rules: { "kora/montos-en-dominio": "error" },
+  },
   // Fronteras entre capas. Dentro de una feature se importa con rutas relativas; hacia otra feature,
   // solo su repositorio y sus tipos, nunca su ui/ ni sus actions/.
   {

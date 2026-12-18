@@ -1,8 +1,9 @@
 "use client";
 
 import { Bar, CartesianGrid, ComposedChart, LabelList, Line, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from "recharts";
-import { formatearDolares } from "@/lib/formato";
+import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { Panel } from "./Panel";
+import { aCentavos } from "@/domain";
 
 export type PuntoGrafico = { etiqueta: string; vendido: number; gastos: number; pedidos: number };
 
@@ -12,7 +13,7 @@ const NETO = "var(--color-tinta-12)";
 
 // Con muchas barras los montos se pisarían: solo se escriben cuando caben
 const MAX_CON_MONTOS = 10;
-const monto = (v: unknown) => (typeof v === "number" && v > 0 ? `$${v.toLocaleString("en-US", { maximumFractionDigits: 0 })}` : "");
+const monto = (v: unknown) => (typeof v === "number" && v > 0 ? formatearDolaresSueltos(v) : "");
 
 function Detalle({ active, payload }: TooltipContentProps) {
   const p = payload?.[0]?.payload as PuntoGrafico | undefined;
@@ -20,9 +21,9 @@ function Detalle({ active, payload }: TooltipContentProps) {
   return (
     <div className="rounded-xl border border-linea bg-superficie px-3 py-2 text-xs shadow-lg">
       <p className="font-semibold">{p.etiqueta}</p>
-      <p>Ingresos: {formatearDolares(Math.round(p.vendido * 100))}</p>
-      <p>Egresos: {formatearDolares(Math.round(p.gastos * 100))}</p>
-      <p className="font-semibold">Neto: {formatearDolares(Math.round((p.vendido - p.gastos) * 100))}</p>
+      <p>Ingresos: {formatearDolares(aCentavos(p.vendido))}</p>
+      <p>Egresos: {formatearDolares(aCentavos(p.gastos))}</p>
+      <p className="font-semibold">Neto: {formatearDolares(aCentavos(p.vendido - p.gastos))}</p>
       <p>Pedidos: {p.pedidos}</p>
     </div>
   );
@@ -51,7 +52,7 @@ export function GraficoPeriodo({ puntos, subtitulo }: { puntos: PuntoGrafico[]; 
           <ComposedChart data={datos} margin={{ top: 18, right: 4, bottom: 0, left: 0 }} barGap={3} accessibilityLayer>
             <CartesianGrid vertical={false} stroke="var(--color-linea)" strokeDasharray="4 4" />
             <XAxis dataKey="etiqueta" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-texto-2)" }} interval="preserveStartEnd" />
-            <YAxis width={40} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-texto-2)" }} tickFormatter={(v: number) => `$${v.toLocaleString("en-US")}`} />
+            <YAxis width={40} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-texto-2)" }} tickFormatter={(v: number) => formatearDolaresSueltos(v)} />
             <Tooltip cursor={{ fill: "var(--color-gris-50)" }} content={(props) => <Detalle {...props} />} />
             <Bar dataKey="vendido" name="Ingresos" fill={VENDIDO} radius={[11, 11, 0, 0]} maxBarSize={22}>
               {conMontos && <LabelList dataKey="vendido" position="top" formatter={monto} fontSize={10} fill="var(--color-texto-2)" />}
@@ -69,7 +70,7 @@ export function GraficoPeriodo({ puntos, subtitulo }: { puntos: PuntoGrafico[]; 
           <thead><tr><th scope="col">Tramo</th><th scope="col">Ingresos</th><th scope="col">Egresos</th><th scope="col">Neto</th><th scope="col">Pedidos</th></tr></thead>
           <tbody>
             {puntos.map((p) => (
-              <tr key={p.etiqueta}><th scope="row">{p.etiqueta}</th><td>{formatearDolares(Math.round(p.vendido * 100))}</td><td>{formatearDolares(Math.round(p.gastos * 100))}</td><td>{formatearDolares(Math.round((p.vendido - p.gastos) * 100))}</td><td>{p.pedidos}</td></tr>
+              <tr key={p.etiqueta}><th scope="row">{p.etiqueta}</th><td>{formatearDolares(aCentavos(p.vendido))}</td><td>{formatearDolares(aCentavos(p.gastos))}</td><td>{formatearDolares(aCentavos(p.vendido - p.gastos))}</td><td>{p.pedidos}</td></tr>
             ))}
           </tbody>
         </table>

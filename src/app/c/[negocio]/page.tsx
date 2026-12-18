@@ -32,6 +32,7 @@ import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
+import { formatearPromedio } from "@/lib/formato";
 
 const t = textos.vitrina;
 
@@ -145,7 +146,7 @@ async function Vitrina({ params }: Pick<PageProps<"/c/[negocio]">, "params">) {
                   <span aria-hidden="true" className="text-ambar">
                     ★
                   </span>{" "}
-                  <b className="text-texto">{resenas.promedio.toFixed(1)}</b> ({resenas.total})
+                  <b className="text-texto">{formatearPromedio(resenas.promedio)}</b> ({resenas.total})
                 </li>
               )}
               {perfil && perfil.vendidos > 0 && (

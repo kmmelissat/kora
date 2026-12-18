@@ -2,9 +2,10 @@
 
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from "recharts";
 import type { SemanaResumen } from "@/features/profit/repositorio";
-import { formatearDolares } from "@/lib/formato";
+import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { Panel } from "./Panel";
+import { aCentavos } from "@/domain";
 
 const t = textos.inicio;
 
@@ -25,13 +26,13 @@ function Detalle({ active, payload }: TooltipContentProps) {
     <div className="rounded-xl border border-linea bg-superficie px-3 py-2 text-xs shadow-lg">
       <p className="font-medium">{t.flujoSemanaDel(dia(punto.desde))}</p>
       <p>
-        {t.flujoVendido}: {formatearDolares(Math.round(punto.vendido * 100))}
+        {t.flujoVendido}: {formatearDolares(aCentavos(punto.vendido))}
       </p>
       <p>
-        {t.flujoGastos}: {formatearDolares(Math.round(punto.gastos * 100))}
+        {t.flujoGastos}: {formatearDolares(aCentavos(punto.gastos))}
       </p>
       <p>
-        {t.flujoGanancia}: {formatearDolares(Math.round(punto.ganancia * 100))}
+        {t.flujoGanancia}: {formatearDolares(aCentavos(punto.ganancia))}
       </p>
       <p>
         {t.flujoPedidos}: {punto.pedidos}
@@ -90,7 +91,7 @@ export function GraficoSemanas({ semanas }: { semanas: SemanaResumen[] }) {
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 11, fill: "var(--color-texto-2)" }}
-              tickFormatter={(v: number) => `$${v.toLocaleString("en-US")}`}
+              tickFormatter={(v: number) => formatearDolaresSueltos(v)}
             />
             <ReferenceLine y={0} stroke="var(--color-borde-control)" />
             <Tooltip cursor={{ stroke: "var(--color-borde-control)" }} content={(props) => <Detalle {...props} />} />

@@ -7,10 +7,10 @@ export const pedidos = {
   stats: {
     titulo: "Resumen de pedidos",
     teDeben: (monto: string, n: number) => `Pendiente de recibir ${monto} en ${n === 1 ? "1 pedido" : `${n} pedidos`}`,
-    nadieDebe: "No tienes nada pendiente de recibir",
+    nadieDebe: "No tenés nada pendiente de recibir",
     porCobrar: "Por cobrar",
     porCobrarNota: (n: number) =>
-      n === 0 ? "No tienes nada pendiente de recibir" : n === 1 ? "El saldo de 1 pedido" : `El saldo de ${n} pedidos`,
+      n === 0 ? "No tenés nada pendiente de recibir" : n === 1 ? "El saldo de 1 pedido" : `El saldo de ${n} pedidos`,
     esperando: "Esperando pago",
     esperandoNota: (n: number) => (n === 0 ? "Ningún apartado sin pagar" : "Apartados que todavía no pagan"),
     porVencer: (n: number) => (n === 1 ? "1 vence pronto" : `${n} vencen pronto`),

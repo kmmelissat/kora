@@ -7,13 +7,12 @@ import { MensajeError } from "@/components/ui/MensajeError";
 import { SelectorFecha } from "@/components/ui/SelectorFecha";
 import { useAvisarListo } from "@/components/ui/Toast";
 import {
-  aDolares,
   TIPOS_DE_PASIVO,
   type Cuenta,
   type TipoPasivo,
 } from "@/domain/index";
 import { soloNumero } from "@/lib/entrada";
-import { formatearDolares } from "@/lib/formato";
+import { dolaresTexto, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import {
   agregarAbono,
@@ -95,7 +94,7 @@ export function Monto({
 }
 
 export const enDolares = (centavos: number | null) =>
-  centavos === null ? undefined : aDolares(centavos).toFixed(2);
+  centavos === null ? undefined : dolaresTexto(centavos);
 
 function QuitarPasivo({ id, cerrar }: { id: string; cerrar: () => void }) {
   const [error, setError] = useState("");
@@ -341,7 +340,7 @@ export function FormAbono({
       <Monto
         name="monto"
         etiqueta={t.abonoMonto}
-        placeholder={aDolares(pasivo.saldo).toFixed(2)}
+        placeholder={dolaresTexto(pasivo.saldo)}
         defaultValue={
           pasivo.cuota
             ? enDolares(Math.min(pasivo.cuota, pasivo.saldo))
