@@ -51,12 +51,14 @@ Para ver cómo queda la base sin recorrer todos los archivos: `pnpm esquema` arm
 
 ```bash
 npx tsc --noEmit
-npx eslint src
+npx eslint .
 npx vitest run
 npx next build
 ```
 
-Las pruebas contra la IA real se saltan salvo con `RUN_LIVE_AI=1`. Después de `next build`, reiniciar `pnpm dev`.
+Las pruebas contra la IA real se saltan salvo con `RUN_LIVE_AI=1`. Después de `next build`, reiniciar `pnpm dev`. GitHub corre `tsc`, `eslint` y `vitest` en cada PR ([.github/workflows/calidad.yml](.github/workflows/calidad.yml)).
+
+Para un cambio visual, con `pnpm dev` corriendo: `pnpm capturas` (por defecto `/landing-nueva` y `/`, o las rutas que le pases) guarda en `capturas/` cada pantalla en celular y escritorio, en claro y oscuro, y una con movimiento reducido. La primera vez, `npx playwright install chromium`. Un cambio de pantalla se da por terminado después de mirar esas capturas.
 
 ## Estructura
 
@@ -81,9 +83,21 @@ ESLint hace cumplir las fronteras:
 - `components/` no importa de las features ni de las rutas. La excepción es `components/nav/`: el menú es la carcasa de la app y conoce las features (cerrar sesión, la búsqueda).
 - `domain/` no importa de nada.
 
-Otras reglas que revisa el compilador:
+Y las reglas propias de Kora ([eslint/reglas-kora.mjs](eslint/reglas-kora.mjs)), cada una con un mensaje que dice cómo arreglarlo:
 
-- **Enlaces tipados** (`typedRoutes`): cada `href` de `Link` y cada `router.push` se valida contra las páginas que existen. Una ruta armada con datos se guarda con `ruta()`, y una con parámetros con `conBusqueda()` (`src/lib/ruta.ts`); nunca con `as Route`, que acepta cualquier texto.
+- `kora/voseo` y `kora/dinero`: los textos hablan de vos y dicen "dinero", nunca "plata".
+- `kora/montos-en-dominio`: las pantallas no calculan ni arman `$` a mano; el cálculo va en `src/domain` y el formato en `lib/formato.ts`.
+- `kora/ruta-tipada`: nada de `as Route` fuera de `src/lib/ruta.ts`.
+- `kora/colores-de-marca`: nada de hex sueltos en las clases; los colores son tokens de `globals.css`.
+- `kora/temporal-con-fecha` (aviso): un parche dice cuándo se puso y cuándo se quita.
+
+Si una corrección se repite, se vuelve una regla ahí. Una excepción se marca con `eslint-disable-next-line` y el porqué.
+
+Otras reglas que revisan el compilador y las pruebas:
+
+- **Enlaces tipados** (`typedRoutes`): cada `href` de `Link` y cada `router.push` se valida contra las páginas que existen. Una ruta armada con datos se guarda con `ruta()`, una con parámetros con `conBusqueda()` y una con ancla con `conAncla()` (`src/lib/ruta.ts`).
+- **La IA no calcula**: `src/features/ai/esquema.test.ts` falla si la IA devuelve un número que no dijo la persona (un total, un saldo).
+- **Estados del pedido**: `src/domain/transicionesPedido.ts` tiene por dónde pasa un pedido; su prueba lo compara con `cambiar_estado_pedido` de la base y con el dibujo de [docs/diagramas/estados-del-pedido.md](docs/diagramas/estados-del-pedido.md) (`pnpm diagramas` lo actualiza).
 - **Secretos solo en el servidor**: los archivos que leen claves (`SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `WHATSAPP_TOKEN`, `HUELLA_SECRETO`) importan `server-only`: si algo del navegador los importa, el build falla.
 
 ## Despliegue

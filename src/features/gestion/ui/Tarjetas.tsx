@@ -11,8 +11,8 @@ import {
   estiloCampo,
   VentanaConBoton,
 } from "@/components/ui/VentanaConBoton";
-import { aDolares, type Cuenta } from "@/domain/index";
-import { formatearDolares } from "@/lib/formato";
+import type { Cuenta } from "@/domain/index";
+import { dolaresTexto, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { EstadoGestion } from "../actions/gestion";
 import { guardarTarjeta, pagarLaTarjeta } from "../actions/tarjetas";
@@ -192,7 +192,7 @@ export function FormPagoTarjeta({
       <Monto
         name="monto"
         etiqueta={t.monto}
-        placeholder={aDolares(tarjeta.deuda).toFixed(2)}
+        placeholder={dolaresTexto(tarjeta.deuda)}
       />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-sm font-semibold">

@@ -10,7 +10,7 @@ import { MensajeError } from "@/components/ui/MensajeError";
 import { Select } from "@/components/ui/Select";
 import { SelectorFecha } from "@/components/ui/SelectorFecha";
 import { useToast } from "@/components/ui/Toast";
-import { hoyEnElSalvador, leerDolares, nombreBase } from "@/domain";
+import { hoyEnElSalvador, leerDolares, nombreBase, promedioDeMontos } from "@/domain";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { nuevaPromocion } from "../actions/promociones";
@@ -60,7 +60,7 @@ export function FormPromocion({ tipo, productos }: { tipo: TipoPromocion; produc
   const precioLeido = leerDolares(precioPack);
   const analisisPack = tipo === "pack" ? analizarPack(seleccionados.map((p) => ({ precio: p.precio, costo: p.costo, cantidad: elegidos[p.id] })), precioLeido) : null;
   const analisisLlevas = tipo === "llevas_pagas" && seleccionados.length ? analizarLlevasPagas(seleccionados, lleva, paga) : null;
-  const precioEjemplo = seleccionados.length ? Math.round(seleccionados.reduce((s, p) => s + p.precio, 0) / seleccionados.length) : null;
+  const precioEjemplo = promedioDeMontos(seleccionados.map((p) => p.precio));
 
   // Un pack con varios productos se llama como ellos; si son variantes de uno solo, con su variante
   const basesDelPack = [...new Set(seleccionados.map((p) => nombreBase(p.nombre, p.variante)))];

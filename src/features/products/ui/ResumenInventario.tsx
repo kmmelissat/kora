@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { ResumenInventario as Resumen } from "../filtro";
+import { porcentaje } from "@/domain";
 
 const t = textos.productos.inventario;
 
@@ -32,8 +33,8 @@ export function ResumenInventario({
 }) {
   const { unidades, productos, valorVenta, valorCosto, ventaConCosto, gananciaPotencial, sinCosto } = resumen;
   const veCostos = valorCosto !== null && ventaConCosto !== null && gananciaPotencial !== null;
-  const margen = veCostos && ventaConCosto > 0 ? Math.round((gananciaPotencial / ventaConCosto) * 100) : null;
-  const parteCosto = veCostos && ventaConCosto > 0 ? Math.min(100, Math.round((valorCosto / ventaConCosto) * 100)) : 0;
+  const margen = veCostos ? porcentaje(gananciaPotencial, ventaConCosto) : null;
+  const parteCosto = veCostos ? Math.min(100, porcentaje(valorCosto, ventaConCosto) ?? 0) : 0;
 
   return (
     <section aria-label={t.titulo} className="grid gap-3 md:grid-cols-3 md:gap-4">

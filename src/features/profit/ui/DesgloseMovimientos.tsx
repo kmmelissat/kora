@@ -2,6 +2,7 @@ import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import type { Movimiento } from "@/domain";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
+import { porcentaje } from "@/domain";
 
 const t = textos.dinero.desglose;
 const categorias = textos.ganancia.categorias as Record<string, string>;
@@ -29,7 +30,7 @@ export function GastosPorCategoria({ movimientos }: { movimientos: Movimiento[] 
               <span className="tabular-nums text-texto-2">{formatearDolares(p.monto)}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-gris-100" aria-hidden="true">
-              <div className="h-full rounded-full bg-chip-rojo ring-1 ring-inset ring-chip-texto-rojo/30" style={{ width: `${Math.max(4, Math.round((p.monto / total) * 100))}%` }} />
+              <div className="h-full rounded-full bg-chip-rojo ring-1 ring-inset ring-chip-texto-rojo/30" style={{ width: `${Math.max(4, porcentaje(p.monto, total) ?? 0)}%` }} />
             </div>
           </li>
         ))}

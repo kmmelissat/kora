@@ -147,6 +147,7 @@ Detalle de diseño y reglas en [GESTION.md](GESTION.md). La sección "Dinero" (`
 ## Seguridad y calidad
 - ✅ Acceso por roles, con las reglas críticas también en la base de datos (RLS y funciones con permisos). Las acciones públicas (apartar, comprar, reseñar) pasan por el servidor con límite de intentos y campo trampa contra robots.
 - ✅ Los montos y las reglas de estado viven en funciones puras con pruebas (más de 500 pruebas automáticas).
+- ✅ Reglas de calidad que revisa la máquina: lint propio (voseo y "dinero", montos solo en `src/domain`, rutas tipadas, colores de la marca, parches con fecha), prueba de que la IA no devuelve números calculados, estados del pedido comparados con la base y dibujados en `docs/diagramas/`, capturas con `pnpm capturas` y chequeo en GitHub en cada PR.
 - ✅ Selector de fecha propio (calendario en español, con teclado), en ofertas, promociones y gastos.
 - ✅ Pensada primero para celular: botones de 44 px, una columna y menú inferior flotante.
 

@@ -7,6 +7,16 @@ export const dolaresTexto = (c: Centavos): string => aDolares(c).toFixed(2);
 
 export const formatearDolares = (c: Centavos): string => moneda.format(aDolares(c));
 
+/**
+ * Dólares que ya vienen en dólares (los ejes de un gráfico, los precios de la landing): "$1,250" o "$4.99".
+ * Para un monto guardado en centavos, formatearDolares.
+ */
+export const formatearDolaresSueltos = (dolares: number, decimales = 0): string =>
+  `${dolares < 0 ? "-" : ""}$${Math.abs(dolares).toLocaleString("en-US", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}`;
+
+/** El promedio de estrellas con un decimal: 4.666 → "4.7". */
+export const formatearPromedio = (promedio: number): string => promedio.toFixed(1);
+
 /** "3 h 20 min", "45 min" o "Vencido". */
 export function tiempoRestante(hasta: Date, ahora: Date): string {
   const minutos = Math.floor((hasta.getTime() - ahora.getTime()) / 60000);

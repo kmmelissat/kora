@@ -1,5 +1,6 @@
 import { textos } from "@/lib/textos";
 import type { PerfilTienda } from "../repositorio";
+import { formatearPromedio } from "@/lib/formato";
 
 const t = textos.vitrina.perfil;
 
@@ -58,7 +59,7 @@ export function FranjaDatos({
           <span aria-hidden="true" className="text-tinta-9">
             ★
           </span>{" "}
-          {estrellas.promedio.toFixed(1)}
+          {formatearPromedio(estrellas.promedio)}
         </>
       ),
       etiqueta: t.resenas(estrellas.total),

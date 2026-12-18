@@ -1,5 +1,5 @@
 import { Estrellas } from "@/components/ui/Estrellas";
-import { formatearFecha } from "@/lib/formato";
+import { formatearFecha, formatearPromedio } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { ResumenResenas } from "../repositorio";
 
@@ -21,10 +21,10 @@ export function Resenas({ resumen }: { resumen: ResumenResenas }) {
       </h2>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[13rem_1fr] md:gap-8">
         <div className="flex flex-col gap-1.5">
-          <p className="font-logo text-6xl font-semibold leading-none tabular-nums text-teal">{resumen.promedio.toFixed(1)}</p>
+          <p className="font-logo text-6xl font-semibold leading-none tabular-nums text-teal">{formatearPromedio(resumen.promedio)}</p>
           <Estrellas valor={resumen.promedio} />
           <p className="text-sm text-texto-2">{t.cuantas(resumen.total)}</p>
-          <span className="sr-only">{t.lectura(resumen.promedio.toFixed(1), resumen.total)}</span>
+          <span className="sr-only">{t.lectura(formatearPromedio(resumen.promedio), resumen.total)}</span>
           {completo && (
             <ul aria-hidden="true" className="mt-2 flex flex-col gap-1 text-xs text-texto-2">
               {[5, 4, 3, 2, 1].map((n) => (

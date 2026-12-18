@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conBusqueda, ruta } from "./ruta";
+import { conAncla, conBusqueda, ruta, rutaDeLaDireccion } from "./ruta";
 
 describe("conBusqueda", () => {
   it("agrega los parámetros, o deja la ruta sola si no hay ninguno", () => {
@@ -16,5 +16,18 @@ describe("conBusqueda", () => {
 describe("ruta", () => {
   it("devuelve la misma dirección", () => {
     expect(ruta(`/productos/${7}`)).toBe("/productos/7");
+  });
+});
+
+describe("conAncla", () => {
+  it("agrega el ancla a la ruta, o la deja sola para saltar dentro de la página", () => {
+    expect(conAncla("todos", "/marketplace")).toBe("/marketplace#todos");
+    expect(conAncla("nuevos")).toBe("#nuevos");
+  });
+});
+
+describe("rutaDeLaDireccion", () => {
+  it("arma la ruta con los pedazos de la dirección", () => {
+    expect(rutaDeLaDireccion(["marketplace", "ropa"])).toBe("/marketplace/ropa");
   });
 });

@@ -3,6 +3,7 @@ import { urlFoto } from "@/lib/fotos";
 import { urlSitio } from "@/lib/sitio";
 import type { ProductoPublico, ResumenResenas } from "../repositorio";
 import { ofertaDe } from "../seo";
+import { formatearPromedio } from "@/lib/formato";
 
 /**
  * Lo que leen los buscadores del producto: nombre, fotos, precio y reseñas (para las estrellas en los resultados), y las
@@ -42,7 +43,7 @@ export function JsonLdProducto({
             ? {
                 aggregateRating: {
                   "@type": "AggregateRating",
-                  ratingValue: resenas.promedio.toFixed(1),
+                  ratingValue: formatearPromedio(resenas.promedio),
                   reviewCount: resenas.total,
                 },
                 review: resenas.resenas.slice(0, 5).map((r) => ({

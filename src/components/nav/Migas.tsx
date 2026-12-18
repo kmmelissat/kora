@@ -1,6 +1,7 @@
 "use client";
 
 import type { Route } from "next";
+import { rutaDeLaDireccion } from "@/lib/ruta";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
@@ -65,7 +66,7 @@ function armar(pathname: string): { casa: Casa; items: Miga[] } | null {
     // /marketplace/categoria no es una página: la migas pasa directo al rubro, con su nombre
     if (cabeza === "marketplace" && parte === "categoria") continue;
     // Sale de la dirección actual, así que la página existe: no hay nada que validar
-    const href = `/${acumulado.join("/")}` as Route;
+    const href = rutaDeLaDireccion(acumulado);
     if (href === casa.href) continue;
     // Balance es una sola pantalla: «Detalle» no agrega nada
     if (parte === "detalle" && acumulado.at(-2) === "balance") continue;

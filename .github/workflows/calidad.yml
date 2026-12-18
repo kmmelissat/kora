@@ -1,0 +1,29 @@
+# Los mismos chequeos que se corren a mano antes de un commit: tipos, lint (con las reglas de Kora) y pruebas.
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    env:
+      # next typegen solo necesita una URL con forma válida; las pruebas usan el Supabase falso.
+      NEXT_PUBLIC_SUPABASE_URL: https://ejemplo.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sin-clave
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npx eslint .
+      - run: npx vitest run --reporter=dot

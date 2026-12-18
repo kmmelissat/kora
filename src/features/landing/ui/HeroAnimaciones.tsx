@@ -35,6 +35,7 @@ export function HeroAnimaciones({ className, barra: menu, children }: { classNam
         const final = Number(monto.dataset.monto);
         const cuenta = { v: 0 };
         const pintar = () => {
+          // eslint-disable-next-line kora/montos-en-dominio -- cuadro de una animación de conteo, no es una cuenta
           monto.textContent = String(Math.round(cuenta.v));
         };
         pintar();

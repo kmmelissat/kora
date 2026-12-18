@@ -9,13 +9,14 @@ import { Icon } from "@/components/ui/Icon";
 import { PoseKori } from "@/components/ui/PoseKori";
 import { Ventana } from "@/components/ui/Ventana";
 import { urlFoto } from "@/lib/fotos";
-import { formatearDolares } from "@/lib/formato";
+import { formatearDolares, formatearPromedio } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { LogoTienda } from "./MarcaTienda";
 import type { TarjetaVitrina } from "../agruparVitrina";
 import { agregarAlCarrito } from "../carrito";
 import { lanzarConfeti } from "./confeti";
 import { etiquetaDeOpcion, fichasParaTarjeta, type OpcionVariante } from "../opciones";
+import { porcentajeDescuento } from "@/domain";
 
 const t = textos.vitrina;
 
@@ -62,7 +63,7 @@ export function TarjetaDeVitrina({
 }) {
   const libre = p.disponibles > 0;
   const pocas = libre && p.disponibles <= umbral;
-  const descuento = p.precioAnterior ? Math.round((1 - p.precioMinimo / p.precioAnterior) * 100) : 0;
+  const descuento = p.precioAnterior ? porcentajeDescuento(p.precioAnterior, p.precioMinimo) : 0;
   const fichas = fichasParaTarjeta(p.variantes, p.nombresOpciones);
   // Con una sola opción se agrega directo; con varias hay que elegir en la ficha
   const sticker = promocion
@@ -163,7 +164,7 @@ export function TarjetaDeVitrina({
             <span aria-hidden="true" className="text-ambar">
               ★
             </span>{" "}
-            {p.estrellas.promedio.toFixed(1)} <span className="font-medium text-texto-2">({p.estrellas.total})</span>
+            {formatearPromedio(p.estrellas.promedio)} <span className="font-medium text-texto-2">({p.estrellas.total})</span>
           </p>
         )}
         {fichas ? (

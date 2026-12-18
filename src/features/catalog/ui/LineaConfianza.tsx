@@ -2,6 +2,7 @@ import { Icon, type NombreIcono } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import type { OpcionesDeCompra } from "../repositorio";
 import { partesEnvio } from "./ResumenEnvio";
+import { formatearPromedio } from "@/lib/formato";
 
 const t = textos.vitrina.compra;
 
@@ -28,7 +29,7 @@ export function LineaConfianza({
             ★
           </span>
           <span>
-            {estrellas.promedio.toFixed(1)} <span className="font-medium text-texto-2">({estrellas.total})</span>
+            {formatearPromedio(estrellas.promedio)} <span className="font-medium text-texto-2">({estrellas.total})</span>
           </span>
         </li>
       )}

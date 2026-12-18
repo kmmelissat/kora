@@ -19,7 +19,7 @@ import { negocioPublico, productoPublico, productosPublicos } from "@/features/c
 import { obtenerOpcionesDeCompra, obtenerResenas } from "@/features/catalog/repositorio";
 import { nombreBase } from "@/domain";
 import { armarFichaPublica } from "@/features/catalog/fichaPublica";
-import { formatearDolares } from "@/lib/formato";
+import { formatearDolares, formatearPromedio } from "@/lib/formato";
 import { JsonLdProducto } from "@/features/catalog/ui/JsonLdProducto";
 import { urlSitio } from "@/lib/sitio";
 import { anunciosDePromociones } from "@/features/promotions/descripcion";
@@ -144,7 +144,7 @@ async function Producto({
                     <span aria-hidden="true" className="text-ambar">
                       ★★★★★
                     </span>
-                    {resenas.promedio.toFixed(1)}
+                    {formatearPromedio(resenas.promedio)}
                     <span className="font-medium text-texto-2">({resenas.total})</span>
                   </a>
                 )}

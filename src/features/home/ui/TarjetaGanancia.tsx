@@ -4,13 +4,14 @@ import type { Centavos } from "@/domain/dinero";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { Panel, FichaIcono } from "./Panel";
+import { variacion } from "@/domain";
 
 const t = textos.inicio;
 
 /** El cambio contra la semana pasada, o null si no hay con qué comparar. */
 function cambio(actual: Centavos, anterior: Centavos | null): string | null {
   if (anterior === null || anterior <= 0) return null;
-  const pct = Math.round(((actual - anterior) / anterior) * 100);
+  const pct = variacion(actual, anterior) ?? 0;
   return `${pct >= 0 ? "+" : ""}${pct} %`;
 }
 

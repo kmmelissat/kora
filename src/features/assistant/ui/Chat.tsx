@@ -383,7 +383,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
             <div className="px-3 pb-3 md:flex md:justify-center md:px-10 md:pb-5">
               <form
                 onSubmit={enviar}
-                className="flex w-full items-center gap-1 rounded-full border border-white bg-white/90 p-1.5 pl-2 shadow-xl shadow-tinta-12/15 ring-1 ring-linea backdrop-blur transition-shadow focus-within:ring-2 focus-within:ring-[#8e8e8e]/60 md:max-w-2xl"
+                className="flex w-full items-center gap-1 rounded-full border border-white bg-white/90 p-1.5 pl-2 shadow-xl shadow-tinta-12/15 ring-1 ring-linea backdrop-blur transition-shadow focus-within:ring-2 focus-within:ring-gris-500/60 md:max-w-2xl"
               >
                 <label className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-2 hover:bg-gris-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal">
                   <span className="sr-only">{t.adjuntar}</span>
@@ -450,7 +450,7 @@ function Sugerencias({
             type="button"
             disabled={pendiente || subiendo}
             onClick={() => alElegir(sg)}
-            className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-white bg-white/70 py-2 pl-3 pr-4 text-sm text-teal-oscuro ring-1 ring-linea backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-md hover:ring-[#8e8e8e]/40 disabled:opacity-50"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-white bg-white/70 py-2 pl-3 pr-4 text-sm text-teal-oscuro ring-1 ring-linea backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-md hover:ring-gris-500/40 disabled:opacity-50"
           >
             <Icon
               nombre={ICONOS[sg.modo]}

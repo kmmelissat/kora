@@ -25,7 +25,7 @@ import { COLORES_MARCA, colorDeMarca, estiloDeMarca, LIMITE_CONTEXTO, textoSobre
 import type { AjustesVitrina, IdentidadTienda } from "../repositorio";
 import { Textarea } from "@/components/ui/Textarea";
 import type { IdSeccion } from "./SeccionesTienda";
-import { coloresDeArchivo, coloresDeUrl } from "./coloresDeImagen";
+import { coloresDeArchivo, coloresDeUrl } from "../coloresDeImagen";
 
 const t = textos.ajustes.tienda;
 const v = textos.ajustes.vitrina;

@@ -23,3 +23,5 @@ export * from "./serieDiaria";
 export * from "./cuota";
 export * from "./trato";
 export * from "./texto";
+export * from "./porcentaje";
+export * from "./transicionesPedido";

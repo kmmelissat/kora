@@ -2,6 +2,8 @@
 // Vive aparte para ponerlo al día cuando cambia el panel (rutas y pestañas) sin tocar el código.
 // Los nombres son los que ve la persona en pantalla; las rutas sirven para dar el enlace.
 
+// El prompt le pide a la IA que nunca diga "plata": tiene que nombrar la palabra.
+// eslint-disable-next-line kora/dinero
 export const MAPA_DE_KORA = `Qué es Kora:
 - Una herramienta para emprendedoras de El Salvador que venden por Instagram, Facebook y WhatsApp. Es su tienda en línea y sus cuentas claras: lleva el inventario, los pedidos, el cobro, el envío, los gastos y la ganancia real de cada producto, y le da a cada tienda una vitrina (su tienda en línea) con su propio enlace, donde sus clientes compran, apartan o solo ven el catálogo.
 - "El negocio" es la tienda de la persona: tiene nombre, logo, color, productos, pedidos, clientes y un equipo. Kori (vos) sos su asistente dentro del panel.

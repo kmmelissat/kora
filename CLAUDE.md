@@ -11,4 +11,6 @@
 - `docs/app.md` es la fuente de verdad pero es largo: buscá la sección (§) que necesitás y leé solo esa. Los demás `docs/*.md`, solo si la tarea los toca (`BRANDING.md` para pantallas).
 - Archivos grandes (`SistemaDeDiseno.tsx`, `motor.test.ts`, `src/lib/textos/productos.ts`): leé por rangos.
 - No abras los lockfiles ni `tsconfig.tsbuildinfo`.
+- Las reglas de voz, dinero, rutas y colores las revisa `npx eslint` (ver "reglas propias" en el README): no hace falta repetirlas acá. Si te corrigen lo mismo dos veces, proponé una regla en `eslint/reglas-kora.mjs`.
+- Un cambio de pantalla se cierra mirando `pnpm capturas` (con `pnpm dev` corriendo), no de memoria.
 - Verificá con el alcance más chico que sirva: `npx vitest run <carpeta> --reporter=dot`, `npx eslint <archivos>`. La suite entera y `next build`, solo al cerrar una tarea grande.

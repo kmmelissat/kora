@@ -66,7 +66,7 @@ export const ganancia = {
     fecha: "Fecha",
     categoria: "Categoría",
     metodo: "¿Con qué lo pagaste?",
-    metodoAyuda: "Sirve para cuadrar el dinero de cada lugar. Si no lo recuerdas, déjalo sin método.",
+    metodoAyuda: "Sirve para cuadrar el dinero de cada lugar. Si no lo recordás, dejalo sin método.",
     sinMetodo: "Sin método",
     nota: "Nota",
     notaPlaceholder: "Bolsas, boost de Instagram…",

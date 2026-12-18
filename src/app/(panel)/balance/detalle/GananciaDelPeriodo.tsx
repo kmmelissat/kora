@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { InfoKora } from "@/components/ui/InfoKora";
-import { resumenDelPeriodo, type Periodo, type ResumenPeriodo } from "@/domain";
+import { type Periodo, porcentaje, resumenDelPeriodo, type ResumenPeriodo } from "@/domain";
 import {
   aGastoPeriodo,
   gastosDelPeriodo,
@@ -45,7 +45,7 @@ export async function utilidadDelPeriodo(
   const diferencia = r.gananciaDespuesDeGastos - base;
   const pct =
     base >= PISO_PARA_PORCENTAJE
-      ? ` (${Math.round((Math.abs(diferencia) / base) * 100)} %)`
+      ? ` (${porcentaje(Math.abs(diferencia), base)} %)`
       : "";
   const comparacion =
     base <= 0

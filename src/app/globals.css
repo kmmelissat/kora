@@ -71,6 +71,16 @@
   --color-tinta-11: #3f505c;
   --color-tinta-12: #0e1f2b;
 
+  /* Tonos sueltos que vivían como hex en las clases (la regla kora/colores-de-marca los prohíbe): ahora tienen nombre */
+  --color-violeta-hondo: #2a1a8a;
+  --color-pizarra: #5c6975;
+  --color-niebla: #eceef5;
+  --color-agua: #8fd3e0;
+  --color-oliva: #5f8417;
+  --color-musgo: #2f4a05;
+  --color-gris-500: #8e8e8e;
+  --color-gris-700: #4a4a4a;
+
   --color-peligro-1: #fbf9f9;
   --color-peligro-2: #f6f1f1;
   --color-peligro-3: #f0e3e3;

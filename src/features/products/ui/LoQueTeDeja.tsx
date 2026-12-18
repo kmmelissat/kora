@@ -5,6 +5,7 @@ import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { Producto } from "../repositorio";
 import { TarjetaResumen } from "./TarjetaResumen";
+import { porcentaje } from "@/domain";
 
 const t = textos.productos.detalle;
 
@@ -35,7 +36,7 @@ export function LoQueTeDeja({ productos, hrefCosto }: { productos: Producto[]; h
   const unidades = (k: "disponibles" | "vendidas") => conCosto.reduce((n, x) => n + x.p[k], 0);
   const quedan = unidades("disponibles");
   const vendidas = unidades("vendidas");
-  const margenes = conCosto.filter((x) => x.p.precio > 0).map((x) => Math.round((x.ganancia / x.p.precio) * 100));
+  const margenes = conCosto.filter((x) => x.p.precio > 0).map((x) => porcentaje(x.ganancia, x.p.precio) ?? 0);
   const solo = productos.length === 1 ? productos[0] : null;
   const rubros = solo ? (Object.entries(solo.desglose ?? {}) as [keyof DesgloseCosto, number][]) : [];
 

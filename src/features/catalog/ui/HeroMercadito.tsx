@@ -14,6 +14,7 @@ function Contador({ hasta }: { hasta: number }) {
     let id = 0;
     const paso = (ahora: number) => {
       const avance = Math.min(1, (ahora - inicio) / 1100);
+      // eslint-disable-next-line kora/montos-en-dominio -- cuadro de una animación de conteo, no es una cuenta
       setN(Math.round(hasta * (1 - (1 - avance) ** 3)));
       if (avance < 1) id = requestAnimationFrame(paso);
     };

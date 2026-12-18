@@ -12,3 +12,12 @@ export function conBusqueda(base: Route, params: URLSearchParams | string): Rout
   const s = params.toString().replace(/^\?/, "");
   return (s ? `${base}?${s}` : base) as Route;
 }
+
+/** La misma ruta con un ancla (`/marketplace#todos`), o solo el ancla (`#nuevos`) para saltar dentro de la página. */
+export const conAncla = (ancla: string, base?: Route): Route => `${base ?? ""}#${ancla}` as Route;
+
+/**
+ * Una ruta armada con los pedazos de la dirección en la que ya está la persona (las migas). No se puede validar al
+ * compilar, pero sale de una página que existe.
+ */
+export const rutaDeLaDireccion = (partes: readonly string[]): Route => `/${partes.join("/")}` as Route;
