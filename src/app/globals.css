@@ -75,6 +75,12 @@
   --color-gris-500: #8e8e8e;
   --color-gris-700: #4a4a4a;
 
+  /* Verdes de WhatsApp: solo para la réplica del chat de la portada */
+  --color-whatsapp: #1fa855;
+  --color-whatsapp-fondo: #ece5dd;
+  --color-whatsapp-barra: #f7f7f7;
+  --color-whatsapp-burbuja: #d9fdd3;
+
   --color-peligro-1: #fbf9f9;
   --color-peligro-2: #f6f1f1;
   --color-peligro-3: #f0e3e3;
@@ -688,4 +694,43 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
 .dark [data-fondo-kora],
 .dark [data-sidebar="sidebar"][data-mobile="true"] {
   background: linear-gradient(to bottom, color-mix(in oklab, var(--color-turquesa-11) 45%, var(--color-noche-1)), color-mix(in oklab, var(--color-violeta-11) 45%, var(--color-noche-1)));
+}
+
+/* Las preguntas frecuentes se abren con una transición de alto (donde el navegador lo permite; si no, se abren de golpe) */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.4s allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Al anotarse en la lista: el sello cae sobre el papel y salen papelitos */
+@keyframes sello-cae {
+  0% { opacity: 0; transform: scale(2.6) rotate(-30deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(-12deg); }
+  75% { transform: scale(1.06) rotate(-15deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-14deg); }
+}
+@keyframes confeti-sale {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); }
+}
+.sello-anotada {
+  animation: sello-cae 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.confeti {
+  animation: confeti-sale 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sello-anotada { animation: none; transform: rotate(-14deg); }
+  .confeti { display: none; }
 }
