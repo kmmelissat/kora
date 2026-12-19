@@ -67,7 +67,7 @@ export function Funciones() {
         <h2 data-palabras="mascara" className={`${h2} max-w-[13em]`}>
           <Palabras texto={hi.funciones.titulo} />
         </h2>
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <ol className="m-0 flex list-none flex-col p-0">
             {e.funciones.map((f, i) => (
               <li key={f.clave} data-func={i} className="group relative py-9 lg:flex lg:min-h-[44vh] lg:flex-col lg:justify-center">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { avance, llenado } from "./mini";
+import { avance, llenado, tecleado } from "./mini";
 
 describe("cuentas de las miniaturas", () => {
   it("llenado queda entre 0 y 100", () => {
@@ -11,5 +11,11 @@ describe("cuentas de las miniaturas", () => {
     expect(avance(2, 4)).toBe(67);
     expect(avance(0, 4)).toBe(0);
     expect(avance(3, 4)).toBe(100);
+  });
+  it("tecleado muestra solo las letras escritas", () => {
+    expect(tecleado("tu-tienda", 0)).toBe("");
+    expect(tecleado("tu-tienda", 3.4)).toBe("tu-");
+    expect(tecleado("tu-tienda", 99)).toBe("tu-tienda");
+    expect(tecleado("tu-tienda", -2)).toBe("");
   });
 });

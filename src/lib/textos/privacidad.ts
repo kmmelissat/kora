@@ -42,7 +42,7 @@ export const privacidad = {
     {
       titulo: "Dudas, quejas o errores",
       texto:
-        "Si tenés una duda sobre tus datos, encontraste un error o querés contarnos algo, escribí a kmmelissat@gmail.com.",
+        "Si tenés una duda sobre tus datos, encontraste un error o querés contarnos algo, escribí a help@heykoraai.com.",
     },
   ],
 } as const;

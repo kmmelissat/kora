@@ -13,7 +13,7 @@ export const pie = {
   privacidad: "Aviso de privacidad",
   terminos: "Términos de uso",
   contactoTexto: "¿Algo falló, tenés una queja o te interesa Kora? Escribinos.",
-  correo: "kmmelissat@gmail.com",
+  correo: "help@heykoraai.com",
   escribirA: "Escribir a",
   derechos: "© 2026 Kora",
   hechoEn: "Hecho en El Salvador",

@@ -47,7 +47,7 @@ export const terminos = {
     {
       titulo: "Quejas, errores e interés",
       texto:
-        "Si algo falla, tenés una queja o te interesa Kora para tu negocio, escribinos a kmmelissat@gmail.com. Leemos todos los mensajes.",
+        "Si algo falla, tenés una queja o te interesa Kora para tu negocio, escribinos a help@heykoraai.com. Leemos todos los mensajes.",
     },
     {
       titulo: "Cambios a estos términos",

@@ -48,7 +48,6 @@ export const landing = {
     enlaceEjemplo: "heykoraai.com/c/tu-tienda",
     pedidos: "Cada pedido, con su cobro y su envío",
     ganancia: "Sabé cuánto ganaste",
-    gananciaNota: "Gratis en la beta • Sin tarjeta",
     ventasMenosCostos: (ventas: string, costos: string) => `Ventas ${ventas} − costos y gastos ${costos}`,
     // Cada función, solo con lo que la app ya hace (docs/FEATURES.md)
     funciones: [
@@ -64,6 +63,22 @@ export const landing = {
       con: { titulo: "Con Kora", lineas: ["Cada pedido con su estado", "Tus productos con precio y costo", "Tu ganancia a la vista"] },
     },
     nota: "Productos y montos de ejemplo.",
+  },
+  // La portada que se transforma al bajar: el chat se desborda y se vuelve un pedido, un enlace suelta tu tienda y la ganancia sube
+  portada: {
+    mensajes: [
+      { texto: "¿precio del bolso?", hora: "9:12", lado: "cliente" },
+      { texto: "$38. ¡Te lo aparto!", hora: "9:13", lado: "yo" },
+      { texto: "ya te deposité, mandalo a Santa Ana", hora: "2:40", lado: "cliente" },
+      { texto: "¿y la chaqueta en M?", hora: "2:41", lado: "cliente" },
+      { texto: "Dame un momento, reviso 🙈", hora: "2:55", lado: "yo" },
+      { texto: "¿cuánto es el envío??", hora: "8:03", lado: "cliente" },
+      { texto: "¿me lo apartás para el viernes?", hora: "8:15", lado: "cliente" },
+    ],
+    orden: { antes: "Cada pedido,", previa: "en ", destacado: "orden" },
+    ticket: { titulo: "Pedido de Ana M.", detalle: "Santa Ana · envío a domicilio", total: "Total", estado: "Pagado · en camino" },
+    enlace: { etiqueta: "Tu tienda", titulo: "Un enlace.", destacado: "Toda tu tienda.", ruta: "/c/", ejemplo: "tu-tienda" },
+    ganancia: { etiqueta: "Tus cuentas", titulo: "Sabé cuánto ganaste.", ventas: "Ventas", costos: "Costos y gastos", ganancia: "Tu ganancia" },
   },
   // La historia que se cuenta al bajar: un teléfono fijo que cambia de pantalla con cada capítulo
   historia: {
