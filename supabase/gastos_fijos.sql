@@ -7,7 +7,7 @@
 --   · Un día 31 en un mes de 30 días (o 28) cae el último día del mes.
 --   · Una plantilla cuenta desde el día en que se crea o se reactiva: no se inventan gastos de meses anteriores.
 --   · Si alguien quita un gasto ya registrado, no vuelve a aparecer; si quita la plantilla, los gastos que ya hizo se quedan.
--- Lo llama la app al abrir Inicio, Gestión y Movimientos (dueña y administradora), y la tarea diaria de Vercel para todos los negocios.
+-- Lo llama la app al abrir Inicio, Gestión y Movimientos (dueña y administradora), y la tarea diaria de Netlify para todos los negocios.
 
 create table if not exists public.gasto_fijo (
   id uuid primary key default gen_random_uuid(),

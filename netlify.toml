@@ -1,0 +1,7 @@
+# Netlify detecta Next.js y arma el sitio con su adaptador. Las Server Actions, el proxy y las rutas /api corren como funciones.
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

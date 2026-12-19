@@ -5,7 +5,7 @@ import { correrTareaDeAvisos } from "@/features/whatsapp/tarea";
 import { borrarRutas, encontrarSueltas } from "@/lib/fotosSueltas";
 import { createServiceClient } from "@/lib/supabase/servicio";
 
-// Lo llama Vercel Cron (ver vercel.json) con "Authorization: Bearer <CRON_SECRET>". Sin sesión de nadie:
+// Lo llama la función programada de Netlify (netlify/functions/cron-avisos.mts) con "Authorization: Bearer <CRON_SECRET>". Sin sesión de nadie:
 // el secreto es la única puerta, y esta ruta es pública en proxy.ts por eso.
 function autorizado(request: Request): boolean {
   const secreto = process.env.CRON_SECRET;
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
       canal: canalWhatsApp(),
       ahora: new Date(),
     });
-    // Las ofertas con fechas también se ponen al día acá (Vercel Hobby solo deja una tarea al día)
+    // Las ofertas con fechas también se ponen al día acá (una sola tarea al día)
     const { data: ofertas } = await supabase.rpc("sincronizar_ofertas");
     // Los gastos fijos que tocaron hoy, para que la ganancia y los avisos semanales los cuenten aunque nadie abra la app
     const { data: gastosFijos } = await supabase.rpc("aplicar_gastos_fijos_de_todos", { p_hoy: fechaLocalDe(new Date()) });

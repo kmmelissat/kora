@@ -8,7 +8,7 @@
 --
 -- Las fechas son días de El Salvador (UTC-6): la oferta vale desde el inicio de `desde` hasta el final de `hasta`.
 -- Quién las pone al día: crear_oferta y cancelar_oferta al momento; actualizar_ofertas cuando se abre la ficha de un
--- producto en el panel; y sincronizar_ofertas() en la tarea diaria de Vercel (8 a. m. de El Salvador) y, si se
+-- producto en el panel; y sincronizar_ofertas() en la tarea diaria de Netlify (8 a. m. de El Salvador) y, si se
 -- corrió cron.sql, cada 10 minutos. Sin cron.sql, una oferta que termina hoy puede durar hasta la mañana siguiente.
 
 create table if not exists public.oferta (

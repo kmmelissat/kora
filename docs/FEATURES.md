@@ -212,7 +212,7 @@ Cada sección, sus rutas y dónde está su código (en `src/features/` salvo que
 | Joinlist | `/` (formulario), `/lista/<token>`, sección en `/admin` | `joinlist` |
 | Entrar y empezar | `/login`, `/crear-negocio`, `/invitacion/<token>`, `/auth/callback` | `auth`, `team` |
 | Landing y ayuda | `/`, `/ayuda`, `/privacidad`, `/terminos` | `landing`, `joinlist`, `ayuda` |
-| Avisos por WhatsApp | `/api/cron/avisos` (tarea diaria de Vercel; también registra los gastos fijos) | `whatsapp` |
+| Avisos por WhatsApp | `/api/cron/avisos` (tarea diaria de Netlify; también registra los gastos fijos) | `whatsapp` |
 
 Lo compartido:
 

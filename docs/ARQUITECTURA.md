@@ -4,7 +4,7 @@ Cómo está armado el repo por dentro: el frontend, el servidor, la base de dato
 
 ## La foto general
 
-Kora es **una sola app de Next.js 16** (App Router, React 19, TypeScript) desplegada en **Vercel**, con **Supabase** como base de datos, autenticación y almacenamiento de fotos. No hay un backend aparte: el "back" son los Server Components, las Server Actions y unas pocas rutas de API que corren en el mismo proyecto, más las funciones de Postgres en Supabase.
+Kora es **una sola app de Next.js 16** (App Router, React 19, TypeScript) desplegada en **Netlify**, con **Supabase** como base de datos, autenticación y almacenamiento de fotos. No hay un backend aparte: el "back" son los Server Components, las Server Actions y unas pocas rutas de API que corren en el mismo proyecto, más las funciones de Postgres en Supabase.
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,7 @@ flowchart LR
     CC[Client Components<br/>formularios, chat, escáner]
   end
 
-  subgraph Vercel["Vercel (Next.js)"]
+  subgraph Netlify["Netlify (Next.js)"]
     PX[proxy.ts<br/>sesión y redirección a /login]
     SC[Server Components<br/>páginas de src/app]
     SA[Server Actions<br/>features/*/actions]
@@ -30,7 +30,7 @@ flowchart LR
 
   EXT1[OpenAI<br/>gpt-4.1-mini]
   EXT2[WhatsApp Cloud API<br/>Meta]
-  CRON[Vercel Cron<br/>1 vez al día]
+  CRON[Netlify Scheduled Function<br/>1 vez al día]
 
   Navegador --> PX --> SC
   CC -- formularios --> SA
@@ -131,7 +131,7 @@ Los archivos que leen claves (`SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `WH
 
 | Ruta | Quién la llama | Qué hace |
 |---|---|---|
-| `GET /api/cron/avisos` | Vercel Cron, una vez al día (`vercel.json`), con `Authorization: Bearer <CRON_SECRET>` | Vence los apartados, genera y manda los avisos por WhatsApp, pone al día las ofertas con fechas, registra los gastos fijos de todos los negocios y borra las fotos sueltas. |
+| `GET /api/cron/avisos` | Función programada de Netlify, una vez al día (`netlify/functions/cron-avisos.mts`), con `Authorization: Bearer <CRON_SECRET>` | Vence los apartados, genera y manda los avisos por WhatsApp, pone al día las ofertas con fechas, registra los gastos fijos de todos los negocios y borra las fotos sueltas. |
 | `GET /api/exportar/<tipo>` | El panel (Ajustes → Exportar) | Descarga productos, pedidos, clientes o gastos en CSV. Solo dueña y administradora. |
 | `GET /auth/callback` | Supabase Auth, al volver de Google o del enlace por correo | Cambia el código por la sesión y entra al panel. |
 
@@ -164,6 +164,6 @@ Todo lo demás (crear, editar, cobrar) son **Server Actions**, no rutas de API.
 
 ## Despliegue
 
-- **Vercel** (plan Hobby): un solo proyecto, una tarea programada al día.
+- **Netlify**: un solo sitio (`netlify.toml`), una función programada al día.
 - **Supabase:** el SQL se aplica a mano. `cron.sql` (vencer apartados con `pg_cron`, más seguido) es opcional y no está corrido; mientras tanto, los apartados los vence la tarea diaria.
 - **Scripts locales** (`scripts/`, con `pnpm`): datos de prueba (`semilla`), limpiar fotos (`fotos-sueltas`), generar ilustraciones con OpenAI (`imagenes-*`) y el esquema (`esquema`). No corren en producción.

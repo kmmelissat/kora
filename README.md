@@ -102,4 +102,4 @@ Otras reglas que revisan el compilador y las pruebas:
 
 ## Despliegue
 
-Vercel. [vercel.json](vercel.json) llama a `/api/cron/avisos` una vez al día (el plan Hobby no permite más); exige `Authorization: Bearer <CRON_SECRET>`.
+Netlify ([netlify.toml](netlify.toml)). La función programada [netlify/functions/cron-avisos.mts](netlify/functions/cron-avisos.mts) llama a `/api/cron/avisos` una vez al día; la ruta exige `Authorization: Bearer <CRON_SECRET>`.

@@ -8,7 +8,7 @@ select cron.schedule(
   $$ select public.vencer_apartados(); $$
 );
 
--- Ofertas con fechas (ofertas.sql): empezar y terminar a tiempo. Sin esto, las pone al día la tarea diaria de Vercel.
+-- Ofertas con fechas (ofertas.sql): empezar y terminar a tiempo. Sin esto, las pone al día la tarea diaria de Netlify.
 select cron.schedule(
   'sincronizar-ofertas',
   '*/10 * * * *',
