@@ -13,6 +13,7 @@
     "imagenes-mercadito": "node --env-file=.env.local scripts/imagenes-mercadito.mts",
     "imagenes-pasos": "node --env-file=.env.local scripts/imagenes-pasos.mts",
     "imagenes-landing": "node --env-file=.env.local scripts/imagenes-landing.mts",
+    "imagenes-productos": "node --env-file=.env.local scripts/imagenes-productos.mts",
     "fotos-sueltas": "node --env-file=.env.local scripts/fotos-sueltas.mts",
     "esquema": "node scripts/esquema-actual.mts",
     "diagramas": "ACTUALIZAR_DIAGRAMAS=1 vitest run src/domain/transicionesPedido",
