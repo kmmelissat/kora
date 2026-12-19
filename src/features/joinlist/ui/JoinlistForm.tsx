@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, type CSSProperties } from "react";
+import { useActionState, useEffect, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { CampoTelefono } from "@/components/ui/CampoTelefono";
 import { MensajeError } from "@/components/ui/MensajeError";
+import { rastrear } from "@/lib/analitica";
 import { textos } from "@/lib/textos";
 import { unirseAction, type EstadoUnirse } from "../actions/unirse";
 import { CAMPO_SENUELO } from "../formulario";
@@ -28,6 +29,11 @@ const campo = "h-12 w-full rounded-[14px] border border-linea bg-superficie px-4
 export function JoinlistForm() {
   const [estado, accion, pendiente] = useActionState<EstadoUnirse, FormData>(unirseAction, {});
 
+  // Mide el envío exitoso desde el navegador (el del servidor, `joinlist_anotada`, vive en unirse.ts)
+  useEffect(() => {
+    if (estado.listo) rastrear("lista_espera_enviada", { ruta: window.location.pathname });
+  }, [estado.listo]);
+
   if (estado.listo) {
     return (
       <div role="status" className="relative flex min-h-[220px] flex-col justify-center gap-1 overflow-hidden">
@@ -46,7 +52,7 @@ export function JoinlistForm() {
   }
 
   return (
-    <form action={accion} className="relative flex flex-col gap-4">
+    <form action={accion} data-formulario="joinlist" className="relative flex flex-col gap-4">
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label>
           Sitio web

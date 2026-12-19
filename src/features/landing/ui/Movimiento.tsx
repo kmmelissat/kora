@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { armarEscenas, entradaPortada } from "./movimientoEscenas";
 
 /**
- * El movimiento de toda la portada. No pinta nada: lee los `data-*` del HTML y los anima. Las tres escenas de arriba viven en
+ * El movimiento de toda la portada. No pinta nada: lee los `data-*` del HTML y los anima. Las escenas de arriba viven en
  * movimientoEscenas.ts; acá van el scroll suave y lo de las demás secciones. Con "menos movimiento" no hace nada y la página queda estática y completa.
  */
 export function Movimiento() {
@@ -36,11 +36,6 @@ export function Movimiento() {
         gsap.from(el, { autoAlpha: 0, y: 32, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: el.closest("[data-entrada]") ? "top 66%" : "top 88%", once: true } });
       });
 
-      // Las líneas (de la lista de funciones, de "quién la hace") se dibujan al bajar
-      todos("[data-linea]").forEach((el) => {
-        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 60%", scrub: 0.6 } });
-      });
-
       // Los titulares de abajo entran palabra por palabra, pero cada sección a su manera
       const ENTRADAS_PALABRAS: Record<string, gsap.TweenVars> = {
         mascara: { yPercent: 115, rotate: 5, duration: 0.95, stagger: 0.06, ease: "power4.out" },
@@ -53,38 +48,18 @@ export function Movimiento() {
         gsap.from(titular.querySelectorAll(".wd"), { ...variante, scrollTrigger: { trigger: titular, start: "top 80%", once: true } });
       });
 
-      // Cada sección entra distinto: onda que se desliza, iris que se abre, cortina que cruza, domo que se ensancha y persianas que suben
-      todos("[data-onda]").forEach((onda) => gsap.fromTo(onda, { xPercent: 0 }, { xPercent: -50, duration: 14, ease: "none", repeat: -1 }));
-      const entrada = (nombre: string) => document.querySelector<HTMLElement>(`[data-entrada="${nombre}"]`);
-      const barrido = { trigger: null as Element | null, start: "top 90%", end: "top 25%", scrub: 0.7 };
-      const iris = entrada("iris");
-      if (iris) gsap.fromTo(iris.querySelector("[data-capa]"), { clipPath: "circle(0% at 50% 14%)" }, { clipPath: "circle(125% at 50% 14%)", ease: "none", scrollTrigger: { ...barrido, trigger: iris, start: "top 98%", end: "top -5%" } });
-      const cortina = entrada("cortina");
-      if (cortina) gsap.fromTo(cortina.querySelector("[data-capa]"), { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { ...barrido, trigger: cortina } });
-      const domo = entrada("domo");
-      if (domo) gsap.fromTo(domo, { scaleX: 0.88, transformOrigin: "50% 100%" }, { scaleX: 1, ease: "none", scrollTrigger: { ...barrido, trigger: domo, end: "top 40%" } });
-      const persianas = entrada("persianas");
+      // El cierre entra con persianas que suben
+      const persianas = document.querySelector<HTMLElement>('[data-entrada="persianas"]');
       if (persianas) {
-        gsap.fromTo(persianas.querySelectorAll("[data-persiana]"), { scaleY: 0 }, { scaleY: 1, ease: "none", stagger: { each: 0.07, from: "random" }, scrollTrigger: { ...barrido, trigger: persianas, end: "top 15%" } });
+        gsap.fromTo(persianas.querySelectorAll("[data-persiana]"), { scaleY: 0 }, { scaleY: 1, ease: "none", stagger: { each: 0.07, from: "random" }, scrollTrigger: { trigger: persianas, start: "top 90%", end: "top 15%", scrub: 0.7 } });
       }
-
-      // Antes y con Kora: la nota cae, se tacha, la flecha se dibuja y lo de Kora entra con su check
-      todos("[data-par]").forEach((par) => {
-        const q = (sel: string) => par.querySelector(sel);
-        gsap
-          .timeline({ scrollTrigger: { trigger: par, start: "top 82%", once: true } })
-          .from(q("[data-nota]"), { autoAlpha: 0, y: 44, rotate: -7, duration: 0.7, ease: "back.out(1.4)" })
-          .fromTo(q("[data-tacha]"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, ">+0.25")
-          .to(q("[data-nota]"), { opacity: 0.72, duration: 0.4 }, "<0.3")
-          .fromTo(q("[data-flecha]"), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, "<")
-          .from(q("[data-ok]"), { autoAlpha: 0, x: -32, duration: 0.6, ease: "power3.out" }, "<0.1")
-          .from(q("[data-check]"), { scale: 0, rotate: -90, duration: 0.6, ease: "back.out(3)" }, "<0.2");
-      });
 
       // Quién la hace: el sello gira sin parar, entra con un giro y las etiquetas saltan una a una
       todos("[data-giro]").forEach((el) => gsap.to(el, { rotation: 360, duration: 22, ease: "none", repeat: -1 }));
-      gsap.from("[data-sello]", { scale: 0, rotate: -70, autoAlpha: 0, duration: 1.1, ease: "back.out(1.7)", scrollTrigger: { trigger: "[data-panel]", start: "top 80%", once: true } });
-      gsap.from(todos("[data-pop]"), { scale: 0, autoAlpha: 0, duration: 0.5, stagger: 0.12, ease: "back.out(3)", scrollTrigger: { trigger: "[data-panel]", start: "top 70%", once: true } });
+      if (!desktop) {
+        gsap.from("[data-sello]", { scale: 0, rotate: -70, autoAlpha: 0, duration: 1.1, ease: "back.out(1.7)", scrollTrigger: { trigger: "[data-panel]", start: "top 80%", once: true } });
+        gsap.from(todos("[data-pop]"), { scale: 0, autoAlpha: 0, duration: 0.5, stagger: 0.12, ease: "back.out(3)", scrollTrigger: { trigger: "[data-panel]", start: "top 70%", once: true } });
+      }
 
       // El cierre: las letras saltan al entrar y esquivan el cursor, un foco sigue al mouse, el papel se inclina y los productos se agarran
       const cierre = document.querySelector<HTMLElement>("[data-cierre]");
@@ -164,28 +139,7 @@ export function Movimiento() {
         }
       }
 
-      // Qué más hace (escritorio): el escenario cambia de miniatura según la función que pasa por el centro
-      if (desktop) {
-        const items = todos("[data-func]");
-        const minis = todos("[data-mini]");
-        gsap.set(minis, { autoAlpha: 0 });
-        gsap.set(items, { opacity: 0.3 });
-        let actual = -1;
-        const activar = (i: number) => {
-          if (i === actual) return;
-          const previa = actual;
-          actual = i;
-          items.forEach((it, k) => gsap.to(it, { opacity: k === i ? 1 : 0.3, duration: 0.4 }));
-          if (previa >= 0) gsap.to(minis[previa], { autoAlpha: 0, y: -26, scale: 0.96, duration: 0.4, ease: "power2.in", overwrite: true });
-          const demora = previa >= 0 ? 0.2 : 0;
-          gsap.fromTo(minis[i], { autoAlpha: 0, y: 40, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out", delay: demora, overwrite: true });
-          gsap.fromTo(minis[i].querySelectorAll("[data-mini-in]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power3.out", delay: demora + 0.2 });
-          gsap.fromTo(minis[i].querySelectorAll("[data-mini-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: demora + 0.5 });
-        };
-        items.forEach((it, i) => ScrollTrigger.create({ trigger: it, start: i === 0 ? "top 85%" : "top 50%", end: "bottom 50%", onToggle: (self) => self.isActive && activar(i) }));
-      }
-
-      // Escritorio: las tres escenas de arriba, fijas y atadas al scroll
+      // Escritorio: las escenas de la portada, fijas y atadas al scroll
       if (desktop) armarEscenas();
     });
 
