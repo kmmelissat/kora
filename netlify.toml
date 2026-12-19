@@ -5,3 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # El escaneo de secretos de Netlify tumba el build si encuentra el valor de una variable en el resultado. Estas tres no son secretas:
+  # - NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: Next las mete en el código del navegador a propósito
+  #   (la clave "publishable" está pensada para verse; la protegen las políticas RLS).
+  # - WHATSAPP_CANAL: vale una palabra corta que ya está escrita en el código, así que el escaneo la "encuentra" por todos lados.
+  # Los secretos de verdad (service role, OpenAI, WhatsApp, CRON_SECRET, HUELLA_SECRETO) siguen escaneándose.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,WHATSAPP_CANAL"
