@@ -8,6 +8,8 @@ import { Logo } from "@/components/ui/Logo";
 import { estiloBoton } from "@/components/ui/Button";
 import { alternarDestacado, alternarTiendaDelMomento } from "@/features/admin/actions/destacar";
 import { esAdmin, productosAdmin, tiendasAdmin } from "@/features/admin/repositorio";
+import { listarJoinlist } from "@/features/joinlist/repositorio";
+import { JoinlistAdmin } from "@/features/joinlist/ui/JoinlistAdmin";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { createClient } from "@/lib/supabase/server";
@@ -25,7 +27,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
   const q = (await searchParams).q;
   const busqueda = typeof q === "string" ? q.slice(0, 80) : "";
-  const [productos, tiendas] = await Promise.all([productosAdmin(supabase, busqueda), tiendasAdmin(supabase)]);
+  const [productos, tiendas, joinlist] = await Promise.all([productosAdmin(supabase, busqueda), tiendasAdmin(supabase), listarJoinlist(supabase)]);
   const destacados = productos?.filter((p) => p.destacado).length ?? 0;
 
   return (
@@ -45,6 +47,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           <h1 className="text-2xl font-bold">{t.titulo}</h1>
           <p className="text-texto-2">{t.descripcion}</p>
         </div>
+
+        <JoinlistAdmin lista={joinlist} />
 
         <section aria-labelledby="tiendas-momento" className="flex flex-col gap-3">
           <div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrasteWcag, FONDO, getStoreTheme, TEAL_LOTE, TEXTO, storeThemeVars } from "./temaTienda";
+import { contrasteWcag, FONDO, getStoreTheme, TEAL_KORA, TEXTO, storeThemeVars } from "./temaTienda";
 
 const casos = {
   "rosa pálido": "#f9c6e0",
@@ -22,14 +22,14 @@ describe("getStoreTheme", () => {
   }
 
   it("gris, blanco, negro, inválido y vacío usan el teal de Kora", () => {
-    const lote = getStoreTheme(TEAL_LOTE);
+    const lote = getStoreTheme(TEAL_KORA);
     for (const malo of ["#888888", "#ffffff", "#000000", "rojo", "#12345", "", null, undefined]) {
       expect(getStoreTheme(malo), String(malo)).toEqual(lote);
     }
   });
 
   it("el teal de Kora se queda como está", () => {
-    expect(getStoreTheme(TEAL_LOTE).buttonBg).toBe(TEAL_LOTE);
+    expect(getStoreTheme(TEAL_KORA).buttonBg).toBe(TEAL_KORA);
   });
 
   it("el rosa pálido se oscurece pero sigue siendo rosa", () => {

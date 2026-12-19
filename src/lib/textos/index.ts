@@ -36,6 +36,7 @@ import { explorar } from "./explorar";
 import { mostrador, caja } from "./mostrador";
 import { errores } from "./errores";
 import { admin } from "./admin";
+import { joinlist } from "./joinlist";
 import { promociones } from "./promociones";
 
 export const textos = {
@@ -80,5 +81,6 @@ export const textos = {
   errores,
   caja,
   admin,
+  joinlist,
   promociones,
 } as const;

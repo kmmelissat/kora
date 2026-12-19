@@ -71,13 +71,7 @@
   --color-tinta-11: #3f505c;
   --color-tinta-12: #0e1f2b;
 
-  /* Tonos sueltos que vivían como hex en las clases (la regla kora/colores-de-marca los prohíbe): ahora tienen nombre */
-  --color-violeta-hondo: #2a1a8a;
-  --color-pizarra: #5c6975;
-  --color-niebla: #eceef5;
-  --color-agua: #8fd3e0;
-  --color-oliva: #5f8417;
-  --color-musgo: #2f4a05;
+  /* Grises sueltos */
   --color-gris-500: #8e8e8e;
   --color-gris-700: #4a4a4a;
 
@@ -355,7 +349,7 @@
   --color-error: var(--color-peligro-11);
   --color-error-fondo: var(--color-peligro-3);
 
-  /* Acentos con personalidad: en el marketplace y la landing van vivos; el panel los baja (ver [data-app=panel]). */
+  /* Acentos con personalidad: en el marketplace y las vitrinas van vivos; el panel los baja (ver [data-app=panel]). */
   --color-mango: var(--color-turquesa-9);
   --color-limon: var(--color-lima-9);
   --color-rosa-palido: var(--color-violeta-2);
@@ -364,13 +358,12 @@
   --color-crema: var(--color-tinta-1);
   /* Más acentos vivos, a la altura del rosa y el celeste: cada sección del menú tiene el suyo y ninguno se repite. */
   --color-menta: var(--color-turquesa-6);
-  --color-coral: var(--color-violeta-5);
   --color-lila: var(--color-violeta-5);
   --color-turquesa: var(--color-turquesa-7);
   --color-lima: var(--color-lima-10);
   --color-pervinca: var(--color-celeste-7);
   --color-orquidea: var(--color-violeta-6);
-  /* El color de la acción principal: mango, salvo en las páginas de una tienda que eligió su color (ver marca.ts) */
+  /* El color de la acción principal: violeta de Kora, salvo en las páginas de una tienda que eligió su color (ver marca.ts) */
   --color-accion: var(--color-violeta-9);
   --color-accion-texto: #ffffff;
   --shadow-dura: 2px 2px 0 0 var(--color-teal-oscuro);
@@ -544,23 +537,6 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   }
 }
 
-@keyframes revelar {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-
-/* Las secciones de la landing aparecen al llegar a la pantalla. Solo con CSS: donde el navegador no
-   soporta animaciones por scroll, el contenido simplemente está ahí. */
-@supports (animation-timeline: view()) {
-  .revelar {
-    animation: revelar linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-}
-
 /* En el celular el rebote y el scale de `entra` se comen el ancho y pelean con el giro de las tarjetas.
    Las entradas por scroll de Motion se apagan: si no, las secciones quedan en blanco hasta el observer. */
 @media (max-width: 47.99rem) {
@@ -569,10 +545,6 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   }
   .animate-asomar {
     animation: asomar-movil 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .aparece {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
@@ -584,137 +556,11 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .revelar {
-    animation: none !important;
-  }
 }
 
-/* Hero de la landing: anillos finos que respiran con un destello que los recorre, y confeti que flota. */
-.anillo {
-  position: absolute;
-  left: 50%;
-  top: 64%;
-  translate: -50% -50%;
-  border-radius: 9999px;
-  border: 1.5px solid rgb(14 31 43 / 0.16);
-  animation: late-anillo 6s ease-in-out infinite;
-  animation-delay: var(--retraso, 0s);
-}
-.anillo::after {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 9999px;
-  background: conic-gradient(from 0deg, transparent 0 86%, #ffffff 95%, transparent);
-  mask: radial-gradient(circle, transparent calc(50% - 2px), #000000 calc(50% - 1.5px), #000000 50%, transparent calc(50% + 0.5px));
-  animation: girar var(--vuelta, 8s) linear infinite;
-}
-@keyframes late-anillo {
-  50% {
-    scale: 1.025;
-  }
-}
-/* El iPhone del hero: todo se mide en `--u`, el 1 % del ancho del celular, así que escala con él. */
-.iphone {
-  --pw: 44;
-  --u: calc(var(--pw) * 0.01cqw);
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  width: calc(var(--pw) * 1cqw);
-  aspect-ratio: 1 / 2.05;
-  font-size: var(--pfs);
-}
-@media (min-width: 880px) {
-  .iphone {
-    --pw: 25;
-  }
-}
-.iphone-cuerpo {
-  position: absolute;
-  inset: 0;
-  padding: calc(var(--u) * 2.2);
-  border-radius: calc(var(--u) * 15);
-  background: linear-gradient(145deg, #adadad 0%, #f3f3f3 12%, #919191 30%, #616161 50%, #bbbbbb 72%, #818181 100%);
-  box-shadow:
-    inset 0 0 0 calc(var(--u) * 0.35) rgb(255 255 255 / 0.4),
-    0 calc(var(--u) * 1) calc(var(--u) * 2) rgb(0 0 0 / 0.25),
-    0 calc(var(--u) * 6) calc(var(--u) * 16) rgb(14 31 43 / 0.35);
-}
-.iphone-pantalla {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: calc(var(--u) * 1.5);
-  border-radius: calc(var(--u) * 12.8);
-  background: #000000;
-}
-.iphone-boton {
-  position: absolute;
-  width: calc(var(--u) * 1.4);
-  border-radius: calc(var(--u) * 0.8);
-  background: linear-gradient(90deg, #717171, #c5c5c5);
-}
-.isla {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--u) * 3);
-  left: 50%;
-  width: calc(var(--u) * 28);
-  height: calc(var(--u) * 8);
-  translate: -50% 0;
-  border-radius: 9999px;
-  background: #000000;
-}
-.isla::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: calc(var(--u) * 2.6);
-  width: calc(var(--u) * 3.2);
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 35%, #3a3a3a, #070707 62%);
-}
-.indicador-inicio {
-  position: absolute;
-  bottom: calc(var(--u) * 2.2);
-  left: 50%;
-  width: calc(var(--u) * 34);
-  height: calc(var(--u) * 1.2);
-  translate: -50% 0;
-  border-radius: 9999px;
-  background: #161616;
-}
-.brillo-pantalla {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.28) 0%, rgb(255 255 255 / 0) 36%);
-}
-
-/* El toldo de la tienda dentro del celular: rayas mango y crema con el borde ondulado, a escala del celular (em). */
-.toldo-celular {
-  position: relative;
-  height: 1.7em;
-  background: repeating-linear-gradient(90deg, var(--color-mango) 0 1.7em, var(--color-crema) 1.7em 3.4em);
-}
-.toldo-celular::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 0.9em;
-  background:
-    radial-gradient(circle at 0.85em 0, var(--color-mango) 0.8em, transparent 0.85em) 0 0 / 3.4em 0.9em,
-    radial-gradient(circle at 2.55em 0, var(--color-crema) 0.8em, transparent 0.85em) 0 0 / 3.4em 0.9em;
-}
+/* Estrellita de cuatro puntas que titila (TarjetaAtencion). */
 .estrella {
   animation: titila 2.6s ease-in-out infinite;
-  animation-delay: var(--retraso, 0s);
-}
-.confeti {
-  animation: flota-confeti 5s ease-in-out infinite;
   animation-delay: var(--retraso, 0s);
 }
 @keyframes titila {
@@ -728,19 +574,9 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
     transform: scale(1.25) rotate(25deg);
   }
 }
-@keyframes flota-confeti {
-  50% {
-    translate: 0 -1.6cqw;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .anillo,
-  .anillo::after,
-  .estrella,
-  .confeti {
-    animation: none;
-  }
   .estrella {
+    animation: none;
     opacity: 0.8;
   }
 }

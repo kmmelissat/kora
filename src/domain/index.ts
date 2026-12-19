@@ -25,3 +25,4 @@ export * from "./trato";
 export * from "./texto";
 export * from "./porcentaje";
 export * from "./transicionesPedido";
+export * from "./descuentoJoinlist";

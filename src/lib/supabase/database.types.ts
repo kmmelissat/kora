@@ -434,6 +434,57 @@ export type Database = {
         }
         Relationships: []
       }
+      joinlist: {
+        Row: {
+          correo: string
+          creada_en: string
+          descuento_meses: number | null
+          descuento_tipo: string | null
+          descuento_valor: number | null
+          id: string
+          invitada_en: string | null
+          negocio: string | null
+          nombre: string
+          token: string | null
+          usada_en: string | null
+          usada_por: string | null
+          vence_en: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          correo: string
+          creada_en?: string
+          descuento_meses?: number | null
+          descuento_tipo?: string | null
+          descuento_valor?: number | null
+          id?: string
+          invitada_en?: string | null
+          negocio?: string | null
+          nombre: string
+          token?: string | null
+          usada_en?: string | null
+          usada_por?: string | null
+          vence_en?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          correo?: string
+          creada_en?: string
+          descuento_meses?: number | null
+          descuento_tipo?: string | null
+          descuento_valor?: number | null
+          id?: string
+          invitada_en?: string | null
+          negocio?: string | null
+          nombre?: string
+          token?: string | null
+          usada_en?: string | null
+          usada_por?: string | null
+          vence_en?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
       invitacion: {
         Row: {
           creada_en: string
@@ -1870,6 +1921,48 @@ export type Database = {
       equipo_del_negocio: {
         Args: { p_negocio: string }
         Returns: { usuario_id: string; rol: string; correo: string; creado_en: string }[]
+      }
+      admin_joinlist: {
+        Args: never
+        Returns: {
+          id: string
+          nombre: string
+          correo: string
+          whatsapp: string | null
+          negocio: string | null
+          creada_en: string
+          descuento_tipo: string | null
+          descuento_valor: number | null
+          descuento_meses: number | null
+          token: string | null
+          invitada_en: string | null
+          vence_en: string | null
+          usada_en: string | null
+        }[]
+      }
+      admin_joinlist_invitar: {
+        Args: { p_id: string; p_tipo: string; p_valor: number; p_meses: number; p_dias?: number }
+        Returns: string
+      }
+      admin_joinlist_quitar: {
+        Args: { p_id: string }
+        Returns: undefined
+      }
+      joinlist_publica: {
+        Args: { p_token: string }
+        Returns: { nombre: string; descuento_tipo: string | null; descuento_valor: number | null; descuento_meses: number | null }[]
+      }
+      mi_descuento_joinlist: {
+        Args: never
+        Returns: { descuento_tipo: string; descuento_valor: number; descuento_meses: number | null; desde: string }[]
+      }
+      reclamar_joinlist: {
+        Args: { p_token: string }
+        Returns: string
+      }
+      unirse_joinlist: {
+        Args: { p_nombre: string; p_correo: string; p_whatsapp: string; p_negocio: string; p_huella: string }
+        Returns: string
       }
       invitacion_publica: {
         Args: { p_token: string }

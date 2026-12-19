@@ -13,7 +13,7 @@ import { textos } from "@/lib/textos";
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-/i;
 const PANEL = new Set(["inicio", "productos", "pedidos", "clientes", "movimientos", "balance", "ajustes", "asistente", "vender"]);
 const SALTAR = new Set(["c", "p"]);
-const SIN_MIGAS = new Set(["login", "crear-negocio", "auth", "landing-mas"]);
+const SIN_MIGAS = new Set(["login", "crear-negocio", "auth"]);
 
 type Casa = { href: Route; etiqueta: string; icono: "inicio" | "tienda" };
 type Miga = { href: Route; etiqueta: string };

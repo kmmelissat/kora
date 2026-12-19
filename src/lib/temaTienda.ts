@@ -1,7 +1,7 @@
 // Colores accesibles a partir del color de marca de una tienda. Sin librerías: contraste WCAG y HSL a mano.
 
 /** El teal real de Kora: respaldo cuando el color es inválido o casi gris, blanco o negro */
-export const TEAL_LOTE = "#0b6b62";
+export const TEAL_KORA = "#0b6b62";
 /** Fondo de la página (--color-fondo) contra el que se miden el texto y los botones */
 export const FONDO = "#f9fafa";
 /** Texto oscuro del proyecto (--color-texto); en el CSS se usa el token, este hex solo sirve para medir */
@@ -84,7 +84,7 @@ function mezclarConBlanco(hex: string, blanco: number): string {
 
 export function getStoreTheme(brandHex: string | null | undefined): TemaTienda {
   const rgb = brandHex ? leerHex(brandHex) : null;
-  const marca = rgb && aHsl(rgb)[1] >= SATURACION_MINIMA ? aHex(rgb) : TEAL_LOTE;
+  const marca = rgb && aHsl(rgb)[1] >= SATURACION_MINIMA ? aHex(rgb) : TEAL_KORA;
 
   const accent = oscurecer(marca, (h) => contrasteWcag(h, FONDO) >= 4.5);
 
