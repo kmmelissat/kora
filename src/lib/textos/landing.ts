@@ -45,7 +45,7 @@ export const landing = {
       apoyo: "Precios que repetís, apartados de memoria, pagos sin anotar.",
     },
     productos: "Cargá tus productos y compartí un solo enlace",
-    enlaceEjemplo: "kora.app/tu-tienda",
+    enlaceEjemplo: "heykoraai.com/c/tu-tienda",
     pedidos: "Cada pedido, con su cobro y su envío",
     ganancia: "Sabé cuánto ganaste",
     gananciaNota: "Gratis en la beta • Sin tarjeta",
