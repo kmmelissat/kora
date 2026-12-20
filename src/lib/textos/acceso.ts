@@ -24,12 +24,6 @@ export const acceso = {
     "Sabé cuánto ganás con cada producto.",
   ],
   bienvenida: "Qué bueno verte por acá.",
-  vista: {
-    linea1: "Tu tienda en línea",
-    linea2: "y tus cuentas claras.",
-    gananciaTitulo: "Ganancia del mes",
-    mejorProducto: "El que más te dejó",
-  },
   inicio: "Inicio",
   marketplace: "Marketplace",
   privacidad: "Al entrar aceptás el",

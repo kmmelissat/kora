@@ -11,7 +11,7 @@ const t = textos.acceso;
 
 const botonBase =
   "inline-flex h-14 items-center justify-center gap-3 rounded-full text-base font-medium transition-colors duration-150 disabled:opacity-60";
-const botonClaro = `${botonBase} bg-tinta-2 text-teal-oscuro hover:bg-tinta-3 dark:bg-noche-3 dark:hover:bg-noche-4`;
+const botonClaro = `${botonBase} border border-linea bg-white text-teal-oscuro hover:bg-gris-50 dark:bg-noche-3 dark:hover:bg-noche-4`;
 
 /**
  * Entrar con Google o con un enlace al correo. Lo usan la página de entrar y la ventana del Marketplace.
@@ -81,10 +81,10 @@ export function PanelAcceso({ destino, errorInicial = "" }: { destino: string | 
 
       <form data-formulario="login_correo" onSubmit={conCorreo} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <Field etiqueta={t.correo} type="email" name="correo" autoComplete="email" required className="!h-14 !rounded-full !border-transparent !bg-tinta-2 !px-6 !text-base dark:!bg-noche-3" value={correo} onChange={(e) => setCorreo(e.target.value)} />
+          <Field etiqueta={t.correo} type="email" name="correo" autoComplete="email" required className="!h-14 !rounded-full !bg-white !px-6 !text-base dark:!bg-noche-3" value={correo} onChange={(e) => setCorreo(e.target.value)} />
           <p className="text-sm text-texto-2">{t.correoAyuda}</p>
         </div>
-        <button type="submit" disabled={estado === "enviando"} className={`${botonBase} bg-teal-oscuro text-white hover:opacity-90 px-6`}>
+        <button type="submit" disabled={estado === "enviando"} className={`${botonBase} bg-violeta-9 text-white hover:bg-violeta-10 px-6`}>
           {estado === "enviando" ? t.enviando : t.enviar}
         </button>
       </form>
