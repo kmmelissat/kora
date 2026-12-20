@@ -10,7 +10,7 @@ import { COOKIE_DESTINO } from "../rutaSegura";
 const t = textos.acceso;
 
 const botonBase =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-[14px] border border-linea font-medium text-teal-oscuro shadow-xs transition-colors duration-150 hover:bg-gris-50 disabled:opacity-60";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-linea font-medium text-teal-oscuro shadow-xs transition-colors duration-150 hover:bg-gris-50 disabled:opacity-60";
 const botonClaro = `${botonBase} bg-white`;
 
 /**
@@ -62,7 +62,7 @@ export function PanelAcceso({ destino, errorInicial = "" }: { destino: string | 
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <button type="button" className={`${botonClaro} px-6`} onClick={conGoogle}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
           <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
@@ -81,15 +81,15 @@ export function PanelAcceso({ destino, errorInicial = "" }: { destino: string | 
 
       <form data-formulario="login_correo" onSubmit={conCorreo} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <Field etiqueta={t.correo} type="email" name="correo" autoComplete="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} />
+          <Field etiqueta={t.correo} type="email" name="correo" autoComplete="email" required className="!h-12 !rounded-full !px-5" value={correo} onChange={(e) => setCorreo(e.target.value)} />
           <p className="text-sm text-texto-2">{t.correoAyuda}</p>
         </div>
-        <button type="submit" disabled={estado === "enviando"} className={`${botonBase} !border-teal-oscuro !bg-teal-oscuro !text-white hover:!bg-teal px-6`}>
+        <button type="submit" disabled={estado === "enviando"} className={`${botonBase} !border-teal-oscuro !bg-teal-oscuro !text-white hover:!bg-tinta-11 px-6`}>
           {estado === "enviando" ? t.enviando : t.enviar}
         </button>
       </form>
 
-      <div className="min-h-5">
+      <div>
         <MensajeError>{error}</MensajeError>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { hoverClaro } from "./Button";
 import { Icon, type NombreIcono } from "./Icon";
 
 const variantes = {
@@ -11,12 +12,13 @@ const variantes = {
   suave: "bg-superficie text-teal-oscuro",
 } as const;
 
-const tamanos = { normal: "size-12", chico: "size-11 md:size-10" } as const;
+const tamanos = { normal: "size-12", chico: "size-11 md:size-10", barra: "size-[42px]" } as const;
 
-const clase = (variante: keyof typeof variantes, tamano: keyof typeof tamanos) =>
+/** Las clases de un botón de ícono, para cuando hace falta algo más adentro (como el punto de avisos de la campana). */
+export const estiloBotonIcono = (variante: keyof typeof variantes, tamano: keyof typeof tamanos) =>
   variante === "suave"
-    ? `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-[14px] border border-linea shadow-xs transition-colors duration-150 hover:bg-gris-50 disabled:opacity-50 ${variantes.suave}`
-    : `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea shadow-xs transition-[transform,box-shadow] duration-150 ease-out     active:shadow-none disabled:translate-y-0 disabled:opacity-50 disabled:shadow-none ${variantes[variante]}`;
+    ? `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea shadow-xs disabled:opacity-50 ${hoverClaro} ${variantes.suave}`
+    : `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea shadow-xs transition-[transform,box-shadow] duration-150 ease-out     active:shadow-none disabled:translate-y-0 disabled:opacity-50 disabled:shadow-none ${variante === "secundario" ? hoverClaro : ""} ${variantes[variante]}`;
 
 /** `chico` mide lo mismo que un `Button` chico (el de una tarjeta o una fila). */
 type Props = { icono: NombreIcono; etiqueta: string; variante?: keyof typeof variantes; tamano?: keyof typeof tamanos };
@@ -27,7 +29,7 @@ type Props = { icono: NombreIcono; etiqueta: string; variante?: keyof typeof var
  */
 export function BotonIcono({ icono, etiqueta, variante = "secundario", tamano = "normal", ...props }: Props & Omit<ComponentProps<"button">, "children" | "className">) {
   return (
-    <button type="button" aria-label={etiqueta} title={etiqueta} className={clase(variante, tamano)} {...props}>
+    <button type="button" aria-label={etiqueta} title={etiqueta} className={estiloBotonIcono(variante, tamano)} {...props}>
       <Icon nombre={icono} className="size-5" />
     </button>
   );
@@ -41,7 +43,7 @@ export function BotonIconoLink<T extends string>({
   ...props
 }: Props & Omit<ComponentProps<typeof Link>, "children" | "className" | "href"> & { href: Route<T> }) {
   return (
-    <Link aria-label={etiqueta} title={etiqueta} className={clase(variante, tamano)} {...props}>
+    <Link aria-label={etiqueta} title={etiqueta} className={estiloBotonIcono(variante, tamano)} {...props}>
       <Icon nombre={icono} className="size-5" />
     </Link>
   );

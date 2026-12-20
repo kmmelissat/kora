@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { estiloBoton } from "@/components/ui/Button";
 import { CalendarioRango } from "@/components/ui/CalendarioRango";
 import { Icon } from "@/components/ui/Icon";
 import { conBusqueda } from "@/lib/ruta";
@@ -46,7 +47,7 @@ export function SelectorPeriodo({ modo, etiqueta, desde, hasta, hoy, ruta = "/in
         }}
         aria-expanded={abierto}
         aria-haspopup="dialog"
-        className="flex h-[42px] items-center gap-2 rounded-full bg-card px-4 text-[13px] text-foreground hover:bg-turquesa-3 dark:bg-secondary"
+        className={estiloBoton("secundario", "barra")}
       >
         <Icon nombre="calendario" className="size-4 text-texto-2" />
         {etiqueta}

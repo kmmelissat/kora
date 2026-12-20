@@ -11,20 +11,18 @@ const t = textos.nav;
 
 /** El fondo de la app, detrás de la barra. */
 function Fondo() {
-  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-linear-to-b from-turquesa-5 to-violeta-5" data-fondo-kora="" />;
+  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-tinta-12" data-fondo-kora="" />;
 }
 
 function EncabezadoCelular() {
   const { setOpenMobile, openMobile } = useSidebar();
   return (
-    <header className="relative flex items-center gap-2 px-3 py-2 text-tinta-12 md:hidden dark:text-tinta-2">
+    <header className="relative flex items-center gap-2 px-3 py-2 text-tinta-2 md:hidden">
       <button type="button" onClick={() => setOpenMobile(true)} aria-label={t.menuAbrir} aria-expanded={openMobile} aria-haspopup="dialog" className="flex size-11 items-center justify-center">
         <Menu className="size-6" />
       </button>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kora/logo.svg" alt="kora" className="h-9 w-auto dark:hidden" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kora/logo-blanco.svg" alt="kora" className="hidden h-9 w-auto dark:block" />
+      <img src="/kora/logo-blanco.svg" alt="kora" className="h-9 w-auto" />
     </header>
   );
 }
@@ -73,12 +71,12 @@ export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra
         {t.saltar}
       </a>
       {/* La barra de shadcn pinta su fondo: se deja transparente para que se vean los brillos */}
-      <div className="contents [&_[data-slot=sidebar-inner]]:bg-transparent">{barra}</div>
+      <div className="dark contents [&_[data-slot=sidebar-inner]]:bg-transparent">{barra}</div>
       <EncabezadoCelular />
       <SidebarInset
         id="contenido"
         tabIndex={-1}
-        className="min-h-0 min-w-0 overflow-hidden rounded-[28px] bg-turquesa-2 shadow-xs dark:bg-background max-md:mx-2 max-md:mb-2 max-md:w-auto md:my-[16px] md:mr-[16px]"
+        className="min-h-0 min-w-0 overflow-hidden rounded-[28px] bg-panel shadow-xs dark:bg-background max-md:mx-2 max-md:mb-2 max-md:w-auto md:my-[16px] md:mr-[16px]"
       >
         {arriba}
         {children}

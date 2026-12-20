@@ -1,40 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { estiloBotonKora } from "@/components/ui/BotonesKora";
 import { textos } from "@/lib/textos";
 import { Letras } from "./Palabras";
 
 const t = textos.landing;
-const e = t.escenas;
 const hi = t.historia;
 
 const COLUMNA = "mx-auto w-full max-w-[1240px] px-[clamp(20px,5vw,64px)]";
 
-/** La barra de arriba: flota sobre la página, con la marca, dos anclas y el botón de siempre. */
+/** La barra de arriba: la pastilla con borde de Kora, con la marca, las paradas de la historia y el botón. Marca dónde vas y cuánto falta (Movimiento). */
 export function Cabecera() {
+  const n = t.escenario.nav;
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
-      <div className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-4 rounded-full bg-white/85 pl-5 pr-2 text-noche-1 shadow-[0_10px_30px_-14px_rgb(14_31_43/0.4),0_0_0_1px_rgb(14_31_43/0.06)] backdrop-blur-md">
-        <Link href="/" aria-label={textos.nombre} className="flex items-center">
-          <Image src="/kora/logo.svg" alt="" width={86} height={28} priority className="h-7 w-auto" />
+    <header data-e="nav" className="esc-nav">
+      <Link href="/" aria-label={textos.nombre} className="flex items-center">
+        <Image src="/kora/logo.svg" alt="" width={86} height={28} priority className="h-7 w-auto" />
+      </Link>
+      <nav aria-label={textos.nombre} className="ls">
+        <a href="#tienda" data-ir="tienda">
+          {n.tienda}
+        </a>
+        <a href="#pedido" data-ir="pedido">
+          {n.pedidos}
+        </a>
+        <a href="#cuentas" data-ir="cuentas">
+          {n.cuentas}
+        </a>
+        <a href="#mas" data-ir="mas">
+          {n.mas}
+        </a>
+        <a href="#preguntas" data-ir="preguntas">
+          {n.preguntas}
+        </a>
+      </nav>
+      <div className="flex items-center gap-1">
+        <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-sm font-medium text-tinta-12 no-underline hover:bg-tinta-3 sm:inline-flex">
+          {t.entrar}
         </Link>
-        <nav aria-label={textos.nombre} className="hidden items-center gap-7 text-[14px] font-medium md:flex">
-          <a href="#como" className="text-noche-1/75 no-underline transition-colors hover:text-noche-1">
-            {hi.nav.como}
-          </a>
-          <a href="#preguntas" className="text-noche-1/75 no-underline transition-colors hover:text-noche-1">
-            {hi.nav.preguntas}
-          </a>
-        </nav>
-        <div className="flex items-center gap-1.5">
-          <Link href="/login" className="hidden h-[44px] items-center rounded-full px-4 text-[14px] font-semibold text-noche-1 no-underline hover:bg-noche-1/5 sm:inline-flex">
-            {t.entrar}
-          </Link>
-          <a href="#lista" data-cta="barra_lista" className="inline-flex h-[44px] items-center rounded-full bg-noche-1 px-4 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-violeta-9">
-            {e.botonCorto}
-          </a>
-        </div>
+        <a href="#lista" data-cta="barra_lista" className={`${estiloBotonKora("primario")} no-underline`}>
+          {t.escenario.hero.botonCorto}
+        </a>
       </div>
+      <span aria-hidden="true" className="esc-prog">
+        <i data-e="progreso" />
+      </span>
     </header>
   );
 }

@@ -88,6 +88,7 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
         <div className="flex flex-col gap-4">
           {tarjetaBienvenida}
           <EmptyState
+            className="justify-center md:min-h-[60dvh]"
             titulo={t.vacioTitulo}
             texto={t.vacioTexto}
             accion={negocio.puedeGestionar ? <ButtonLink variante="mango" icono="mas" href="/productos/nuevo">{t.vacioAccion}</ButtonLink> : undefined}

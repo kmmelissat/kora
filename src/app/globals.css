@@ -6,6 +6,9 @@
 
 /* Rediseño: escalas de color (bg-violeta-9, text-tinta-11, etc.) */
 @theme static {
+  /* El panel de la app (gris cálido) y el hover de los botones claros: neutros, sin tinte lila */
+  --color-panel: #f3f3f1;
+  --color-hover-claro: #e9e9e6;
   --color-turquesa-1: #f9fbfb;
   --color-turquesa-2: #f0f7f6;
   --color-turquesa-3: #e1f2f0;
@@ -685,15 +688,15 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   outline-offset: 2px;
 }
 
-/* La barra en el celular es un cajón aparte: lleva el mismo gradiente que el fondo del escritorio */
+/* La barra en el celular es un cajón aparte: lleva el mismo tinta liso que el fondo del escritorio */
 [data-sidebar="sidebar"][data-mobile="true"] {
-  background: linear-gradient(to bottom, var(--color-turquesa-5), var(--color-violeta-5));
+  background: var(--color-tinta-12);
 }
 
-/* En oscuro, el marco va con color (turquesa a violeta) y el panel casi negro, para que el marco resalte */
+/* En oscuro, el marco va con color (turquesa liso) y el panel casi negro, para que el marco resalte */
 .dark [data-fondo-kora],
 .dark [data-sidebar="sidebar"][data-mobile="true"] {
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--color-turquesa-11) 45%, var(--color-noche-1)), color-mix(in oklab, var(--color-violeta-11) 45%, var(--color-noche-1)));
+  background: color-mix(in oklab, var(--color-turquesa-11) 45%, var(--color-noche-1));
 }
 
 /* Las preguntas frecuentes se abren con una transición de alto (donde el navegador lo permite; si no, se abren de golpe) */

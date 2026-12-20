@@ -8,11 +8,13 @@ export function AvisoResenas({ pendientes }: { pendientes: number }) {
   return (
     <Link
       href="/ajustes/resenas"
-      className="flex items-center gap-3 rounded-[24px] border border-linea bg-superficie px-4 py-3 font-semibold text-teal-oscuro transition-colors hover:bg-teal-fondo"
+      className="flex items-center gap-3 rounded-[24px] bg-card px-5 py-3.5 font-semibold shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 dark:border dark:border-border"
     >
-      <Icon nombre="estrella" className="size-5 shrink-0" />
+      <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+        <Icon nombre="estrella" className="size-4" />
+      </span>
       <span className="flex-1">{textos.resenas.pendientes(pendientes)}</span>
-      <Icon nombre="diagonal" className="size-5 shrink-0" />
+      <Icon nombre="diagonal" className="size-4 shrink-0 text-muted-foreground" />
     </Link>
   );
 }

@@ -4,11 +4,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { armarEscenas, entradaPortada } from "./movimientoEscenas";
+import { armarEscenario, entradaHero, fraseAlBajar } from "./movimientoEscenario";
 
 /**
  * El movimiento de toda la portada. No pinta nada: lee los `data-*` del HTML y los anima. Las escenas de arriba viven en
- * movimientoEscenas.ts; acá van el scroll suave y lo de las demás secciones. Con "menos movimiento" no hace nada y la página queda estática y completa.
+ * movimientoEscenario.ts; acá van el scroll suave y lo de las demás secciones. Con "menos movimiento" no hace nada y la página queda estática y completa.
  */
 export function Movimiento() {
   useEffect(() => {
@@ -28,8 +28,9 @@ export function Movimiento() {
       if (!motion) return;
 
       const todos = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel);
-      // El titular de la portada entra al cargar, en cualquier tamaño
-      entradaPortada();
+      // El titular de la portada entra al cargar, en cualquier tamaño, y la frase se oscurece al bajar
+      entradaHero();
+      const soltarFrase = fraseAlBajar();
 
       // Todo lo que aparece suavemente al llegar
       todos("[data-rev]").forEach((el) => {
@@ -52,13 +53,6 @@ export function Movimiento() {
       const persianas = document.querySelector<HTMLElement>('[data-entrada="persianas"]');
       if (persianas) {
         gsap.fromTo(persianas.querySelectorAll("[data-persiana]"), { scaleY: 0 }, { scaleY: 1, ease: "none", stagger: { each: 0.07, from: "random" }, scrollTrigger: { trigger: persianas, start: "top 90%", end: "top 15%", scrub: 0.7 } });
-      }
-
-      // Quién la hace: el sello gira sin parar, entra con un giro y las etiquetas saltan una a una
-      todos("[data-giro]").forEach((el) => gsap.to(el, { rotation: 360, duration: 22, ease: "none", repeat: -1 }));
-      if (!desktop) {
-        gsap.from("[data-sello]", { scale: 0, rotate: -70, autoAlpha: 0, duration: 1.1, ease: "back.out(1.7)", scrollTrigger: { trigger: "[data-panel]", start: "top 80%", once: true } });
-        gsap.from(todos("[data-pop]"), { scale: 0, autoAlpha: 0, duration: 0.5, stagger: 0.12, ease: "back.out(3)", scrollTrigger: { trigger: "[data-panel]", start: "top 70%", once: true } });
       }
 
       // El cierre: las letras saltan al entrar y esquivan el cursor, un foco sigue al mouse, el papel se inclina y los productos se agarran
@@ -139,9 +133,18 @@ export function Movimiento() {
         }
       }
 
-      // Escritorio: las escenas de la portada, fijas y atadas al scroll
-      if (desktop) armarEscenas();
+      // Escritorio: el escenario de la portada, fijo y atado al scroll
+      const soltarEscenario = desktop ? armarEscenario(lenis) : undefined;
+      return () => {
+        soltarEscenario?.();
+        soltarFrase?.();
+      };
     });
+
+    // La barra de arriba muestra cuánto falta de la página
+    const barra = document.querySelector<HTMLElement>('[data-e="nav"]');
+    const progreso = ScrollTrigger.create({ start: 0, end: "max", onUpdate: (st) => barra?.style.setProperty("--p", String(st.progress)) });
+    arrastrables.push({ kill: () => progreso.kill() });
 
     const recalcular = () => ScrollTrigger.refresh();
     window.addEventListener("load", recalcular);

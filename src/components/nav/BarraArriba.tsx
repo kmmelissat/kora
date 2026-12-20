@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { estiloBoton } from "@/components/ui/Button";
+import { estiloBotonIcono } from "@/components/ui/BotonIcono";
 import { CerrarSesion } from "@/features/auth/ui/CerrarSesion";
 import { textos } from "@/lib/textos";
 import type { DatosBarra } from "./datosBarra";
@@ -17,7 +19,8 @@ import { useCerrarAfuera } from "./useCerrarAfuera";
 
 const t = textos.nav;
 
-const BOTON = "flex size-[42px] shrink-0 items-center justify-center rounded-full bg-card dark:bg-secondary hover:bg-turquesa-3 dark:hover:bg-secondary";
+const BUSCADOR = `${estiloBoton("secundario", "barra")} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`;
+const CAMPANA = `relative ${estiloBotonIcono("secundario", "barra")}`;
 
 /** La barra de arriba: en qué pestaña estás, el buscador, los avisos y tu cuenta. */
 export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGestionar }: DatosBarra) {
@@ -38,9 +41,9 @@ export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGes
   }, []);
 
   return (
-    <div className="relative z-20 shrink-0 bg-turquesa-2 px-4 dark:bg-background pt-5 pb-2 md:px-[40px] md:pt-[22px]">
+    <div className="relative z-20 shrink-0 bg-panel px-4 pt-5 pb-2 dark:bg-background md:px-[48px] md:pt-[40px]">
       {/* El mismo ancho que PanelContenido, para que los bordes caigan en línea */}
-      <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-2 transition-[max-width] duration-300 ease-in-out group-has-data-[state=collapsed]/sidebar-wrapper:max-w-full md:gap-3">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 transition-[max-width] duration-300 ease-in-out group-has-data-[state=collapsed]/sidebar-wrapper:max-w-full md:gap-3">
       {pathname === "/inicio" ? (
           <h1 className="min-w-0 flex-1 truncate text-[22px] leading-[28px]">{textos.inicio.saludo(usuario.nombre)}</h1>
         ) : (
@@ -51,7 +54,7 @@ export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGes
             <PeriodoEnBarra />
           </div>
         )}
-        <button type="button" onClick={() => setPaleta(true)} aria-label={t.paleta.abrir} className={`${BOTON} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`}>
+        <button type="button" onClick={() => setPaleta(true)} aria-label={t.paleta.abrir} className={BUSCADOR}>
         <Search className="size-[18px] shrink-0" />
         <span className="hidden flex-1 text-left text-[13px] text-muted-foreground md:block">{t.buscarCorto}</span>
         <kbd className="hidden rounded-full bg-muted px-2 py-[3px] font-sans text-[12px] leading-[16px] text-muted-foreground md:block">{t.barra.atajoBuscar}</kbd>
@@ -71,7 +74,7 @@ function Avisos({ porAtender }: { porAtender: number }) {
 
   return (
     <div ref={ref} className="relative shrink-0">
-      <button type="button" aria-label={porAtender ? `${t.avisos}: ${t.porAtender(porAtender)}` : t.avisos} aria-expanded={abierto} onClick={() => setAbierto((a) => !a)} className={`relative ${BOTON}`}>
+      <button type="button" aria-label={porAtender ? `${t.avisos}: ${t.porAtender(porAtender)}` : t.avisos} aria-expanded={abierto} onClick={() => setAbierto((a) => !a)} className={CAMPANA}>
         <Bell className="size-[18px]" />
         {porAtender > 0 && <span aria-hidden="true" className="absolute top-[8px] right-[9px] size-[9px] rounded-full bg-violeta-9" />}
       </button>
@@ -98,7 +101,7 @@ function Usuario({ usuario }: { usuario: DatosBarra["usuario"] }) {
   const iniciales = usuario.nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase();
 
   const avatar = (
-    <span className="flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-card text-[14px] leading-[20px] font-medium text-foreground dark:bg-lima-9 dark:text-lima-12">
+    <span className="flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-linea bg-card text-[14px] transition-colors group-hover:bg-hover-claro dark:group-hover:bg-noche-4 leading-[20px] font-medium text-foreground dark:bg-lima-9 dark:text-lima-12">
       {usuario.logo ? <Image src={usuario.logo} alt="" width={80} height={80} className="size-full object-cover" /> : iniciales}
     </span>
   );
@@ -106,7 +109,7 @@ function Usuario({ usuario }: { usuario: DatosBarra["usuario"] }) {
 
   return (
     <div ref={ref} className="relative shrink-0">
-      <button type="button" aria-label={t.menuPerfil} aria-haspopup="menu" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)} className="flex shrink-0 rounded-full hover:opacity-80">
+      <button type="button" aria-label={t.menuPerfil} aria-haspopup="menu" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)} className="group flex shrink-0 rounded-full">
         {avatar}
       </button>
       {abierto && (
