@@ -12,30 +12,44 @@ const t = textos.landing.escenario;
 const e = <T extends HTMLElement = HTMLElement>(nombre: string) => document.querySelector<T>(`[data-e="${nombre}"]`);
 const todos = <T extends HTMLElement = HTMLElement>(nombre: string) => Array.from(document.querySelectorAll<T>(`[data-e="${nombre}"]`));
 const dolares = (c: Centavos) => formatearDolaresSueltos(aDolares(c));
-/** Qué parte del ancho de la foto del hero ocupa Kori (su esquina), antes de crecer. */
-const KORI_EN_DISCO = 0.3;
 const poner = (nombre: string, texto: string) => {
   const el = e(nombre);
   if (el) el.textContent = texto;
 };
 
-const escalaHero = () => {
-  const kori = e("kori");
-  const disco = e("foto");
-  return kori && disco && kori.offsetWidth ? (disco.offsetWidth * KORI_EN_DISCO) / kori.offsetWidth : 0.5;
-};
-
-/** Al cargar, en cualquier tamaño: el titular sube, el marcador se dibuja, la foto entra con sus dos piezas y Kori cae en su esquina. */
+/** Al cargar, en cualquier tamaño: el titular sube, el marcador se dibuja  */
 export function entradaHero() {
   if (!e("l1")) return;
   gsap.from([e("l1"), e("l2"), e("l3")], { yPercent: 70, autoAlpha: 0, stagger: 0.12, duration: 1, ease: "power3.out" });
   gsap.fromTo(e("marca"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, delay: 0.9, ease: "power3.inOut" });
   gsap.from([e("hs"), e("hb")], { y: 30, autoAlpha: 0, stagger: 0.12, duration: 0.9, delay: 0.5 });
   gsap.from(e("pil"), { y: 24, autoAlpha: 0, duration: 0.8, delay: 0.3 });
-  gsap.from(e("foto"), { y: 70, autoAlpha: 0, duration: 1.1, delay: 0.3, ease: "power3.out" });
-  gsap.from(todos("flota"), { y: 30, scale: 0.9, autoAlpha: 0, stagger: 0.15, duration: 0.8, delay: 1.1, ease: "back.out(1.6)" });
-  // Kori ya está en el hero, en la esquina de la foto: de ahí sale el círculo que abre la historia
-  gsap.fromTo(e("kori"), { y: -90, autoAlpha: 0, scale: 0.15, rotation: -90 }, { y: 0, autoAlpha: 1, scale: escalaHero(), rotation: 0, duration: 1.1, delay: 1.3, ease: "back.out(1.8)" });
+  // Las manos y la moneda: entran cada una por su lado y después flotan sin parar
+  const [mano, caja, moneda] = [e("hv-mano"), e("hv-caja"), e("hv-moneda")];
+  if (mano && caja && moneda) {
+    // Siguen un poco al cursor, cada capa con su profundidad (en % de su tamaño, aparte de la flotación)
+    if (matchMedia("(pointer: fine)").matches) {
+      const capas = [
+        { el: mano, k: -1.6 },
+        { el: caja, k: 1.6 },
+        { el: moneda, k: 3.4 },
+      ].map(({ el, k }) => ({ k, x: gsap.quickTo(el, "xPercent", { duration: 0.9, ease: "power3.out" }), y: gsap.quickTo(el, "yPercent", { duration: 0.9, ease: "power3.out" }) }));
+      window.addEventListener("pointermove", (ev) => {
+        const nx = ev.clientX / window.innerWidth - 0.5;
+        const ny = ev.clientY / window.innerHeight - 0.5;
+        capas.forEach((c) => {
+          c.x(nx * c.k);
+          c.y(ny * c.k);
+        });
+      });
+    }
+    const flotar = (el: HTMLElement, y: number, giro: number, dur: number) =>
+      gsap.to(el, { y, rotation: giro, duration: dur, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    gsap.from(caja, { x: 120, y: -90, rotation: 6, autoAlpha: 0, duration: 1.3, delay: 0.5, ease: "power3.out", onComplete: () => void flotar(caja, -16, -1.2, 3.1) });
+    gsap.from(mano, { x: -120, y: 90, rotation: -6, autoAlpha: 0, duration: 1.3, delay: 0.65, ease: "power3.out", onComplete: () => void flotar(mano, 14, 1, 3.6) });
+    gsap.from(moneda, { y: -170, scale: 0.5, rotation: -50, autoAlpha: 0, duration: 1.2, delay: 1.1, ease: "back.out(1.7)", onComplete: () => void flotar(moneda, -22, 7, 2.3) });
+  }
+  // Kori no aparece en el hero: la moneda de la ilustración es la que abre el círculo
 }
 
 /** La frase final se parte en palabras que se oscurecen al bajar. */
@@ -65,7 +79,6 @@ export function fraseAlBajar() {
 export function armarEscenario(lenis: Lenis): () => void {
   const ped = PEDIDO_EJEMPLO;
   const bolso = BOLSO_EJEMPLO;
-  const vw = window.innerWidth;
   const W = () => Math.min(900, window.innerWidth * 0.62);
   const H = () => Math.min(580, window.innerHeight * 0.72);
   const PH = () => Math.min(640, window.innerHeight * 0.8);
@@ -94,46 +107,47 @@ export function armarEscenario(lenis: Lenis): () => void {
 
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
-    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1900%", scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1400%", scrub: 0.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
   });
-  tl.addLabel("antes", 2.4).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 15.3);
+  tl.addLabel("antes", 1.7).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 15.3);
   const nota = (nombre: string, tiempo: number, dx: number) => tl.fromTo(e(`co-${nombre}`), { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.45 }, tiempo);
   const fuera = (nombres: string[], tiempo: number) => tl.to(nombres.map((n) => e(`co-${n}`)), { autoAlpha: 0, duration: 0.3 }, tiempo);
 
-  // 1. El hero se despide ordenado (todo sube y se va), Kori viaja al centro de la pantalla y gira; el círculo nace justo detrás de él y crece hasta cubrirlo todo
+  // 1. El hero se despide ordenado (todo sube y se va) y de un punto del hero nace un círculo que crece hasta cubrir toda la pantalla. Kori no viaja: aparece quieto en su rincón cuando el círculo ya llenó todo
   const kori = e("kori");
   const lima = e("lima");
   const circulo = { r: 0 };
   const esc = e("escenario");
-  const centro = () => ({ x: (esc?.clientWidth ?? window.innerWidth) / 2 - (kori?.offsetLeft ?? 0), y: (esc?.clientHeight ?? window.innerHeight) / 2 - (kori?.offsetTop ?? 0) });
-  // Mientras se explica el problema, Kori espera en la esquina de arriba a la derecha
+  // Kori vive en su rincón (arriba a la derecha) desde el principio, escondido; su posición de base es ese punto (--kx y --ky en escenario.css)
   const rincon = () => ({ x: (esc?.clientWidth ?? window.innerWidth) - 100 - (kori?.offsetLeft ?? 0), y: 160 - (kori?.offsetTop ?? 0) });
-  tl.to([e("pil"), e("l1"), e("l2"), e("l3"), e("hs"), e("hb")], { y: -50, autoAlpha: 0, stagger: 0.05, duration: 0.5 }, 0.1)
-    .to(e("foto"), { scale: 0.92, autoAlpha: 0, duration: 0.8 }, 0.1)
-    .to(kori, { x: () => centro().x, y: () => centro().y, scale: 1.15, duration: 1, ease: "power2.inOut" }, 0.15)
-    .to(kori, { rotation: 720, duration: 1.5, ease: "power2.in" }, 1.1)
+  tl.set(kori, { x: () => rincon().x, y: () => rincon().y, scale: 1, rotation: 0, autoAlpha: 0 }, 0)
+    .to([e("pil"), e("l1"), e("l2"), e("l3"), e("hs"), e("hb"), e("hv")], { y: -50, autoAlpha: 0, stagger: 0.05, duration: 0.5 }, 0.1)
     .to(
       circulo,
       {
-        r: () => Math.hypot(esc?.clientWidth ?? 0, esc?.clientHeight ?? 0) / 2 + 24,
-        duration: 1.5,
-        ease: "power2.in",
+        // Radio hasta la esquina más lejana de la moneda, para que el color llene toda la pantalla
+        r: () => {
+          const w = esc?.clientWidth ?? 0;
+          const h = esc?.clientHeight ?? 0;
+          const ox = kori?.offsetLeft ?? 0;
+          const oy = kori?.offsetTop ?? 0;
+          return Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy)) + 32;
+        },
+        duration: 1,
+        ease: "power2.inOut",
         onUpdate: () => {
-          // El círculo sale del centro real de Kori, donde esté en ese momento
           if (!lima || !kori || !esc) return;
-          const k = kori.getBoundingClientRect();
-          const caja = esc.getBoundingClientRect();
-          lima.style.clipPath = `circle(${circulo.r}px at ${k.left + k.width / 2 - caja.left}px ${k.top + k.height / 2 - caja.top}px)`;
+          lima.style.clipPath = `circle(${circulo.r}px at ${kori.offsetLeft}px ${kori.offsetTop}px)`;
         },
       },
-      1.1,
+      0.1,
     )
-    .to(kori, { x: () => rincon().x, y: () => rincon().y, scale: 1, duration: 0.8, ease: "power2.inOut" }, 2.6);
+    .fromTo(kori, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.3);
 
   // 2. El problema: cada cosa de antes (chat, cuaderno, nota) se tacha, se endereza, y al lado aparece lo que hace Kora
-  tl.to(e("prob"), { autoAlpha: 1, duration: 0.4 }, 2.5).fromTo(todos("fila"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.4 }, 2.8);
+  tl.to(e("prob"), { autoAlpha: 1, duration: 0.3 }, 1.7).fromTo(todos("fila"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.35 }, 1.9);
   todos("fila").forEach((fila, i) => {
-    const inicio = 3.6 + i * 0.5;
+    const inicio = 2.6 + i * 0.5;
     const antes = fila.querySelector<HTMLElement>('[data-e="antes"]');
     const despues = fila.querySelector<HTMLElement>('[data-e="despues"]');
     tl.to(antes, { "--x": 1, duration: 0.25 }, inicio)
@@ -146,7 +160,7 @@ export function armarEscenario(lenis: Lenis): () => void {
     .set(e("lima"), { display: "none" }, 5.4)
     .set(e("escenario"), { backgroundColor: "var(--color-noche-1)" }, 5.4)
     .to(e("prob"), { autoAlpha: 0, duration: 0.4 }, 5.4)
-    .to(e("kori"), { x: () => rincon().x + vw * 0.3, rotation: 1080, duration: 1.1, ease: "power1.in" }, 5.4)
+    .to(e("kori"), { autoAlpha: 0, scale: 0.7, duration: 0.4 }, 5.4)
     .to(
       e("limawin"),
       { clipPath: () => `inset(${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px ${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px round 22px)`, duration: 1.1 },
@@ -175,8 +189,7 @@ export function armarEscenario(lenis: Lenis): () => void {
   fuera(["foto", "doble", "variantes"], 9.2);
 
   // 5. La ventana se vuelve el celular de tu cliente
-  tl.to(e("app"), { width: PW, height: PH, borderRadius: 38, duration: 1 }, 9.2)
-    .to(e("bar"), { height: 0, autoAlpha: 0, duration: 0.6 }, 9.2)
+  tl.to(e("app"), { width: PW, height: PH, borderRadius: 46, "--tel": 1, duration: 1 }, 9.2)
     .to(todos("producto"), { flexBasis: "47.5%", duration: 1 }, 9.2)
     .to(e("ficha"), { yPercent: 0, duration: 0.6 }, 10.3);
   nota("compran", 10.5, 24);
@@ -186,8 +199,7 @@ export function armarEscenario(lenis: Lenis): () => void {
   // 6. El celular vuelve a ser panel: el pedido, sus abonos y el seguimiento
   tl.to(e("ficha"), { yPercent: 105, duration: 0.3 }, 11.6)
     .to(e("s1"), { autoAlpha: 0, duration: 0.4 }, 11.8)
-    .to(e("app"), { width: W, height: H, borderRadius: 14, duration: 1 }, 11.8)
-    .to(e("bar"), { height: 46, autoAlpha: 1, duration: 0.6 }, 12)
+    .to(e("app"), { width: W, height: H, borderRadius: 14, "--tel": 0, duration: 1 }, 11.8)
     .add(() => poner("url", t.pedido.url), 12.0)
     .to(e("s2"), { autoAlpha: 1, duration: 0.4 }, 12.4);
   nota("comprobante", 12.6, -24);
@@ -275,7 +287,8 @@ export function armarEscenario(lenis: Lenis): () => void {
     const el = document.getElementById(id);
     if (!el) return null;
     const fijo = ScrollTrigger.getAll().find((x) => x.trigger === el && x.pin);
-    return fijo ? fijo.start : el.getBoundingClientRect().top + window.scrollY - 72;
+    // La lista de espera se ancla y la barra se vuelve su papel: se va al final de ese tramo, donde el formulario ya está listo
+    return fijo ? (id === "lista" ? fijo.end - 4 : fijo.start) : el.getBoundingClientRect().top + window.scrollY - 72;
   };
   const clic = (ev: Event) => {
     const enlace = (ev.target as HTMLElement).closest<HTMLAnchorElement>(".esc-nav .ls a");

@@ -17,7 +17,7 @@ export function Cabecera() {
   return (
     <header data-e="nav" className="esc-nav">
       <Link href="/" aria-label={textos.nombre} className="flex items-center">
-        <Image src="/kora/logo.svg" alt="" width={86} height={28} priority className="h-7 w-auto" />
+        <Image src="/kora/logo-blanco.svg" alt="" width={86} height={28} priority className="h-7 w-auto" />
       </Link>
       <nav aria-label={textos.nombre} className="ls">
         <a href="#tienda" data-ir="comoFunciona" data-sec="como">
@@ -31,68 +31,48 @@ export function Cabecera() {
         </a>
       </nav>
       <div className="flex items-center gap-1">
-        <Link href="/login" className="bx bx-u hidden h-10 items-center rounded-full px-4 text-sm font-medium text-tinta-12 no-underline sm:inline-flex">
+        <Link href="/login" className="bx bx-u hidden h-10 items-center rounded-full px-4 text-sm font-medium text-white no-underline sm:inline-flex">
           {t.entrar}
         </Link>
-        <a href="#lista" data-cta="barra_lista" data-iman className={`${estiloBotonKora("primario")} bx bx-p bx-pulso no-underline`}>
+        <a href="#lista" data-cta="barra_lista" data-iman className={`${estiloBotonKora("primario")} bx bx-p no-underline`}>
           <Rodar>{t.escenario.hero.botonCorto}</Rodar>
+          <span aria-hidden="true" className="bx-fl">
+            <span>↗</span>
+          </span>
         </a>
       </div>
     </header>
   );
 }
 
-// El papel del pedido: bordes perforados arriba y abajo (la sombra va afuera, porque la máscara la recortaría)
-const PERFORADO = {
-  mask: "radial-gradient(9px at 50% 0,#0000 98%,#000) top/22px 51% repeat-x, radial-gradient(9px at 50% 100%,#0000 98%,#000) bottom/22px 51% repeat-x",
-  WebkitMask: "radial-gradient(9px at 50% 0,#0000 98%,#000) top/22px 51% repeat-x, radial-gradient(9px at 50% 100%,#0000 98%,#000) bottom/22px 51% repeat-x",
-} as const;
-
 /**
- * El cierre: la lista de espera como un pedido. Un foco sigue al mouse sobre una cuadrícula de puntos, las letras del titular
- * esquivan el cursor, y el formulario es el papel del pedido (perforado, con código de
- * barras). La entrada son persianas que suben. El formulario lo pone la ruta.
+ * El cierre: la lista de espera en una tarjeta blanca centrada. En escritorio con movimiento la barra de arriba crece hasta ser esta
+ * tarjeta (movimientoCierre.ts) y de fondo se arma un mosaico de píxeles que se enciende donde pasa el cursor. El formulario lo pone la ruta.
  */
 export function Cierre({ formulario }: { formulario: ReactNode }) {
   const c = t.cierre;
   return (
     <>
-      <section id="lista" data-entrada="persianas" data-cierre className="relative z-20 overflow-hidden bg-tinta-2 py-[clamp(88px,11vw,160px)] text-white">
-        <div aria-hidden="true" className="absolute inset-0 flex">
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} data-persiana className="block h-full flex-1 origin-bottom bg-noche-1 outline outline-1 outline-noche-1" />
-          ))}
-        </div>
-        <div aria-hidden="true" data-foco className="pointer-events-none absolute inset-0 [background:radial-gradient(520px_circle_at_var(--mx,72%)_var(--my,38%),rgb(200_241_105/0.16),transparent_62%)]" />
-        <div
-          aria-hidden="true"
-          data-foco
-          className="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(rgb(255_255_255/0.55)_1px,transparent_1.6px)] [background-size:28px_28px] [mask-image:radial-gradient(300px_circle_at_var(--mx,72%)_var(--my,38%),#000,transparent)]"
-        />
-        <div className={`${COLUMNA} relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20`}>
-          <div>
-            <h2 data-letras className="m-0 font-heading text-[clamp(44px,6.4vw,100px)] font-normal leading-[0.98] tracking-[-0.03em]">
-              <Letras texto={c.titulo} />
-            </h2>
-            <p data-rev className="m-0 mt-7 max-w-[26em] text-[clamp(16px,1.3vw,20px)] leading-relaxed text-white/75">
-              {c.apoyo}
-            </p>
-          </div>
-          <div data-ticket className="[perspective:1100px]">
-            <div data-ticket-in className="-rotate-[1.6deg] drop-shadow-[0_40px_50px_rgb(0_0_0/0.55)] transition-transform duration-500 focus-within:rotate-0 hover:rotate-0">
-              <div style={PERFORADO} className="bg-superficie px-6 pb-12 pt-10 text-texto sm:px-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="m-0 text-[14px] font-bold uppercase tracking-[0.18em] text-texto-2">{c.ticket.etiqueta}</p>
-                    <p className="m-0 mt-1 font-heading text-[26px] leading-tight">{c.ticket.titulo}</p>
-                  </div>
-                  <span aria-hidden="true" className="mt-1 h-10 w-24 shrink-0 text-noche-1 [background:repeating-linear-gradient(90deg,currentColor_0_2px,transparent_2px_5px,currentColor_5px_6px,transparent_6px_9px,currentColor_9px_12px,transparent_12px_14px)]" />
-                </div>
-                <span aria-hidden="true" className="my-5 block border-t-2 border-dashed border-linea" />
+      <section id="lista" data-entrada="cierre" data-cierre className="relative z-20 flex min-h-svh items-center overflow-hidden bg-violeta-3 py-[clamp(72px,9vw,120px)] text-tinta-12">
+        <canvas aria-hidden="true" data-pixeles className="pointer-events-none absolute inset-0 size-full" />
+        <div className={`${COLUMNA} relative z-10 flex w-full justify-center`}>
+          <div data-ticket className="w-full max-w-[680px] [perspective:1100px]">
+            <div data-ticket-in className="rounded-[28px] border border-white/10 bg-tinta-12 px-[clamp(22px,4vw,48px)] py-[clamp(26px,4.4vh,46px)] text-center text-white shadow-[0_50px_90px_-40px_rgb(30_20_88/0.55)]">
+              <p data-card-item className="m-0 mx-auto inline-flex rounded-full bg-lima-9 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-tinta-12">
+                {c.ticket.etiqueta}
+              </p>
+              <h2 data-letras data-card-item className="m-0 mt-3 [text-wrap:balance] font-heading text-[clamp(34px,min(4.6vw,6.8vh),60px)] font-normal leading-[0.98] tracking-[-0.03em]">
+                <Letras texto={c.titulo} />
+              </h2>
+              <p data-card-item className="m-0 mx-auto mt-3 max-w-[28em] text-[clamp(15px,1.2vw,17px)] leading-relaxed text-white/70">
+                {c.apoyo}
+              </p>
+              <div data-card-item className="mt-[clamp(16px,3vh,28px)] text-left">
                 {formulario}
-                <span aria-hidden="true" className="mt-6 block border-t-2 border-dashed border-linea" />
-                <p className="m-0 mt-3 text-center text-[14px] font-semibold uppercase tracking-[0.16em] text-texto-2">{c.ticket.pie}</p>
               </div>
+              <p data-card-item className="m-0 mt-4 text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                {c.ticket.pie}
+              </p>
             </div>
           </div>
         </div>

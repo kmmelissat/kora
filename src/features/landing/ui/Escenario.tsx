@@ -22,6 +22,18 @@ const tarjetaDe = (nombre: string) => (t.tienda.tarjetas as Record<string, Tarje
 const MAXIMO = Math.max(...RANKING_EJEMPLO.map((p) => p.ganancia));
 const MAXIMO_SEMANA = Math.max(...SEMANAS_EJEMPLO);
 
+/** Cada palabra del titular en su propio tramo: sobre ellas caen las monedas del hero (ContadorHero.tsx). */
+const palabras = (texto: string) =>
+  texto
+    .split(" ")
+    .filter(Boolean)
+    .map((w, i, todas) => (
+      <span key={`${w}-${i}`} className="esc-pal">
+        {w}
+        {i < todas.length - 1 ? " " : ""}
+      </span>
+    ));
+
 const NOTA = (nombre: string, clases: string, arriba: number, extra?: ReactNode) => {
   const n = t.notas[nombre as keyof typeof t.notas];
   return (
@@ -68,76 +80,37 @@ export function Escenario() {
           </p>
           <h1 className="esc-cal esc-h1">
             <span data-e="l1" className="esc-ln">
-              {t.hero.linea1}
+              {palabras(t.hero.linea1)}
             </span>
             <span data-e="l2" className="esc-ln">
-              {t.hero.linea2}
+              {palabras(t.hero.linea2)}
             </span>
             <span data-e="l3" className="esc-ln">
               {t.hero.linea3}
               <mark data-e="marca" className="esc-mark">
-                {t.hero.marca}
+                {palabras(t.hero.marca)}
               </mark>
               {t.hero.cierre}
             </span>
           </h1>
-          <p data-e="hs" className="esc-sub">
-            {t.hero.apoyo}
-          </p>
-          <div data-e="hb" className="esc-bs">
-            <a href="#lista" data-cta="hero_lista" data-iman className={`${estiloBotonKora("primario")} esc-btn bx bx-p bx-moneda`}>
-              <Rodar>{t.hero.boton}</Rodar>
-            </a>
-            <a href="#preguntas" className={`${estiloBotonKora("secundario")} esc-btn bx bx-s`}>
-              <Rodar>{t.hero.secundario}</Rodar>
-              <Icon nombre="flecha" className="size-4 bx-flecha" />
-            </a>
+          <div className="esc-pie">
+            <p data-e="hs" className="esc-sub">
+              {t.hero.apoyo}
+            </p>
+            <div data-e="hb" className="esc-bs">
+              <a href="#lista" data-cta="hero_lista" data-iman className={`${estiloBotonKora("primario")} bx esc-btn esc-cta`}>
+                <Rodar>{t.hero.boton}</Rodar>
+                <span aria-hidden="true" className="bx-fl">
+                  <span>↗</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
-        <div data-e="foto" className="esc-der">
-          <span aria-hidden="true" className="esc-forma esc-forma-punto" />
-          <span aria-hidden="true" className="esc-forma esc-forma-arco" />
-          <div className="esc-disco">
-            <div className="esc-disco-foto">
-              <Image src="/landing/vendedora.webp" alt={t.hero.fotoAlt} fill priority sizes="(min-width: 1024px) 33vw, 380px" className="object-cover" />
-            </div>
-            <Image src="/kora/kori-moneda.svg" alt="" width={200} height={200} priority className="esc-disco-kori" />
-          </div>
-          <div className="esc-flw esc-flw-chat">
-            <div data-e="flota" className="esc-fl esc-fl-chat">
-              <small>{t.hero.chat.quien}</small>
-              <p>{t.hero.chat.mensaje}</p>
-              <span className="esc-escribe" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          </div>
-          <div className="esc-flw esc-flw-pedido">
-            <div data-e="flota" className="esc-fl esc-fl-pedido">
-              <div className="esc-fl-top">
-                <b className="esc-cal">{t.hero.pedido.titulo}</b>
-                <span className="esc-tag">{t.hero.pedido.estado}</span>
-              </div>
-              <div className="esc-track">
-                <i style={{ width: pct(ped.abono1, ped.total) }} />
-              </div>
-              <div className="esc-fl-monto">
-                <b className="esc-cal">{d(ped.abono1)}</b>
-                <span>
-                  {t.hero.pedido.de} {d(ped.total)}
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="esc-flw esc-flw-bolso">
-            <div data-e="flota" className="esc-fl esc-fl-bolso">
-              <span>{t.hero.bolso.titulo}</span>
-              <small>{t.hero.bolso.queda}</small>
-              <b className="esc-cal">{d(bolso.ganancia)}</b>
-            </div>
-          </div>
+        <div data-e="hv" className="esc-hv" aria-hidden="true">
+          {(["mano", "caja", "moneda"] as const).map((capa) => (
+            <Image key={capa} data-e={`hv-${capa}`} src={`/landing/hero-${capa}.webp`} alt="" width={1280} height={1024} priority sizes="(min-width: 1024px) 46vw, 0px" className="esc-hv-img" />
+          ))}
         </div>
       </div>
       <Image data-e="kori" src="/kora/kori-moneda.svg" alt="" width={200} height={200} priority className="esc-kori" />

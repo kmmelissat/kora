@@ -23,7 +23,9 @@ const CONFETI = [
   ["var(--color-lima-9)", 130, -120, -200],
   ["var(--color-violeta-9)", -30, -110, 140],
 ].map(([color, dx, dy, giro], i) => ({ color: String(color), estilo: { "--dx": `${dx}px`, "--dy": `${dy}px`, "--giro": `${giro}deg`, animationDelay: `${0.15 + i * 0.03}s` } as CSSProperties }));
-const campo = "h-12 w-full rounded-[14px] border border-linea bg-superficie px-4 text-base outline-none focus:border-primary";
+const campo =
+  "h-12 w-full rounded-full border border-white/15 bg-white/[0.07] px-5 text-base text-white outline-none transition-colors placeholder:text-white/35 focus:border-lima-9 focus:bg-white/10";
+const etiqueta = "flex flex-col gap-1.5 text-[13px] font-semibold text-white/70";
 
 /** El formulario de la joinlist para la landing. */
 export function JoinlistForm() {
@@ -37,9 +39,9 @@ export function JoinlistForm() {
   if (estado.listo) {
     return (
       <div role="status" className="relative flex min-h-[220px] flex-col justify-center gap-1 overflow-hidden">
-        <p className="text-xl font-bold">{t.listoTitulo}</p>
-        <p className="text-texto-2">{t.listo}</p>
-        <span aria-hidden="true" className="sello-anotada absolute right-2 top-2 grid size-[104px] place-items-center rounded-full border-[3px] border-dashed border-primary text-center text-[13px] font-extrabold uppercase leading-tight tracking-wide text-primary">
+        <p className="text-xl font-bold text-white">{t.listoTitulo}</p>
+        <p className="text-white/70">{t.listo}</p>
+        <span aria-hidden="true" className="sello-anotada absolute right-2 top-2 grid size-[104px] place-items-center rounded-full border-[3px] border-dashed border-lima-9 text-center text-[13px] font-extrabold uppercase leading-tight tracking-wide text-lima-9">
           {t.listoTitulo}
         </span>
         <span aria-hidden="true" className="pointer-events-none absolute right-12 top-12">
@@ -52,28 +54,30 @@ export function JoinlistForm() {
   }
 
   return (
-    <form action={accion} data-formulario="joinlist" className="relative flex flex-col gap-4">
+    <form action={accion} data-formulario="joinlist" className="relative grid gap-3.5 sm:grid-cols-2">
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label>
           Sitio web
           <input name={CAMPO_SENUELO} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <label className="flex flex-col gap-1.5 font-medium">
+      <label className={etiqueta}>
         {t.nombre}
         <input name="nombre" required maxLength={80} autoComplete="name" className={campo} />
       </label>
-      <label className="flex flex-col gap-1.5 font-medium">
+      <label className={etiqueta}>
         {t.correo}
         <input name="correo" type="email" required maxLength={120} autoComplete="email" className={campo} />
       </label>
-      <CampoTelefono etiqueta={t.whatsapp} name="whatsapp" variante="vitrina" />
-      <label className="flex flex-col gap-1.5 font-medium">
+      <CampoTelefono etiqueta={t.whatsapp} name="whatsapp" variante="oscura" />
+      <label className={etiqueta}>
         {t.negocio}
         <input name="negocio" maxLength={200} placeholder={t.negocioEjemplo} className={campo} />
       </label>
-      <MensajeError>{estado.error}</MensajeError>
-      <Button type="submit" variante="mango" disabled={pendiente} className="self-start">
+      <div className="sm:col-span-2 empty:hidden">
+        <MensajeError>{estado.error}</MensajeError>
+      </div>
+      <Button type="submit" variante="mango" disabled={pendiente} className="mt-1 w-full border-lima-9! bg-lima-9! text-tinta-12! hover:border-lima-5! hover:bg-lima-5! sm:col-span-2">
         {pendiente ? t.enviando : t.enviar}
       </Button>
     </form>

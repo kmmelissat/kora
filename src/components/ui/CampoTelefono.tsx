@@ -8,6 +8,9 @@ const inputPanel =
 const inputVitrina =
   "h-12 min-w-0 flex-1 rounded-r-[14px] border border-linea bg-superficie px-4 text-base tabular-nums placeholder:text-texto-2/60 focus:border-primary";
 
+const inputOscura =
+  "h-12 min-w-0 flex-1 rounded-r-full border border-white/15 bg-white/[0.07] pl-3 pr-5 text-base tabular-nums text-white outline-none transition-colors placeholder:text-white/35 focus:border-lima-9 focus:bg-white/10";
+
 /** WhatsApp de El Salvador: el +503 va fijo y el campo solo acepta los 8 números. */
 export function CampoTelefono({
   etiqueta,
@@ -28,7 +31,7 @@ export function CampoTelefono({
   required?: boolean;
   placeholder?: string;
   ayuda?: string;
-  variante?: "panel" | "vitrina";
+  variante?: "panel" | "vitrina" | "oscura";
 }) {
   const id = useId();
   const [interno, setInterno] = useState(() => (telefonoElSalvador(defaultValue) ? digitosLocales(defaultValue) : ""));
@@ -42,11 +45,11 @@ export function CampoTelefono({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className={variante === "vitrina" ? "text-sm font-medium" : "text-sm font-medium"}>
+      <label htmlFor={id} className={variante === "oscura" ? "text-[13px] font-semibold text-white/70" : "text-sm font-medium"}>
         {etiqueta}
       </label>
       <span className="flex">
-        <span className="flex h-11 items-center rounded-l-[14px] border border-r-0 border-linea bg-gris-50 px-3 text-base font-medium text-texto-2">
+        <span className={`flex items-center border border-r-0 text-base font-medium ${variante === "oscura" ? "h-12 rounded-l-full border-white/15 bg-white/[0.12] pl-5 pr-3 text-white/70" : "h-11 rounded-l-[14px] border-linea bg-gris-50 px-3 text-texto-2"}`}>
           +503
         </span>
         <input
@@ -68,7 +71,7 @@ export function CampoTelefono({
             if (ev.data && /\D/.test(ev.data)) e.preventDefault();
           }}
           onChange={(e) => poner(e.target.value)}
-          className={variante === "vitrina" ? inputVitrina : inputPanel}
+          className={variante === "oscura" ? inputOscura : variante === "vitrina" ? inputVitrina : inputPanel}
         />
       </span>
     </div>

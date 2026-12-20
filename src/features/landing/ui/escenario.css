@@ -9,26 +9,29 @@
   --esc-w: min(900px, 62vw);
   --esc-h: min(580px, 72vh);
   position: relative;
-  background: var(--color-tinta-1);
+  background: var(--color-violeta-2);
   color: var(--color-tinta-12);
 }
 .esc * { box-sizing: border-box; }
 .esc-cal { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.025em; }
 
 /* hero */
-.esc-hero { padding: 104px clamp(20px, 5vw, 72px) 36px; }
+.esc-hero { position: relative; padding: 104px clamp(20px, 5vw, 72px) 36px; }
+.esc-izq { position: relative; text-align: center; }
+.esc-pie { text-align: center; }
+.esc-pal { display: inline-block; white-space: pre; }
+.esc-pie { display: flex; flex-direction: column; align-items: center; }
 .esc-izq { display: block; }
-.esc-h1 { font-size: clamp(44px, 12vw, 72px); line-height: 0.96; margin: 0; }
+.esc-h1 { font-size: clamp(38px, 11vw, 76px); line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
 .esc-ln { display: block; }
-.esc-sub { margin: 24px 0 0; max-width: 26em; font-size: 18px; line-height: 1.5; color: var(--color-tinta-11); }
-.esc-bs { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.esc-sub { margin: 24px auto 0; max-width: 28em; font-size: 18px; line-height: 1.5; color: var(--color-tinta-11); }
+.esc-bs { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .esc-kori { display: none; }
 .esc-lima, .esc-limawin { display: none; }
+.esc-hv { display: none; }
 
 /* la foto con sus tarjetas, y los números de abajo */
-.esc-pildora { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--color-tinta-4); background: #fff; font-size: 13.5px; font-weight: 500; color: var(--color-tinta-11); }
-.esc-pildora span { width: 9px; height: 9px; border-radius: 50%; background: var(--color-lima-9); box-shadow: 0 0 0 3px var(--color-lima-4); }
-.esc-der { position: relative; isolation: isolate; margin: 36px auto 40px; width: min(100%, 380px); }
+.esc-pildora { margin: 0 0 28px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-violeta-11); }
 .esc-foto { position: relative; aspect-ratio: 5 / 6; border-radius: 999px 999px 28px 28px; overflow: hidden; background: var(--color-lima-2); box-shadow: 0 30px 60px -34px rgb(14 31 43 / 0.5); }
 .esc-fl { position: relative; background: #fff; border: 1px solid var(--color-tinta-4); border-radius: 20px; padding: 14px 16px; box-shadow: 0 24px 50px -26px rgb(14 31 43 / 0.45); }
 .esc-flw { position: absolute; animation: esc-flota 5.5s ease-in-out infinite alternate; }
@@ -165,11 +168,12 @@
 .esc-pn.blanco { background: #fff; box-shadow: inset 0 0 0 1px var(--color-tinta-4); }
 
 /* la barra de arriba: una pastilla corta, con las paradas de la historia (Antes, Tu tienda, Tus pedidos, Tus cuentas) */
-.esc-nav { position: fixed; z-index: 90; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 0 6px 0 20px; border-radius: 999px; border: 1px solid var(--color-tinta-4); background: rgb(255 255 255 / 0.84); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 8px 28px -16px rgb(14 31 43 / 0.25); }
+.esc-nav { position: fixed; z-index: 90; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 0 6px 0 20px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.08); background: var(--color-tinta-12); box-shadow: 0 10px 30px -14px rgb(14 31 43 / 0.5); }
 .esc-nav .ls { display: none; gap: 2px; position: relative; }
-.esc-nav .ls a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; color: var(--color-tinta-11); font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 13px; border-radius: 999px; transition: background 0.25s, color 0.25s; }
-.esc-nav .ls a:hover { background: var(--color-tinta-3); color: var(--color-tinta-12); }
-.esc-nav .ls a[data-activo="1"] { background: var(--color-lima-9); color: var(--color-tinta-12); }
+.esc-nav .ls a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; color: #b9c4cb; font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 13px; border-radius: 999px; transition: background 0.25s, color 0.25s; }
+.esc-nav .ls a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.esc-nav .ls a[data-activo="1"] { background: rgb(255 255 255 / 0.16); color: #fff; }
+.esc-nav .bx-u:not(.bx-p) { color: #fff; }
 @media (min-width: 900px) { .esc-nav .ls { display: flex; } }
 .esc-nav a, .esc-nav a.bx { font-size: 14px; font-weight: 500; }
 
@@ -183,12 +187,20 @@
 .bx-r::after { content: attr(data-t); position: absolute; left: 0; top: 100%; white-space: nowrap; transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
 .bx:hover .bx-r > span, .bx:focus-visible .bx-r > span { transform: translateY(-100%); }
 .bx:hover .bx-r::after, .bx:focus-visible .bx-r::after { transform: translateY(-100%); }
-/* primario: una moneda de Kori rueda desde la izquierda y un brillo cruza el botón */
-.bx-p::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); }
-.bx-p:hover::after { transform: translateX(120%); transition: transform 0.8s ease; }
-.bx-p:hover { box-shadow: 0 12px 26px -10px rgb(14 31 43 / 0.5); }
-.bx-moneda::before { content: ""; width: 0; height: 22px; margin-right: 0; flex: none; background: url("/kora/kori-moneda.svg") center / contain no-repeat; transform: rotate(-360deg) scale(0.4); opacity: 0; transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), margin 0.4s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s; }
-.bx-moneda:hover::before { width: 22px; margin-right: 2px; transform: rotate(0) scale(1); opacity: 1; }
+/* primario (nav, hero y lista de espera: todos igual): una mancha de tinta nace donde entra el cursor y se lleva el botón;
+   el texto rueda a lima y la flecha sale por una esquina mientras entra otra por la opuesta */
+.bx-p, .esc-hero .esc-cta, [data-cierre] form button[type="submit"] { position: relative; overflow: hidden; isolation: isolate; transition: color 0.35s 0.05s, transform 0.25s; }
+.bx-p::before, .esc-hero .esc-cta::before, [data-cierre] form button[type="submit"]::before { content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 50%); width: 260%; aspect-ratio: 1; border-radius: 50%; background: var(--color-tinta-12); z-index: -1; transform: translate(-50%, -50%) scale(0); transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1); }
+.bx-p:hover, .esc-hero .esc-cta:hover, [data-cierre] form button[type="submit"]:hover { color: var(--color-lima-9); }
+.bx-p:hover::before, .esc-hero .esc-cta:hover::before, [data-cierre] form button[type="submit"]:hover::before { transform: translate(-50%, -50%) scale(1); }
+/* en la barra (oscura) la mancha es blanca, si no el botón se perdería en el fondo */
+.esc-nav .bx-p::before { background: #fff; }
+.esc-nav .bx-p:hover { color: var(--color-tinta-12); }
+.bx-fl { position: relative; display: inline-block; overflow: hidden; width: 1em; height: 1em; line-height: 1; flex: none; }
+.bx-fl > span, .bx-fl::after { display: block; transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
+.bx-fl::after { content: "↗"; position: absolute; inset: 0; transform: translate(-110%, 110%); }
+.bx:hover .bx-fl > span { transform: translate(110%, -110%); }
+.bx:hover .bx-fl::after { transform: none; }
 /* secundario: se llena de tinta desde abajo y la flecha baja */
 .bx-s::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 0; z-index: -1; background: var(--color-tinta-12); border-radius: 50% 50% 0 0 / 40% 40% 0 0; transition: height 0.45s cubic-bezier(0.7, 0, 0.2, 1), border-radius 0.45s; }
 .bx-s:hover::before { height: 140%; border-radius: 0; }
@@ -202,25 +214,20 @@
 .bx-u:hover::after { transform: scaleX(1); transform-origin: left; }
 /* el de la barra: respira cada tanto para llamar la atención */
 .bx-pulso { animation: bx-pulso 3.4s ease-in-out infinite; }
-.bx-pulso:hover { animation: none; }
+
 @keyframes bx-pulso { 0%, 82%, 100% { box-shadow: 0 0 0 0 rgb(200 241 105 / 0); } 90% { box-shadow: 0 0 0 7px rgb(200 241 105 / 0.55); } }
-/* el botón de la lista de espera (lo pone la ruta): brillo que cruza y rebote al apretar */
-[data-cierre] form button[type="submit"] { position: relative; overflow: hidden; isolation: isolate; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; }
-[data-cierre] form button[type="submit"]::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.4) 50%, transparent 65%); transform: translateX(-120%); }
-[data-cierre] form button[type="submit"]:hover { transform: translateY(-2px) rotate(-0.6deg); box-shadow: 0 14px 24px -12px rgb(14 31 43 / 0.55); }
-[data-cierre] form button[type="submit"]:hover::after { transform: translateX(120%); transition: transform 0.8s ease; }
-[data-cierre] form button[type="submit"]:active { transform: scale(0.95); }
+/* el botón de la lista de espera (lo pone la ruta) comparte el gesto del primario, ver arriba */
 /* el enlace de privacidad y los del pie: la línea crece desde la izquierda */
 .bx-l { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; text-decoration: none !important; padding-bottom: 2px; transition: background-size 0.35s cubic-bezier(0.7, 0, 0.2, 1); }
 .bx-l:hover { background-size: 100% 2px; }
 /* las preguntas: el signo más gira al pasar el cursor */
 .faq summary:hover > span:last-child { transform: rotate(90deg) scale(1.08); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-@media (prefers-reduced-motion: reduce) { .esc-flw, .esc-escribe i { animation: none !important; } .bx, .bx *, .bx::before, .bx::after, .bx-pulso { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .esc-flw, .esc-escribe i { animation: none !important; } .bx, .bx *, .bx::before, .bx::after, .bx-pulso, .esc-cta, [data-cierre] form button[type="submit"] { transition: none !important; animation: none !important; } }
 
 /* piezas nuevas: hero, tienda, pedido */
 .esc-btn { text-decoration: none; height: 48px; padding: 0 24px; font-size: 15px; }
 .esc-btn-sm { height: 36px; padding: 0 14px; font-size: 13px; gap: 6px; white-space: nowrap; }
-.esc-mark { background: var(--color-lima-9); color: inherit; border-radius: 0.16em; padding: 0 0.1em; display: inline-block; clip-path: inset(0 0 0 0); }
+.esc-mark { background: none; color: var(--color-violeta-11); display: inline-block; clip-path: inset(0 0 0 0); }
 .esc-tabs { display: flex; align-items: center; gap: 4px; margin: -6px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--color-tinta-3); font-size: 13.5px; font-weight: 500; }
 .esc-tabs-kori { width: 22px; height: 22px; margin-right: 8px; }
 .esc-tabs span { padding: 6px 12px; border-radius: 999px; color: var(--color-tinta-10); }
@@ -292,23 +299,29 @@
 }
 @container (min-width: 700px) { .esc-banda-acc { display: flex; } }
 
+/* ===== Celular (o sin movimiento): la ventana pasa a ser un iPhone viendo Safari ===== */
+@media not all and ((min-width: 1024px) and (prefers-reduced-motion: no-preference)) {
+  .esc-app { position: relative; width: min(100%, 390px); margin: 0 auto; border: 11px solid #0b1620; border-radius: 52px; background: #fff; box-shadow: 0 0 0 1.5px #3a4651, 0 30px 70px -18px rgb(0 0 0 / 0.6); }
+  .esc-app::before { content: ""; position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 92px; height: 26px; border-radius: 99px; background: #0b1620; z-index: 6; }
+  .esc-bar { position: relative; flex-wrap: wrap; justify-content: center; gap: 0; height: auto; padding: 42px 14px 10px; background: #f4f5f7; }
+  .esc-luces, .esc-flechas { display: none; }
+  .esc-url { flex: 1 1 100%; max-width: none; height: 34px; border-radius: 12px; background: #e6e8eb; box-shadow: none; font-size: 14px; }
+  .esc-recarga { position: absolute; right: 26px; bottom: 19px; }
+  .esc-body { border-radius: 0 0 40px 40px; overflow: hidden; }
+}
+
 /* ===== Escritorio con movimiento: el escenario fijo ===== */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .esc { --dw: min(33vw, 62vh, 520px); --kx: calc(93% - var(--dw) * 0.09); --ky: calc(50% + 22px - var(--dw) * 0.342); height: 100vh; overflow: hidden; }
+  .esc { --kx: 50%; --ky: 58%; height: 100vh; overflow: hidden; }
   .esc-hero { position: absolute; inset: 0; padding: 84px clamp(20px, 5vw, 72px) 0; display: flex; align-items: center; }
-  .esc-izq { max-width: 52vw; margin-top: -2vh; }
+  .esc-izq { width: 100%; margin-top: -2vh; }
   .esc-mark { clip-path: inset(0 100% 0 0); }
-  .esc-pildora { margin-bottom: 22px; }
-  .esc-disco-kori { display: none; }
-  .esc-der { position: absolute; right: 7%; top: calc(50% + 22px); translate: 0 -50%; margin: 0; width: var(--dw); }
-  .esc-flw-chat { left: -96px; top: 8%; }
-  .esc-flw-pedido { left: -70px; bottom: 6%; }
-  .esc-flw-bolso { right: -34px; bottom: 2%; }
-  .esc-h1 { font-size: clamp(48px, 5.9vw, 104px); line-height: 0.96; }
+  .esc-h1 { font-size: min(7.6vw, 14vh, 128px); line-height: 1.02; letter-spacing: -0.035em; }
   .esc-ln { white-space: nowrap; }
-  .esc-sub { margin-top: 3.4vh; font-size: 19px; }
-  .esc-bs { margin-top: 28px; }
-  .esc-kori { display: block; position: absolute; left: var(--kx); top: var(--ky); translate: -50% -50%; width: clamp(120px, 13vw, 200px); margin: 0; z-index: 30; }
+  .esc-pie { margin-top: 4.5vh; }
+  .esc-sub { margin: 0 auto; font-size: 19px; }
+  .esc-bs { margin: 2.4vh 0 0; }
+  .esc-kori { display: block; opacity: 0; visibility: hidden; position: absolute; left: var(--kx); top: var(--ky); translate: -50% -50%; width: clamp(120px, 13vw, 200px); margin: 0; z-index: 30; }
   .esc-lima, .esc-limawin { display: block; position: absolute; inset: 0; background: var(--color-violeta-3); z-index: 10; }
   .esc-lima { clip-path: circle(0px at 50% 50%); }
   .esc-limawin { display: none; }
@@ -326,7 +339,15 @@
   .esc-dark { display: contents; }
   .esc-app { position: absolute; left: 50%; top: 50%; width: var(--esc-w); height: var(--esc-h); z-index: 15; opacity: 0; display: flex; flex-direction: column; }
   .esc-cursor { display: block; position: absolute; left: 0; top: 0; z-index: 9; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3)); }
-  .esc-bar { flex: none; }
+  /* --tel (0 a 1) lo anima el movimiento: la ventana de Mac se vuelve un iPhone con Safari (marco, isla y barra de URL compacta) */
+  .esc-app { --tel: 0; border: calc(var(--tel) * 10px) solid #0b1620; box-shadow: 0 0 0 calc(var(--tel) * 1.5px) #3a4651, 0 30px 70px -18px rgb(0 0 0 / 0.55); }
+  .esc-app::after { content: ""; position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 78px; height: 22px; border-radius: 99px; background: #0b1620; z-index: 8; opacity: var(--tel); }
+  .esc-bar { flex: none; gap: calc(14px * (1 - var(--tel))); height: calc(46px + var(--tel) * 18px); padding-top: calc(var(--tel) * 20px); background: linear-gradient(#f6f7f8, #eceef0); }
+  .esc-luces, .esc-flechas { flex: none; overflow: hidden; opacity: calc(1 - var(--tel)); }
+  .esc-luces { width: calc((1 - var(--tel)) * 52px); }
+  .esc-flechas { width: calc((1 - var(--tel)) * 42px); }
+  .esc-recarga { opacity: 1; }
+  .esc-url { border-radius: calc(9px + var(--tel) * 4px); font-size: 13px; }
   .esc-body { flex: 1; overflow: hidden; }
   .esc-scr { position: absolute; inset: 0; padding: 16px 22px; border: 0; opacity: 0; }
   .esc-store { padding: 0; }
@@ -376,3 +397,25 @@
 
 /* el cursor que entra a la tienda (solo escritorio con movimiento) */
 .esc-cursor { display: none; }
+
+/* El botón del hero, como en el Figma: lima, padding parejo y una flecha que se mueve apenas al pasar el cursor */
+.esc-hero .esc-cta { gap: 10px; height: 44px; padding: 0 22px; background: var(--color-lima-9); color: var(--color-tinta-12); font-weight: 700; }
+
+/* El cierre en escritorio con movimiento se ancla a pantalla completa: la barra de arriba viaja hasta su papel (movimientoCierre.ts) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-cierre] { min-height: 100vh; display: flex; align-items: center; padding-block: 64px !important; }
+  [data-cierre] > div.relative { width: 100%; }
+}
+
+/* El hero en escritorio: el texto a la izquierda y la ilustración de las manos a la derecha */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .esc-hero { justify-content: flex-start; }
+  .esc-izq { width: min(720px, 54vw); text-align: left; }
+  .esc-h1 { font-size: min(6.2vw, 12vh, 104px); }
+  .esc-pie { align-items: flex-start; text-align: left; }
+  .esc-sub { margin: 0; max-width: 27em; }
+  .esc-bs { justify-content: flex-start; }
+  .esc-hv { display: block; position: absolute; right: clamp(0px, 3vw, 56px); top: 50%; width: min(46vw, 700px); margin-top: calc(min(46vw, 700px) * -0.4 + 24px); pointer-events: none; }
+  .esc-hv { aspect-ratio: 1280 / 1024; }
+  .esc-hv-img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 30px 30px rgb(30 20 88 / 0.22)); will-change: transform; }
+}

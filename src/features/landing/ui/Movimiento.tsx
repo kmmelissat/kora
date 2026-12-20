@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
+import { barraSeVuelveTarjeta, mosaicoDeFondo } from "./movimientoCierre";
 import { armarEscenario, entradaHero, fraseAlBajar } from "./movimientoEscenario";
 
 /**
@@ -49,19 +50,19 @@ export function Movimiento() {
         gsap.from(titular.querySelectorAll(".wd"), { ...variante, scrollTrigger: { trigger: titular, start: "top 80%", once: true } });
       });
 
-      // El cierre entra con persianas que suben
-      const persianas = document.querySelector<HTMLElement>('[data-entrada="persianas"]');
-      if (persianas) {
-        gsap.fromTo(persianas.querySelectorAll("[data-persiana]"), { scaleY: 0 }, { scaleY: 1, ease: "none", stagger: { each: 0.07, from: "random" }, scrollTrigger: { trigger: persianas, start: "top 90%", end: "top 15%", scrub: 0.7 } });
-      }
-
       // El cierre: las letras saltan al entrar y esquivan el cursor, un foco sigue al mouse, el papel se inclina y los productos se agarran
       const cierre = document.querySelector<HTMLElement>("[data-cierre]");
       if (cierre) {
         const letras = todos("[data-letras] .lt");
-        gsap.from(letras, { yPercent: 130, rotate: () => gsap.utils.random(-28, 28), autoAlpha: 0, duration: 1.1, ease: "back.out(2.2)", stagger: 0.035, scrollTrigger: { trigger: cierre, start: "top 45%", once: true } });
-        gsap.from(todos("[data-foco]"), { autoAlpha: 0, duration: 1, ease: "power2.out", scrollTrigger: { trigger: cierre, start: "top 35%", once: true } });
-        gsap.from("[data-ticket-in]", { y: 120, rotate: 7, autoAlpha: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: cierre, start: "top 40%", once: true } });
+        // El fondo de píxeles se arma al bajar y se enciende cerca del cursor; en escritorio, además, la barra de arriba crece hasta ser la
+        // tarjeta de la lista de espera (y es ahí donde entran sus letras y sus partes). Fuera de escritorio todo entra solo, sin anclarse.
+        const mosaico = mosaicoDeFondo(cierre, puntero, !desktop);
+        arrastrables.push({ kill: mosaico.kill });
+        if (desktop) barraSeVuelveTarjeta(cierre, mosaico.progreso);
+        else {
+          gsap.from(letras, { yPercent: 130, rotate: () => gsap.utils.random(-28, 28), autoAlpha: 0, duration: 1.1, ease: "back.out(2.2)", stagger: 0.035, scrollTrigger: { trigger: cierre, start: "top 55%", once: true } });
+          gsap.from("[data-ticket-in]", { y: 90, autoAlpha: 0, duration: 1, ease: "power4.out", scrollTrigger: { trigger: cierre, start: "top 60%", once: true } });
+        }
 
         if (puntero) {
           const foco = { x: 72, y: 38 };
@@ -131,6 +132,21 @@ export function Movimiento() {
             arrastrables.push({ kill: () => (ticket.removeEventListener("pointermove", inclinar), ticket.removeEventListener("pointerleave", soltar)) });
           }
         }
+      }
+
+      // La mancha de tinta de los botones nace por donde entra (y se va por donde sale) el cursor
+      if (puntero) {
+        const SEL = ".bx-p, .esc-cta,[data-cierre] form button[type='submit']";
+        const marcar = (ev: PointerEvent) => {
+          const boton = (ev.target as Element | null)?.closest<HTMLElement>(SEL);
+          if (!boton) return;
+          const r = boton.getBoundingClientRect();
+          boton.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+          boton.style.setProperty("--my", `${ev.clientY - r.top}px`);
+        };
+        document.addEventListener("pointerover", marcar);
+        document.addEventListener("pointerout", marcar);
+        arrastrables.push({ kill: () => (document.removeEventListener("pointerover", marcar), document.removeEventListener("pointerout", marcar)) });
       }
 
       // Los botones con `data-iman` se acercan un poco al cursor, como imantados
