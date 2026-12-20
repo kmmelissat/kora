@@ -21,31 +21,33 @@ export const landing = {
   },
   // La portada: un escenario que se transforma al bajar (Escenario.tsx) y un riel de "Y además" (Mas.tsx)
   escenario: {
-    nav: { tienda: "Tu tienda", pedidos: "Pedidos", cuentas: "Tus cuentas", mas: "Y además", preguntas: "Preguntas" },
+    nav: { comoFunciona: "Cómo funciona", ademas: "Qué incluye", preguntas: "Preguntas frecuentes" },
     hero: {
       linea1: "Vendés mucho.",
       linea2: "¿Sabés cuánto",
       linea3: "te ",
-      marca: "queda?",
+      marca: "queda",
+      cierre: "?",
       apoyo: "Kora reúne tu tienda en línea, tus pedidos y la ganancia real de cada producto, para quienes venden por Instagram y WhatsApp.",
       boton: "Unirme a la lista de espera",
       botonCorto: "Unirme a la lista",
       secundario: "Preguntas",
       etiqueta: "Lista de espera abierta · El Salvador",
       fotoAlt: "Una vendedora revisa un pedido en su celular, en su taller con paquetes listos para enviar",
-      // Los números de abajo y las piezas que acompañan la foto (montos de ejemplo de MES_EJEMPLO, PEDIDO_EJEMPLO y BOLSO_EJEMPLO)
-      cifras: { ventas: "Ventas del mes", costos: "Costos y gastos", ganancia: "Tu ganancia", ejemplo: "Datos de ejemplo" },
-      fichas: { cobros: "Cobros y abonos", envios: "Envíos y entregas" },
+      // Las dos piezas que acompañan la foto (montos de ejemplo de PEDIDO_EJEMPLO y BOLSO_EJEMPLO)
       pedido: { titulo: "Pedido #14", estado: "Abono recibido", de: "de" },
       bolso: { titulo: "Bolso de cuero", queda: "Te queda" },
+      chat: { quien: "Camila · WhatsApp", mensaje: "¿Me guardás el bolso café?" },
     },
     problema: {
       titulo: "Entre chats, cuadernos y memoria, ¿cuánto ganaste de verdad?",
+      // Cada fila: lo de antes (un chat, una hoja de cuaderno, una nota pegada) y lo que hace Kora en su lugar
       filas: [
         { antes: "Apartados en la memoria", despues: "Cada apartado, anotado y con fecha" },
         { antes: "El mismo precio, veinte veces al día", despues: "Tu enlace, con precios y fotos" },
         { antes: "¿Ganaste o perdiste? Ni idea", despues: "La ganancia real de cada producto" },
       ],
+      rotulos: ["El chat", "El cuaderno", "La nota pegada"],
     },
     tienda: {
       nombre: "Ana Boutique",
@@ -64,7 +66,7 @@ export const landing = {
       tarjetas: {
         "Bolso de cuero": { etiqueta: "Nuevo", estrellas: "4.9 (23)" },
         "Taza floral": { etiqueta: "Oferta", antes: "$15", estrellas: "5.0 (11)" },
-        "Zapatillas blancas": { etiqueta: "Quedan 3", estrellas: "4.8 (17)" },
+        "Zapatillas blancas 38": { etiqueta: "Quedan 3", estrellas: "4.8 (17)" },
         "Gorra beige": { estrellas: "4.7 (9)" },
         "Vela de soya": { etiqueta: "Nuevo", estrellas: "5.0 (14)" },
         "Lip gloss": { etiqueta: "Oferta", antes: "$10", estrellas: "4.9 (31)" },

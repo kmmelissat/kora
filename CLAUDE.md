@@ -1,8 +1,8 @@
 @AGENTS.md
-@README.md
 
 ## Leer poco
 
+- El `README.md` ya no se carga solo: leelo por secciones cuando haga falta (reglas propias de ESLint, variables de entorno, estructura y fronteras).
 - **El mapa del repo está en `docs/FEATURES.md`** (sección "Mapa del repo": cada sección, sus rutas y su carpeta de código). Andá directo a la feature en vez de explorar carpetas. `docs/PROGRESO.md` está desactualizado: no lo uses como referencia.
 - Cómo se conectan las capas (clientes de Supabase, Server Actions, RLS, APIs, SEO): `docs/ARQUITECTURA.md`.
 - Si agregás una pantalla o una función, actualizá `docs/FEATURES.md` (lo que hace y, si cambia, el mapa).

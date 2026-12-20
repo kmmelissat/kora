@@ -12,30 +12,30 @@ const t = textos.landing.escenario;
 const e = <T extends HTMLElement = HTMLElement>(nombre: string) => document.querySelector<T>(`[data-e="${nombre}"]`);
 const todos = <T extends HTMLElement = HTMLElement>(nombre: string) => Array.from(document.querySelectorAll<T>(`[data-e="${nombre}"]`));
 const dolares = (c: Centavos) => formatearDolaresSueltos(aDolares(c));
+/** Qué parte del ancho de la foto del hero ocupa Kori (su esquina), antes de crecer. */
+const KORI_EN_DISCO = 0.3;
 const poner = (nombre: string, texto: string) => {
   const el = e(nombre);
   if (el) el.textContent = texto;
 };
 
-/** Al cargar, en cualquier tamaño: el titular sube, el marcador se dibuja, la tarjeta responde la pregunta contando y Kori cae. */
+const escalaHero = () => {
+  const kori = e("kori");
+  const disco = e("foto");
+  return kori && disco && kori.offsetWidth ? (disco.offsetWidth * KORI_EN_DISCO) / kori.offsetWidth : 0.5;
+};
+
+/** Al cargar, en cualquier tamaño: el titular sube, el marcador se dibuja, la foto entra con sus dos piezas y Kori cae en su esquina. */
 export function entradaHero() {
   if (!e("l1")) return;
   gsap.from([e("l1"), e("l2"), e("l3")], { yPercent: 70, autoAlpha: 0, stagger: 0.12, duration: 1, ease: "power3.out" });
   gsap.fromTo(e("marca"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, delay: 0.9, ease: "power3.inOut" });
   gsap.from([e("hs"), e("hb")], { y: 30, autoAlpha: 0, stagger: 0.12, duration: 0.9, delay: 0.5 });
-  // La foto sube, las tarjetas se le suman y las cifras cuentan desde cero
-  gsap.from([e("pil"), e("stats")], { y: 24, autoAlpha: 0, stagger: 0.1, duration: 0.8, delay: 0.4 });
+  gsap.from(e("pil"), { y: 24, autoAlpha: 0, duration: 0.8, delay: 0.3 });
   gsap.from(e("foto"), { y: 70, autoAlpha: 0, duration: 1.1, delay: 0.3, ease: "power3.out" });
   gsap.from(todos("flota"), { y: 30, scale: 0.9, autoAlpha: 0, stagger: 0.15, duration: 0.8, delay: 1.1, ease: "back.out(1.6)" });
-  const cuenta = { p: 0 };
-  const cifras = ["ventas", "costos", "ganancia"].map((c) => e(`resumen-${c}`));
-  gsap.to(cuenta, {
-    p: 1,
-    duration: 1.8,
-    delay: 1.1,
-    ease: "power2.out",
-    onUpdate: () => cifras.forEach((el) => el && (el.textContent = dolares(gananciaEnElConteo(Number(el.dataset.v) as Centavos, cuenta.p)))),
-  });
+  // Kori ya está en el hero, en la esquina de la foto: de ahí sale el círculo que abre la historia
+  gsap.fromTo(e("kori"), { y: -90, autoAlpha: 0, scale: 0.15, rotation: -90 }, { y: 0, autoAlpha: 1, scale: escalaHero(), rotation: 0, duration: 1.1, delay: 1.3, ease: "back.out(1.8)" });
 }
 
 /** La frase final se parte en palabras que se oscurecen al bajar. */
@@ -96,30 +96,49 @@ export function armarEscenario(lenis: Lenis): () => void {
     defaults: { ease: "power2.inOut" },
     scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1900%", scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
   });
-  tl.addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 15.3);
+  tl.addLabel("antes", 2.4).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 15.3);
   const nota = (nombre: string, tiempo: number, dx: number) => tl.fromTo(e(`co-${nombre}`), { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.45 }, tiempo);
   const fuera = (nombres: string[], tiempo: number) => tl.to(nombres.map((n) => e(`co-${n}`)), { autoAlpha: 0, duration: 0.3 }, tiempo);
 
-  // 1. El titular se abre y Kori se vuelve un círculo lima
-  tl.to(e("l1"), { xPercent: -120, duration: 1 }, 0.2)
-    .to([e("l2"), e("l3")], { xPercent: 120, duration: 1 }, 0.2)
-    .to([e("pil"), e("hs"), e("hb"), e("stats")], { autoAlpha: 0, y: 20, duration: 0.5 }, 0.2)
-    .to(e("foto"), { y: 120, autoAlpha: 0, duration: 0.8 }, 0.1)
-    .fromTo(e("kori"), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.3)
-    .to(e("lima"), { clipPath: "circle(150% at 84% 76%)", duration: 1.8, ease: "power2.in" }, 0.4)
-    .to(e("kori"), { rotation: 360, duration: 1.8 }, 0.4);
+  // 1. El hero se despide ordenado (todo sube y se va), Kori viaja al centro de la pantalla y gira; el círculo nace justo detrás de él y crece hasta cubrirlo todo
+  const kori = e("kori");
+  const lima = e("lima");
+  const circulo = { r: 0 };
+  const esc = e("escenario");
+  const centro = () => ({ x: (esc?.clientWidth ?? window.innerWidth) / 2 - (kori?.offsetLeft ?? 0), y: (esc?.clientHeight ?? window.innerHeight) / 2 - (kori?.offsetTop ?? 0) });
+  // Mientras se explica el problema, Kori espera en la esquina de arriba a la derecha
+  const rincon = () => ({ x: (esc?.clientWidth ?? window.innerWidth) - 100 - (kori?.offsetLeft ?? 0), y: 160 - (kori?.offsetTop ?? 0) });
+  tl.to([e("pil"), e("l1"), e("l2"), e("l3"), e("hs"), e("hb")], { y: -50, autoAlpha: 0, stagger: 0.05, duration: 0.5 }, 0.1)
+    .to(e("foto"), { scale: 0.92, autoAlpha: 0, duration: 0.8 }, 0.1)
+    .to(kori, { x: () => centro().x, y: () => centro().y, scale: 1.15, duration: 1, ease: "power2.inOut" }, 0.15)
+    .to(kori, { rotation: 720, duration: 1.5, ease: "power2.in" }, 1.1)
+    .to(
+      circulo,
+      {
+        r: () => Math.hypot(esc?.clientWidth ?? 0, esc?.clientHeight ?? 0) / 2 + 24,
+        duration: 1.5,
+        ease: "power2.in",
+        onUpdate: () => {
+          // El círculo sale del centro real de Kori, donde esté en ese momento
+          if (!lima || !kori || !esc) return;
+          const k = kori.getBoundingClientRect();
+          const caja = esc.getBoundingClientRect();
+          lima.style.clipPath = `circle(${circulo.r}px at ${k.left + k.width / 2 - caja.left}px ${k.top + k.height / 2 - caja.top}px)`;
+        },
+      },
+      1.1,
+    )
+    .to(kori, { x: () => rincon().x, y: () => rincon().y, scale: 1, duration: 0.8, ease: "power2.inOut" }, 2.6);
 
-  // 2. El problema: cada frase se tacha y se vuelve lo que hace Kora
-  tl.to(e("prob"), { autoAlpha: 1, duration: 0.4 }, 2.2).fromTo(todos("fila"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.4 }, 2.5);
+  // 2. El problema: cada cosa de antes (chat, cuaderno, nota) se tacha, se endereza, y al lado aparece lo que hace Kora
+  tl.to(e("prob"), { autoAlpha: 1, duration: 0.4 }, 2.5).fromTo(todos("fila"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.4 }, 2.8);
   todos("fila").forEach((fila, i) => {
     const inicio = 3.6 + i * 0.5;
     const antes = fila.querySelector<HTMLElement>('[data-e="antes"]');
     const despues = fila.querySelector<HTMLElement>('[data-e="despues"]');
-    const visto = fila.querySelector<HTMLElement>('[data-e="visto"]');
-    tl.to(antes, { opacity: 0.45, "--x": 1, duration: 0.25 }, inicio)
-      .to(antes, { y: -26, autoAlpha: 0, duration: 0.3 }, inicio + 0.3)
-      .fromTo(despues, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.35 }, inicio + 0.4)
-      .fromTo(visto, { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, inicio + 0.55);
+    tl.to(antes, { "--x": 1, duration: 0.25 }, inicio)
+      .to(antes, { rotation: 0, opacity: 0.45, duration: 0.35 }, inicio + 0.3)
+      .fromTo(despues, { autoAlpha: 0, x: -30, scale: 0.94 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, inicio + 0.4);
   });
 
   // 3. El círculo se encoge hasta ser la ventana de la tienda
@@ -127,7 +146,7 @@ export function armarEscenario(lenis: Lenis): () => void {
     .set(e("lima"), { display: "none" }, 5.4)
     .set(e("escenario"), { backgroundColor: "var(--color-noche-1)" }, 5.4)
     .to(e("prob"), { autoAlpha: 0, duration: 0.4 }, 5.4)
-    .to(e("kori"), { x: vw * 0.3, rotation: 900, duration: 1.1, ease: "power1.in" }, 5.4)
+    .to(e("kori"), { x: () => rincon().x + vw * 0.3, rotation: 1080, duration: 1.1, ease: "power1.in" }, 5.4)
     .to(
       e("limawin"),
       { clipPath: () => `inset(${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px ${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px round 22px)`, duration: 1.1 },
@@ -141,6 +160,15 @@ export function armarEscenario(lenis: Lenis): () => void {
   tl.to(e("s1"), { autoAlpha: 1, duration: 0.3 }, 6.7)
     .to(url, { p: 1, duration: 0.8, ease: "none", onUpdate: () => poner("url", t.tienda.url.slice(0, Math.floor(url.p * t.tienda.url.length))) }, 6.7)
     .fromTo(todos("producto"), { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.4 }, 6.8);
+  // El cursor entra, pasa por el bolso (se levanta) y lo toca
+  const primero = e("producto");
+  const objetivo = () => ({ x: (primero?.offsetLeft ?? 0) + (primero?.offsetWidth ?? 0) * 0.55, y: (primero?.offsetTop ?? 0) + (primero?.offsetHeight ?? 0) * 0.5 });
+  tl.fromTo(e("cursor"), { autoAlpha: 0, x: () => objetivo().x + 260, y: () => objetivo().y + 170 }, { autoAlpha: 1, x: () => objetivo().x, y: () => objetivo().y, duration: 0.8 }, 7.3)
+    .add(() => primero?.classList.add("lev"), 8.05)
+    .add(() => primero?.classList.remove("lev"), 7.2)
+    .to(e("cursor"), { scale: 0.82, duration: 0.1, yoyo: true, repeat: 1 }, 8.1)
+    .to(e("cursor"), { autoAlpha: 0, duration: 0.3 }, 9)
+    .add(() => primero?.classList.remove("lev"), 9.2);
   nota("foto", 7.8, -24);
   nota("doble", 8.1, 24);
   nota("variantes", 8.4, -24);
@@ -148,6 +176,7 @@ export function armarEscenario(lenis: Lenis): () => void {
 
   // 5. La ventana se vuelve el celular de tu cliente
   tl.to(e("app"), { width: PW, height: PH, borderRadius: 38, duration: 1 }, 9.2)
+    .to(e("bar"), { height: 0, autoAlpha: 0, duration: 0.6 }, 9.2)
     .to(todos("producto"), { flexBasis: "47.5%", duration: 1 }, 9.2)
     .to(e("ficha"), { yPercent: 0, duration: 0.6 }, 10.3);
   nota("compran", 10.5, 24);
@@ -157,7 +186,8 @@ export function armarEscenario(lenis: Lenis): () => void {
   // 6. El celular vuelve a ser panel: el pedido, sus abonos y el seguimiento
   tl.to(e("ficha"), { yPercent: 105, duration: 0.3 }, 11.6)
     .to(e("s1"), { autoAlpha: 0, duration: 0.4 }, 11.8)
-    .to(e("app"), { width: W, height: H, borderRadius: 22, duration: 1 }, 11.8)
+    .to(e("app"), { width: W, height: H, borderRadius: 14, duration: 1 }, 11.8)
+    .to(e("bar"), { height: 46, autoAlpha: 1, duration: 0.6 }, 12)
     .add(() => poner("url", t.pedido.url), 12.0)
     .to(e("s2"), { autoAlpha: 1, duration: 0.4 }, 12.4);
   nota("comprobante", 12.6, -24);
@@ -216,31 +246,47 @@ export function armarEscenario(lenis: Lenis): () => void {
   tl.to({}, { duration: 1.2 });
 
   // La barra marca dónde vas
-  const activar = (nombre: string | null) => document.querySelectorAll<HTMLElement>("[data-ir]").forEach((a) => a.setAttribute("data-activo", a.dataset.ir === nombre ? "1" : "0"));
+  // La barra sigue el orden de la página: Cómo funciona (desde la tienda hasta tus cuentas), Qué incluye, Preguntas frecuentes
+  const vistas = { como: false, incluye: false, preguntas: false };
+  const activar = (nombre: keyof typeof vistas | null) => document.querySelectorAll<HTMLElement>("[data-sec]").forEach((a) => a.setAttribute("data-activo", a.dataset.sec === nombre ? "1" : "0"));
+  const refrescar = () => activar(vistas.preguntas ? "preguntas" : vistas.incluye ? "incluye" : vistas.como ? "como" : null);
+  const desde = (id: string, clave: "incluye" | "preguntas") =>
+    ScrollTrigger.create({ trigger: document.getElementById(id), start: "top 65%", end: "max", onToggle: (self) => { vistas[clave] = self.isActive; refrescar(); } });
+  const seguirIncluye = desde("mas", "incluye");
+  const seguirPreguntas = desde("preguntas", "preguntas");
   tl.eventCallback("onUpdate", () => {
     const x = tl.time();
-    activar(x >= 15.3 ? "cuentas" : x >= 11.8 ? "pedido" : x >= 6.6 ? "tienda" : null);
+    vistas.como = x >= 6.6;
+    refrescar();
   });
-  const secciones = [
-    ScrollTrigger.create({ trigger: e("mas"), start: "top 50%", end: "bottom 50%", onToggle: (st2) => st2.isActive && activar("mas") }),
-    ScrollTrigger.create({ trigger: "#preguntas", start: "top 60%", end: "bottom 40%", onToggle: (st2) => st2.isActive && activar("preguntas") }),
-  ];
-
   // Los enlaces de la barra viajan a cada parada de la historia
   const st = tl.scrollTrigger;
+  // Todos los viajes de la barra duran según la distancia (la historia es larga) y arrancan y frenan suave
+  const viajar = (destino: number) => {
+    const metros = Math.abs(destino - window.scrollY);
+    lenis.scrollTo(destino, { duration: Math.min(3, Math.max(1.2, metros / 3500)), easing: (x) => (x < 0.5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2), lock: true });
+  };
   const irA = (etiqueta: string) => {
     if (!st) return;
-    const destino = st.start + (tl.labels[etiqueta] / tl.duration()) * (st.end - st.start) + 4;
-    lenis.scrollTo(destino, { duration: 1.6 });
+    viajar(st.start + (tl.labels[etiqueta] / tl.duration()) * (st.end - st.start) + 4);
+  };
+  // Dónde empieza cada sección: las que se anclan (el riel) empiezan donde su ScrollTrigger, no donde está su caja
+  const inicioDe = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const fijo = ScrollTrigger.getAll().find((x) => x.trigger === el && x.pin);
+    return fijo ? fijo.start : el.getBoundingClientRect().top + window.scrollY - 72;
   };
   const clic = (ev: Event) => {
-    const enlace = (ev.target as HTMLElement).closest<HTMLElement>("[data-ir]");
+    const enlace = (ev.target as HTMLElement).closest<HTMLAnchorElement>(".esc-nav .ls a");
     if (!enlace) return;
-    const parada = enlace.dataset.ir ?? "";
+    const parada = enlace.dataset.ir;
+    const destino = parada ? null : inicioDe((enlace.getAttribute("href") ?? "").slice(1));
+    if (!parada && destino === null) return;
     ev.preventDefault();
-    if (parada === "mas") lenis.scrollTo(e("mas") ?? 0, { duration: 1.4 });
-    else if (parada === "preguntas") lenis.scrollTo("#preguntas", { duration: 1.4 });
-    else irA(parada);
+    ev.stopPropagation();
+    if (parada) irA(parada);
+    else if (destino !== null) viajar(destino);
   };
   document.addEventListener("click", clic, true);
 
@@ -257,7 +303,8 @@ export function armarEscenario(lenis: Lenis): () => void {
 
   return () => {
     document.removeEventListener("click", clic, true);
-    secciones.forEach((x) => x.kill());
+    seguirIncluye.kill();
+    seguirPreguntas.kill();
     activar(null);
     restaurar();
   };

@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import "./escenario.css";
+import { Rodar } from "./Rodar";
 import { Foto, fotoDe } from "./Telefono";
 
 const t = textos.landing.escenario;
@@ -15,7 +16,7 @@ const d = (c: Centavos) => formatearDolaresSueltos(aDolares(c));
 const pct = (parte: number, total: number) => `${(parte / total) * 100}%`;
 const ancho = (valor: string) => ({ "--w": valor }) as CSSProperties;
 
-const PRODUCTOS_TIENDA = ["Bolso de cuero", "Taza floral", "Zapatillas blancas", "Gorra beige", "Vela de soya", "Lip gloss"] as const;
+const PRODUCTOS_TIENDA = ["Bolso de cuero", "Taza floral", "Zapatillas blancas 38", "Gorra beige", "Vela de soya", "Lip gloss"] as const;
 type Tarjeta = { etiqueta?: string; antes?: string; estrellas: string };
 const tarjetaDe = (nombre: string) => (t.tienda.tarjetas as Record<string, Tarjeta>)[nombre];
 const MAXIMO = Math.max(...RANKING_EJEMPLO.map((p) => p.ganancia));
@@ -60,81 +61,82 @@ export function Escenario() {
   return (
     <section data-e="escenario" className="esc" aria-label={textos.nombre}>
       <div data-e="hero" className="esc-hero">
-        <p data-e="pil" className="esc-pildora">
-          <span aria-hidden="true" />
-          {t.hero.etiqueta}
-        </p>
-        <h1 className="esc-cal esc-h1">
-          <span data-e="l1" className="esc-ln">
-            {t.hero.linea1}
-          </span>
-          <span data-e="l2" className="esc-ln">
-            {t.hero.linea2}
-          </span>
-          <span data-e="l3" className="esc-ln">
-            {t.hero.linea3}
-            <mark data-e="marca" className="esc-mark">
-              {t.hero.marca}
-            </mark>
-          </span>
-        </h1>
-        <p data-e="hs" className="esc-sub">
-          {t.hero.apoyo}
-        </p>
-        <div data-e="hb" className="esc-bs">
-          <a href="#lista" data-cta="hero_lista" className={`${estiloBotonKora("primario")} esc-btn`}>
-            {t.hero.boton}
-          </a>
-          <a href="#preguntas" className={`${estiloBotonKora("secundario")} esc-btn`}>
-            {t.hero.secundario}
-          </a>
-        </div>
-        <div data-e="stats" className="esc-stats">
-          {(
-            [
-              ["ventas", t.hero.cifras.ventas, mes.ventas],
-              ["costos", t.hero.cifras.costos, mes.costosYGastos],
-              ["ganancia", t.hero.cifras.ganancia, mes.ganancia],
-            ] as const
-          ).map(([clave, rotulo, valor]) => (
-            <div key={clave}>
-              <b data-e={`resumen-${clave}`} data-v={valor} className="esc-cal">
-                {d(valor)}
-              </b>
-              <span>{rotulo}</span>
-            </div>
-          ))}
-          <p>{t.hero.cifras.ejemplo}</p>
+        <div className="esc-izq">
+          <p data-e="pil" className="esc-pildora">
+            <span aria-hidden="true" />
+            {t.hero.etiqueta}
+          </p>
+          <h1 className="esc-cal esc-h1">
+            <span data-e="l1" className="esc-ln">
+              {t.hero.linea1}
+            </span>
+            <span data-e="l2" className="esc-ln">
+              {t.hero.linea2}
+            </span>
+            <span data-e="l3" className="esc-ln">
+              {t.hero.linea3}
+              <mark data-e="marca" className="esc-mark">
+                {t.hero.marca}
+              </mark>
+              {t.hero.cierre}
+            </span>
+          </h1>
+          <p data-e="hs" className="esc-sub">
+            {t.hero.apoyo}
+          </p>
+          <div data-e="hb" className="esc-bs">
+            <a href="#lista" data-cta="hero_lista" data-iman className={`${estiloBotonKora("primario")} esc-btn bx bx-p bx-moneda`}>
+              <Rodar>{t.hero.boton}</Rodar>
+            </a>
+            <a href="#preguntas" className={`${estiloBotonKora("secundario")} esc-btn bx bx-s`}>
+              <Rodar>{t.hero.secundario}</Rodar>
+              <Icon nombre="flecha" className="size-4 bx-flecha" />
+            </a>
+          </div>
         </div>
         <div data-e="foto" className="esc-der">
-          <div className="esc-foto">
-            <Image src="/landing/vendedora.webp" alt={t.hero.fotoAlt} fill priority sizes="(min-width: 1024px) 36vw, 90vw" className="object-cover" />
-          </div>
-          <div data-e="flota" className="esc-ficha esc-ficha-1">
-            <Icon nombre="check" className="size-4" /> {t.hero.fichas.cobros}
-          </div>
-          <div data-e="flota" className="esc-ficha esc-ficha-2">
-            <Icon nombre="check" className="size-4" /> {t.hero.fichas.envios}
-          </div>
-          <div data-e="flota" className="esc-fl esc-fl-pedido">
-            <div className="esc-fl-top">
-              <b className="esc-cal">{t.hero.pedido.titulo}</b>
-              <span className="esc-tag">{t.hero.pedido.estado}</span>
+          <span aria-hidden="true" className="esc-forma esc-forma-punto" />
+          <span aria-hidden="true" className="esc-forma esc-forma-arco" />
+          <div className="esc-disco">
+            <div className="esc-disco-foto">
+              <Image src="/landing/vendedora.webp" alt={t.hero.fotoAlt} fill priority sizes="(min-width: 1024px) 33vw, 380px" className="object-cover" />
             </div>
-            <div className="esc-track">
-              <i style={{ width: pct(ped.abono1, ped.total) }} />
-            </div>
-            <div className="esc-fl-monto">
-              <b className="esc-cal">{d(ped.abono1)}</b>
-              <span>
-                {t.hero.pedido.de} {d(ped.total)}
+            <Image src="/kora/kori-moneda.svg" alt="" width={200} height={200} priority className="esc-disco-kori" />
+          </div>
+          <div className="esc-flw esc-flw-chat">
+            <div data-e="flota" className="esc-fl esc-fl-chat">
+              <small>{t.hero.chat.quien}</small>
+              <p>{t.hero.chat.mensaje}</p>
+              <span className="esc-escribe" aria-hidden="true">
+                <i />
+                <i />
+                <i />
               </span>
             </div>
           </div>
-          <div data-e="flota" className="esc-fl esc-fl-bolso">
-            <span>{t.hero.bolso.titulo}</span>
-            <small>{t.hero.bolso.queda}</small>
-            <b className="esc-cal">{d(bolso.ganancia)}</b>
+          <div className="esc-flw esc-flw-pedido">
+            <div data-e="flota" className="esc-fl esc-fl-pedido">
+              <div className="esc-fl-top">
+                <b className="esc-cal">{t.hero.pedido.titulo}</b>
+                <span className="esc-tag">{t.hero.pedido.estado}</span>
+              </div>
+              <div className="esc-track">
+                <i style={{ width: pct(ped.abono1, ped.total) }} />
+              </div>
+              <div className="esc-fl-monto">
+                <b className="esc-cal">{d(ped.abono1)}</b>
+                <span>
+                  {t.hero.pedido.de} {d(ped.total)}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="esc-flw esc-flw-bolso">
+            <div data-e="flota" className="esc-fl esc-fl-bolso">
+              <span>{t.hero.bolso.titulo}</span>
+              <small>{t.hero.bolso.queda}</small>
+              <b className="esc-cal">{d(bolso.ganancia)}</b>
+            </div>
           </div>
         </div>
       </div>
@@ -142,18 +144,21 @@ export function Escenario() {
       <div data-e="lima" className="esc-lima" aria-hidden="true" />
       <div data-e="limawin" className="esc-limawin" aria-hidden="true" />
 
-      <div data-e="prob" className="esc-prob">
+      <div data-e="prob" id="antes" className="esc-prob">
         <h2 className="esc-cal">{t.problema.titulo}</h2>
         <div className="esc-rows">
-          {t.problema.filas.map((f) => (
+          {t.problema.filas.map((f, i) => (
             <div key={f.antes} data-e="fila" className="esc-row">
-              <span data-e="antes" className="esc-old">
+              <span data-e="antes" className={`esc-old k${i + 1}`}>
+                <small>{t.problema.rotulos[i]}</small>
                 {f.antes}
               </span>
               <span data-e="despues" className="esc-nw">
+                <i aria-hidden="true">
+                  <Icon nombre="check" className="size-4" />
+                </i>
                 {f.despues}
               </span>
-              <i data-e="visto" aria-hidden="true" />
             </div>
           ))}
         </div>
@@ -161,17 +166,36 @@ export function Escenario() {
 
       <div className="esc-dark">
         <div data-e="app" className="esc-app">
-          <div className="esc-bar" aria-hidden="true">
-            <b />
-            <b />
-            <b />
-            <span data-e="url" className="esc-url">
-              {t.tienda.url}
+          <div data-e="bar" className="esc-bar" aria-hidden="true">
+            <span className="esc-luces">
+              <b />
+              <b />
+              <b />
             </span>
+            <span className="esc-flechas">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 3 5 8l5 5" />
+              </svg>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m6 3 5 5-5 5" />
+              </svg>
+            </span>
+            <span className="esc-url">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                <path d="M8 1.5a3.5 3.5 0 0 0-3.5 3.5v1.5H4a1 1 0 0 0-1 1V13a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 13V7.5a1 1 0 0 0-1-1h-.5V5A3.5 3.5 0 0 0 8 1.5Zm2 5H6V5a2 2 0 1 1 4 0v1.5Z" />
+              </svg>
+              <span data-e="url">{t.tienda.url}</span>
+            </span>
+            <svg className="esc-recarga" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" />
+            </svg>
           </div>
           <div className="esc-body">
             {/* La tienda: como se ve la vitrina de una vendedora */}
             <div data-e="s1" id="tienda" className="esc-scr esc-store">
+              <div className="esc-aviso">
+                <Icon nombre="camion" className="size-3.5" /> {t.tienda.envios}
+              </div>
               <div className="esc-banda">
                 <span className="esc-logo">{t.tienda.iniciales}</span>
                 <div className="esc-banda-txt">
@@ -207,7 +231,7 @@ export function Escenario() {
                 {productos.map((p) => {
                   const tj = tarjetaDe(p.nombre);
                   return (
-                    <div key={p.nombre} data-e="producto" className="esc-pc">
+                    <div key={p.nombre} data-e="producto" className={`esc-pc${p.nombre === t.ficha.producto ? " esc-pc-1" : ""}`}>
                       <div className="esc-im">
                         <Foto slug={p.foto} tamanos="(min-width: 1024px) 280px, 45vw" />
                         {tj.etiqueta && <span className={`esc-eti${tj.etiqueta === "Oferta" ? " of" : ""}`}>{tj.etiqueta}</span>}
@@ -430,6 +454,9 @@ export function Escenario() {
               </div>
               <p className="esc-nota">{t.cuentas.ejemplo}</p>
             </div>
+            <svg data-e="cursor" className="esc-cursor" viewBox="0 0 20 24" width="20" height="24" aria-hidden="true">
+              <path d="M2 1.5v17l4.6-4.1 3 6.8 3-1.3-3-6.6H17L2 1.5Z" fill="#14202b" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
           </div>
         </div>
 

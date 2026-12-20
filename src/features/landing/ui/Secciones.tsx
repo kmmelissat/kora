@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import { estiloBotonKora } from "@/components/ui/BotonesKora";
 import { textos } from "@/lib/textos";
 import { Letras } from "./Palabras";
+import { Rodar } from "./Rodar";
 
 const t = textos.landing;
 const hi = t.historia;
 
 const COLUMNA = "mx-auto w-full max-w-[1240px] px-[clamp(20px,5vw,64px)]";
 
-/** La barra de arriba: la pastilla con borde de Kora, con la marca, las paradas de la historia y el botón. Marca dónde vas y cuánto falta (Movimiento). */
+/** La barra de arriba: una pastilla corta con la marca, tres enlaces (Cómo funciona, Qué incluye, Preguntas frecuentes), "Entrar" y el botón. */
 export function Cabecera() {
   const n = t.escenario.nav;
   return (
@@ -19,33 +20,24 @@ export function Cabecera() {
         <Image src="/kora/logo.svg" alt="" width={86} height={28} priority className="h-7 w-auto" />
       </Link>
       <nav aria-label={textos.nombre} className="ls">
-        <a href="#tienda" data-ir="tienda">
-          {n.tienda}
+        <a href="#tienda" data-ir="comoFunciona" data-sec="como">
+          {n.comoFunciona}
         </a>
-        <a href="#pedido" data-ir="pedido">
-          {n.pedidos}
+        <a href="#mas" data-sec="incluye">
+          {n.ademas}
         </a>
-        <a href="#cuentas" data-ir="cuentas">
-          {n.cuentas}
-        </a>
-        <a href="#mas" data-ir="mas">
-          {n.mas}
-        </a>
-        <a href="#preguntas" data-ir="preguntas">
+        <a href="#preguntas" data-sec="preguntas">
           {n.preguntas}
         </a>
       </nav>
       <div className="flex items-center gap-1">
-        <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-sm font-medium text-tinta-12 no-underline hover:bg-tinta-3 sm:inline-flex">
+        <Link href="/login" className="bx bx-u hidden h-10 items-center rounded-full px-4 text-sm font-medium text-tinta-12 no-underline sm:inline-flex">
           {t.entrar}
         </Link>
-        <a href="#lista" data-cta="barra_lista" className={`${estiloBotonKora("primario")} no-underline`}>
-          {t.escenario.hero.botonCorto}
+        <a href="#lista" data-cta="barra_lista" data-iman className={`${estiloBotonKora("primario")} bx bx-p bx-pulso no-underline`}>
+          <Rodar>{t.escenario.hero.botonCorto}</Rodar>
         </a>
       </div>
-      <span aria-hidden="true" className="esc-prog">
-        <i data-e="progreso" />
-      </span>
     </header>
   );
 }
@@ -112,16 +104,16 @@ export function Cierre({ formulario }: { formulario: ReactNode }) {
             <span>{hi.pie}</span>
           </div>
           <nav aria-label={textos.pie.colLegal} className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/ayuda" className="text-white/75 no-underline hover:text-white">
+            <Link href="/ayuda" className="bx-l text-white/75 hover:text-white">
               {textos.pie.ayuda}
             </Link>
-            <Link href="/privacidad" className="text-white/75 no-underline hover:text-white">
+            <Link href="/privacidad" className="bx-l text-white/75 hover:text-white">
               {textos.pie.privacidad}
             </Link>
-            <Link href="/terminos" className="text-white/75 no-underline hover:text-white">
+            <Link href="/terminos" className="bx-l text-white/75 hover:text-white">
               {textos.pie.terminos}
             </Link>
-            <a href={`mailto:${textos.pie.correo}`} className="text-white/75 no-underline hover:text-white">
+            <a href={`mailto:${textos.pie.correo}`} className="bx-l text-white/75 hover:text-white">
               {textos.pie.correo}
             </a>
           </nav>

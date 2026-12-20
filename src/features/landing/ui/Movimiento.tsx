@@ -133,6 +133,23 @@ export function Movimiento() {
         }
       }
 
+      // Los botones con `data-iman` se acercan un poco al cursor, como imantados
+      if (puntero) {
+        todos("[data-iman]").forEach((boton) => {
+          const x = gsap.quickTo(boton, "x", { duration: 0.5, ease: "power3.out" });
+          const y = gsap.quickTo(boton, "y", { duration: 0.5, ease: "power3.out" });
+          const mover = (ev: PointerEvent) => {
+            const r = boton.getBoundingClientRect();
+            x((ev.clientX - (r.left + r.width / 2)) * 0.22);
+            y((ev.clientY - (r.top + r.height / 2)) * 0.3);
+          };
+          const soltar = () => (x(0), y(0));
+          boton.addEventListener("pointermove", mover);
+          boton.addEventListener("pointerleave", soltar);
+          arrastrables.push({ kill: () => (boton.removeEventListener("pointermove", mover), boton.removeEventListener("pointerleave", soltar)) });
+        });
+      }
+
       // Escritorio: el escenario de la portada, fijo y atado al scroll
       const soltarEscenario = desktop ? armarEscenario(lenis) : undefined;
       return () => {
@@ -140,11 +157,6 @@ export function Movimiento() {
         soltarFrase?.();
       };
     });
-
-    // La barra de arriba muestra cuánto falta de la página
-    const barra = document.querySelector<HTMLElement>('[data-e="nav"]');
-    const progreso = ScrollTrigger.create({ start: 0, end: "max", onUpdate: (st) => barra?.style.setProperty("--p", String(st.progress)) });
-    arrastrables.push({ kill: () => progreso.kill() });
 
     const recalcular = () => ScrollTrigger.refresh();
     window.addEventListener("load", recalcular);
