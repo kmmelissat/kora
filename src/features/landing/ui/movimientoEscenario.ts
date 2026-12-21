@@ -66,10 +66,11 @@ export function fraseAlBajar() {
 export function armarEscenario(lenis: Lenis): () => void {
   const ped = PEDIDO_EJEMPLO;
   const bolso = BOLSO_EJEMPLO;
-  const W = () => Math.min(900, window.innerWidth * 0.62);
-  const H = () => Math.min(580, window.innerHeight * 0.72);
-  const PH = () => Math.min(640, window.innerHeight * 0.8);
-  const PW = 380;
+  const W = () => Math.min(940, window.innerWidth * 0.66);
+  const H = () => Math.min(620, window.innerHeight * 0.74);
+  // proporción de un teléfono de verdad (alto ≈ 2.1 veces el ancho): se ve alto y delgado, no una ventana angosta
+  const PH = () => Math.min(780, window.innerHeight * 0.84);
+  const PW = () => Math.max(318, PH() * 0.48);
 
   const pasos = todos("paso").concat(todos("paso-panel"));
   const pasosPor = new Map(todos("paso").map((p, i) => [p, i] as const).concat(todos("paso-panel").map((p, i) => [p, i] as const)));
@@ -93,7 +94,7 @@ export function armarEscenario(lenis: Lenis): () => void {
 
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
-    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1150%", scrub: 0.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1216%", scrub: 0.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
   });
   tl.addLabel("antes", 1.7).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 14.2);
   const nota = (nombre: string, tiempo: number, dx: number) => tl.fromTo(e(`co-${nombre}`), { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.45 }, tiempo);
@@ -128,14 +129,18 @@ export function armarEscenario(lenis: Lenis): () => void {
     );
 
   // 2. El problema: tres objetos de antes (un chat, una hoja de cuaderno, una nota) aparecen torcidos y, uno tras otro, giran para mostrar lo que hace Kora en su lugar
-  const giros = todos("giro");
+  const PAUSA = 1;
+  // Solo las tarjetas de esta sección: la versión de celular repite los mismos data-e y se llevaba los primeros turnos del giro
+  const dentro = (nombre: string) => Array.from(e("prob")?.querySelectorAll<HTMLElement>(`[data-e="${nombre}"]`) ?? []);
+  const giros = dentro("giro");
+  const filas = dentro("fila");
   const torcidas = [-3, 2, -1.5];
   tl.to(e("prob"), { autoAlpha: 1, duration: 0.3 }, 1.7)
     .fromTo(e("prob")?.querySelector("h2") ?? null, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8)
-    .fromTo(todos("fila"), { autoAlpha: 0, y: 60, rotation: (i: number) => torcidas[i] * 2 }, { autoAlpha: 1, y: 0, rotation: (i: number) => torcidas[i], stagger: 0.14, duration: 0.5, ease: "power3.out" }, 2.1);
+    .fromTo(filas, { autoAlpha: 0, y: 60, rotation: (i: number) => torcidas[i] * 2 }, { autoAlpha: 1, y: 0, rotation: (i: number) => torcidas[i], stagger: 0.14, duration: 0.5, ease: "power3.out" }, 2.1);
   giros.forEach((giro, i) => {
-    const inicio = 2.7 + i * 0.55;
-    tl.to(giro, { rotationY: 180, duration: 0.7, ease: "power3.inOut" }, inicio).to(todos("fila")[i], { rotation: 0, duration: 0.7 }, inicio);
+    const inicio = 2.7 + i * 0.75;
+    tl.to(giro, { rotationY: 180, duration: 0.9, ease: "power3.inOut" }, inicio).to(filas[i], { rotation: 0, duration: 0.9 }, inicio);
   });
 
   // 3. El círculo se encoge hasta ser la ventana de la tienda
@@ -156,7 +161,7 @@ export function armarEscenario(lenis: Lenis): () => void {
 
   // 4. Tu tienda: el enlace se escribe y entran los productos
   const url = { p: 0 };
-  tl.to(e("s1"), { autoAlpha: 1, duration: 0.3 }, 6.7)
+  tl.to(e("s1"), { autoAlpha: 1, duration: 0.4 }, 6.3)
     .to(url, { p: 1, duration: 0.8, ease: "none", onUpdate: () => poner("url", t.tienda.url.slice(0, Math.floor(url.p * t.tienda.url.length))) }, 6.7)
     .fromTo(todos("producto"), { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.4 }, 6.8);
   // El cursor entra, pasa por el bolso (se levanta) y lo toca
@@ -249,7 +254,7 @@ export function armarEscenario(lenis: Lenis): () => void {
   brillo(["c-mes"], 1, a(17.1));
   brillo(["c-bolso"], 0.45, a(17.1));
   todos("barra-producto").forEach((b, i) => tl.fromTo(b, { width: 0 }, { width: `${b.dataset.w}`, duration: d(0.5) }, a(17.2 + i * 0.12)));
-  tl.fromTo(todos("chip"), { autoAlpha: 0 }, { autoAlpha: 1, stagger: d(0.15), duration: d(0.3) }, a(18.1));
+  tl.fromTo(todos("chip"), { autoAlpha: 0.3 }, { autoAlpha: 1, stagger: d(0.15), duration: d(0.3) }, a(18.1));
   nota("balance", a(18.4), 24);
   // Para soltar la escena sin corte: las notas se van y la cámara "entra" en la pantalla: el escritorio crece hasta llenar todo, se funde y el fondo se aclara al azul de lo que sigue
   fuera(["costo", "balance"], a(19));
@@ -258,6 +263,10 @@ export function armarEscenario(lenis: Lenis): () => void {
     .to(e("app"), { autoAlpha: 0, duration: 0.25, ease: "none" }, a(19.1) + 0.3)
     .to(e("seguimiento"), { autoAlpha: 0, scale: 1.3, duration: 0.3, ease: "power2.in" }, a(19.1))
     .to(e("fondo"), { autoAlpha: 0, duration: 0.3, ease: "none" }, a(19.1) + 0.3);
+
+  // La última tarjeta termina de girar en 5.1 y se queda a la vista: todo lo que sigue (la ventana de la tienda y en adelante) arranca PAUSA después.
+  // El largo del scroll (end del ScrollTrigger) es 65.9 % por unidad: (17.45 + PAUSA) × 65.9 ≈ 1216 %
+  tl.shiftChildren(PAUSA, true, 5.4);
 
   // La barra marca dónde vas
   // La barra sigue el orden de la página: Cómo funciona (desde la tienda hasta tus cuentas), Qué incluye, Preguntas frecuentes
@@ -270,7 +279,7 @@ export function armarEscenario(lenis: Lenis): () => void {
   const seguirPreguntas = desde("preguntas", "preguntas");
   tl.eventCallback("onUpdate", () => {
     const x = tl.time();
-    vistas.como = x >= 6.6;
+    vistas.como = x >= 6.6 + PAUSA;
     refrescar();
   });
   // Los enlaces de la barra viajan a cada parada de la historia

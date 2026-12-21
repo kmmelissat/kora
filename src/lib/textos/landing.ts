@@ -32,20 +32,15 @@ export const landing = {
       apoyo: "Kora es tu tienda en línea y tus cuentas claras, en un solo lugar. Para quienes venden por Instagram y WhatsApp.",
       boton: "Unirme a la lista",
       ver: "Mirá cómo funciona",
-      collage: {
-        ganancia: { rotulo: "Ganaste hoy", monto: "$20", nota: "2 pedidos pagados" },
-        dias: ["L", "M", "M", "J", "V", "S", "D"],
-        titulo: "Tus cuentas de hoy",
-        ejemplo: "Datos de ejemplo",
-        pedido: { rotulo: "Pedido pagado", monto: "+$38" },
-        gasto: { rotulo: "Gasto del día", monto: "−$12" },
-        desglose: [
-          { rotulo: "Vendiste", monto: "$58" },
-          { rotulo: "Costos", monto: "−$26" },
-          { rotulo: "Gastos", monto: "−$12" },
-        ],
-      },
       etiqueta: "¿Vendés por redes y no sabés cuánto ganás?",
+    },
+    // Celular: lo que dice cada paso mientras el teléfono se recorre solo al bajar
+    movil: {
+      pasos: [
+        { titulo: "Tu tienda", texto: "Tu cliente ve tus productos y compra o aparta sin escribirte." },
+        { titulo: "Tus pedidos", texto: "Cada pedido con su cobro, su envío y su comprobante." },
+        { titulo: "Tus cuentas", texto: "Cuánto ganaste en cada producto y en el mes." },
+      ],
     },
     problema: {
       titulo: "Tus ventas están en chats, cuadernos y notas sueltas. Kora las junta.",
@@ -93,6 +88,7 @@ export const landing = {
       buscar: "Buscar en la tienda",
       categorias: ["Todo", "Bolsos", "Calzado", "Hogar", "Belleza"],
       envios: "Envíos a todo el país",
+      promo: { etiqueta: "Esta semana", titulo: "Ofertas de temporada", ver: "Ver ofertas" },
       url: "heykoraai.com/c/ana-boutique",
       urlPanel: "heykoraai.com/panel",
       // Lo que se ve en cada tarjeta, por producto (los precios salen de `ejemplos.productos`)
@@ -144,6 +140,8 @@ export const landing = {
       producto: "Bolso de cuero",
       subtitulo: "Ganancia por unidad",
       precioVenta: "precio de venta",
+      precioVentaRotulo: "Precio de venta",
+      margen: "Margen",
       teQueda: "te queda de ganancia",
       costo: "Costo",
       envio: "Envío",

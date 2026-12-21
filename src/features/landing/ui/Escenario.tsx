@@ -1,14 +1,13 @@
 import { StarBorder } from "./StarBorder";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { BOLSO_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, aDolares, type Centavos } from "@/domain";
+import { BOLSO_EJEMPLO, MARGEN_BOLSO_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, aDolares, type Centavos } from "@/domain";
 import { estiloBotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import "./escenario.css";
 import GhostFibers from "./GhostFibers";
-import GradientWaves from "./GradientWaves";
 import { Rodar } from "./Rodar";
 import { Foto, fotoDe } from "./Telefono";
 
@@ -49,16 +48,56 @@ const NOTA = (nombre: string, clases: string, arriba: number, extra?: ReactNode)
   );
 };
 
-/** Las pestañas del panel (Inicio, Pedidos…), con la activa marcada. */
+/** Una fila del problema: el objeto de antes de un lado y, del otro, lo que hace Kora. Escritorio la gira; celular la gira con el scroll. */
+function Giro({ f, i }: { f: (typeof t.problema.filas)[number]; i: number }) {
+  return (
+    <div data-e="giro" className="esc-giro">
+      <div className="esc-fa">
+        <span className="esc-rot">{t.problema.rotulos[i]}</span>
+        <div className="esc-obj">
+          {f.objeto.map((l, j) => (
+            <p key={l} className={j % 2 ? "y" : "m"}>
+              {l}
+            </p>
+          ))}
+        </div>
+        <small>{f.antes}</small>
+      </div>
+      <div className="esc-re">
+        <span className="esc-rot">{t.problema.conKora}</span>
+        <b>{f.despues}</b>
+        {f.kora.map((u) => (
+          <div key={u.rotulo} className="esc-ui">
+            <span>
+              <small>{u.rotulo}</small>
+              {u.valor}
+            </span>
+            <i aria-hidden="true">
+              <Icon nombre="check" className="size-3.5" />
+            </i>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Las pestañas del panel (Inicio, Pedidos…), con la activa marcada, y a la derecha la tienda de quien entró. */
 function Pestanas({ activa }: { activa: number }) {
   return (
-    <div className="esc-tabs">
-      <Image src="/kora/kori-moneda.svg" alt="" width={22} height={22} className="esc-tabs-kori" />
-      {t.panel.tabs.map((tab, i) => (
-        <span key={tab} className={i === activa ? "on" : ""}>
-          {tab}
-        </span>
-      ))}
+    <div className="esc-cab">
+      <div className="esc-tabs">
+        <Image src="/kora/kori-moneda.svg" alt="" width={22} height={22} className="esc-tabs-kori" />
+        {t.panel.tabs.map((tab, i) => (
+          <span key={tab} className={i === activa ? "on" : ""}>
+            {tab}
+          </span>
+        ))}
+      </div>
+      <div className="esc-tabs-yo" aria-hidden="true">
+        <b>{t.tienda.iniciales}</b>
+        {t.tienda.nombre}
+      </div>
     </div>
   );
 }
@@ -129,39 +168,23 @@ export function Escenario() {
       <div data-e="lima" className="esc-lima" aria-hidden="true" />
       <div data-e="limawin" className="esc-limawin" aria-hidden="true" />
 
+      <div className="mv-prob" aria-hidden="true">
+        <h2 className="esc-cal">{t.problema.titulo}</h2>
+        <div className="mv-stage">
+          {t.problema.filas.map((f, i) => (
+            <div key={f.antes} data-mv="c" className={`mv-c esc-o${i + 1}`}>
+              <Giro f={f} i={i} />
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div data-e="prob" id="antes" className="esc-prob">
         <h2 className="esc-cal">{t.problema.titulo}</h2>
         <div className="esc-rows">
           {t.problema.filas.map((f, i) => (
             <div key={f.antes} data-e="fila" className={`esc-row esc-o${i + 1}`}>
-              <div data-e="giro" className="esc-giro">
-                <div className="esc-fa">
-                  <span className="esc-rot">{t.problema.rotulos[i]}</span>
-                  <div className="esc-obj">
-                    {f.objeto.map((l, j) => (
-                      <p key={l} className={j % 2 ? "y" : "m"}>
-                        {l}
-                      </p>
-                    ))}
-                  </div>
-                  <small>{f.antes}</small>
-                </div>
-                <div className="esc-re">
-                  <span className="esc-rot">{t.problema.conKora}</span>
-                  <b>{f.despues}</b>
-                  {f.kora.map((u) => (
-                    <div key={u.rotulo} className="esc-ui">
-                      <span>
-                        <small>{u.rotulo}</small>
-                        {u.valor}
-                      </span>
-                      <i aria-hidden="true">
-                        <Icon nombre="check" className="size-3.5" />
-                      </i>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <Giro f={f} i={i} />
             </div>
           ))}
         </div>
@@ -169,9 +192,24 @@ export function Escenario() {
 
       <div className="esc-dark">
         <div data-e="fondo" className="esc-fondo" aria-hidden="true">
-          <GradientWaves horizonColor="#1e1458" waveColor="#6f55f1" crestColor="#ff8fb1" sheen={0.3} amplitude={2.2} speed={0.35} brightness={1.1} intro={false} />
+        </div>
+        <div className="mv-cap">
+          {textos.landing.escenario.movil.pasos.map((p) => (
+            <div key={p.titulo} data-mv="cap">
+              <b className="esc-cal">{p.titulo}</b>
+              <p>{p.texto}</p>
+            </div>
+          ))}
         </div>
         <div data-e="app" className="esc-app">
+          <div className="esc-estado" aria-hidden="true">
+            <b>9:41</b>
+            <span className="esc-estado-ic">
+              <svg viewBox="0 0 18 12" width="18" height="12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5" width="3" height="7" rx="1" /><rect x="10" y="2.5" width="3" height="9.5" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+              <svg viewBox="0 0 16 12" width="16" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M3.7 6.9a6.3 6.3 0 0 1 8.6 0M6 9.4a3 3 0 0 1 4 0" /></svg>
+              <svg viewBox="0 0 27 13" width="27" height="13" fill="none"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="20" height="9" rx="2.6" fill="currentColor" /><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" fill="currentColor" opacity="0.45" /></svg>
+            </span>
+          </div>
           <div data-e="bar" className="esc-bar" aria-hidden="true">
             <span className="esc-luces">
               <b />
@@ -199,81 +237,107 @@ export function Escenario() {
           <div className="esc-body">
             {/* La tienda: como se ve la vitrina de una vendedora */}
             <div data-e="s1" id="tienda" className="esc-scr esc-store">
-              <div className="esc-aviso">
-                <Icon nombre="camion" className="size-3.5" /> {t.tienda.envios}
-              </div>
-              <div className="esc-banda">
-                <span className="esc-logo">{t.tienda.iniciales}</span>
-                <div className="esc-banda-txt">
-                  <div className="esc-cal esc-banda-nombre">{t.tienda.nombre}</div>
-                  <div className="esc-banda-sub">
-                    <span className="esc-ok">
-                      <Icon nombre="check" className="size-3" /> {t.tienda.verificada}
-                    </span>
-                    <span>
-                      <Icon nombre="estrella" className="size-3" /> {t.tienda.calificacion}
+              <div className="esc-tin">
+                <div className="esc-portada" aria-hidden="true" />
+                <div className="esc-perfil">
+                  <span className="esc-logo">{t.tienda.iniciales}</span>
+                  <div className="esc-banda-txt">
+                    <div className="esc-cal esc-banda-nombre">
+                      {t.tienda.nombre}
+                      <span className="esc-sello">
+                        <Icon nombre="check" className="size-3" />
+                      </span>
+                    </div>
+                    <div className="esc-banda-det">{t.tienda.detalle}</div>
+                  </div>
+                  <div className="esc-banda-acc">
+                    <span className={`${estiloBotonKora("secundario")} esc-btn-sm`}>{t.tienda.escribir}</span>
+                    <span className={`${estiloBotonKora("primario")} esc-btn-sm`}>
+                      <Icon nombre="carrito" className="size-4" /> {t.tienda.carrito}
                     </span>
                   </div>
-                  <div className="esc-banda-det">{t.tienda.detalle}</div>
                 </div>
-                <div className="esc-banda-acc">
-                  <span className={`${estiloBotonKora("secundario")} esc-btn-sm`}>{t.tienda.escribir}</span>
-                  <span className={`${estiloBotonKora("primario")} esc-btn-sm`}>
-                    <Icon nombre="carrito" className="size-4" /> {t.tienda.carrito}
+                <div className="esc-meta">
+                  <span className="esc-envios">
+                    <Icon nombre="camion" className="size-3.5" /> {t.tienda.envios}
+                  </span>
+                  <span className="esc-ok">
+                    <Icon nombre="check" className="size-3" /> {t.tienda.verificada}
+                  </span>
+                  <span>
+                    <Icon nombre="estrella" className="size-3" /> {t.tienda.calificacion}
                   </span>
                 </div>
-              </div>
-              <div className="esc-filtros">
-                <span className="esc-busca">
-                  <Icon nombre="buscar" className="size-4" /> {t.tienda.buscar}
-                </span>
-                {t.tienda.categorias.map((c, i) => (
-                  <span key={c} className={`esc-chip${i === 0 ? " on" : ""}`}>
-                    {c}
+                <div className="esc-filtros">
+                  <span className="esc-busca">
+                    <Icon nombre="buscar" className="size-4" /> {t.tienda.buscar}
                   </span>
-                ))}
-              </div>
-              <div className="esc-pgw">
-                {productos.map((p) => {
-                  const tj = tarjetaDe(p.nombre);
-                  return (
-                    <div key={p.nombre} data-e="producto" className={`esc-pc${p.nombre === t.ficha.producto ? " esc-pc-1" : ""}`}>
-                      <div className="esc-im">
-                        <Foto slug={p.foto} tamanos="(min-width: 1024px) 280px, 45vw" />
-                        {tj.etiqueta && <span className={`esc-eti${tj.etiqueta === "Oferta" ? " of" : ""}`}>{tj.etiqueta}</span>}
-                        <span className="esc-fav" aria-hidden="true">
-                          <Icon nombre="corazon" className="size-3.5" />
-                        </span>
-                      </div>
-                      <b>{p.nombre}</b>
-                      <div className="esc-pr">
-                        <span>{d(p.precio as Centavos)}</span>
-                        {tj.antes && <s>{tj.antes}</s>}
-                        <em>
-                          <Icon nombre="estrella" className="size-3" /> {tj.estrellas}
-                        </em>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div data-e="ficha" className="esc-sheet">
-                <div className="r1">
-                  <span className="th">
-                    <Foto slug={fotoDe(t.ficha.producto)} tamanos="62px" />
-                  </span>
+                  {t.tienda.categorias.map((c, i) => (
+                    <span key={c} className={`esc-chip${i === 0 ? " on" : ""}`}>
+                      {c}
+                    </span>
+                  ))}
+                </div>
+                <div className="esc-promo">
                   <div>
-                    <div className="esc-cal" style={{ fontSize: 20 }}>
-                      {t.ficha.producto}
-                    </div>
-                    <div style={{ color: "var(--color-turquesa-11)", fontWeight: 500 }}>
-                      {d(PEDIDO_EJEMPLO.producto)} · {t.ficha.disponible}
+                    <small>{t.tienda.promo.etiqueta}</small>
+                    <b className="esc-cal">{t.tienda.promo.titulo}</b>
+                    <span className="esc-promo-btn">{t.tienda.promo.ver}</span>
+                  </div>
+                  <span className="esc-promo-foto">
+                    <Foto slug={fotoDe("Taza floral")} tamanos="120px" />
+                  </span>
+                </div>
+                <div className="esc-pgw">
+                  {productos.map((p) => {
+                    const tj = tarjetaDe(p.nombre);
+                    return (
+                      <div key={p.nombre} data-e="producto" className={`esc-pc${p.nombre === t.ficha.producto ? " esc-pc-1" : ""}`}>
+                        <div className="esc-im">
+                          <Foto slug={p.foto} tamanos="(min-width: 1024px) 280px, 45vw" />
+                          {tj.etiqueta && <span className={`esc-eti${tj.etiqueta === "Oferta" ? " of" : ""}`}>{tj.etiqueta}</span>}
+                          <span className="esc-fav" aria-hidden="true">
+                            <Icon nombre="corazon" className="size-3.5" />
+                          </span>
+                          <span className="esc-mas-btn" aria-hidden="true">
+                            <Icon nombre="mas" className="size-4" />
+                          </span>
+                        </div>
+                        <b>{p.nombre}</b>
+                        <div className="esc-pr">
+                          <span>{d(p.precio as Centavos)}</span>
+                          {tj.antes && <s>{tj.antes}</s>}
+                          <em>
+                            <Icon nombre="estrella" className="size-3" /> {tj.estrellas}
+                          </em>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="esc-flota" aria-hidden="true">
+                  <span className="esc-flota-n">2</span>
+                  <span className="esc-flota-t">{t.tienda.carrito}</span>
+                  <b>{d((productos[0].precio + productos[1].precio) as Centavos)}</b>
+                </div>
+                <div data-e="ficha" className="esc-sheet">
+                  <div className="r1">
+                    <span className="th">
+                      <Foto slug={fotoDe(t.ficha.producto)} tamanos="62px" />
+                    </span>
+                    <div>
+                      <div className="esc-cal" style={{ fontSize: 20 }}>
+                        {t.ficha.producto}
+                      </div>
+                      <div style={{ color: "var(--color-turquesa-11)", fontWeight: 500 }}>
+                        {d(PEDIDO_EJEMPLO.producto)} · {t.ficha.disponible}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="bt">
-                  <span className={`${estiloBotonKora("secundario")} pointer-events-none`}>{t.ficha.apartar}</span>
-                  <span className={`${estiloBotonKora("primario")} pointer-events-none`}>{t.ficha.comprar}</span>
+                  <div className="bt">
+                    <span className={`${estiloBotonKora("secundario")} pointer-events-none`}>{t.ficha.apartar}</span>
+                    <span className={`${estiloBotonKora("primario")} pointer-events-none`}>{t.ficha.comprar}</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -397,8 +461,15 @@ export function Escenario() {
                     <div data-e="seg" data-w={pct(bolso.costo, bolso.precio)} style={{ ...ancho(pct(bolso.costo, bolso.precio)), background: "var(--color-tinta-12)" }}>
                       {t.cuentas.costo} {d(bolso.costo)}
                     </div>
-                    <div data-e="seg" data-w={pct(bolso.envio, bolso.precio)} style={{ ...ancho(pct(bolso.envio, bolso.precio)), background: "var(--color-celeste-11)" }} />
-                    <div data-e="seg" data-w={pct(bolso.empaque, bolso.precio)} style={{ ...ancho(pct(bolso.empaque, bolso.precio)), background: "var(--color-violeta-9)" }} />
+                    <div data-e="seg" data-w={pct(bolso.envio, bolso.precio)} style={{ ...ancho(pct(bolso.envio, bolso.precio)), background: "var(--color-tinta-9)" }} />
+                    <div data-e="seg" data-w={pct(bolso.empaque, bolso.precio)} style={{ ...ancho(pct(bolso.empaque, bolso.precio)), background: "var(--color-tinta-7)" }} />
+                  </div>
+                  <div className="esc-precio">
+                    <span>{t.cuentas.precioVentaRotulo}</span>
+                    <b>{d(bolso.precio)}</b>
+                    <em>
+                      {t.cuentas.margen} {MARGEN_BOLSO_EJEMPLO}%
+                    </em>
                   </div>
                   <div className="esc-lg">
                     <span>
@@ -406,11 +477,11 @@ export function Escenario() {
                       {t.cuentas.costo} {d(bolso.costo)}
                     </span>
                     <span>
-                      <i style={{ background: "var(--color-celeste-11)" }} />
+                      <i style={{ background: "var(--color-tinta-9)" }} />
                       {t.cuentas.envio} {d(bolso.envio)}
                     </span>
                     <span>
-                      <i style={{ background: "var(--color-violeta-9)" }} />
+                      <i style={{ background: "var(--color-tinta-7)" }} />
                       {t.cuentas.empaque} {d(bolso.empaque)}
                     </span>
                     <span>
@@ -451,6 +522,17 @@ export function Escenario() {
             <svg data-e="cursor" className="esc-cursor" viewBox="0 0 20 24" width="20" height="24" aria-hidden="true">
               <path d="M2 1.5v17l4.6-4.1 3 6.8 3-1.3-3-6.6H17L2 1.5Z" fill="#14202b" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
+          </div>
+          <div className="esc-ios" aria-hidden="true">
+            <div className="esc-ios-pts"><i /><i /><i /></div>
+            <div className="esc-ios-bar">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 5-7 7 7 7" /></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.35"><path d="m9 5 7 7-7 7" /></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" /></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5.5C9.5 3.5 6 3.5 3 5v14c3-1.5 6.500-1.500 9 .5 2.500-2 6-2 9-.5V5c-3-1.500-6.500-1.500-9 .5ZM12 5.500v14" /></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="8" y="3" width="12" height="12" rx="2.500" /><path d="M16 19v0a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2" strokeLinecap="round" /></svg>
+            </div>
+            <span className="esc-ios-home" />
           </div>
         </div>
 

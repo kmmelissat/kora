@@ -10,7 +10,7 @@ const m = textos.landing.escenario.mas;
  */
 export function Mas() {
   return (
-    <section data-e="mas" id="mas" className="esc esc-mas" aria-label={m.titulo}>
+    <section data-e="mas" data-pendiente id="mas" className="esc esc-mas" aria-label={m.titulo}>
       <h2 className="esc-cal">{m.titulo}</h2>
       <div data-e="riel" className="esc-rail">
         {m.paneles.map((p) => (

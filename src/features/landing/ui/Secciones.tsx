@@ -57,7 +57,7 @@ export function Cierre({ formulario }: { formulario: ReactNode }) {
     <>
       <section id="lista" data-entrada="cierre" data-cierre className="relative z-20 flex min-h-svh items-center overflow-hidden bg-noche-1 py-[clamp(72px,9vw,120px)] text-tinta-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(160px,34vh,340px)] bg-gradient-to-b from-[color-mix(in_srgb,var(--color-violeta-12)_62%,#05030f)] via-[color-mix(in_srgb,var(--color-violeta-12)_62%,#05030f)]/50 to-transparent" />
-        <div aria-hidden="true" data-fondo className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_28vh)]">
+        <div aria-hidden="true" data-fondo className="pointer-events-none absolute max-lg:hidden inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_28vh)]">
           <MicroSlats preset="swell" color="#6f55f1" glintColor="#8b5cff" backgroundColor="#0e1f2b" slatWidth={10} slatHeight={25} gap={3} roundness={0.75} cursorStrength={1} cursorSize={48} trail={1.4} />
         </div>
         <div className={`${COLUMNA} relative z-10 flex w-full justify-center`}>

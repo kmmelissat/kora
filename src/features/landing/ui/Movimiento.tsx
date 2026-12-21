@@ -17,6 +17,13 @@ export function Movimiento() {
     const arrastrables: { kill: () => void }[] = [];
     ScrollTrigger.config({ ignoreMobileResize: true });
 
+    // Al recargar, el navegador devuelve el scroll de antes sobre una página que aún no tiene los bloques fijos armados y cae a media portada: se abre siempre arriba (salvo con #ancla)
+    const restauracion = window.history.scrollRestoration;
+    if (!window.location.hash) {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+    }
+
     const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -72 } });
     lenis.on("scroll", ScrollTrigger.update);
     const tic = (tiempo: number) => lenis.raf(tiempo * 1000);
@@ -55,14 +62,10 @@ export function Movimiento() {
       if (cierre) {
         const letras = todos("[data-letras] .lt");
         // El fondo de olas aparece al bajar y se agita cerca del cursor; en escritorio, además, la barra de arriba crece hasta ser la
-        // tarjeta de la lista de espera (y es ahí donde entran sus letras y sus partes). Fuera de escritorio todo entra solo, sin anclarse.
+        // tarjeta de la lista de espera (y es ahí donde entran sus letras y sus partes), en escritorio y en celular.
         const mosaico = fondoDeOlas(cierre, !desktop);
         arrastrables.push({ kill: mosaico.kill });
-        if (desktop) barraSeVuelveTarjeta(cierre, mosaico.progreso);
-        else {
-          gsap.from(letras, { yPercent: 130, rotate: () => gsap.utils.random(-28, 28), autoAlpha: 0, duration: 1.1, ease: "back.out(2.2)", stagger: 0.035, scrollTrigger: { trigger: cierre, start: "top 55%", once: true } });
-          gsap.from("[data-ticket-in]", { y: 90, autoAlpha: 0, duration: 1, ease: "power4.out", scrollTrigger: { trigger: cierre, start: "top 60%", once: true } });
-        }
+        barraSeVuelveTarjeta(cierre, mosaico.progreso);
 
         if (puntero) {
           const foco = { x: 72, y: 38 };
@@ -168,16 +171,23 @@ export function Movimiento() {
 
       // Escritorio: el escenario de la portada, fijo y atado al scroll
       const soltarEscenario = desktop ? armarEscenario(lenis) : undefined;
+      // Celular: las tarjetas del problema entran en cascada y el teléfono se recorre solo, hasta que lo tocás
+      const soltarCelular = !desktop ? movimientoCelular() : undefined;
       return () => {
+        soltarCelular?.();
         soltarEscenario?.();
         soltarFrase?.();
       };
     });
 
+    // El escenario ya está anclado (o no aplica en esta pantalla): "Y además" puede mostrarse
+    document.querySelector("[data-pendiente]")?.removeAttribute("data-pendiente");
+
     const recalcular = () => ScrollTrigger.refresh();
     window.addEventListener("load", recalcular);
     return () => {
       window.removeEventListener("load", recalcular);
+      window.history.scrollRestoration = restauracion;
       mm.revert();
       arrastrables.forEach((a) => a.kill());
       gsap.ticker.remove(tic);
@@ -186,4 +196,42 @@ export function Movimiento() {
   }, []);
 
   return null;
+}
+
+/** Movimiento de la portada en celular: dos escenas fijas (el problema y el teléfono) que avanzan con el scroll. Devuelve cómo soltarlas. */
+function movimientoCelular() {
+  const q = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel);
+  const ctx = gsap.context(() => {
+    // 1) El problema: cada tarjeta entra, se queda un momento como "antes", gira a lo que hace Kora y sale
+    const cartas = q('[data-mv="c"]');
+    if (cartas.length) {
+      const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: ".mv-prob", start: "top top", end: `+=${cartas.length * 110}%`, pin: true, scrub: 0.6 } });
+      cartas.forEach((carta, i) => {
+        const giro = carta.querySelector(".esc-giro");
+        tl.fromTo(carta, { autoAlpha: 0, y: 70, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5 });
+        tl.to({}, { duration: 0.5 });
+        tl.to(giro, { rotationY: 180, duration: 0.7 });
+        tl.to({}, { duration: 0.6 });
+        if (i < cartas.length - 1) tl.to(carta, { autoAlpha: 0, y: -70, scale: 0.94, duration: 0.5 });
+      });
+    }
+
+    // 2) El teléfono: queda fijo; la tienda baja, pasa al pedido, baja, pasa a las cuentas, y la frase de arriba cambia con cada una
+    const cuerpo = document.querySelector<HTMLElement>(".esc-body");
+    const pantallas = q(".esc-scr");
+    const frases = q('[data-mv="cap"]');
+    if (cuerpo && pantallas.length && frases.length) {
+      gsap.set(frases, { autoAlpha: 0, y: 14 });
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".esc-dark", start: "top top", end: "+=320%", pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+      pantallas.forEach((pantalla, i) => {
+        tl.to(frases[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" });
+        tl.to(pantalla, { scrollTop: () => Math.max(0, pantalla.scrollHeight - pantalla.clientHeight - 80), duration: 1.6, ease: "power1.inOut" });
+        if (i < pantallas.length - 1) {
+          tl.to(frases[i], { autoAlpha: 0, y: -14, duration: 0.35, ease: "power2.in" });
+          tl.to(cuerpo, { scrollLeft: () => (i + 1) * cuerpo.clientWidth, duration: 0.8, ease: "power2.inOut" }, "<");
+        }
+      });
+    }
+  });
+  return () => ctx.revert();
 }

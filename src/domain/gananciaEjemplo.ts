@@ -50,6 +50,8 @@ export const BOLSO_EJEMPLO = {
   empaque: EMPAQUE_BOLSO,
   ganancia: PRECIO_BOLSO - COSTO_BOLSO - ENVIO_BOLSO - EMPAQUE_BOLSO,
 } as const;
+/** Qué parte del precio del bolso es ganancia, en porcentaje entero (12 de 38 → 32). */
+export const MARGEN_BOLSO_EJEMPLO = Math.round((BOLSO_EJEMPLO.ganancia / BOLSO_EJEMPLO.precio) * 100);
 
 /** Lo que dejó cada producto en el mes de ejemplo, de mayor a menor. */
 export const RANKING_EJEMPLO = [

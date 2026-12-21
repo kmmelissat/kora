@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOLSO_EJEMPLO, GANANCIA_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, SEMANAS_EJEMPLO, gananciaEnElConteo } from "./gananciaEjemplo";
+import { BOLSO_EJEMPLO, MARGEN_BOLSO_EJEMPLO, GANANCIA_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, SEMANAS_EJEMPLO, gananciaEnElConteo } from "./gananciaEjemplo";
 
 describe("ganancia de ejemplo de la landing", () => {
   it("ventas $144 menos costos y gastos $57 dan $87", () => {
@@ -31,6 +31,10 @@ describe("el pedido, el bolso y el mes de ejemplo de la portada", () => {
   it("el bolso: $38 menos $22, $3 y $1 deja $12", () => {
     expect(BOLSO_EJEMPLO.ganancia).toBe(1_200);
     expect(BOLSO_EJEMPLO.costo + BOLSO_EJEMPLO.envio + BOLSO_EJEMPLO.empaque + BOLSO_EJEMPLO.ganancia).toBe(BOLSO_EJEMPLO.precio);
+  });
+
+  it("el margen del bolso es 32 %", () => {
+    expect(MARGEN_BOLSO_EJEMPLO).toBe(32);
   });
 
   it("el ranking suma la ganancia del mes ($412) y viene de mayor a menor", () => {

@@ -71,26 +71,27 @@ export function barraSeVuelveTarjeta(cierre: HTMLElement, progreso: { p: number 
   });
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: cierre, start: "top top", end: "+=170%", pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: -1 },
+    scrollTrigger: { trigger: cierre, start: "top top", end: "+=100%", pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: -1 },
   });
   // El mosaico sigue armándose durante todo el recorrido
-  tl.fromTo(progreso, { p: ENTRADA }, { p: 1, duration: 0.85, immediateRender: false }, 0)
-    // Los enlaces se funden despacio mientras la barra empieza a abrirse
-    .to(hijos, { autoAlpha: 0, duration: 0.16, ease: "power1.out" }, 0)
-    // La barra cae como una gota: primero se ensancha y se redondea, y el alto "se descuelga" un poco después, pasándose un pelo y asentándose
-    .to(barra, { top: () => destino().y, duration: 0.6, ease: "power2.inOut" }, 0)
-    .to(barra, { width: () => destino().w, borderRadius: 28, duration: 0.5, ease: "power3.out" }, 0)
-    .to(barra, { height: () => destino().h, duration: 0.62, ease: "back.out(1.6)" }, 0.06)
-    // Relevo en cruce: la tarjeta real se funde encima de la barra, que ya tiene su mismo color; al asentarse la gota, la copia se esconde (onUpdate)
-    .to(tarjeta, { autoAlpha: 1, duration: 0.2, ease: "power1.inOut" }, 0.46)
-    .to(letras, { yPercent: 0, rotate: 0, duration: 0.18, ease: "back.out(1.8)", stagger: 0.01 }, 0.56)
-    .to(partes, { autoAlpha: 1, y: 0, duration: 0.16, ease: "power2.out", stagger: 0.04 }, 0.58)
-    .to({}, { duration: 0.3 });
+  // Todo el relevo es corto y la tarjeta entra casi de inmediato: al llegar arriba no hay una pantalla vacía esperando
+  // Un solo objeto: la barra (su copia) se estira hasta medir exactamente lo que mide la tarjeta, sin rebote ni sobrepaso. Recién cuando llegó
+  // (MORPH), la tarjeta real toma su lugar con la misma medida y la copia se esconde: no hay dos cuadros a la vez. Después entra el contenido.
+  const MORPH = 0.4;
+  tl.fromTo(progreso, { p: ENTRADA }, { p: 1, duration: 0.5, immediateRender: false }, 0)
+    // Los enlaces se funden rápido mientras la barra empieza a abrirse
+    .to(hijos, { autoAlpha: 0, duration: 0.1, ease: "power1.out" }, 0)
+    // Ancho, alto y posición viajan juntos y llegan a la vez
+    .to(barra, { top: () => destino().y, width: () => destino().w, height: () => destino().h, borderRadius: 28, duration: MORPH, ease: "power3.inOut" }, 0)
+    .set(tarjeta, { autoAlpha: 1 }, MORPH)
+    .to(letras, { yPercent: 0, rotate: 0, duration: 0.14, ease: "back.out(1.8)", stagger: 0.008 }, MORPH)
+    .to(partes, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out", stagger: 0.03 }, MORPH + 0.02)
+    .to({}, { duration: 0.1 });
   // Mientras la animación corre, la copia se ve y la barra real se esconde; al volver arriba pasa lo contrario
   tl.eventCallback("onUpdate", () => {
     const activa = tl.progress() > 0;
     barra.classList.toggle("on", activa);
-    barra.classList.toggle("fin", tl.time() >= 0.7);
+    barra.classList.toggle("fin", tl.time() >= MORPH);
     original.classList.toggle("en-cierre", activa);
   });
   return tl;
