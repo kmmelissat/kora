@@ -2,23 +2,23 @@
 
 import { Menu } from "lucide-react";
 import { useEffect, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
-import { SidebarInset, SidebarProvider, useSidebar } from "@/components/shadcn/sidebar";
 import { textos } from "@/lib/textos";
 import { aplicarTema, SCRIPT_TEMA, suscribirTema } from "./tema";
+import { ProveedorMenu, useMenu } from "./MenuLateral";
 import { CLAVE_CERRADO, EVENTO_MENU, menuCerrado, suscribirMenu } from "./menu";
 
 const t = textos.nav;
 
 /** El fondo de la app, detrás de la barra. */
-function Fondo() {
-  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-tinta-12" data-fondo-kora="" />;
+function Fondo({ vidrio }: { vidrio: boolean }) {
+  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-tinta-12" data-fondo-kora="" data-vidrio={vidrio || undefined} />;
 }
 
 function EncabezadoCelular() {
-  const { setOpenMobile, openMobile } = useSidebar();
+  const { setCajonAbierto, cajonAbierto } = useMenu();
   return (
     <header className="relative flex items-center gap-2 px-3 py-2 text-tinta-2 md:hidden">
-      <button type="button" onClick={() => setOpenMobile(true)} aria-label={t.menuAbrir} aria-expanded={openMobile} aria-haspopup="dialog" className="flex size-11 items-center justify-center">
+      <button type="button" onClick={() => setCajonAbierto(true)} aria-label={t.menuAbrir} aria-expanded={cajonAbierto} aria-haspopup="dialog" className="flex size-11 items-center justify-center">
         <Menu className="size-6" />
       </button>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,6 +33,8 @@ function EncabezadoCelular() {
  */
 export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra: ReactNode; arriba: ReactNode; children: ReactNode; cerradoInicial: boolean }) {
   // El servidor la dibuja como diga la cookie; así al recargar no se abre para volver a cerrarse.
+  // El fondo con brillos y el panel de vidrio son de todo el panel.
+  const vidrio = true;
   const cerrado = useSyncExternalStore(suscribirMenu, menuCerrado, () => cerradoInicial);
   useEffect(() => {
     document.cookie = `${CLAVE_CERRADO}=${menuCerrado() ? "1" : "0"};path=/;max-age=31536000;samesite=lax`;
@@ -55,32 +57,32 @@ export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra
   }, []);
 
   return (
-    <SidebarProvider
-      defaultOpen={!cerradoInicial}
-      open={!cerrado}
-      onOpenChange={cambiar}
-      style={{ "--sidebar-width": "256px", "--sidebar-width-icon": "76px" } as CSSProperties}
+    <ProveedorMenu
+      abierto={!cerrado}
+      alCambiar={cambiar}
+      style={{ "--menu-ancho": "256px", "--menu-ancho-recogido": "76px" } as CSSProperties}
       className="relative isolate bg-background! h-dvh overflow-hidden max-md:flex-col"
     >
       <script suppressHydrationWarning type={typeof window === "undefined" ? undefined : "application/json"} dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
-      <Fondo />
+      <Fondo vidrio={vidrio} />
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20 focus:rounded-full focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground"
       >
         {t.saltar}
       </a>
-      {/* La barra de shadcn pinta su fondo: se deja transparente para que se vean los brillos */}
-      <div className="dark contents [&_[data-slot=sidebar-inner]]:bg-transparent">{barra}</div>
+      {/* La barra no pinta fondo: se ven los brillos de atrás */}
+      <div className="dark contents">{barra}</div>
       <EncabezadoCelular />
-      <SidebarInset
+      <main
         id="contenido"
+        data-vidrio={vidrio || undefined}
         tabIndex={-1}
-        className="min-h-0 min-w-0 overflow-hidden rounded-[28px] bg-panel shadow-xs dark:bg-background max-md:mx-2 max-md:mb-2 max-md:w-auto md:my-[16px] md:mr-[16px]"
+        className={`relative flex w-full flex-1 flex-col min-h-0 min-w-0 overflow-hidden rounded-[28px] shadow-xs max-md:mx-2 max-md:mb-2 max-md:w-auto md:my-[16px] md:mr-[16px] ${vidrio ? "" : "bg-panel dark:bg-background"}`}
       >
         {arriba}
         {children}
-      </SidebarInset>
-    </SidebarProvider>
+      </main>
+    </ProveedorMenu>
   );
 }

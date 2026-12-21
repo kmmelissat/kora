@@ -1,7 +1,8 @@
 export const pedidos = {
   titulo: "Pedidos",
   descripcion: "Seguí cada pedido desde el apartado hasta la entrega.",
-  vacioTexto: "Cuando apartés o vendás algo, el pedido aparece acá.",
+  vacioTitulo: "Todavía no tenés pedidos",
+  vacioTexto: "Cuando apartés o vendás algo, el pedido aparece acá, con su estado hasta la entrega.",
   vacioEstado: "No hay pedidos en este estado.",
   registrar: "Vender",
   stats: {

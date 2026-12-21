@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 export function Textarea({ className = "", ...props }: ComponentProps<"textarea">) {
   return (
     <textarea
-      className={`rounded-[14px] border border-linea bg-superficie px-4 py-3 text-base placeholder:text-texto-2/60 focus:border-teal ${className}`}
+      className={`rounded-2xl border border-linea bg-superficie px-4 py-3 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/60 focus:border-primary focus:outline-none ${className}`}
       {...props}
     />
   );

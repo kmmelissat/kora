@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { TarjetaStat } from "@/components/ui/TarjetaStat";
 import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
 import { SinMovimientos } from "@/features/home/ui/SinMovimientos";
 import { ButtonLink } from "@/components/ui/Button";
+import { PasosVacio } from "@/components/ui/PasosVacio";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { GraficoPeriodo } from "@/features/home/ui/GraficoPeriodo";
 import { PedidosRecientes } from "@/features/home/ui/PedidosRecientes";
@@ -88,11 +90,14 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
         <div className="flex flex-col gap-4">
           {tarjetaBienvenida}
           <EmptyState
-            className="justify-center md:min-h-[60dvh]"
+            pantalla
+            kori="saluda"
             titulo={t.vacioTitulo}
             texto={t.vacioTexto}
             accion={negocio.puedeGestionar ? <ButtonLink variante="mango" icono="mas" href="/productos/nuevo">{t.vacioAccion}</ButtonLink> : undefined}
-          />
+          >
+            <PasosVacio pasos={t.vacioPasos} />
+          </EmptyState>
         </div>
       </>
     );
@@ -116,7 +121,16 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
 
         <AvisoResenas pendientes={pendientesResenas} />
 
-        {actual && (
+        {actual && sinDatos && (
+          <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <TarjetaStat titulo="Ganancia" valor={formatearDolares(actual.ganancia)} icono="ganancia" />
+            <TarjetaStat titulo="Ingresos" valor={formatearDolares(actual.vendido)} icono="moneda" tono="celeste" />
+            <TarjetaStat titulo="Egresos" valor={formatearDolares(actual.gastos)} icono="billetera" tono="ambar" />
+            <TarjetaStat titulo="Pedidos" valor={actual.pedidos} icono="pedidos" tono="rosa" />
+          </section>
+        )}
+
+        {actual && !sinDatos && (
           <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <CifraPeriodo principal etiqueta="Ganancia" contra={contra} color="bg-card text-primary" nota={actual.estimada ? "Estimada: faltan costos" : undefined} tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)} valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="ganancia" />
             <CifraPeriodo etiqueta="Ingresos" contra={contra} color="bg-ficha-verde text-chip-texto-verde" valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" />

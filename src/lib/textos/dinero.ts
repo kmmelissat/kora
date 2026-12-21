@@ -32,7 +32,8 @@ export const dinero = {
   metodos: { etiqueta: "Método de pago", todos: "Todos", efectivo: "Efectivo", transferencia: "Transferencia", sin_metodo: "Sin método" },
   cuentas: { etiqueta: "Cuenta", todas: "Todas" },
   buscar: { etiqueta: "Buscar movimientos", placeholder: "Cliente, producto o nota", sinResultados: (q: string) => `No encontramos movimientos con "${q}".` },
-  vacio: "Aún no hay movimientos en este periodo. Cuando registres un cobro o un gasto, aparecerá aquí.",
+  vacioTitulo: "Todavía no hay movimientos",
+  vacio: "En este periodo no hay nada. Cuando registres un cobro o un gasto, aparecerá aquí.",
   vacioFiltro: "Ningún movimiento coincide con los filtros elegidos.",
   columnas: { concepto: "Concepto", metodo: "Cuenta", monto: "Monto", acumulado: "Acumulado" },
   concepto: {

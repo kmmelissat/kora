@@ -85,6 +85,27 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
   };
   const filtrando = cuantosFiltros(elegidos) > 0;
 
+  if (total === 0 && !q && !filtrando) {
+    return (
+      <>
+        <EmptyState
+          pantalla
+          kori="celular"
+          titulo={t.vacioTitulo}
+          texto={t.vacioTexto}
+          accion={
+            negocio.puedeVender ? (
+              <EnlaceKora href="/vender" variante="primario">
+                <Icon nombre="mas" className="size-4" />
+                {t.registrar}
+              </EnlaceKora>
+            ) : undefined
+          }
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <PageHeader

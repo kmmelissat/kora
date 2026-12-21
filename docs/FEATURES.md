@@ -212,12 +212,13 @@ Cada sección, sus rutas y dónde está su código (en `src/features/` salvo que
 | Joinlist | `/` (formulario), `/lista/<token>`, sección en `/admin` | `joinlist` |
 | Entrar y empezar | `/login`, `/crear-negocio`, `/invitacion/<token>`, `/auth/callback` | `auth`, `team` |
 | Landing y ayuda | `/`, `/ayuda`, `/privacidad`, `/terminos` | `landing`, `joinlist`, `ayuda` |
+| Sistema de diseño | `/marca` (pública, sin indexar): color, tipografía, formas, componentes, íconos y voz, con los componentes reales | `app/marca/page.tsx` |
 | Avisos por WhatsApp | `/api/cron/avisos` (tarea diaria de Netlify; también registra los gastos fijos) | `whatsapp` |
 
 Lo compartido:
 
 - `src/domain/`: las reglas de dinero, estados, fechas y texto. Funciones puras con pruebas; acá se calculan todos los montos.
-- `src/components/ui/` (botones, campos, tarjetas, modales) y `src/components/nav/` (marco de la app: `CarcasaKora` con los brillos, `BarraKora` la barra lateral que se recoge a íconos y en celular es un cajón, `PanelContenido` el panel redondeado; la tarjeta de meta usa datos de ejemplo; buscador ⌘K con sus destinos en `destinos.ts`). Los componentes de shadcn van en `src/components/shadcn/` (se copian a mano: no correr `shadcn add`, reescribe `globals.css` y `button.tsx` choca con `Button.tsx`).
+- `src/components/ui/` (botones, campos, tarjetas, modales) y `src/components/nav/` (marco de la app: `CarcasaKora` con los brillos, `BarraKora` la barra lateral (sobre `MenuLateral`) que se recoge a íconos y en celular es un cajón, `PanelContenido` el panel redondeado; la tarjeta de meta usa datos de ejemplo; buscador ⌘K con sus destinos en `destinos.ts`). `MenuLateral` es el menú propio (abierto, recogido a íconos o cajón en celular; ⌘B lo alterna). No se usa shadcn ni Radix en el proyecto.
 - `src/lib/`: Supabase (`supabase/`, con los tipos generados en `database.types.ts`), formato de dinero y fechas, enlaces tipados (`ruta.ts`) y los textos de la interfaz (`textos/`, un archivo por tema).
 - Base de datos: `supabase/*.sql` (se corren a mano en Supabase) y [esquema_actual.sql](esquema_actual.sql), la versión vigente de cada tabla y función (`pnpm esquema`; solo para leer).
 - `scripts/`: datos de prueba (`pnpm semilla`), limpiar fotos sin usar (`pnpm fotos-sueltas`), generar ilustraciones con OpenAI (`pnpm imagenes-*`) y el esquema (`pnpm esquema`).

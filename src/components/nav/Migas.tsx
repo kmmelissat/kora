@@ -32,6 +32,8 @@ function etiquetaDe(tramo: string) {
 
 function armar(pathname: string): { casa: Casa; items: Miga[] } | null {
   if (!pathname || pathname === "/") return null;
+  // Nuevo producto lleva su título (y la flecha de volver) en la barra de arriba
+  if (pathname === "/productos/nuevo") return null;
   // La portada del Marketplace no lleva miga: ya está en el encabezado
   if (pathname === "/marketplace" || pathname === "/marketplace/tiendas") return null;
   const partes = pathname.split("/").filter(Boolean);

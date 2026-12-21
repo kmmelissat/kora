@@ -30,7 +30,7 @@ export function EstrellasInput({ name = "estrellas", etiqueta, valorInicial = 0 
             <span className="sr-only">
               {n} de 5: {NOMBRES[n]}
             </span>
-            <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
+            <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
               <Icon nombre="estrella" className={`size-8 ${n <= mostrado ? "fill-mango text-teal-oscuro" : "text-teal-oscuro/30"}`} strokeWidth={1.5} />
             </span>
           </label>

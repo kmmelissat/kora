@@ -3,17 +3,17 @@ import { TARJETA_BASE } from "./tarjeta";
 
 /** Plano: borde fino, para lo que se lee. Tarjeta: el contenido principal. Interactivo: lo que se toca (se aclara al pasar el mouse). */
 const niveles = {
-  plano: "min-w-0 rounded-[24px] border border-linea",
+  plano: "min-w-0 rounded-tarjeta border border-linea",
   tarjeta: TARJETA_BASE,
-  interactivo: `${TARJETA_BASE} transition-colors duration-150 hover:bg-gris-50`,
+  interactivo: `${TARJETA_BASE} transition-colors duration-150 hover:bg-hover-claro dark:hover:bg-noche-4`,
 } as const;
 
 /** Blanca de base; aviso y error solo cuando la tarjeta avisa algo. */
 const tonos = {
   neutra: "bg-superficie",
   /** Lo principal de la pantalla o una celebración: una sola por pantalla. */
-  marca: "bg-teal text-white",
-  aviso: "bg-chip-amarillo",
+  marca: "bg-primary text-primary-foreground",
+  aviso: "bg-lima-5 dark:bg-lima-12",
   error: "bg-error-fondo",
 } as const;
 

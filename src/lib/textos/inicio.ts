@@ -2,8 +2,13 @@ export const inicio = {
   titulo: "Inicio",
   saludo: (nombre: string) => (nombre ? `Hola, ${nombre}` : "Hola"),
   subtitulo: "Así va tu negocio y lo que te espera hoy.",
-  vacioTitulo: "Todavía no tenés productos",
-  vacioTexto: "Mandá la foto de tu primer producto y Kora arma la ficha.",
+  vacioTitulo: "Armemos tu primer producto",
+  vacioTexto: "Tres pasos y tu tienda ya tiene qué mostrar.",
+  vacioPasos: [
+    { titulo: "Mandá una foto", texto: "Del celular, como sea." },
+    { titulo: "Kora arma la ficha", texto: "Nombre, descripción y precio sugerido." },
+    { titulo: "Empezá a vender", texto: "En tu tienda o en Vender." },
+  ],
   vacioAccion: "Agregar producto",
   mensajeCompartir: (enlace: string) => `¡Mirá mi tienda! ${enlace}`,
   bienvenida: {

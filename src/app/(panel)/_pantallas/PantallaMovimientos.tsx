@@ -92,13 +92,7 @@ export async function PantallaMovimientos({
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) {
     return (
-      <>
-        <PageHeader
-          titulo={t.movimientosTitulo}
-          descripcion={t.movimientosDescripcion}
-        />
-        <EmptyState texto={t.soloDuena} />
-      </>
+      <EmptyState pantalla texto={t.soloDuena} />
     );
   }
 
@@ -194,6 +188,26 @@ export async function PantallaMovimientos({
   }));
   const cuentasVisibles = cuentas.filter((c) => !c.archivada);
 
+  // Sin nada que mirar: ni filtros, ni encabezado; el botón de registrar va dentro del vacío
+  if (!visibles.length && !filasFijas.length && !hayFiltros && clave === "mes") {
+    return (
+      <EmptyState
+        pantalla
+        kori="calculadora"
+        titulo={t.vacioTitulo}
+        texto={t.vacio}
+        accion={
+          <RegistrarGasto
+            hoy={hoy}
+            guardarFijo={guardarFijo}
+            cuentas={cuentas}
+            tarjetas={tarjetas}
+          />
+        }
+      />
+    );
+  }
+
   return (
     <>
       <PageHeader
@@ -209,7 +223,13 @@ export async function PantallaMovimientos({
         }
       />
       <div className="flex flex-col gap-4">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-start">
+        <div
+          className={`grid gap-4 lg:items-start ${
+            visibles.length || filasFijas.length
+              ? "lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]"
+              : ""
+          }`}
+        >
           <div className="flex min-w-0 flex-col gap-4">
             {/* Los filtros mandan sobre los totales, el gráfico y la lista */}
             <section aria-label={t.filtros} className="flex flex-col gap-3">
@@ -306,7 +326,8 @@ export async function PantallaMovimientos({
 
             {!pagina_.length ? (
               <EmptyState
-                kori={null}
+                kori={q || hayFiltros ? null : "calculadora"}
+                titulo={q || hayFiltros ? undefined : t.vacioTitulo}
                 texto={
                   q
                     ? t.buscar.sinResultados(q)

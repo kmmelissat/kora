@@ -32,10 +32,11 @@ export function BloqueForm({
   onAlternar,
   children,
 }: {
-  numero: number;
+  /** Sin número ni tono, el bloque va sin ficha */
+  numero?: number;
   titulo: string;
   ayuda: string;
-  tono: keyof typeof FICHA;
+  tono?: keyof typeof FICHA;
   listo?: boolean;
   opcional?: boolean;
   /** Kora llenó este bloque: se marca con su chip para que se note qué revisar */
@@ -48,12 +49,14 @@ export function BloqueForm({
   const idPanel = useId();
   const cabeza = (
     <>
-      <span
-        aria-hidden="true"
-        className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] text-sm font-semibold ${listo ? FICHA.verde : FICHA[tono]}`}
-      >
-        {listo ? <Icon nombre="check" className="size-4" strokeWidth={2.5} /> : numero}
-      </span>
+      {numero !== undefined && tono && (
+        <span
+          aria-hidden="true"
+          className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] text-sm font-semibold ${listo ? FICHA.verde : FICHA[tono]}`}
+        >
+          {listo ? <Icon nombre="check" className="size-4" strokeWidth={2.5} /> : numero}
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-1 text-base font-semibold leading-tight text-teal-oscuro">
           {titulo}

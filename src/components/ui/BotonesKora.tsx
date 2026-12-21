@@ -22,7 +22,7 @@ export const estiloBotonKora = (
 
 /** Tarjeta blanca con borde fino y sombra mínima */
 export const TARJETA_KORA =
-  "rounded-3xl border border-linea bg-superficie p-5 shadow-xs";
+  "rounded-tarjeta border border-linea bg-superficie p-5 shadow-xs";
 
 export function BotonKora({
   variante = "primario",

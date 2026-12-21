@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LayoutGrid } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { degradadoLogo } from "@/lib/degradadoLogo";
 import { urlFoto } from "@/lib/fotos";
 import { conBusqueda, ruta } from "@/lib/ruta";
 import { textos } from "@/lib/textos";
@@ -29,7 +30,7 @@ function Avatar({ logo, nombre, clase }: { logo: string | null; nombre: string; 
       <Image src={urlFoto(logo)} alt="" fill sizes="40px" className="object-cover" />
     </span>
   ) : (
-    <span aria-hidden="true" className={`${clase} flex shrink-0 items-center justify-center rounded-full bg-accion text-[11px] font-bold text-accion-texto`}>
+    <span aria-hidden="true" style={degradadoLogo(nombre)} className={`${clase} flex shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white`}>
       {nombre.trim().charAt(0).toUpperCase() || "L"}
     </span>
   );

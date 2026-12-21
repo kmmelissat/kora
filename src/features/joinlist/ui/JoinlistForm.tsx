@@ -24,7 +24,7 @@ const CONFETI = [
   ["var(--color-violeta-9)", -30, -110, 140],
 ].map(([color, dx, dy, giro], i) => ({ color: String(color), estilo: { "--dx": `${dx}px`, "--dy": `${dy}px`, "--giro": `${giro}deg`, animationDelay: `${0.15 + i * 0.03}s` } as CSSProperties }));
 const campo =
-  "h-12 w-full rounded-full border border-white/15 bg-white/[0.07] px-5 text-base text-white outline-none transition-colors placeholder:text-white/35 focus:border-lima-9 focus:bg-white/10";
+  "h-12 w-full rounded-2xl border border-white/25 bg-white/10 px-4 text-base text-white outline-none transition-colors placeholder:text-white/45 focus:border-lima-9 focus:bg-white/[0.14] focus:shadow-[0_0_0_3px_rgb(200_241_105/0.25)]";
 const etiqueta = "flex flex-col gap-1.5 text-[13px] font-semibold text-white/70";
 
 /** El formulario de la joinlist para la landing. */

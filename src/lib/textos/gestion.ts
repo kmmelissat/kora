@@ -290,6 +290,10 @@ export const gestion = {
     errorGeneral: "No pudimos guardar. Intentalo de nuevo.",
   },
   balance: {
+    vacioTitulo: "Tu balance empieza con tu primera venta",
+    vacioTexto:
+      "Cuando vendás o registres un gasto, acá vas a ver lo que tenés, lo que debés y lo que de verdad vale tu negocio.",
+    vacioAccion: "Hacer una venta",
     descripcion:
       "Tu situación financiera: lo que posee el negocio, lo que debe y cuánto vale hoy.",
     patrimonio: "Patrimonio neto",

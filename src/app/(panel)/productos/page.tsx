@@ -44,8 +44,8 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
   if (!todos.length) {
     return (
       <>
-        <PageHeader titulo={textos.productos.titulo} descripcion={textos.productos.descripcion} />
         <EmptyState
+          pantalla
           kori="celular"
           titulo={textos.productos.vacioTitulo}
           texto={textos.productos.vacioTextoImportar}

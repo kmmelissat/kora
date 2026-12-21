@@ -26,10 +26,10 @@ export function Seccion({
 }
 
 const PUNTO = {
-  limon: "bg-teal",
-  mango: "bg-lila",
-  rosa: "bg-rosa",
-  celeste: "bg-celeste",
+  limon: "bg-turquesa-11 dark:bg-turquesa-7",
+  mango: "bg-violeta-5",
+  rosa: "bg-violeta-6",
+  celeste: "bg-celeste-9",
 } as const;
 
 export function Bloque({

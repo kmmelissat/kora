@@ -20,7 +20,7 @@ const ALTO_PX = 400;
 const FILAS = 6;
 
 const flecha =
-  "grid size-11 place-items-center rounded-[12px] border border-linea bg-superficie text-teal-oscuro hover:bg-gris-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-superficie";
+  "grid size-11 place-items-center rounded-tarjeta border border-linea bg-superficie text-teal-oscuro hover:bg-hover-claro dark:hover:bg-noche-4 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-superficie";
 
 /**
  * El selector de fecha de la app: un calendario propio en vez del del navegador (que en cada teléfono se ve distinto).
@@ -185,7 +185,7 @@ export function SelectorFecha({
             abrir();
           }
         }}
-        className={`flex h-12 w-full items-center justify-between gap-3 rounded-[14px] border bg-superficie px-4 text-left text-base text-teal-oscuro shadow-xs transition-colors focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20 disabled:opacity-50 ${error ? "border-error" : "border-linea"}`}
+        className={`flex h-12 w-full items-center justify-between gap-3 rounded-tarjeta border bg-superficie px-4 text-left text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none disabled:opacity-50 ${error ? "border-error" : "border-linea"}`}
       >
         <span className={`truncate ${elegida ? "" : "text-texto-2/70"}`}>{elegida ? verFecha(elegida) : placeholder}</span>
         <Icon nombre="calendario" className="size-5 shrink-0 text-teal-oscuro" />
@@ -203,7 +203,7 @@ export function SelectorFecha({
           role="dialog"
           aria-label={t.calendario(nombreMes)}
           onKeyDown={teclado}
-          className={`absolute z-20 w-[19.5rem] max-w-[calc(100vw-2rem)] animate-entra rounded-[20px] border border-linea bg-white p-3 shadow-lg ${
+          className={`absolute z-20 w-[19.5rem] max-w-[calc(100vw-2rem)] animate-entra rounded-tarjeta border border-linea bg-superficie p-3 shadow-lg ${
             arriba ? "bottom-full mb-2" : "top-full mt-2"
           } ${aLaDerecha ? "right-0" : "left-0"}`}
         >
@@ -242,10 +242,10 @@ export function SelectorFecha({
                         aria-label={`${leerIso(dia)!.dia} de ${t.meses[mes.mes - 1]} de ${mes.año}`}
                         aria-current={dia === hoy ? "date" : undefined}
                         onClick={() => elegir(dia)}
-                        className={`mx-auto grid size-10 place-items-center rounded-[12px] text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal disabled:cursor-not-allowed disabled:text-texto-2/40 ${
+                        className={`mx-auto grid size-10 place-items-center rounded-tarjeta text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-texto-2/40 ${
                           dia === elegida
                             ? "bg-teal-oscuro font-medium text-white"
-                            : `${dia === hoy ? "border border-linea font-medium" : ""} enabled:hover:bg-gris-100`
+                            : `${dia === hoy ? "border border-linea font-medium" : ""} enabled:hover:bg-hover-claro enabled:dark:hover:bg-noche-4`
                         }`}
                       >
                         {leerIso(dia)!.dia}
@@ -262,7 +262,7 @@ export function SelectorFecha({
               type="button"
               disabled={!dentroDeLimites(hoy, min, max)}
               onClick={() => elegir(hoy)}
-              className="min-h-11 px-2 text-sm font-bold text-teal underline underline-offset-2 disabled:no-underline disabled:opacity-40"
+              className="min-h-11 px-2 text-sm font-bold text-primary underline underline-offset-2 disabled:no-underline disabled:opacity-40"
             >
               {t.hoy}
             </button>

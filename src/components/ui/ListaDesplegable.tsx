@@ -4,10 +4,10 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { Icon } from "./Icon";
 
 const ESTILOS = {
-  panel: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
-  campo: "h-11 w-full rounded-[14px] border border-linea bg-superficie px-3.5 text-sm text-teal-oscuro shadow-xs transition-colors focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
-  compacto: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie px-3 text-sm text-teal-oscuro shadow-xs focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
-  pildora: "h-10 max-md:min-h-11 w-full rounded-[12px] border border-linea bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro shadow-xs focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20",
+  panel: "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
+  campo: "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
+  compacto: "h-11 w-full rounded-full border border-linea bg-superficie px-3 text-sm text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
+  pildora: "h-11 w-full rounded-full border border-linea bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
 } as const;
 
 export type OpcionLista = { valor: string; etiqueta: string; /** Se muestra a la derecha, por ejemplo el costo de envío */ detalle?: string; /** Lo que se lee en el botón cerrado cuando esta opción está elegida (por defecto, su etiqueta) */ etiquetaBoton?: string };
@@ -88,13 +88,7 @@ export function ListaDesplegable({
     return () => document.removeEventListener("mousedown", afuera);
   }, [abierta]);
 
-  // En escritorio el campo sube un poco para que la lista quepa. En el celular se abre hacia arriba si no hay lugar.
-  useEffect(() => {
-    if (!abierta) return;
-    if (window.matchMedia("(max-width: 767px)").matches) return;
-    raiz.current?.scrollIntoView({ block: variante === "campo" ? "start" : "center", behavior: "smooth" });
-  }, [abierta, variante]);
-
+  // La pantalla no se mueve al abrir: si abajo no hay lugar, la lista se abre hacia arriba (ver `arriba`).
   useLayoutEffect(() => {
     if (!abierta || !lista.current) {
       setArriba(false);
@@ -184,7 +178,7 @@ export function ListaDesplegable({
         {elegida?.detalle && <span className="shrink-0 text-sm font-bold text-texto-2">{elegida.detalle}</span>}
         <span
           aria-hidden="true"
-          className={`flex shrink-0 items-center justify-center rounded-lg ${variante === "campo" || variante === "panel" ? "" : "bg-gris-100"} text-teal-oscuro transition-transform duration-150 ${variante === "compacto" || variante === "pildora" ? "size-6" : variante === "campo" || variante === "panel" ? "size-5" : "size-7"} ${abierta ? "rotate-180" : ""}`}
+          className={`flex size-5 shrink-0 items-center justify-center text-texto-2 transition-transform duration-150 ${abierta ? "rotate-180" : ""}`}
         >
           <Icon nombre="flecha" className="size-4" strokeWidth={2.5} />
         </span>
@@ -201,8 +195,8 @@ export function ListaDesplegable({
           id={`${id}-lista`}
           role="listbox"
           aria-label={placeholder}
-          className={`absolute inset-x-0 z-20 text-sm max-h-[min(16rem,45dvh)] animate-entra overflow-y-auto rounded-[20px] bg-white p-1.5 md:max-h-64 border border-linea shadow-lg ${
-            arriba ? "bottom-full mb-2" : "top-full mt-2"
+          className={`absolute inset-x-0 z-20 max-h-[min(16rem,45dvh)] overflow-y-auto rounded-2xl border border-linea bg-superficie p-1.5 text-base shadow-lg md:max-h-64 ${
+            arriba ? "bottom-full mb-1.5" : "top-full mt-1.5"
           }`}
         >
           {opciones.map((o, i) => {
@@ -220,13 +214,13 @@ export function ListaDesplegable({
                   elegir(i);
                 }}
                 onMouseEnter={() => setActiva(i)}
-                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-[12px] px-3 ${activa === i ? "bg-gris-100" : ""} ${marcada ? "font-semibold" : ""}`}
+                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-teal-oscuro ${activa === i ? "bg-primary/10" : ""} ${marcada ? "font-medium" : ""}`}
               >
-                <span className="flex size-5 shrink-0 items-center justify-center">
-                  {marcada && <Icon nombre="check" className="size-5" strokeWidth={2.5} />}
-                </span>
                 <span className="min-w-0 flex-1 truncate">{o.etiqueta}</span>
                 {o.detalle && <span className="shrink-0 text-sm text-texto-2">{o.detalle}</span>}
+                <span className="flex size-5 shrink-0 items-center justify-center text-primary">
+                  {marcada && <Icon nombre="check" className="size-5" strokeWidth={2.5} />}
+                </span>
               </li>
             );
           })}

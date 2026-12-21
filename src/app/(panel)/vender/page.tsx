@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/nav/PageHeader";
-import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
+import { ButtonLink } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { PasosVacio } from "@/components/ui/PasosVacio";
 import { cajaAbierta, productosDeMostrador } from "@/features/counter/repositorio";
 import { Mostrador } from "@/features/counter/ui/Mostrador";
 import { clientesParaVender } from "@/features/customers/repositorio";
@@ -24,22 +25,7 @@ async function Pantalla() {
   // Vender es para todas; la caja solo existe para quien prendió "Vendo en persona".
   const conCaja = negocio.tieneLocal;
 
-  const encabezado = (
-    <PageHeader
-      titulo={t.titulo}
-      accion={
-        conCaja ? (
-          <Link
-            href="/vender/caja"
-            className="flex h-11 items-center gap-2 rounded-full border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50 md:h-9"
-          >
-            <Icon nombre="efectivo" className="size-4" />
-            {textos.caja.titulo}
-          </Link>
-        ) : undefined
-      }
-    />
-  );
+  const encabezado = <PageHeader titulo={t.titulo} />;
   if (!negocio.puedeVender) {
     return (
       <>
@@ -59,6 +45,22 @@ async function Pantalla() {
     // Si todavía no se corrió mostrador.sql no hay caja que mostrar, pero la pantalla no se rompe.
     conCaja ? cajaAbierta(supabase, negocio.id).catch(() => null) : null,
   ]);
+
+  if (!productos.length) {
+    return (
+      <>
+        <EmptyState
+          pantalla
+          kori="calculadora"
+          titulo={t.vacioTitulo}
+          texto={t.vacioTexto}
+          accion={negocio.puedeGestionar ? <ButtonLink icono="mas" href="/productos/nuevo">{t.vacioAccion}</ButtonLink> : undefined}
+        >
+          <PasosVacio pasos={t.vacioPasos} />
+        </EmptyState>
+      </>
+    );
+  }
 
   return (
     <>

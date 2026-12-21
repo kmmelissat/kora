@@ -1,7 +1,7 @@
 "use client";
 
 import { useAvisarErrores } from "@/components/ui/Toast";
-import { useActionState, useId, useRef, useState, type FormEvent } from "react";
+import { useActionState, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   type Actividad,
   type Cuenta,
@@ -97,6 +97,7 @@ export function NuevoProductoForm({
   actividad = "compro_vendo",
   cuentas = [],
   tarjetas = [],
+  acciones,
 }: {
   negocioId: string;
   /** Las cuentas del negocio, para elegir de cuál salió el dinero de la compra */
@@ -104,6 +105,8 @@ export function NuevoProductoForm({
   cuentas?: readonly Cuenta[];
   /** Las tarjetas del negocio: también se puede pagar la compra con una */
   tarjetas?: readonly Tarjeta[];
+  /** Los botones de cargar varios: van debajo de la ficha en pantalla ancha y al final en la angosta */
+  acciones?: ReactNode;
   /** Valores con los que arranca el formulario: repetir un producto, o el producto que se edita */
   inicial?: Record<string, string>;
   /** Marcas que ya usó, para completar mientras escribe */
@@ -252,14 +255,10 @@ export function NuevoProductoForm({
       <input type="hidden" name="tipo" value={tipo} />
       {/* En pantalla ancha: a la izquierda la tarjeta del producto (se arma sola) y a la derecha los pasos con los campos repartidos
           en columnas. En la angosta: una sola columna, y la tarjeta se abre con "Ver cómo queda". Guardar va en la barra de abajo. */}
-      <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <div className="hidden lg:sticky lg:top-4 lg:block">
-          <VistaPreviaProducto soloFicha {...vista} />
-        </div>
-
+      <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
-          <div className={`${TARJETA_KORA} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
-            <BloqueForm numero={1} titulo={b.foto.titulo} ayuda={b.foto.ayuda} tono="celeste" listo={rutas.length > 0}>
+          <div className={`${TARJETA_KORA} flex flex-col gap-5 md:p-6`}>
+            <section className="flex flex-col gap-4">
               <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotosYVariantes} conKori variantesDe={variantesDeFotos} />
               <input type="hidden" name="fotos" value={JSON.stringify(rutas)} />
               <CartelKori
@@ -272,10 +271,10 @@ export function NuevoProductoForm({
                   ) : undefined
                 }
               />
-            </BloqueForm>
+            </section>
 
-            <BloqueForm numero={2} titulo={b.nombrePrecio.titulo} ayuda={b.nombrePrecio.ayuda} tono="rosa" listo={nombre.trim() !== "" && (conVariantes || precioCentavos !== null)}>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div className={conVariantes ? "sm:col-span-3" : "sm:col-span-1"}>
                 <Campo
                   etiqueta={conVariantes ? e2.nombreVariantes : t.nombre}
                   name="nombre"
@@ -287,34 +286,41 @@ export function NuevoProductoForm({
                   trabajando={brillo("nombre")}
                   error={e.nombre}
                 />
-                <SelectorCategoria
-                  etiqueta={t.categoria}
-                  valor={categoria}
-                  onCambio={editar("categoria")}
-                  error={e.categoria}
-                  kori={deKori.has("categoria")}
-                  trabajando={brillo("categoria")}
-                />
               </div>
-              {conVariantes ? (
-                <p className="text-sm text-texto-2">{t.tarjetas.precioVariantes}</p>
-              ) : (
+              {!conVariantes && (
                 <>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <CampoDinero
-                      etiqueta={t.precio}
-                      name="precio"
-                      requerido
-                      placeholder={t.precioPlaceholder}
-                      value={precio}
-                      onChange={(ev) => setPrecio(ev.target.value)}
-                      error={e.precio}
-                    />
-                    {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
-                    {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
-                    <CampoDinero etiqueta={actividad === "produzco" ? t.tarjetas.costoMateriales : t.tarjetas.costoCompra} name="compra" defaultValue={v.compra} error={e.compra} />
-                    <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} />
-                  </div>
+                  <CampoDinero
+                    etiqueta={t.precio}
+                    name="precio"
+                    requerido
+                    placeholder={t.precioPlaceholder}
+                    value={precio}
+                    onChange={(ev) => setPrecio(ev.target.value)}
+                    error={e.precio}
+                  />
+                  {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
+                  {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
+                  <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} />
+                </>
+              )}
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <SelectorCategoria
+                etiqueta={t.categoria}
+                valor={categoria}
+                onCambio={editar("categoria")}
+                error={e.categoria}
+                kori={deKori.has("categoria")}
+                trabajando={brillo("categoria")}
+              />
+              {!conVariantes && (
+                <CampoDinero etiqueta={actividad === "produzco" ? t.tarjetas.costoMateriales : t.tarjetas.costoCompra} name="compra" defaultValue={v.compra} error={e.compra} />
+              )}
+            </div>
+            {conVariantes ? (
+              <p className="text-sm text-texto-2">{t.tarjetas.precioVariantes}</p>
+            ) : (
+              <>
                   <div aria-live="polite" className="rounded-2xl border border-linea bg-gris-50 px-4 py-3">
                     {ganancia === null ? (
                       <p className="text-sm text-texto-2">{t.resumenSinCosto}</p>
@@ -326,8 +332,20 @@ export function NuevoProductoForm({
                       </p>
                     )}
                   </div>
-                </>
-              )}
+              </>
+            )}
+          </div>
+
+          <div className={`${TARJETA_KORA} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
+            <BloqueForm
+              titulo={b.masInfo.titulo}
+              ayuda={b.masInfo.ayuda}
+              opcional
+              kori={deKori.has("descripcion") || deKori.has("marca") || extrasKori.detalles || extrasKori.condicion}
+              resumen={[marca.trim(), condicion === "usado" ? t.usado : t.nuevo].filter(Boolean).join(" · ")}
+              abierto={estaAbierto("masInfo")}
+              onAlternar={() => alternar("masInfo")}
+            >
               <div className="flex flex-col gap-1.5">
                 <Etiqueta htmlFor={`${id}-descripcion`} kori={deKori.has("descripcion")}>
                   {t.descripcionCampo}
@@ -341,21 +359,6 @@ export function NuevoProductoForm({
                   className={`${estiloCampo} h-auto py-3 ${brillo("descripcion") ? TRABAJANDO_KORI : ""} ${deKori.has("descripcion") ? MARCA_KORI : ""}`}
                 />
               </div>
-            </BloqueForm>
-          </div>
-
-          <div className={`${TARJETA_KORA} flex flex-col gap-6 md:p-6 [&>*+*]:border-t [&>*+*]:border-linea [&>*+*]:pt-6`}>
-            <BloqueForm
-              numero={3}
-              titulo={b.masInfo.titulo}
-              ayuda={b.masInfo.ayuda}
-              tono="lila"
-              opcional
-              kori={deKori.has("marca") || extrasKori.detalles || extrasKori.condicion}
-              resumen={[marca.trim(), condicion === "usado" ? t.usado : t.nuevo].filter(Boolean).join(" · ")}
-              abierto={estaAbierto("masInfo")}
-              onAlternar={() => alternar("masInfo")}
-            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Campo
                   etiqueta={t.marca}
@@ -403,10 +406,8 @@ export function NuevoProductoForm({
             </BloqueForm>
 
             <BloqueForm
-              numero={4}
               titulo={b.variantes.titulo}
               ayuda={b.variantes.ayuda}
-              tono="verde"
               opcional
               kori={extrasKori.variantes && conVariantes}
               resumen={conVariantes ? t.variantesChip(resumen.cuantas) : b.variantes.sin}
@@ -446,10 +447,8 @@ export function NuevoProductoForm({
             </BloqueForm>
 
             <BloqueForm
-              numero={5}
               titulo={b.costos.titulo}
               ayuda={b.costos.ayuda}
-              tono="amarillo"
               opcional
               resumen={conVariantes ? b.costos.compartidos : b.costos.resumen}
               abierto={estaAbierto("costos", false, errorCostos)}
@@ -488,7 +487,13 @@ export function NuevoProductoForm({
 
           <MensajeError>{e.general}</MensajeError>
         </div>
+
+        <div className="hidden lg:sticky lg:top-4 lg:block">
+          <VistaPreviaProducto soloFicha {...vista} />
+          {acciones && <div className="mt-4">{acciones}</div>}
+        </div>
       </div>
+      {acciones && <div className="lg:hidden">{acciones}</div>}
 
       {/* En el código el principal va primero (es el que dispara Enter); `order` lo deja a la derecha */}
       <BarraFormulario className="max-md:grid max-md:grid-cols-2 max-md:gap-2">

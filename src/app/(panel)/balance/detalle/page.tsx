@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { Aviso } from "@/components/ui/Aviso";
+import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
   cuotasRestantes,
@@ -21,7 +22,6 @@ import { AnotarPasivo } from "@/features/gestion/ui/Pasivos";
 import type { FilaTarjeta } from "@/features/gestion/ui/Tarjetas";
 import { periodoInicio } from "@/features/home/periodoInicio";
 import { rangoCorto } from "@/features/home/resumenSemana";
-import { SelectorPeriodo } from "@/features/home/ui/SelectorPeriodo";
 import { formatearDolares, formatearFecha } from "@/lib/formato";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
@@ -49,7 +49,6 @@ async function Contenido({
     previo,
     titulo,
     contra,
-    hasta: ultimoDia,
   } = periodoInicio(uno(p), uno(desde), uno(hasta), ahora);
   const rango = rangoCorto(periodo.desdeFecha, periodo.hastaFecha);
   const etiqueta =
@@ -154,22 +153,36 @@ async function Contenido({
 
   const agenda = armarAgenda({ clientes, pasivos, tarjetas, ahora });
 
-  return (
-    <>
-      <PageHeader
-        titulo={t.titulo}
-        descripcion={t.balance.descripcion}
+  // Sin nada que contar (ni activos, ni deudas, ni cuentas, ni ganancia en la semana): solo el vacío, sin selector de periodo
+  const sinNada =
+    modo === "semana" &&
+    balance.activos === 0 &&
+    balance.pasivos === 0 &&
+    !datos.pasivos.length &&
+    !tarjetas.length &&
+    !cuentas.length &&
+    utilidad.r.gananciaDespuesDeGastos === 0;
+  if (sinNada) {
+    return (
+      <EmptyState
+        pantalla
+        kori="calculadora"
+        titulo={t.balance.vacioTitulo}
+        texto={t.balance.vacioTexto}
         accion={
-          <SelectorPeriodo
-            ruta="/balance/detalle"
-            modo={modo}
-            etiqueta={etiqueta}
-            desde={periodo.desdeFecha}
-            hasta={ultimoDia}
-            hoy={fechaLocalDe(ahora)}
-          />
+          negocio.puedeVender ? (
+            <ButtonLink href="/vender" icono="mas">
+              {t.balance.vacioAccion}
+            </ButtonLink>
+          ) : undefined
         }
       />
+    );
+  }
+
+  return (
+    <>
+      <PageHeader titulo={t.titulo} descripcion={t.balance.descripcion} />
       <div className="flex flex-col gap-4">
         <BalanceGeneral
           balance={balance}

@@ -9,8 +9,8 @@ export function Aviso({ tipo = "info", children }: { tipo?: "info" | "alerta"; c
   return (
     <p
       role="status"
-      className={`flex items-start gap-2 rounded-xl px-3 py-2 text-sm ${
-        tipo === "alerta" ? "bg-chip-amarillo font-medium" : "border border-linea bg-superficie text-texto-2"
+      className={`flex items-start gap-2 rounded-tarjeta px-3 py-2 text-sm ${
+        tipo === "alerta" ? "bg-lima-5 dark:bg-lima-12 font-medium" : "border border-linea bg-superficie text-texto-2"
       }`}
     >
       <Icon nombre={tipo === "alerta" ? "alerta" : "info"} className="mt-0.5 size-4 shrink-0" />

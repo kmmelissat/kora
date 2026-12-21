@@ -565,7 +565,6 @@ export const productos = {
   },
   form: {
     titulo: "Nuevo producto",
-    descripcion: "Con la foto, el nombre y el precio ya queda. El resto lo podés poner después.",
     volver: "Volver",
     kori: {
       tallaTono: "Talla o tono",
@@ -667,7 +666,7 @@ export const productos = {
       nombrePrecio: { titulo: "Información del producto", ayuda: "Lo que tu cliente ve primero." },
       costos: { titulo: "Más costos", ayuda: "Envío, importación y otros gastos de cada una.", resumen: "Para saber cuánto ganás", compartidos: "De todas las variantes" },
       variantes: { titulo: "Variantes", ayuda: "Tallas, colores o sabores.", sin: "Sin variantes" },
-      masInfo: { titulo: "Marca, condición y detalles", ayuda: "Lo que da confianza a quien compra." },
+      masInfo: { titulo: "Descripción, marca y detalles", ayuda: "Lo que da confianza a quien compra." },
     },
     tarjetas: {
       precioVariantes: "El precio y lo que te costó cada variante van en su fila, en Variantes.",

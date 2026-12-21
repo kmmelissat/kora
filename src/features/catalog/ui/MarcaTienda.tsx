@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { degradadoLogo } from "@/lib/degradadoLogo";
 import { urlFoto } from "@/lib/fotos";
 import { storeThemeVars } from "@/lib/temaTienda";
 import { textos } from "@/lib/textos";
@@ -18,7 +19,7 @@ export function MarcaTienda({ color, children, ancha = false }: { color: string 
   );
 }
 
-/** El logo de la tienda, o la inicial del nombre sobre el color de marca si no subió uno. */
+/** El logo de la tienda, o la inicial del nombre sobre un degradado que sale del nombre si no subió uno. */
 export function LogoTienda({ logo, nombre, className = "size-14" }: { logo: string | null; nombre: string; className?: string }) {
   return logo ? (
     <span className={`${className} relative block aspect-square shrink-0 overflow-hidden rounded-2xl`}>
@@ -27,7 +28,8 @@ export function LogoTienda({ logo, nombre, className = "size-14" }: { logo: stri
   ) : (
     <span
       aria-hidden="true"
-      className={`${className} flex shrink-0 items-center justify-center rounded-2xl bg-accion text-2xl font-bold text-accion-texto`}
+      style={degradadoLogo(nombre)}
+      className={`${className} flex shrink-0 items-center justify-center rounded-2xl text-2xl font-bold text-white`}
     >
       {nombre.trim().charAt(0).toUpperCase() || "L"}
     </span>

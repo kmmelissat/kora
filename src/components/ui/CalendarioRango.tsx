@@ -50,7 +50,7 @@ export function CalendarioRango({
   return (
     <div className="w-full select-none">
       <div className="mb-2 flex items-center justify-between">
-        <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="flex size-9 items-center justify-center rounded-[12px] text-texto-2 hover:bg-gris-50 hover:text-teal-oscuro">
+        <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro">
           <Icon nombre="flecha" className="size-4 rotate-90" />
         </button>
         <p className="text-sm font-semibold capitalize" aria-live="polite">
@@ -61,7 +61,7 @@ export function CalendarioRango({
           onClick={() => mover(1)}
           disabled={!hayProximo}
           aria-label="Mes siguiente"
-          className="flex size-9 items-center justify-center rounded-[12px] text-texto-2 hover:bg-gris-50 hover:text-teal-oscuro disabled:opacity-30 disabled:hover:bg-transparent"
+          className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <Icon nombre="flecha" className="size-4 -rotate-90" />
         </button>
@@ -80,7 +80,13 @@ export function CalendarioRango({
           const extremoDia = f === a || f === b;
           const dentro = f >= a && f <= b;
           return (
-            <span key={f} className={`flex justify-center py-0.5 ${dentro ? `bg-ficha-celeste/50 ${f === a ? "rounded-l-full" : ""} ${f === b ? "rounded-r-full" : ""}` : ""}`}>
+            <span key={f} className="relative flex justify-center py-0.5">
+              {dentro && a !== b && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-y-0.5 bg-primary/10 ${f === a ? "left-1/2" : i % 7 === 0 ? "left-0 rounded-l-full" : "left-0"} ${f === b ? "right-1/2" : (i + 1) % 7 === 0 ? "right-0 rounded-r-full" : "right-0"}`}
+                />
+              )}
               <button
                 type="button"
                 disabled={futuro}
@@ -88,8 +94,8 @@ export function CalendarioRango({
                 onMouseEnter={() => setSobre(f)}
                 aria-pressed={extremoDia}
                 aria-label={f}
-                className={`size-9 rounded-full text-sm tabular-nums ${
-                  extremoDia ? "bg-teal-oscuro font-semibold text-white" : futuro ? "text-texto-2/40" : "hover:bg-gris-100"
+                className={`relative size-9 rounded-full text-sm tabular-nums ${
+                  extremoDia ? "bg-primary font-semibold text-primary-foreground" : futuro ? "text-texto-2/40" : "hover:bg-primary/20"
                 } ${f === max && !extremoDia ? "font-semibold text-teal-oscuro" : ""}`}
               >
                 {Number(f.slice(8, 10))}
@@ -98,7 +104,6 @@ export function CalendarioRango({
           );
         })}
       </div>
-      <p className="mt-2 min-h-5 text-center text-xs text-texto-2">{inicio ? "Tocá el último día" : "Tocá el primer y el último día"}</p>
     </div>
   );
 }

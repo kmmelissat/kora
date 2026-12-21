@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { estiloBoton } from "@/components/ui/Button";
+import { estiloBoton, hoverFila } from "@/components/ui/Button";
 import { CalendarioRango } from "@/components/ui/CalendarioRango";
 import { Icon } from "@/components/ui/Icon";
 import { conBusqueda } from "@/lib/ruta";
@@ -54,7 +54,7 @@ export function SelectorPeriodo({ modo, etiqueta, desde, hasta, hoy, ruta = "/in
         <Icon nombre="flecha" className={`size-4 text-texto-2 transition-transform ${abierto ? "rotate-180" : ""}`} />
       </button>
       {abierto && (
-        <div role="dialog" aria-label="Elegir periodo" className="absolute right-0 z-30 mt-2 flex w-[min(92vw,34rem)] flex-col gap-4 rounded-[24px] border border-linea bg-superficie p-4 text-foreground shadow-lg sm:flex-row">
+        <div role="dialog" aria-label="Elegir periodo" className="absolute right-0 z-30 mt-2 flex w-[min(92vw,34rem)] flex-col gap-4 animate-popover rounded-2xl border border-linea bg-superficie p-4 text-teal-oscuro shadow-lg sm:flex-row">
           <ul className="flex flex-row flex-wrap gap-1 sm:w-44 sm:shrink-0 sm:flex-col sm:border-r sm:border-linea sm:pr-3">
             {PREDETERMINADOS.map((o) => (
               <li key={o.modo} className="max-sm:flex-1">
@@ -62,9 +62,10 @@ export function SelectorPeriodo({ modo, etiqueta, desde, hasta, hoy, ruta = "/in
                   type="button"
                   onClick={() => ir(o.busqueda)}
                   aria-current={modo === o.modo ? "true" : undefined}
-                  className={`flex h-10 w-full items-center rounded-[12px] px-3 text-left text-sm max-sm:justify-center max-sm:border max-sm:border-linea ${modo === o.modo ? "bg-gris-50 font-semibold text-teal-oscuro" : "text-texto hover:bg-gris-50"}`}
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm text-teal-oscuro max-sm:border max-sm:border-linea ${hoverFila} ${modo === o.modo ? "font-medium" : ""}`}
                 >
                   {o.texto}
+                  {modo === o.modo && <Icon nombre="check" className="size-4 shrink-0 text-primary" strokeWidth={2.5} />}
                 </button>
               </li>
             ))}

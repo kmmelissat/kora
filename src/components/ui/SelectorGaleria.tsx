@@ -178,7 +178,7 @@ export function SelectorGaleria({
       )}
       <Ventana ref={ventana} amplia titulo={t.ventana.titulo} ayuda={reemplazar ? t.ventana.ayudaVariante : onElegir ? t.ventana.ayudaElegir(maximo) : t.ventana.ayudaAdministrar}>
         {error && (
-          <div role="alert" className="flex items-start gap-2 rounded-2xl border border-chip-texto-rojo/20 bg-error-fondo px-3 py-2 text-sm font-medium text-error">
+          <div role="alert" className="flex items-start gap-2 rounded-tarjeta border border-peligro-11/20 dark:border-peligro-5/20 bg-error-fondo px-3 py-2 text-sm font-medium text-error">
             <Icon nombre="alerta" className="mt-0.5 size-4 shrink-0" />
             <span className="min-w-0">{error}</span>
           </div>
@@ -194,8 +194,8 @@ export function SelectorGaleria({
             setEncima(false);
             void subir([...e.dataTransfer.files]);
           }}
-          className={`flex min-h-48 flex-col gap-3 rounded-3xl border border-dashed p-3 transition-colors ${
-            encima ? "border-teal bg-ficha-celeste/40" : "border-linea/60 bg-gris-50"
+          className={`flex min-h-48 flex-col gap-3 rounded-tarjeta border border-dashed p-3 transition-colors ${
+            encima ? "border-primary bg-violeta-2 dark:bg-violeta-12" : "border-linea bg-gris-50"
           }`}
         >
           {encima ? (
@@ -211,7 +211,7 @@ export function SelectorGaleria({
                   type="button"
                   disabled={subiendo}
                   onClick={() => entrada.current?.click()}
-                  className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-linea bg-superficie p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-teal hover:bg-teal-fondo disabled:opacity-60"
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-tarjeta border border-dashed border-linea bg-superficie p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-primary hover:bg-turquesa-3 dark:hover:bg-turquesa-12 disabled:opacity-60"
                 >
                   <Icon nombre="subir" className="size-6" />
                   {subiendo ? t.subiendo : fotos.length ? t.subir : t.arrastrar}
@@ -230,13 +230,13 @@ export function SelectorGaleria({
                       aria-pressed={onElegir ? marcada : undefined}
                       aria-label={t.foto(i + 1)}
                       onClick={() => alternar(f.ruta)}
-                      className={`relative block aspect-square w-full overflow-hidden rounded-[14px] border bg-superficie transition-[border-color,box-shadow,opacity] ${
-                        marcada ? "border-teal ring-[3px] ring-teal/20" : "border-linea"
-                      } ${onElegir && !puesta ? "hover:border-teal" : ""} ${puesta ? "opacity-50" : ""}`}
+                      className={`relative block aspect-square w-full overflow-hidden rounded-tarjeta border bg-superficie transition-[border-color,box-shadow,opacity] ${
+                        marcada ? "border-primary" : "border-linea"
+                      } ${onElegir && !puesta ? "hover:border-primary" : ""} ${puesta ? "opacity-50" : ""}`}
                     >
                       <Image src={urlFoto(f.ruta)} alt="" width={160} height={160} sizes="160px" className="size-full object-cover" />
                       {orden >= 0 && (
-                        <span className="absolute left-1.5 top-1.5 flex size-6 items-center justify-center rounded-lg bg-teal-oscuro text-xs font-medium text-white">
+                        <span className="absolute left-1.5 top-1.5 flex size-6 items-center justify-center rounded-tarjeta bg-teal-oscuro text-xs font-medium text-white">
                           {orden + 1}
                         </span>
                       )}
@@ -252,7 +252,7 @@ export function SelectorGaleria({
                         type="button"
                         aria-label={t.borrar(i + 1)}
                         onClick={() => borrar(f.ruta)}
-                        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-lg border border-linea bg-white/95 text-error shadow-xs hover:bg-error-fondo md:opacity-0 md:transition-opacity md:focus:opacity-100 md:group-hover:opacity-100"
+                        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-tarjeta border border-linea bg-white/95 text-error hover:bg-error-fondo md:opacity-0 md:transition-opacity md:focus:opacity-100 md:group-hover:opacity-100"
                       >
                         <Icon nombre="x" className="size-4" strokeWidth={2.5} />
                       </button>

@@ -1,7 +1,7 @@
 /** Estrellas de 1 a 5, llenas hasta `valor` (acepta decimales: 4.5 pinta cuatro y media). El texto para lectores de pantalla va aparte. */
 export function Estrellas({ valor, className = "size-5" }: { valor: number; className?: string }) {
   return (
-    <span aria-hidden="true" className="inline-flex gap-0.5 text-mango">
+    <span aria-hidden="true" className="inline-flex gap-0.5 text-turquesa-9">
       {[1, 2, 3, 4, 5].map((n) => {
         const lleno = Math.min(Math.max(valor - (n - 1), 0), 1);
         return (

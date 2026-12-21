@@ -70,7 +70,7 @@ function Modal({ abierto, cerrar }: { abierto: Abierto; cerrar: (r: boolean | st
       }}
       // Tocar el fondo oscuro (el propio dialog, no su contenido) también cancela.
       onClick={(e) => e.target === e.currentTarget && cerrar(false)}
-      className="m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-3xl border border-linea bg-superficie p-0 text-texto shadow-lg backdrop:bg-teal-oscuro/40"
+      className="m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-tarjeta border border-linea bg-superficie p-0 text-texto shadow-lg backdrop:bg-teal-oscuro/40"
     >
       <div className="flex flex-col gap-2 p-6">
         <h2 id="confirmar-titulo" className="text-lg font-semibold">
@@ -86,7 +86,7 @@ function Modal({ abierto, cerrar }: { abierto: Abierto; cerrar: (r: boolean | st
           <fieldset className="mt-3 grid grid-cols-2 gap-2">
             <legend className="sr-only">{abierto.titulo}</legend>
             {abierto.opciones.map((o) => (
-              <label key={o.valor} className="flex min-h-14 cursor-pointer items-center justify-center rounded-[14px] border border-linea px-3 text-center font-medium text-texto-2 transition-colors hover:border-linea has-checked:border-teal has-checked:bg-teal-fondo has-checked:text-teal-oscuro has-checked:ring-[3px] has-checked:ring-teal/15 has-focus-visible:ring-[3px] has-focus-visible:ring-teal/30">
+              <label key={o.valor} className="flex min-h-14 cursor-pointer items-center justify-center rounded-tarjeta border border-linea px-3 text-center font-medium text-texto-2 transition-colors hover:border-linea has-checked:border-primary has-checked:bg-violeta-2 dark:has-checked:bg-violeta-12 has-checked:text-teal-oscuro">
                 <input
                   type="radio"
                   name="elegido"

@@ -6,7 +6,7 @@ export function TituloPaso({ numero, id, children }: { numero: number; id?: stri
         {numero}
       </span>
       <h2 id={id} className="text-lg font-bold leading-tight">
-        <span className="bg-[linear-gradient(transparent_82%,var(--color-rosa)_82%,var(--color-rosa)_100%)] pb-0.5">{children}</span>
+        <span className="bg-[linear-gradient(transparent_82%,var(--color-violeta-6)_82%,var(--color-violeta-6)_100%)] pb-0.5">{children}</span>
       </h2>
     </div>
   );

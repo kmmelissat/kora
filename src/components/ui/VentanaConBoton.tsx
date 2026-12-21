@@ -5,7 +5,7 @@ import { textos } from "@/lib/textos";
 import { Icon } from "./Icon";
 
 export const estiloCampo =
-  "h-12 w-full rounded-xl border border-linea bg-superficie px-4 text-base focus:border-teal-oscuro focus:ring-2 focus:ring-teal-oscuro/15";
+  "h-12 w-full rounded-tarjeta border border-linea bg-superficie px-4 text-base focus:border-primary";
 
 /**
  * Un botón que abre su contenido en una ventana. `boton` recibe cómo abrirla y `children` cómo cerrarla
@@ -41,7 +41,7 @@ export function VentanaConBoton({
       <dialog
         ref={ventana}
         aria-labelledby={id}
-        className="m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-3xl border border-linea bg-superficie p-0 shadow-xl backdrop:bg-teal-oscuro/40"
+        className="m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-tarjeta border border-linea bg-superficie p-0 shadow-lg backdrop:bg-teal-oscuro/40"
         // Escape o el clic afuera también la cierran: el estado se entera
         onClose={cerrar}
         onClick={(e) => e.target === ventana.current && cerrar()}
@@ -55,7 +55,7 @@ export function VentanaConBoton({
               type="button"
               aria-label={textos.gestion.pasivos.cerrar}
               onClick={cerrar}
-              className="flex size-10 items-center justify-center rounded-full hover:bg-gris-100"
+              className="flex size-10 items-center justify-center rounded-full hover:bg-hover-claro dark:hover:bg-noche-4"
             >
               <Icon nombre="x" className="size-5" />
             </button>
@@ -91,7 +91,7 @@ export function ChipsElegir({
             onChange={() => onCambio(o.valor)}
             className="peer sr-only"
           />
-          <span className="inline-flex h-10 items-center rounded-[12px] border border-linea px-4 text-sm font-medium transition-colors hover:bg-gris-50 peer-checked:border-teal-oscuro peer-checked:bg-gris-50 peer-checked:font-semibold peer-checked:ring-2 peer-checked:ring-teal-oscuro/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal max-md:min-h-11">
+          <span className="inline-flex h-10 items-center rounded-tarjeta border border-linea px-4 text-sm font-medium transition-colors hover:bg-hover-claro dark:hover:bg-noche-4 peer-checked:border-primary peer-checked:bg-gris-50 peer-checked:font-semibold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary max-md:min-h-11">
             {o.etiqueta}
           </span>
         </label>

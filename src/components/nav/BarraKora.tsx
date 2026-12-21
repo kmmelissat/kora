@@ -8,9 +8,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Route } from "next";
 import { useEffect, useState } from "react";
-import {
-  Sidebar, SidebarAlHidratar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
-} from "@/components/shadcn/sidebar";
 import { cn } from "@/lib/cn";
 import { ruta as rutaDe } from "@/lib/ruta";
 import { textos } from "@/lib/textos";
@@ -18,6 +15,7 @@ import { ModalAcciones } from "./AccionRapida";
 import { escribiendoEnCampo } from "./acciones";
 import type { DatosBarra } from "./datosBarra";
 import { activaEn } from "./menu";
+import { EnlaceMenu, MenuAlHidratar, MenuLateral, useMenu } from "./MenuLateral";
 
 const t = textos.nav;
 
@@ -26,27 +24,23 @@ type Seccion = { href: Route; etiqueta: string; Icono: LucideIcon; externo?: boo
 /** Lo que aparece o desaparece al recoger la barra, al mismo ritmo que el ancho. */
 const FUNDIDO = "transition-opacity duration-300 ease-in-out";
 
-// La app usa 14 px de base: las medidas del diseño van en px para que no se encojan.
-const PILDORA =
-  "h-[38px]! w-full gap-[10px] rounded-full pl-[13px]! pr-[12px]! text-[13px] leading-[18px] font-medium text-tinta-12 dark:text-tinta-2 hover:bg-card/60 hover:text-tinta-12 dark:hover:text-tinta-2 data-[active=true]:bg-primary data-[active=true]:hover:bg-primary data-[active=true]:font-bold data-[active=true]:text-primary-foreground data-[active=true]:hover:text-primary-foreground group-data-[collapsible=icon]:h-[38px]! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:pl-[13px]! group-data-[collapsible=icon]:pr-[12px]! transition-colors [&>svg]:size-[18px]";
-
 /** La barra lateral de Kora. En el celular es el mismo contenido dentro de un cajón. */
 export function BarraKora(datos: DatosBarra) {
   return (
-    <SidebarAlHidratar>
+    <MenuAlHidratar>
       <Barra {...datos} />
-    </SidebarAlHidratar>
+    </MenuAlHidratar>
   );
 }
 
 function Barra({ porAtender, slug, esDuena }: DatosBarra) {
   const pathname = usePathname();
-  const { state, isMobile, setOpenMobile, toggleSidebar } = useSidebar();
-  const recogida = state === "collapsed" && !isMobile;
+  const { abierto, esCelular, setCajonAbierto, alternar } = useMenu();
+  const recogida = !abierto && !esCelular;
   const [rapida, setRapida] = useState(false);
 
   // Al cambiar de pantalla se cierra lo que haya quedado abierto.
-  useEffect(() => setOpenMobile(false), [pathname, setOpenMobile]);
+  useEffect(() => setCajonAbierto(false), [pathname, setCajonAbierto]);
 
   // N abre la acción rápida (salvo que estés escribiendo)
   useEffect(() => {
@@ -96,9 +90,9 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
 
   return (
     <>
-      <Sidebar variant="inset" collapsible="icon" className="px-0! py-[16px]!">
+      <MenuLateral>
         {/* Recoger no cambia el orden ni mueve los íconos: el texto solo se desvanece mientras la barra se angosta */}
-        <SidebarHeader className="px-[16px] pt-[20px] pb-0 text-tinta-12 dark:text-tinta-2">
+        <div className="flex flex-col px-[16px] pt-[20px] pb-0 text-tinta-12 dark:text-tinta-2">
           <div className="pt-[4px] pb-[12px]">
             {/* Un solo dibujo, centrado: al recoger se desliza a la izquierda y el recorte esconde la palabra, así queda la moneda */}
             <Link href="/inicio" aria-label={textos.nombre} className="block overflow-hidden rounded-full">
@@ -108,9 +102,9 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
               <img src="/kora/logo-blanco.svg" alt="" className={cn("hidden h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:block", recogida ? "ml-[3px]" : "ml-[52px]")} />
             </Link>
           </div>
-        </SidebarHeader>
+        </div>
 
-        <SidebarContent className="gap-[4px] overflow-x-hidden px-[16px] pt-[4px] [scrollbar-width:none] group-data-[collapsible=icon]:overflow-y-auto">
+        <div className="flex min-h-0 flex-1 flex-col gap-[4px] overflow-x-hidden overflow-y-auto px-[16px] pt-[4px] [scrollbar-width:none]">
           <nav aria-label="Principal" className="flex w-full flex-col gap-[4px]">
             {grupos.map((g) => (
               <section key={g.titulo} aria-label={g.titulo} className="flex w-full flex-col gap-[4px]">
@@ -120,55 +114,55 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
                   </h2>
                   <span aria-hidden="true" className={cn("absolute top-1/2 left-[8px] h-px w-[28px] bg-tinta-12/15 dark:bg-card", FUNDIDO, !recogida && "opacity-0")} />
                 </div>
-                <SidebarMenu className="gap-[4px]">
+                <ul className="flex w-full min-w-0 flex-col gap-[4px]">
                   {g.secciones.map((s) => {
                     const activa = !s.externo && activaEn(pathname, s.href);
                     return (
-                      <SidebarMenuItem key={s.href}>
-                        <SidebarMenuButton asChild isActive={activa} tooltip={{ children: s.etiqueta, sideOffset: 8 }} className={PILDORA}>
-                          <Link
-                            href={s.href}
-                            aria-current={activa ? "page" : undefined}
-                            aria-label={recogida ? s.etiqueta : undefined}
-                            {...(s.externo ? { target: "_blank", rel: "noreferrer" } : {})}
-                          >
-                            <s.Icono />
-                            <span className={cn("min-w-0 flex-1 overflow-hidden whitespace-nowrap", FUNDIDO, recogida && "opacity-0")}>{s.etiqueta}</span>
-                            {!!s.contador && (
-                              <span className={cn("rounded-full bg-accent px-[8px] py-[2px] text-[12px] leading-[16px] font-bold text-accent-foreground", FUNDIDO, recogida && "opacity-0")}>
-                                <span className="sr-only">{t.porAtender(s.contador)}: </span>
-                                {s.contador}
-                              </span>
-                            )}
-                            {s.externo && <ExternalLink className={cn("size-[16px]!", FUNDIDO, recogida ? "opacity-0" : "opacity-70")} />}
-                            {s.externo && <span className="sr-only">{textos.explorar.sobre.nuevaPestana}</span>}
-                          </Link>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
+                      <EnlaceMenu
+                        key={s.href}
+                        href={s.href}
+                        activa={activa}
+                        etiqueta={s.etiqueta}
+                        flotante={recogida}
+                        aria-current={activa ? "page" : undefined}
+                        aria-label={recogida ? s.etiqueta : undefined}
+                        {...(s.externo ? { target: "_blank", rel: "noreferrer" } : {})}
+                      >
+                        <s.Icono />
+                        <span className={cn("min-w-0 flex-1 overflow-hidden whitespace-nowrap", FUNDIDO, recogida && "opacity-0")}>{s.etiqueta}</span>
+                        {!!s.contador && (
+                          <span className={cn("rounded-full bg-accent px-[8px] py-[2px] text-[12px] leading-[16px] font-bold text-accent-foreground", FUNDIDO, recogida && "opacity-0")}>
+                            <span className="sr-only">{t.porAtender(s.contador)}: </span>
+                            {s.contador}
+                          </span>
+                        )}
+                        {s.externo && <ExternalLink className={cn("size-[16px]!", FUNDIDO, recogida ? "opacity-0" : "opacity-70")} />}
+                        {s.externo && <span className="sr-only">{textos.explorar.sobre.nuevaPestana}</span>}
+                      </EnlaceMenu>
                     );
                   })}
-                </SidebarMenu>
+                </ul>
               </section>
             ))}
           </nav>
-        </SidebarContent>
+        </div>
 
         {/* Abrir y recoger: en la misma esquina de las dos formas. En el celular el cajón se cierra tocando afuera */}
-        {!isMobile && (
-          <SidebarFooter className="px-[16px] pt-[8px] pb-[8px]">
+        {!esCelular && (
+          <div className="flex flex-col px-[16px] pt-[8px] pb-[8px]">
             <button
               type="button"
-              onClick={toggleSidebar}
+              onClick={alternar}
               aria-label={t.alternarMenu}
               aria-expanded={!recogida}
-              className={cn("flex size-[38px] items-center justify-center rounded-full text-tinta-11 dark:text-tinta-6 ml-[3px] hover:bg-card/60 hover:text-tinta-12 dark:hover:text-tinta-2")}
+              className={cn("flex size-[38px] items-center justify-center rounded-full text-tinta-11 dark:text-tinta-6 ml-[3px] hover:bg-primary/25 hover:text-tinta-12 dark:hover:text-tinta-2")}
             >
               {recogida ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
             </button>
-          </SidebarFooter>
+          </div>
         )}
 
-      </Sidebar>
+      </MenuLateral>
 
       {rapida && <ModalAcciones cerrar={() => setRapida(false)} />}
     </>

@@ -34,7 +34,7 @@ type Props<T> = {
 export function TablaKora<T>({ etiqueta, columnas, filas, clave, apilada }: Props<T>) {
   return (
     <div className="@container">
-      <div className="hidden overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs @2xl:block">
+      <div className="hidden overflow-hidden rounded-tarjeta border border-linea bg-superficie @2xl:block">
         <table aria-label={etiqueta} className="w-full text-left text-sm">
           <thead className="border-b border-linea bg-gris-50 text-xs text-texto-2">
             <tr>
@@ -51,7 +51,7 @@ export function TablaKora<T>({ etiqueta, columnas, filas, clave, apilada }: Prop
           </thead>
           <tbody>
             {filas.map((f) => (
-              <tr key={clave(f)} className="border-t border-linea transition-colors first:border-t-0 hover:bg-gris-50">
+              <tr key={clave(f)} className="border-t border-linea transition-colors first:border-t-0 hover:bg-hover-claro dark:hover:bg-noche-4">
                 {columnas.map((c) => (
                   <td
                     key={c.id}
@@ -66,9 +66,9 @@ export function TablaKora<T>({ etiqueta, columnas, filas, clave, apilada }: Prop
         </table>
       </div>
 
-      <ul aria-label={etiqueta} className="overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs @2xl:hidden">
+      <ul aria-label={etiqueta} className="overflow-hidden rounded-tarjeta border border-linea bg-superficie @2xl:hidden">
         {filas.map((f) => (
-          <li key={clave(f)} className="relative border-t border-linea px-4 py-3 transition-colors first:border-t-0 hover:bg-gris-50">
+          <li key={clave(f)} className="relative border-t border-linea px-4 py-3 transition-colors first:border-t-0 hover:bg-hover-claro dark:hover:bg-noche-4">
             {apilada(f)}
           </li>
         ))}

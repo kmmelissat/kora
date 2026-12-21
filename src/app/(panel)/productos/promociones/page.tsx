@@ -46,10 +46,7 @@ async function Pantalla() {
 
   if (!promociones.length && !ofertas.length) {
     return (
-      <>
-        {encabezado()}
-        <EmptyState titulo={t.vacioTitulo} texto={t.vacioTexto} accion={nueva} />
-      </>
+      <EmptyState pantalla titulo={t.vacioTitulo} texto={t.vacioTexto} accion={nueva} />
     );
   }
 

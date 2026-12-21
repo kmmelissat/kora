@@ -6,19 +6,19 @@ import { Icon, type NombreIcono } from "./Icon";
 
 const variantes = {
   secundario: "bg-superficie text-teal-oscuro",
-  mango: "bg-chip-amarillo text-teal-oscuro",
+  mango: "bg-lima-5 dark:bg-lima-12 text-teal-oscuro",
   peligro: "bg-error text-white",
   /** Kora: borde fino y esquina de 14 px, para filas de una lista, donde uno por fila no debe competir */
   suave: "bg-superficie text-teal-oscuro",
 } as const;
 
-const tamanos = { normal: "size-12", chico: "size-11 md:size-10", barra: "size-[42px]" } as const;
+const tamanos = { normal: "size-12", chico: "size-11", barra: "size-11" } as const;
 
 /** Las clases de un botón de ícono, para cuando hace falta algo más adentro (como el punto de avisos de la campana). */
 export const estiloBotonIcono = (variante: keyof typeof variantes, tamano: keyof typeof tamanos) =>
   variante === "suave"
-    ? `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea shadow-xs disabled:opacity-50 ${hoverClaro} ${variantes.suave}`
-    : `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea shadow-xs transition-[transform,box-shadow] duration-150 ease-out     active:shadow-none disabled:translate-y-0 disabled:opacity-50 disabled:shadow-none ${variante === "secundario" ? hoverClaro : ""} ${variantes[variante]}`;
+    ? `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea disabled:opacity-50 ${hoverClaro} ${variantes.suave}`
+    : `inline-flex ${tamanos[tamano]} shrink-0 items-center justify-center rounded-full border border-linea active:scale-[0.97] disabled:active:scale-100 disabled:opacity-50 transition-[color,background-color,border-color,transform] duration-150 ease-out ${variante === "secundario" ? hoverClaro : ""} ${variantes[variante]}`;
 
 /** `chico` mide lo mismo que un `Button` chico (el de una tarjeta o una fila). */
 type Props = { icono: NombreIcono; etiqueta: string; variante?: keyof typeof variantes; tamano?: keyof typeof tamanos };

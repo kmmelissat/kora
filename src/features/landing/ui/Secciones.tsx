@@ -59,8 +59,8 @@ export function Cierre({ formulario }: { formulario: ReactNode }) {
         </div>
         <div className={`${COLUMNA} relative z-10 flex w-full justify-center`}>
           <div data-ticket className="w-full max-w-[680px] [perspective:1100px]">
-            <div data-ticket-in className="esc-vidrio-tarjeta relative isolate rounded-[28px] px-[clamp(22px,4vw,48px)] py-[clamp(26px,4.4vh,46px)] text-center text-white">
-              <VidrioNav radio={28} />
+            <div data-ticket-in className="esc-vidrio-tarjeta relative isolate rounded-tarjeta px-[clamp(22px,4vw,48px)] py-[clamp(26px,4.4vh,46px)] text-center text-white">
+              <VidrioNav radio={24} />
               <h2 data-letras data-card-item className="m-0 [text-wrap:balance] font-heading text-[clamp(34px,min(4.6vw,6.8vh),60px)] font-normal leading-[0.98] tracking-[-0.03em]">
                 <Letras texto={c.titulo} />
               </h2>
