@@ -12,7 +12,7 @@ const t = textos.landing;
 
 const COLUMNA = "mx-auto w-full max-w-[1240px] px-[clamp(20px,5vw,64px)]";
 
-/** La barra de arriba: una pastilla corta con la marca, tres enlaces (Cómo funciona, Qué incluye, Preguntas frecuentes), "Entrar" y el botón. */
+/** La barra de arriba: una pastilla corta con la marca, tres enlaces (Cómo funciona, Qué incluye, Preguntas frecuentes) y el botón. Sin "Entrar" mientras Kora está en construcción. */
 export function Cabecera() {
   const n = t.escenario.nav;
   return (
@@ -33,9 +33,6 @@ export function Cabecera() {
         </a>
       </nav>
       <div className="flex items-center gap-1">
-        <Link href="/login" className="bx bx-u hidden h-10 items-center rounded-full px-4 text-sm font-medium text-white no-underline sm:inline-flex">
-          {t.entrar}
-        </Link>
         <a href="#lista" data-cta="barra_lista" data-iman className={`${estiloBotonKora("primario")} bx bx-p no-underline`}>
           <Rodar>{t.escenario.hero.boton}</Rodar>
           <span aria-hidden="true" className="bx-fl">

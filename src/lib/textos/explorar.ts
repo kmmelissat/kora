@@ -291,7 +291,7 @@ export const explorar = {
   barra: { filtros: "Filtros", verResultados: "Ver resultados", precio: "Precio", limpiar: "Limpiar filtros", cerrar: "Cerrar" },
   ordenActual: (orden: string) => `Ordenar: ${orden}`,
   armaTitulo: "¿Vendés por redes?",
-  armaTexto: "Abrí tu tienda en línea gratis y aparecé acá.",
+  armaTexto: "Abrí tu tienda en línea y aparecé acá.",
   armaBoton: "Abrir mi tienda",
   de: (tienda: string) => `de ${tienda}`,
   productoDe: (tienda: string) => `Producto de ${tienda}`,
@@ -308,7 +308,7 @@ export const explorar = {
   pagina: (n: number) => `Página ${n}`,
   paginas: "Páginas de productos",
   mostrando: (desde: number, hasta: number, total: number) => `Mostrando ${desde}–${hasta} de ${total} productos`,
-  quieroMiTienda: "¿Vendés por redes? Abrí tu tienda en línea gratis",
+  quieroMiTienda: "¿Vendés por redes? Abrí tu tienda en línea",
   enlaceMenu: "Marketplace",
   volverExplorar: "Ver más en el Marketplace",
 } as const;

@@ -161,7 +161,7 @@ Todo lo que [app.md](app.md) pide y la app todavía no tiene. Entre paréntesis,
 - ❌ **Kori por WhatsApp** (5): escribirle desde el celular y que cada persona del equipo tenga el suyo, con permisos por rol. Falta el webhook de entrada.
 - ❌ **Onboarding** (15): vincular el WhatsApp al registrarse.
 - ❌ **Borrar los datos de un cliente a pedido** (15): privacidad.
-- ❌ **Plan de pago** (15): los límites del plan gratis y la mensualidad.
+- ❌ **Plan de pago** (15): los límites del plan y la mensualidad.
 - ❌ **Accesibilidad revisada con herramientas** (6.2): Lighthouse o axe en las pantallas principales y VoiceOver en el flujo crear producto, apartar y pagar. Lo que se arregla leyendo el código sí está hecho.
 
 ### Si sobra tiempo (P2)

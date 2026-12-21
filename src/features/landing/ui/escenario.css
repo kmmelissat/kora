@@ -311,7 +311,7 @@
 .esc-pasos span.on { background: var(--color-tinta-12); color: #fff; }
 .esc-dos { display: grid; gap: 10px; }
 .esc-card { border: 1px solid var(--color-tinta-4); border-radius: 18px; padding: 14px 16px; }
-.esc-card h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--color-tinta-10); text-transform: none; }
+.esc-card h4, .esc-card .esc-ct { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--color-tinta-10); text-transform: none; }
 .esc-rw small { display: block; font-size: 11.5px; color: var(--color-tinta-10); }
 .esc-rw.tot { border-bottom: 0; padding-bottom: 2px; }
 .esc-gp { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: var(--color-turquesa-3); color: var(--color-turquesa-11); font-size: 13.5px; font-weight: 500; }
@@ -598,7 +598,7 @@
 @container (max-width: 560px) { .esc-tabs { width: 100%; } .esc-tabs span { flex: 1; padding: 7px 6px; } }
 .esc-tabs span.on { box-shadow: 0 6px 12px -6px rgb(14 31 43 / 0.6); }
 .esc-card { border: 0; border-radius: 22px; padding: 16px 18px; background: #fff; box-shadow: 0 1px 0 rgb(14 31 43 / 0.04), 0 14px 28px -22px rgb(14 31 43 / 0.35); }
-.esc-card h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-tinta-9); margin-bottom: 10px; }
+.esc-card h4, .esc-card .esc-ct { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-tinta-9); margin-bottom: 10px; }
 .esc-toca { border: 0; border-radius: 22px; background: linear-gradient(120deg, var(--color-lima-3), var(--color-lima-4)); padding: 12px 14px; }
 .esc-cli { padding: 2px 2px 0; }
 .esc-av-g { width: 46px; height: 46px; font-size: 18px; box-shadow: 0 0 0 3px #fff, 0 8px 16px -8px rgb(14 31 43 / 0.4); }
@@ -630,7 +630,7 @@
   .mv-prob { display: flex; flex-direction: column; justify-content: center; gap: 28px; height: 100svh; padding: 92px 20px 36px; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(90% 55% at 50% 0%, var(--color-violeta-9), transparent 70%), radial-gradient(70% 40% at 100% 100%, rgb(200 241 105 / 0.22), transparent 70%), var(--color-violeta-12); color: #fff; }
   .esc-mas { background: var(--color-noche-1); }
   .esc-dark { background: radial-gradient(80% 45% at 50% 100%, rgb(25 181 165 / 0.35), transparent 70%), radial-gradient(70% 40% at 0% 0%, var(--color-violeta-11), transparent 70%), var(--color-noche-1); }
-  .mv-prob h2 { font-size: clamp(30px, 9vw, 38px); line-height: 1.05; margin: 0; }
+  .mv-prob h2, .mv-prob > .esc-cal { font-size: clamp(30px, 9vw, 38px); line-height: 1.05; margin: 0; }
   .mv-stage { position: relative; height: min(440px, 56svh); perspective: 1200px; }
   .mv-c { position: absolute; inset: 0; opacity: 0; }
   .mv-c .esc-giro { display: block; position: relative; height: 100%; transform-style: preserve-3d; }

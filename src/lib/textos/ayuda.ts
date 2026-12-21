@@ -19,8 +19,8 @@ export const ayuda = {
   cierreTexto: "Escribile a Kori como le escribirías a alguien que te ayuda: apartá, cobrá o preguntale cuánto ganaste.",
   cierreAccion: "Hablar con Kori",
   cierreTituloFuera: "¿Querés que Kori te ayude en tu negocio?",
-  cierreTextoFuera: "Creá tu cuenta con Google o con tu correo. Gratis para empezar, sin tarjeta.",
-  empezar: "Empezar gratis",
+  cierreTextoFuera: "Creá tu cuenta con Google o con tu correo.",
+  empezar: "Empezar",
   /** Preguntas que se muestran como atajos cuando el chat está vacío y la pantalla no tiene las suyas */
   atajos: ["producto_nuevo", "cobrar", "ganancia", "vitrina"],
   preguntas: [

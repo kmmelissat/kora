@@ -169,7 +169,7 @@ export function Escenario() {
       <div data-e="limawin" className="esc-limawin" aria-hidden="true" />
 
       <div className="mv-prob" aria-hidden="true">
-        <h2 className="esc-cal">{t.problema.titulo}</h2>
+        <p className="esc-cal">{t.problema.titulo}</p>
         <div className="mv-stage">
           {t.problema.filas.map((f, i) => (
             <div key={f.antes} data-mv="c" className={`mv-c esc-o${i + 1}`}>
@@ -371,7 +371,7 @@ export function Escenario() {
                 </div>
                 <div className="esc-dos">
                   <div data-e="c-productos" className="esc-card">
-                    <h4>{t.pedido.productos}</h4>
+                    <p className="esc-ct">{t.pedido.productos}</p>
                     <div className="esc-rw">
                       <span className="t">
                         <span className="esc-th">
@@ -402,7 +402,7 @@ export function Escenario() {
                   </div>
                   <div className="esc-col">
                   <div className="esc-card">
-                    <h4>{t.pedido.cobro}</h4>
+                    <p className="esc-ct">{t.pedido.cobro}</p>
                     <div className="esc-saldo">
                       <span>{t.pedido.saldo}</span>
                       <b data-e="saldo" className="esc-cal">
@@ -430,7 +430,7 @@ export function Escenario() {
                     </div>
                   </div>
                   <div data-e="c-envio" className="esc-card esc-envio">
-                    <h4>{t.pedido.envioTitulo}</h4>
+                    <p className="esc-ct">{t.pedido.envioTitulo}</p>
                     <div>
                       <Icon nombre="camion" className="size-5" />
                       <span>

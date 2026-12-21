@@ -14,10 +14,10 @@ export const landing = {
   entrar: "Entrar",
   irAlPanel: "Ir a mi panel",
   hero: {
-    etiqueta: "Para quienes venden por Instagram y WhatsApp",
-    tituloInicio: "Sabé cuánto ganás",
-    tituloMarca: "con lo que vendés por Instagram",
-    nota: "Gratis en la beta",
+    etiqueta: "Tu tienda en línea y tus cuentas claras",
+    tituloInicio: "Vendé como siempre.",
+    tituloMarca: "Sabé cuánto ganás.",
+    nota: "Unite a la lista de espera",
   },
   // La portada: un escenario que se transforma al bajar (Escenario.tsx) y un riel de "Y además" (Mas.tsx)
   escenario: {
@@ -215,7 +215,7 @@ export const landing = {
   preguntas: {
     titulo: "Preguntas frecuentes",
     items: [
-      { pregunta: "¿Cuánto cuesta?", respuesta: "Durante la beta es gratis. Te informaremos los precios antes del lanzamiento." },
+      { pregunta: "¿Cuánto cuesta?", respuesta: "Kora tendrá precio desde el inicio. Te contamos cuánto es antes del lanzamiento." },
       { pregunta: "¿Tengo que descargar algo?", respuesta: "No. Kora funciona desde el navegador del celular o de la computadora, con tu correo. Si querés, podés agregarla a tu pantalla de inicio como una app." },
       { pregunta: "¿Necesito conocimientos de contabilidad?", respuesta: "No. Registrás cada producto con su costo y Kora calcula cuánto ganaste." },
       {

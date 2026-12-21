@@ -62,6 +62,11 @@ export function isoOg(): Promise<string> {
   return (iso ??= readFile(join(process.cwd(), "public/kora/kori-moneda.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
 }
 
+/** Kori de cuerpo entero en la pose pedida (un archivo de public/kora), listo para un <img>. */
+export function koriPoseOg(archivo: string): Promise<string> {
+  return readFile(join(process.cwd(), "public/kora", archivo), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
+}
+
 let logo: Promise<string> | null = null;
 /** El logo completo (moneda y palabra), listo para un <img>. */
 export function logoOg(): Promise<string> {
