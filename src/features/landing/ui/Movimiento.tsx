@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { barraSeVuelveTarjeta, mosaicoDeFondo } from "./movimientoCierre";
+import { barraSeVuelveTarjeta, fondoDeOlas } from "./movimientoCierre";
 import { armarEscenario, entradaHero, fraseAlBajar } from "./movimientoEscenario";
 
 /**
@@ -54,9 +54,9 @@ export function Movimiento() {
       const cierre = document.querySelector<HTMLElement>("[data-cierre]");
       if (cierre) {
         const letras = todos("[data-letras] .lt");
-        // El fondo de píxeles se arma al bajar y se enciende cerca del cursor; en escritorio, además, la barra de arriba crece hasta ser la
+        // El fondo de olas aparece al bajar y se agita cerca del cursor; en escritorio, además, la barra de arriba crece hasta ser la
         // tarjeta de la lista de espera (y es ahí donde entran sus letras y sus partes). Fuera de escritorio todo entra solo, sin anclarse.
-        const mosaico = mosaicoDeFondo(cierre, puntero, !desktop);
+        const mosaico = fondoDeOlas(cierre, !desktop);
         arrastrables.push({ kill: mosaico.kill });
         if (desktop) barraSeVuelveTarjeta(cierre, mosaico.progreso);
         else {

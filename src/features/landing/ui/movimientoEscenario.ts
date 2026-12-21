@@ -20,35 +20,22 @@ const poner = (nombre: string, texto: string) => {
 /** Al cargar, en cualquier tamaño: el titular sube, el marcador se dibuja  */
 export function entradaHero() {
   if (!e("l1")) return;
-  gsap.from([e("l1"), e("l2"), e("l3")], { yPercent: 70, autoAlpha: 0, stagger: 0.12, duration: 1, ease: "power3.out" });
-  gsap.fromTo(e("marca"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, delay: 0.9, ease: "power3.inOut" });
-  gsap.from([e("hs"), e("hb")], { y: 30, autoAlpha: 0, stagger: 0.12, duration: 0.9, delay: 0.5 });
-  gsap.from(e("pil"), { y: 24, autoAlpha: 0, duration: 0.8, delay: 0.3 });
-  // Las manos y la moneda: entran cada una por su lado y después flotan sin parar
-  const [mano, caja, moneda] = [e("hv-mano"), e("hv-caja"), e("hv-moneda")];
-  if (mano && caja && moneda) {
-    // Siguen un poco al cursor, cada capa con su profundidad (en % de su tamaño, aparte de la flotación)
-    if (matchMedia("(pointer: fine)").matches) {
-      const capas = [
-        { el: mano, k: -1.6 },
-        { el: caja, k: 1.6 },
-        { el: moneda, k: 3.4 },
-      ].map(({ el, k }) => ({ k, x: gsap.quickTo(el, "xPercent", { duration: 0.9, ease: "power3.out" }), y: gsap.quickTo(el, "yPercent", { duration: 0.9, ease: "power3.out" }) }));
-      window.addEventListener("pointermove", (ev) => {
-        const nx = ev.clientX / window.innerWidth - 0.5;
-        const ny = ev.clientY / window.innerHeight - 0.5;
-        capas.forEach((c) => {
-          c.x(nx * c.k);
-          c.y(ny * c.k);
-        });
-      });
-    }
-    const flotar = (el: HTMLElement, y: number, giro: number, dur: number) =>
-      gsap.to(el, { y, rotation: giro, duration: dur, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    gsap.from(caja, { x: 120, y: -90, rotation: 6, autoAlpha: 0, duration: 1.3, delay: 0.5, ease: "power3.out", onComplete: () => void flotar(caja, -16, -1.2, 3.1) });
-    gsap.from(mano, { x: -120, y: 90, rotation: -6, autoAlpha: 0, duration: 1.3, delay: 0.65, ease: "power3.out", onComplete: () => void flotar(mano, 14, 1, 3.6) });
-    gsap.from(moneda, { y: -170, scale: 0.5, rotation: -50, autoAlpha: 0, duration: 1.2, delay: 1.1, ease: "back.out(1.7)", onComplete: () => void flotar(moneda, -22, 7, 2.3) });
-  }
+  // El recorte del resaltado se quita: las palabras entran enteras, sin bordes que las corten
+  gsap.set(e("marca"), { clipPath: "none" });
+  // El título entra como un solo bloque (sin palabra por palabra), para que no se sienta cortado
+  gsap.from(document.querySelector(".esc-h1"), { y: 24, autoAlpha: 0, duration: 1, ease: "power2.out", clearProps: "transform,opacity,visibility" });
+  gsap.from([e("hs"), e("hb")], { scale: 0.85, autoAlpha: 0, stagger: 0.12, duration: 0.8, delay: 0.5, ease: "power2.out" });
+  // Las tarjetas del hero suben una tras otra y la cifra cuenta
+  gsap.from(todos("bn"), { y: 90, autoAlpha: 0, duration: 1.1, stagger: 0.18, delay: 0.5, ease: "power3.out" });
+  todos("bn-num").forEach((el) => {
+    const final = el.textContent ?? "";
+    const n = Number(el.dataset.n ?? 0);
+    const valor = { v: 0 };
+    gsap.to(valor, { v: n, duration: 1.4, delay: 0.9, ease: "power2.out", onUpdate: () => void (el.textContent = formatearDolaresSueltos(valor.v)), onComplete: () => void (el.textContent = final) });
+  });
+  // La barra de arriba: plana sobre el hero y píldora de vidrio al bajar
+  const barra = e("nav");
+  if (barra) ScrollTrigger.create({ start: 60, end: "max", onToggle: (st) => barra.classList.toggle("p", st.isActive) });
   // Kori no aparece en el hero: la moneda de la ilustración es la que abre el círculo
 }
 
@@ -62,7 +49,7 @@ export function fraseAlBajar() {
     .map((w) => `<span>${w}</span>`)
     .join(" ");
   gsap.to(frase.querySelectorAll("span"), {
-    color: "var(--color-tinta-12)",
+    color: "#fff",
     stagger: 0.1,
     ease: "none",
     scrollTrigger: { trigger: frase, start: "top 75%", end: "bottom 45%", scrub: true },
@@ -101,27 +88,24 @@ export function armarEscenario(lenis: Lenis): () => void {
   pasos.forEach((p) => p.classList.toggle("on", (pasosPor.get(p) ?? 0) === 0));
 
   gsap.set(e("app"), { xPercent: -50, yPercent: -50 });
-  gsap.set(todos("antes").concat(todos("despues")), { yPercent: -50 });
   gsap.set(e("ficha"), { yPercent: 105 });
   gsap.set(todos("producto"), { flexBasis: "31.5%" });
 
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
-    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1400%", scrub: 0.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: e("escenario"), start: "top top", end: "+=1150%", scrub: 0.5, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
   });
-  tl.addLabel("antes", 1.7).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 15.3);
+  tl.addLabel("antes", 1.7).addLabel("comoFunciona", 7.7).addLabel("tienda", 6.6).addLabel("pedido", 11.8).addLabel("cuentas", 14.2);
   const nota = (nombre: string, tiempo: number, dx: number) => tl.fromTo(e(`co-${nombre}`), { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.45 }, tiempo);
   const fuera = (nombres: string[], tiempo: number) => tl.to(nombres.map((n) => e(`co-${n}`)), { autoAlpha: 0, duration: 0.3 }, tiempo);
 
   // 1. El hero se despide ordenado (todo sube y se va) y de un punto del hero nace un círculo que crece hasta cubrir toda la pantalla. Kori no viaja: aparece quieto en su rincón cuando el círculo ya llenó todo
-  const kori = e("kori");
   const lima = e("lima");
   const circulo = { r: 0 };
   const esc = e("escenario");
-  // Kori vive en su rincón (arriba a la derecha) desde el principio, escondido; su posición de base es ese punto (--kx y --ky en escenario.css)
-  const rincon = () => ({ x: (esc?.clientWidth ?? window.innerWidth) - 100 - (kori?.offsetLeft ?? 0), y: 160 - (kori?.offsetTop ?? 0) });
-  tl.set(kori, { x: () => rincon().x, y: () => rincon().y, scale: 1, rotation: 0, autoAlpha: 0 }, 0)
-    .to([e("pil"), e("l1"), e("l2"), e("l3"), e("hs"), e("hb"), e("hv")], { y: -50, autoAlpha: 0, stagger: 0.05, duration: 0.5 }, 0.1)
+  // El círculo nace en un punto fijo arriba a la derecha (donde estaba la moneda)
+  const origen = () => ({ x: (esc?.clientWidth ?? window.innerWidth) - 120, y: 190 });
+  tl.to([e("l1"), e("l2"), e("l3"), e("hs"), e("hb")], { y: -50, autoAlpha: 0, stagger: 0.04, duration: 0.3, ease: "power2.in" }, 0.05)
     .to(
       circulo,
       {
@@ -129,38 +113,39 @@ export function armarEscenario(lenis: Lenis): () => void {
         r: () => {
           const w = esc?.clientWidth ?? 0;
           const h = esc?.clientHeight ?? 0;
-          const ox = kori?.offsetLeft ?? 0;
-          const oy = kori?.offsetTop ?? 0;
+          const { x: ox, y: oy } = origen();
           return Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy)) + 32;
         },
         duration: 1,
         ease: "power2.inOut",
         onUpdate: () => {
-          if (!lima || !kori || !esc) return;
-          lima.style.clipPath = `circle(${circulo.r}px at ${kori.offsetLeft}px ${kori.offsetTop}px)`;
+          if (!lima || !esc) return;
+          const { x, y } = origen();
+          lima.style.clipPath = `circle(${circulo.r}px at ${x}px ${y}px)`;
         },
       },
-      0.1,
-    )
-    .fromTo(kori, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.3);
+      0.4,
+    );
 
-  // 2. El problema: cada cosa de antes (chat, cuaderno, nota) se tacha, se endereza, y al lado aparece lo que hace Kora
-  tl.to(e("prob"), { autoAlpha: 1, duration: 0.3 }, 1.7).fromTo(todos("fila"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.35 }, 1.9);
-  todos("fila").forEach((fila, i) => {
-    const inicio = 2.6 + i * 0.5;
-    const antes = fila.querySelector<HTMLElement>('[data-e="antes"]');
-    const despues = fila.querySelector<HTMLElement>('[data-e="despues"]');
-    tl.to(antes, { "--x": 1, duration: 0.25 }, inicio)
-      .to(antes, { rotation: 0, opacity: 0.45, duration: 0.35 }, inicio + 0.3)
-      .fromTo(despues, { autoAlpha: 0, x: -30, scale: 0.94 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, inicio + 0.4);
+  // 2. El problema: tres objetos de antes (un chat, una hoja de cuaderno, una nota) aparecen torcidos y, uno tras otro, giran para mostrar lo que hace Kora en su lugar
+  const giros = todos("giro");
+  const torcidas = [-3, 2, -1.5];
+  tl.to(e("prob"), { autoAlpha: 1, duration: 0.3 }, 1.7)
+    .fromTo(e("prob")?.querySelector("h2") ?? null, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8)
+    .fromTo(todos("fila"), { autoAlpha: 0, y: 60, rotation: (i: number) => torcidas[i] * 2 }, { autoAlpha: 1, y: 0, rotation: (i: number) => torcidas[i], stagger: 0.14, duration: 0.5, ease: "power3.out" }, 2.1);
+  giros.forEach((giro, i) => {
+    const inicio = 2.7 + i * 0.55;
+    tl.to(giro, { rotationY: 180, duration: 0.7, ease: "power3.inOut" }, inicio).to(todos("fila")[i], { rotation: 0, duration: 0.7 }, inicio);
   });
 
   // 3. El círculo se encoge hasta ser la ventana de la tienda
   tl.set(e("limawin"), { display: "block", clipPath: "inset(0px 0px 0px 0px round 0px)" }, 5.4)
     .set(e("lima"), { display: "none" }, 5.4)
+    // El hero ya quedó tapado por la ventana: se esconde del todo, para que al final, cuando el fondo se funde, no se vea su fondo por detrás
+    .set(e("hero"), { autoAlpha: 0 }, 6.3)
     .set(e("escenario"), { backgroundColor: "var(--color-noche-1)" }, 5.4)
+    .to(e("fondo"), { autoAlpha: 1, duration: 0.6 }, 5.6)
     .to(e("prob"), { autoAlpha: 0, duration: 0.4 }, 5.4)
-    .to(e("kori"), { autoAlpha: 0, scale: 0.7, duration: 0.4 }, 5.4)
     .to(
       e("limawin"),
       { clipPath: () => `inset(${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px ${(window.innerHeight - H()) / 2}px ${(window.innerWidth - W()) / 2}px round 22px)`, duration: 1.1 },
@@ -196,66 +181,83 @@ export function armarEscenario(lenis: Lenis): () => void {
   nota("cobro", 10.8, -24);
   fuera(["compran", "cobro"], 11.6);
 
-  // 6. El celular vuelve a ser panel: el pedido, sus abonos y el seguimiento
-  tl.to(e("ficha"), { yPercent: 105, duration: 0.3 }, 11.6)
-    .to(e("s1"), { autoAlpha: 0, duration: 0.4 }, 11.8)
-    .to(e("app"), { width: W, height: H, borderRadius: 14, "--tel": 0, duration: 1 }, 11.8)
-    .add(() => poner("url", t.pedido.url), 12.0)
-    .to(e("s2"), { autoAlpha: 1, duration: 0.4 }, 12.4);
-  nota("comprobante", 12.6, -24);
+  // Los pasos 6 y 7 (pedido y cuentas) van más ligeros: tiempos y duraciones al 70 % de como se escribieron, y en cada uno solo brilla la tarjeta que cuenta el dato
+  // a(x): cuándo empieza algo (el tramo arranca en 11.6); d(x): cuánto dura
+  const a = gsap.utils.mapRange(11.6, 12.6, 11.6, 12.3);
+  const d = gsap.utils.mapRange(0, 1, 0, 0.7);
+  const brillo = (nombres: string[], opacidad: number, tiempo: number) => tl.to(nombres.map((n) => e(n)), { opacity: opacidad, duration: d(0.4) }, tiempo);
+
+  // 6. El celular vuelve a ser panel: el pedido, sus abonos (el dato es el saldo en $0) y el seguimiento
+  tl.to(e("ficha"), { yPercent: 105, duration: d(0.3) }, a(11.6))
+    .to(e("s1"), { autoAlpha: 0, duration: d(0.4) }, a(11.8))
+    .to(e("app"), { width: W, height: H, borderRadius: 14, "--tel": 0, duration: d(1) }, a(11.8))
+    .add(() => poner("url", t.pedido.url), a(12.0))
+    .to(e("s2"), { autoAlpha: 1, duration: d(0.4) }, a(12.4));
+  nota("comprobante", a(12.6), -24);
   const abono = { v: 0 };
   const pagado = (v: number) => ped.total - gananciaEnElConteo(ped.abono1, Math.min(1, v)) - gananciaEnElConteo(ped.abono2, Math.max(0, v - 1));
-  tl.to(e("abono1"), { autoAlpha: 1, duration: 0.3 }, 13)
-    .to(e("abono2"), { autoAlpha: 1, duration: 0.3 }, 13.7)
-    .to(e("barra"), { width: `${(ped.abono1 / ped.total) * 100}%`, duration: 0.5 }, 13)
-    .to(e("barra"), { width: "100%", duration: 0.5 }, 13.7)
-    .to(abono, { v: 2, duration: 1.2, ease: "none", onUpdate: () => poner("saldo", dolares(pagado(abono.v) as Centavos)) }, 13);
-  tl.fromTo(e("seguimiento"), { autoAlpha: 0, x: 70, rotation: 9 }, { autoAlpha: 1, x: 0, rotation: 3, duration: 0.6 }, 13.8);
-  nota("seguimiento", 14.2, 24);
+  brillo(["c-productos", "c-envio"], 0.3, a(12.9));
+  tl.to(e("abono1"), { autoAlpha: 1, duration: d(0.3) }, a(13))
+    .to(e("abono2"), { autoAlpha: 1, duration: d(0.3) }, a(13.7))
+    .to(e("barra"), { width: `${(ped.abono1 / ped.total) * 100}%`, duration: d(0.5) }, a(13))
+    .to(e("barra"), { width: "100%", duration: d(0.5) }, a(13.7))
+    // El saldo baja junto con cada abono y llega a $0 cuando el segundo termina de aparecer
+    .to(abono, { v: 1, duration: d(0.3), ease: "none", onUpdate: () => poner("saldo", dolares(pagado(abono.v) as Centavos)) }, a(13))
+    .to(abono, { v: 2, duration: d(0.3), ease: "none", onUpdate: () => poner("saldo", dolares(pagado(abono.v) as Centavos)) }, a(13.7));
+  tl.fromTo(e("seguimiento"), { autoAlpha: 0, x: 70, rotation: 9 }, { autoAlpha: 1, x: 0, rotation: 3, duration: d(0.6) }, a(13.8));
+  nota("seguimiento", a(14.2), 24);
   const avance = { v: 0 };
   tl.to(
     avance,
     {
       v: 1,
-      duration: 0.9,
+      duration: d(0.9),
       ease: "none",
       onUpdate: () => {
         const n = Math.floor(avance.v * 3.999);
         pasos.forEach((p) => p.classList.toggle("on", (pasosPor.get(p) ?? 0) <= n));
       },
     },
-    14.2,
+    a(14.2),
   );
-  fuera(["comprobante", "seguimiento"], 15.1);
-  tl.to(e("seguimiento"), { autoAlpha: 0, x: 40, duration: 0.4 }, 15.1);
+  fuera(["comprobante", "seguimiento"], a(15.1));
+  tl.to(e("seguimiento"), { autoAlpha: 0, x: 40, duration: d(0.4) }, a(15.1));
 
-  // 7. Tus cuentas: del precio a lo que te queda, el mes y el balance
-  tl.to(e("s2"), { autoAlpha: 0, duration: 0.4 }, 15.3)
-    .add(() => poner("url", t.cuentas.url), 15.5)
-    .to(e("s3"), { autoAlpha: 1, duration: 0.4 }, 15.7);
+  // 7. Tus cuentas: el dato es lo que te queda del bolso (de $38 a $12); después, el mes y el balance
+  tl.to(e("s2"), { autoAlpha: 0, duration: d(0.4) }, a(15.3))
+    .add(() => poner("url", t.cuentas.url), a(15.5))
+    .to(e("s3"), { autoAlpha: 1, duration: d(0.4) }, a(15.7))
+    .fromTo(e("c-mes"), { opacity: 1 }, { opacity: 0.3, duration: d(0.3) }, a(15.7));
   const cuenta = { v: 0 };
   const segmentos = todos("seg");
   tl.to(
     cuenta,
     {
       v: 1,
-      duration: 1.1,
+      duration: d(1.1),
       ease: "none",
       onUpdate: () => {
         poner("ganancia", dolares((bolso.precio - gananciaEnElConteo((bolso.precio - bolso.ganancia) as Centavos, cuenta.v)) as Centavos));
         poner("ganancia-texto", cuenta.v >= 1 ? t.cuentas.teQueda : t.cuentas.precioVenta);
       },
     },
-    16,
+    a(16),
   );
-  segmentos.forEach((s, i) => tl.fromTo(s, { width: 0 }, { width: `${s.dataset.w}`, duration: i === 0 ? 0.5 : 0.3 }, [16, 16.5, 16.8][i]));
-  tl.to(e("ganancia"), { color: "var(--color-turquesa-11)", duration: 0.3 }, 17);
-  todos("semana").forEach((b, i) => tl.fromTo(b, { height: 0 }, { height: `calc(${b.dataset.h} * 0.58)`, duration: 0.5 }, 16.4 + i * 0.12));
-  nota("costo", 16.2, -24);
-  todos("barra-producto").forEach((b, i) => tl.fromTo(b, { width: 0 }, { width: `${b.dataset.w}`, duration: 0.5 }, 17.2 + i * 0.12));
-  tl.fromTo(todos("chip"), { autoAlpha: 0 }, { autoAlpha: 1, stagger: 0.15, duration: 0.3 }, 18.1);
-  nota("balance", 18.4, 24);
-  tl.to({}, { duration: 1.2 });
+  segmentos.forEach((s, i) => tl.fromTo(s, { width: 0 }, { width: `${s.dataset.w}`, duration: d(i === 0 ? 0.5 : 0.3) }, a([16, 16.5, 16.8][i])));
+  tl.to(e("ganancia"), { color: "var(--color-turquesa-11)", duration: d(0.3) }, a(17));
+  nota("costo", a(16.2), -24);
+  brillo(["c-mes"], 1, a(17.1));
+  brillo(["c-bolso"], 0.45, a(17.1));
+  todos("barra-producto").forEach((b, i) => tl.fromTo(b, { width: 0 }, { width: `${b.dataset.w}`, duration: d(0.5) }, a(17.2 + i * 0.12)));
+  tl.fromTo(todos("chip"), { autoAlpha: 0 }, { autoAlpha: 1, stagger: d(0.15), duration: d(0.3) }, a(18.1));
+  nota("balance", a(18.4), 24);
+  // Para soltar la escena sin corte: las notas se van y la cámara "entra" en la pantalla: el escritorio crece hasta llenar todo, se funde y el fondo se aclara al azul de lo que sigue
+  fuera(["costo", "balance"], a(19));
+  // La pantalla se agranda y se funde justo cuando termina el tramo (sin tiempo muerto), y el fondo ya es del color de "Y además": no queda un vacío antes de que entre
+  tl.to(e("app"), { scale: 2.4, duration: 0.5, ease: "power2.in" }, a(19.1))
+    .to(e("app"), { autoAlpha: 0, duration: 0.25, ease: "none" }, a(19.1) + 0.3)
+    .to(e("seguimiento"), { autoAlpha: 0, scale: 1.3, duration: 0.3, ease: "power2.in" }, a(19.1))
+    .to(e("fondo"), { autoAlpha: 0, duration: 0.3, ease: "none" }, a(19.1) + 0.3);
 
   // La barra marca dónde vas
   // La barra sigue el orden de la página: Cómo funciona (desde la tienda hasta tus cuentas), Qué incluye, Preguntas frecuentes
@@ -291,7 +293,7 @@ export function armarEscenario(lenis: Lenis): () => void {
     return fijo ? (id === "lista" ? fijo.end - 4 : fijo.start) : el.getBoundingClientRect().top + window.scrollY - 72;
   };
   const clic = (ev: Event) => {
-    const enlace = (ev.target as HTMLElement).closest<HTMLAnchorElement>(".esc-nav .ls a");
+    const enlace = (ev.target as HTMLElement).closest<HTMLAnchorElement>('.esc-nav .ls a, a[href="#lista"]');
     if (!enlace) return;
     const parada = enlace.dataset.ir;
     const destino = parada ? null : inicioDe((enlace.getAttribute("href") ?? "").slice(1));

@@ -3,108 +3,22 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
  * El final de la portada (Secciones.tsx, `Cierre`): la barra de arriba crece hasta ser la tarjeta de la lista de espera, y de fondo se
- * arma un mosaico de píxeles que se enciende donde pasa el cursor. No pinta nada del HTML: lee los `data-*`.
+ * aparece un fondo de olas que se agita donde pasa el cursor. No pinta nada del HTML: lee los `data-*`.
  */
-
-const PASO = 30; // lado de cada píxel del mosaico, en px
-
-type Celda = { umbral: number; tono: number; energia: number };
-
-/** Un tono de la paleta de Kora, leído de los tokens de globals.css para no repetir hexadecimales. */
-const tokens = (nombres: string[]) => {
-  const css = getComputedStyle(document.documentElement);
-  return nombres.map((n) => css.getPropertyValue(n).trim());
-};
 
 /**
- * El mosaico: una cuadrícula de píxeles que se va llenando en orden al azar según `progreso.p` (0 a 1) y que, con puntero, se enciende
- * en lima cerca del cursor y se apaga despacio. Solo dibuja mientras la sección está a la vista.
+ * El fondo de olas (MicroSlats, en Secciones.tsx): aparece a medida que avanza `progreso.p` (0 a 1), el mismo avance con el que la barra
+ * se vuelve tarjeta. No dibuja nada: solo regula la opacidad del contenedor `[data-fondo]`. Con `estatico` queda completo desde el inicio.
  */
-export function mosaicoDeFondo(cierre: HTMLElement, conPuntero: boolean, estatico = false) {
-  const lienzo = cierre.querySelector<HTMLCanvasElement>("[data-pixeles]");
-  const ctx = lienzo?.getContext("2d");
+export function fondoDeOlas(cierre: HTMLElement, estatico = false) {
+  const fondo = cierre.querySelector<HTMLElement>("[data-fondo]");
   const progreso = { p: estatico ? 1 : 0 };
-  if (!lienzo || !ctx) return { progreso, kill: () => {} };
-
-  const [suave, medio, fuerte, lima, limaClaro] = tokens(["--color-violeta-4", "--color-violeta-5", "--color-violeta-9", "--color-lima-9", "--color-lima-5"]);
-  const paleta = [suave, suave, suave, suave, suave, medio, medio, medio, medio, limaClaro, limaClaro, fuerte];
-  let columnas = 0;
-  let filas = 0;
-  let celdas: Celda[] = [];
-  const cursor = { x: -9999, y: -9999 };
-
-  const medir = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const ancho = lienzo.offsetWidth;
-    const alto = lienzo.offsetHeight;
-    lienzo.width = ancho * dpr;
-    lienzo.height = alto * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    columnas = Math.ceil(ancho / PASO);
-    filas = Math.ceil(alto / PASO);
-    celdas = Array.from({ length: columnas * filas }, () => ({ umbral: Math.random(), tono: Math.floor(Math.random() * paleta.length), energia: 0 }));
-  };
-  medir();
-
-  const pintar = () => {
-    ctx.clearRect(0, 0, lienzo.offsetWidth, lienzo.offsetHeight);
-    const R = 130;
-    for (let f = 0; f < filas; f++) {
-      for (let c = 0; c < columnas; c++) {
-        const celda = celdas[f * columnas + c];
-        const x = c * PASO;
-        const y = f * PASO;
-        if (conPuntero) {
-          const d = Math.hypot(x + PASO / 2 - cursor.x, y + PASO / 2 - cursor.y);
-          if (d < R) celda.energia = Math.max(celda.energia, 1 - d / R);
-        }
-        celda.energia *= 0.93;
-        // La cuadrícula se llena en orden al azar; las celdas del borde de la zona llena aparecen creciendo
-        const aparece = Math.min(1, Math.max(0, (progreso.p * 1.25 - celda.umbral) * 6));
-        const e = celda.energia;
-        if (aparece <= 0.01 && e < 0.02) continue;
-        const lado = (PASO - 2) * Math.min(1, aparece) * (1 + e * 0.12);
-        const off = (PASO - lado) / 2;
-        ctx.fillStyle = e > 0.18 ? lima : paleta[celda.tono];
-        ctx.globalAlpha = e > 0.18 ? Math.min(1, 0.45 + e) : 1;
-        ctx.fillRect(x + off, y + off, lado, lado);
-      }
-    }
-    ctx.globalAlpha = 1;
-  };
-
-  const mover = (ev: PointerEvent) => {
-    const r = lienzo.getBoundingClientRect();
-    cursor.x = ev.clientX - r.left;
-    cursor.y = ev.clientY - r.top;
-  };
-  let activo = false;
-  const vista = ScrollTrigger.create({
-    trigger: cierre,
-    start: "top bottom",
-    end: "bottom top",
-    refreshPriority: -1,
-    onToggle: (s) => {
-      if (s.isActive && !activo) {
-        activo = true;
-        gsap.ticker.add(pintar);
-      } else if (!s.isActive && activo) {
-        activo = false;
-        gsap.ticker.remove(pintar);
-      }
-    },
-  });
-  window.addEventListener("resize", medir);
-  if (conPuntero) window.addEventListener("pointermove", mover);
-  return {
-    progreso,
-    kill: () => {
-      if (activo) gsap.ticker.remove(pintar);
-      vista.kill();
-      window.removeEventListener("resize", medir);
-      window.removeEventListener("pointermove", mover);
-    },
-  };
+  if (!fondo) return { progreso, kill: () => {} };
+  const pintar = () => void (fondo.style.opacity = String(Math.min(1, progreso.p)));
+  pintar();
+  if (estatico) return { progreso, kill: () => {} };
+  gsap.ticker.add(pintar);
+  return { progreso, kill: () => gsap.ticker.remove(pintar) };
 }
 
 /**
@@ -113,10 +27,20 @@ export function mosaicoDeFondo(cierre: HTMLElement, conPuntero: boolean, estatic
  * Mientras tanto el mosaico de píxeles se va armando (`progreso.p`).
  */
 export function barraSeVuelveTarjeta(cierre: HTMLElement, progreso: { p: number }) {
-  const barra = document.querySelector<HTMLElement>('[data-e="nav"]');
+  const original = document.querySelector<HTMLElement>('[data-e="nav"]');
   const caja = cierre.querySelector<HTMLElement>("[data-ticket]");
   const tarjeta = cierre.querySelector<HTMLElement>("[data-ticket-in]");
-  if (!barra || !caja || !tarjeta) return;
+  if (!original || !caja || !tarjeta) return;
+
+  // La que se estira es una copia de la barra (en pastilla, oculta hasta que el cierre se ancla): así la barra real, que arriba es plana y al bajar
+  // una píldora de vidrio (movimientoEscenario.ts), no se queda con medidas de esta animación
+  document.querySelectorAll(".esc-nav-clon").forEach((c) => c.remove());
+  const barra = original.cloneNode(true) as HTMLElement;
+  barra.removeAttribute("data-e");
+  barra.setAttribute("aria-hidden", "true");
+  barra.setAttribute("inert", "");
+  barra.classList.add("p", "esc-nav-clon");
+  document.body.appendChild(barra);
 
   const partes = Array.from(cierre.querySelectorAll<HTMLElement>("[data-card-item]"));
   const letras = Array.from(cierre.querySelectorAll<HTMLElement>("[data-letras] .lt"));
@@ -141,7 +65,8 @@ export function barraSeVuelveTarjeta(cierre: HTMLElement, progreso: { p: number 
     end: "top top",
     refreshPriority: -1,
     onUpdate: (s) => {
-      if (!tl.scrollTrigger?.isActive) progreso.p = ENTRADA * s.progress;
+      // Solo antes de anclarse: al llegar arriba (progress 1) el mosaico pasa a manos de la línea de tiempo de abajo
+      if (s.progress < 1) progreso.p = ENTRADA * s.progress;
     },
   });
   const tl = gsap.timeline({
@@ -150,15 +75,23 @@ export function barraSeVuelveTarjeta(cierre: HTMLElement, progreso: { p: number 
   });
   // El mosaico sigue armándose durante todo el recorrido
   tl.fromTo(progreso, { p: ENTRADA }, { p: 1, duration: 0.85, immediateRender: false }, 0)
-    // Los enlaces se funden mientras la barra empieza a abrirse
-    .to(hijos, { autoAlpha: 0, duration: 0.1, ease: "power1.out" }, 0)
-    // La barra se deforma (centrada) hasta la tarjeta, y siempre oscura, igual que la tarjeta
-    .to(barra, { top: () => destino().y, width: () => destino().w, height: () => destino().h, borderRadius: 28, boxShadow: "0 50px 90px -40px rgb(30 20 88 / 0.55)", duration: 0.42, ease: "power2.inOut" }, 0)
-    // Relevo en cruce: la tarjeta real aparece mientras la barra aún está, sin momento vacío
-    .to(tarjeta, { autoAlpha: 1, duration: 0.08, ease: "none" }, 0.34)
-    .set(barra, { autoAlpha: 0 }, 0.43)
-    .to(letras, { yPercent: 0, rotate: 0, duration: 0.16, ease: "back.out(1.8)", stagger: 0.01 }, 0.34)
-    .to(partes, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out", stagger: 0.04 }, 0.36)
+    // Los enlaces se funden despacio mientras la barra empieza a abrirse
+    .to(hijos, { autoAlpha: 0, duration: 0.16, ease: "power1.out" }, 0)
+    // La barra cae como una gota: primero se ensancha y se redondea, y el alto "se descuelga" un poco después, pasándose un pelo y asentándose
+    .to(barra, { top: () => destino().y, duration: 0.6, ease: "power2.inOut" }, 0)
+    .to(barra, { width: () => destino().w, borderRadius: 28, duration: 0.5, ease: "power3.out" }, 0)
+    .to(barra, { height: () => destino().h, duration: 0.62, ease: "back.out(1.6)" }, 0.06)
+    // Relevo en cruce: la tarjeta real se funde encima de la barra, que ya tiene su mismo color; al asentarse la gota, la copia se esconde (onUpdate)
+    .to(tarjeta, { autoAlpha: 1, duration: 0.2, ease: "power1.inOut" }, 0.46)
+    .to(letras, { yPercent: 0, rotate: 0, duration: 0.18, ease: "back.out(1.8)", stagger: 0.01 }, 0.56)
+    .to(partes, { autoAlpha: 1, y: 0, duration: 0.16, ease: "power2.out", stagger: 0.04 }, 0.58)
     .to({}, { duration: 0.3 });
+  // Mientras la animación corre, la copia se ve y la barra real se esconde; al volver arriba pasa lo contrario
+  tl.eventCallback("onUpdate", () => {
+    const activa = tl.progress() > 0;
+    barra.classList.toggle("on", activa);
+    barra.classList.toggle("fin", tl.time() >= 0.7);
+    original.classList.toggle("en-cierre", activa);
+  });
   return tl;
 }

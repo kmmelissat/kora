@@ -1,11 +1,14 @@
+import { StarBorder } from "./StarBorder";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { BOLSO_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, SEMANAS_EJEMPLO, aDolares, type Centavos } from "@/domain";
+import { BOLSO_EJEMPLO, MES_EJEMPLO, PEDIDO_EJEMPLO, RANKING_EJEMPLO, aDolares, type Centavos } from "@/domain";
 import { estiloBotonKora } from "@/components/ui/BotonesKora";
 import { Icon } from "@/components/ui/Icon";
 import { formatearDolares, formatearDolaresSueltos } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import "./escenario.css";
+import GhostFibers from "./GhostFibers";
+import GradientWaves from "./GradientWaves";
 import { Rodar } from "./Rodar";
 import { Foto, fotoDe } from "./Telefono";
 
@@ -20,7 +23,6 @@ const PRODUCTOS_TIENDA = ["Bolso de cuero", "Taza floral", "Zapatillas blancas 3
 type Tarjeta = { etiqueta?: string; antes?: string; estrellas: string };
 const tarjetaDe = (nombre: string) => (t.tienda.tarjetas as Record<string, Tarjeta>)[nombre];
 const MAXIMO = Math.max(...RANKING_EJEMPLO.map((p) => p.ganancia));
-const MAXIMO_SEMANA = Math.max(...SEMANAS_EJEMPLO);
 
 /** Cada palabra del titular en su propio tramo: sobre ellas caen las monedas del hero (ContadorHero.tsx). */
 const palabras = (texto: string) =>
@@ -33,6 +35,8 @@ const palabras = (texto: string) =>
         {i < todas.length - 1 ? " " : ""}
       </span>
     ));
+
+/** Alto de cada barra de la gráfica de la tarjeta (de lunes a domingo; el último es hoy). */
 
 const NOTA = (nombre: string, clases: string, arriba: number, extra?: ReactNode) => {
   const n = t.notas[nombre as keyof typeof t.notas];
@@ -73,11 +77,10 @@ export function Escenario() {
   return (
     <section data-e="escenario" className="esc" aria-label={textos.nombre}>
       <div data-e="hero" className="esc-hero">
+        <div className="aur-rayos" aria-hidden="true">
+          <GhostFibers glowColor="#19b5a5" secondaryColor="#6f55f1" lineColor="#c8f169" layers={3} twist={1.2} threads={72} fiberStyle="dots" depthOfField={0.85} hoverEffect="focus" intro />
+        </div>
         <div className="esc-izq">
-          <p data-e="pil" className="esc-pildora">
-            <span aria-hidden="true" />
-            {t.hero.etiqueta}
-          </p>
           <h1 className="esc-cal esc-h1">
             <span data-e="l1" className="esc-ln">
               {palabras(t.hero.linea1)}
@@ -98,22 +101,31 @@ export function Escenario() {
               {t.hero.apoyo}
             </p>
             <div data-e="hb" className="esc-bs">
-              <a href="#lista" data-cta="hero_lista" data-iman className={`${estiloBotonKora("primario")} bx esc-btn esc-cta`}>
+              <StarBorder
+                as="a"
+                href="#lista"
+                data-cta="hero_lista"
+                data-iman
+                color="#ffffff"
+                trailColor="#6f55f1"
+                backgroundColor="#c8f169"
+                borderColor="rgba(14, 31, 43, 0.12)"
+                radius={999}
+                thickness={2}
+                duration={3.6}
+                trailLength={0.35}
+                glow={0.5}
+                className={`${estiloBotonKora("primario")} bx esc-btn esc-cta`}
+              >
                 <Rodar>{t.hero.boton}</Rodar>
                 <span aria-hidden="true" className="bx-fl">
                   <span>↗</span>
                 </span>
-              </a>
+              </StarBorder>
             </div>
           </div>
         </div>
-        <div data-e="hv" className="esc-hv" aria-hidden="true">
-          {(["mano", "caja", "moneda"] as const).map((capa) => (
-            <Image key={capa} data-e={`hv-${capa}`} src={`/landing/hero-${capa}.webp`} alt="" width={1280} height={1024} priority sizes="(min-width: 1024px) 46vw, 0px" className="esc-hv-img" />
-          ))}
-        </div>
       </div>
-      <Image data-e="kori" src="/kora/kori-moneda.svg" alt="" width={200} height={200} priority className="esc-kori" />
       <div data-e="lima" className="esc-lima" aria-hidden="true" />
       <div data-e="limawin" className="esc-limawin" aria-hidden="true" />
 
@@ -121,23 +133,44 @@ export function Escenario() {
         <h2 className="esc-cal">{t.problema.titulo}</h2>
         <div className="esc-rows">
           {t.problema.filas.map((f, i) => (
-            <div key={f.antes} data-e="fila" className="esc-row">
-              <span data-e="antes" className={`esc-old k${i + 1}`}>
-                <small>{t.problema.rotulos[i]}</small>
-                {f.antes}
-              </span>
-              <span data-e="despues" className="esc-nw">
-                <i aria-hidden="true">
-                  <Icon nombre="check" className="size-4" />
-                </i>
-                {f.despues}
-              </span>
+            <div key={f.antes} data-e="fila" className={`esc-row esc-o${i + 1}`}>
+              <div data-e="giro" className="esc-giro">
+                <div className="esc-fa">
+                  <span className="esc-rot">{t.problema.rotulos[i]}</span>
+                  <div className="esc-obj">
+                    {f.objeto.map((l, j) => (
+                      <p key={l} className={j % 2 ? "y" : "m"}>
+                        {l}
+                      </p>
+                    ))}
+                  </div>
+                  <small>{f.antes}</small>
+                </div>
+                <div className="esc-re">
+                  <span className="esc-rot">{t.problema.conKora}</span>
+                  <b>{f.despues}</b>
+                  {f.kora.map((u) => (
+                    <div key={u.rotulo} className="esc-ui">
+                      <span>
+                        <small>{u.rotulo}</small>
+                        {u.valor}
+                      </span>
+                      <i aria-hidden="true">
+                        <Icon nombre="check" className="size-3.5" />
+                      </i>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       <div className="esc-dark">
+        <div data-e="fondo" className="esc-fondo" aria-hidden="true">
+          <GradientWaves horizonColor="#1e1458" waveColor="#6f55f1" crestColor="#ff8fb1" sheen={0.3} amplitude={2.2} speed={0.35} brightness={1.1} intro={false} />
+        </div>
         <div data-e="app" className="esc-app">
           <div data-e="bar" className="esc-bar" aria-hidden="true">
             <span className="esc-luces">
@@ -273,7 +306,7 @@ export function Escenario() {
                   <span className={`${estiloBotonKora("primario")} esc-btn-sm`}>{t.pedido.accion}</span>
                 </div>
                 <div className="esc-dos">
-                  <div className="esc-card">
+                  <div data-e="c-productos" className="esc-card">
                     <h4>{t.pedido.productos}</h4>
                     <div className="esc-rw">
                       <span className="t">
@@ -332,7 +365,7 @@ export function Escenario() {
                       </div>
                     </div>
                   </div>
-                  <div className="esc-card esc-envio">
+                  <div data-e="c-envio" className="esc-card esc-envio">
                     <h4>{t.pedido.envioTitulo}</h4>
                     <div>
                       <Icon nombre="camion" className="size-5" />
@@ -351,7 +384,7 @@ export function Escenario() {
             <div data-e="s3" id="cuentas" className="esc-scr">
               <Pestanas activa={t.cuentas.tabsActivo} />
               <div className="esc-3 esc-two">
-                <div className="esc-card">
+                <div data-e="c-bolso" className="esc-card">
                   <h3 className="esc-cal">{t.cuentas.producto}</h3>
                   <div className="esc-sm">{t.cuentas.subtitulo}</div>
                   <div data-e="ganancia" className="esc-big" style={{ marginTop: 10, color: "var(--color-turquesa-11)" }}>
@@ -385,20 +418,8 @@ export function Escenario() {
                       {t.cuentas.ganancia} {d(bolso.ganancia)}
                     </span>
                   </div>
-                  <h4 className="esc-sem-t">{t.cuentas.semanas}</h4>
-                  <div className="esc-sem">
-                    {SEMANAS_EJEMPLO.map((v, i) => (
-                      <div key={i}>
-                        <i data-e="semana" data-h={pct(v, MAXIMO_SEMANA)} style={{ "--h": pct(v, MAXIMO_SEMANA) } as CSSProperties} />
-                        <span>
-                          {t.cuentas.semana} {i + 1}
-                        </span>
-                        <b>{d(v)}</b>
-                      </div>
-                    ))}
-                  </div>
                 </div>
-                <div className="esc-card">
+                <div data-e="c-mes" className="esc-card">
                   <div className="esc-mesh">
                     <h3 className="esc-cal">{t.cuentas.mes}</h3>
                     <span className="esc-tag">{t.cuentas.periodo}</span>
