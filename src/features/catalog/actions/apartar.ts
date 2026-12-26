@@ -43,7 +43,7 @@ const TEXTO_ERROR: Record<ErrorApartar, string> = {
 
 /**
  * Si la tienda deja hacer eso desde la vitrina. La base solo conoce la llave general (comprar o apartar);
- * cuál de las dos está prendida se revisa acá.
+ * cuál de las dos está prendida se revisa aquí.
  */
 async function permite(slug: string, que: "comprar" | "apartar"): Promise<boolean> {
   const negocio = await obtenerNegocioPublico(createPublicClient(), slug);

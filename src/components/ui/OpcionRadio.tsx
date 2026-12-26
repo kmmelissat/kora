@@ -13,7 +13,7 @@ const comun =
   "group cursor-pointer border border-linea bg-superficie transition-[background-color,border-color,box-shadow] duration-150 hover:bg-hover-claro dark:hover:bg-noche-4 has-[:checked]:border-primary has-[:checked]:bg-violeta-2 dark:has-[:checked]:bg-violeta-12 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50";
 
 /**
- * Una opción de "elegí una". Es un radio de verdad (teclado y lectores de pantalla lo entienden); se dibuja al estilo Kora:
+ * Una opción de "elige una". Es un radio de verdad (teclado y lectores de pantalla lo entienden); se dibuja al estilo Kora:
  * borde fino y esquina suave; al elegirla el borde pasa a violeta, se tiñe de violeta suave y el círculo se llena con un check.
  */
 export function OpcionRadio({ titulo, ayuda, icono, forma = "pildora", ...input }: Props) {

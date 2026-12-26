@@ -37,7 +37,7 @@ export function HeroMercadito({
 }: {
   tiendas: number;
   totalProductos: number;
-  /** El comienzo del titular en un rubro ("Comida y postres de"); si no, "Comprale directo a" */
+  /** El comienzo del titular en un rubro ("Comida y postres de"); si no, "Cómprale directo a" */
   titulo?: string;
   /** Algo más debajo (por ejemplo, rubros sugeridos) */
   extra?: ReactNode;

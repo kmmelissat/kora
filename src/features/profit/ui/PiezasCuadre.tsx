@@ -84,9 +84,9 @@ export function DineroParado({
   sinCosto: number;
 }) {
   return (
-    <details id={id} open={abierto} className="group overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-gris-50 md:px-5 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ficha-amarillo">
+    <details id={id} open={abierto} className="group overflow-hidden rounded-tarjeta border border-linea bg-superficie">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-hover-claro dark:hover:bg-noche-4 md:px-5 [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lima-6 text-lima-12 dark:bg-lima-11 dark:text-white">
           <Icon nombre="reloj" className="size-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
@@ -105,11 +105,11 @@ export function DineroParado({
           {productos.slice(0, 8).map((p) => {
             const foto = fotos[p.id];
             return (
-              <li key={p.id} className="relative flex items-center gap-3 border-t border-linea px-4 py-3 first:border-t-0 hover:bg-gris-50 md:px-5">
+              <li key={p.id} className="relative flex items-center gap-3 border-t border-linea px-4 py-3 first:border-t-0 hover:bg-hover-claro dark:hover:bg-noche-4 md:px-5">
                 {foto ? (
-                  <Image src={urlFoto(foto)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-[14px] border border-linea object-cover" />
+                  <Image src={urlFoto(foto)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-[calc(var(--radius-tarjeta)-0.75rem)] border border-linea object-cover" />
                 ) : (
-                  <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-[14px] border border-linea bg-gris-100 text-texto-2">
+                  <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-[calc(var(--radius-tarjeta)-0.75rem)] border border-linea bg-tinta-3 dark:bg-noche-4 text-texto-2">
                     <Icon nombre="caja" className="size-5" />
                   </span>
                 )}

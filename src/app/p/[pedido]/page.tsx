@@ -35,7 +35,7 @@ export default function SeguimientoPage({ params, searchParams }: PageProps<"/p/
 
 /**
  * La página única del pedido: la que se ve justo después de comprar y a la que lleva el enlace de seguimiento.
- * (La vieja confirmación `/c/<tienda>/pedido/<id>` redirige acá.)
+ * (La vieja confirmación `/c/<tienda>/pedido/<id>` redirige aquí.)
  */
 async function Seguimiento({ params, searchParams }: Pick<PageProps<"/p/[pedido]">, "params" | "searchParams">) {
   await connection();

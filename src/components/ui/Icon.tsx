@@ -61,7 +61,7 @@ import {
   X,
 } from "lucide-react";
 
-// Los íconos de la app tienen nombre propio (en español); acá se decide cuál de Lucide es cada uno.
+// Los íconos de la app tienen nombre propio (en español); aquí se decide cuál de Lucide es cada uno.
 const iconos = {
   inicio: House,
   productos: Package,

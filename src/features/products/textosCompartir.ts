@@ -12,7 +12,7 @@ export function armarTextoPost(p: Datos, enlace: string): string {
   if (p.descripcion) lineas.push(p.descripcion);
   lineas.push(formatearDolares(p.precio));
   if (p.estado === "disponible") lineas.push(t.quedan(p.disponibles));
-  lineas.push("", t.pedilo(enlace));
+  lineas.push("", t.pídelo(enlace));
   return lineas.join("\n");
 }
 

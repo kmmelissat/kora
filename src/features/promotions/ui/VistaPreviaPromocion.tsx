@@ -69,7 +69,7 @@ export function VistaPreviaPromocion({
   llevas: AnalisisLlevasPagas | null;
   lleva: number;
   paga: number;
-  /** El precio de una unidad (el promedio de lo elegido), para el ejemplo de "llevá y pagá" */
+  /** El precio de una unidad (el promedio de lo elegido), para el ejemplo de "lleva y paga" */
   precioEjemplo: number | null;
   avisos: string[];
   pendientes: Pendiente[];

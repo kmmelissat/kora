@@ -61,6 +61,6 @@ describe("armarMensajeCobro", () => {
   it("sin cliente ni métodos sigue siendo un mensaje válido", () => {
     const m = armarMensajeCobro({ ...base, cliente: null, metodos: [] });
     expect(m).toContain("Hola! Este es tu pedido");
-    expect(m).not.toContain("Podés pagar por");
+    expect(m).not.toContain("Puedes pagar por");
   });
 });

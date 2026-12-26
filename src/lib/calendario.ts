@@ -60,7 +60,7 @@ export function diasEntre(desde: string, hasta: string): number {
   return Math.round((Date.UTC(b.año, b.mes - 1, b.dia) - Date.UTC(a.año, a.mes - 1, a.dia)) / 86_400_000);
 }
 
-/** El sábado de esa semana (los calendarios de acá empiezan en domingo); si el día ya es sábado, ese mismo. */
+/** El sábado de esa semana (los calendarios de aquí empiezan en domingo); si el día ya es sábado, ese mismo. */
 export function finDeSemana(iso: string): string {
   const f = leerIso(iso);
   if (!f) return iso;

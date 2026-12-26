@@ -28,6 +28,6 @@ export function indicacionDeTrato(trato: Trato): string {
     case "el":
       return 'Hablale en masculino ("bienvenido", "listo", "dueño").';
     default:
-      return 'Hablale sin género: evitá adjetivos y roles que marquen femenino o masculino ("te damos la bienvenida", "tenés todo listo", "quien lleva el negocio").';
+      return 'Hablale sin género: evita adjetivos y roles que marquen femenino o masculino ("te damos la bienvenida", "tienes todo listo", "quien lleva el negocio").';
   }
 }

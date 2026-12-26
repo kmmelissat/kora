@@ -529,6 +529,48 @@ export type Database = {
           },
         ]
       }
+      compra_material: {
+        Row: {
+          cantidad: number
+          creado_en: string
+          id: string
+          material_id: string
+          monto: number | null
+          negocio_id: string
+        }
+        Insert: {
+          cantidad: number
+          creado_en?: string
+          id?: string
+          material_id: string
+          monto?: number | null
+          negocio_id: string
+        }
+        Update: {
+          cantidad?: number
+          creado_en?: string
+          id?: string
+          material_id?: string
+          monto?: number | null
+          negocio_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compra_material_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "material"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "compra_material_negocio_id_fkey"
+            columns: ["negocio_id"]
+            isOneToOne: false
+            referencedRelation: "negocio"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       material: {
         Row: {
           creado_en: string

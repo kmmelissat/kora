@@ -247,7 +247,7 @@ function ListaFijos({
 
 /**
  * Los gastos que se pagan cada mes, con lo que suman. Solo se dibuja si hay alguno: se anotan desde «Registrar gasto»
- * con «Se repite cada mes», y acá se editan, pausan o quitan.
+ * con «Se repite cada mes», y aquí se editan, pausan o quitan.
  */
 export function SeccionGastosFijos({
   fijos,

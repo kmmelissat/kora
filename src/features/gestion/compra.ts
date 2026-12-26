@@ -25,7 +25,7 @@ export async function anotarCompra(
   nota: string,
 ): Promise<void> {
   if (!cuentaElegida || monto <= 0) return;
-  // Con tarjeta no sale de ninguna cuenta: sube lo que debés en la tarjeta
+  // Con tarjeta no sale de ninguna cuenta: sube lo que debes en la tarjeta
   if (cuentaElegida.startsWith("tarjeta:")) {
     const tarjeta = elegirTarjeta(await tarjetasDelNegocio(supabase, negocioId), cuentaElegida);
     if (tarjeta) await registrarCompraMercaderia(supabase, negocioId, { monto, tarjeta: tarjeta.id, nota: nota.slice(0, 120) });

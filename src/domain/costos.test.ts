@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costoPromedio, costoUnitario, desgloseDeFilas, repartirCostoTotal, costosPorUnidad, repartirCostosDeLote, gananciaDeLote, leerCantidad, costoDeMaterial, costoDeReceta } from "./costos";
+import { costoPromedio, costoUnitario, desgloseDeFilas, repartirCostoTotal, costosPorUnidad, repartirCostosDeLote, gananciaDeLote, leerCantidad, costoDeMaterial, costoDeReceta, costoDeOpcion } from "./costos";
 
 describe("desgloseDeFilas", () => {
   it("sin filas no hay desglose", () => {
@@ -216,5 +216,16 @@ describe("costos de una receta", () => {
     expect(costoDeReceta([{ precio: 500, cantidad: 0.25 }, { precio: 20, cantidad: 6 }], 12)).toBe(20);
     expect(costoDeReceta([{ precio: 500, cantidad: 1 }], 0)).toBe(500);
     expect(costoDeReceta([], 6)).toBe(0);
+  });
+});
+
+describe("costoDeOpcion", () => {
+  it("suma a la base lo que lleva de más la opción, entre lo que rinde", () => {
+    // base 630; las fresas cuestan 600 × 0.3 = 180 por tanda de 2 → 90 más
+    expect(costoDeOpcion(630, [{ precio: 600, cantidad: 0.3 }], 2)).toBe(720);
+  });
+
+  it("una opción sin extras cuesta lo de la base", () => {
+    expect(costoDeOpcion(630, [], 2)).toBe(630);
   });
 });

@@ -32,7 +32,7 @@ const BOTON_PRINCIPAL = "inline-flex h-12 flex-1 items-center justify-center rou
 const sirve = (m: Metodo, e: Entrega) => (m === "efectivo" ? e === "retiro" : m === "contra_entrega" ? e === "envio" : true);
 
 
-/** Comprar como en cualquier tienda en línea: tus datos, cómo lo recibís, cómo pagás y el total. O solo apartar. */
+/** Comprar como en cualquier tienda en línea: tus datos, cómo lo recibes, cómo pagas y el total. O solo apartar. */
 export function CompraForm({
   slug,
   lineas,
@@ -98,7 +98,7 @@ export function CompraForm({
 
   /** Pasa al paso siguiente solo si lo de este paso está completo; si no, muestra qué falta. */
   function siguiente() {
-    // La lista propia no es un <select>: su "falta elegir" se revisa acá
+    // La lista propia no es un <select>: su "falta elegir" se revisa aquí
     if (paso === 1 && entrega === "envio" && !departamento) {
       setFaltaDepartamento(true);
       setIntentos((n) => n + 1);

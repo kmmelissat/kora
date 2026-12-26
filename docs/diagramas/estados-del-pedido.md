@@ -1,6 +1,6 @@
 # Estados del pedido
 
-Generado por `src/domain/transicionesPedido.test.ts`. No se edita a mano: si cambia la regla, corré `pnpm diagramas`.
+Generado por `src/domain/transicionesPedido.test.ts`. No se edita a mano: si cambia la regla, corre `pnpm diagramas`.
 
 ```mermaid
 stateDiagram-v2

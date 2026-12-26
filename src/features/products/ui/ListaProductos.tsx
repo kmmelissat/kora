@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BotonKora } from "@/components/ui/BotonesKora";
+import { BotonIcono } from "@/components/ui/BotonIcono";
+import { useToast } from "@/components/ui/Toast";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
 import { pocoStock, porcentaje } from "@/domain";
+import { TARJETA_BASE } from "@/components/ui/tarjeta";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
@@ -25,33 +28,43 @@ function nombreDelFiltro(e: FiltroEstado) {
   return textos.estadosProducto[e];
 }
 
-type ResumenStock = { disponibles: number; apartadas: number; poco: boolean };
+type ResumenStock = { disponibles: number; apartadas: number; poco: boolean; total: number };
 
 // Stock: chip con el estado del producto (los mismos que las pestañas; amarillo si queda poco —el umbral es el del negocio—) y debajo cuánto queda.
-function Stock({ disponibles, apartadas, poco }: ResumenStock) {
+function Stock({ disponibles, apartadas, poco, total }: ResumenStock) {
   const estado = disponibles > 0 ? "disponible" : apartadas > 0 ? "apartado" : "vendido";
   const seAcaba = poco && disponibles > 0;
   const tono =
     estado === "vendido"
-      ? "bg-gris-100 text-chip-texto-neutro"
+      ? "bg-tinta-6 text-tinta-12 dark:bg-noche-6 dark:text-tinta-2"
       : estado === "apartado"
-        ? "bg-chip-amarillo text-chip-texto-amarillo"
+        ? "bg-celeste-6 text-celeste-12 dark:bg-celeste-11 dark:text-white"
         : poco
-          ? "bg-chip-amarillo text-chip-texto-amarillo"
-          : "bg-chip-celeste text-chip-texto-celeste";
+          ? "bg-lima-6 text-lima-12 dark:bg-lima-11 dark:text-white"
+          : "bg-turquesa-6 text-turquesa-12 dark:bg-turquesa-11 dark:text-white";
   return (
     <span className="flex flex-col items-start gap-1">
       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${tono}`}>
         {seAcaba && (
           <span aria-hidden="true" className="relative flex size-2">
-            <span className="absolute inline-flex size-full rounded-full bg-ambar opacity-75 motion-safe:animate-ping" />
-            <span className="relative inline-flex size-2 rounded-full bg-ambar" />
+            <span className="absolute inline-flex size-full rounded-full bg-lima-11 opacity-75 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-lima-11" />
           </span>
         )}
         {seAcaba ? t.buscar.poco : textos.estadosProducto[estado]}
       </span>
+      {total > 0 && (
+        <span aria-hidden="true" className="h-1.5 w-24 overflow-hidden rounded-full bg-tinta-4 dark:bg-noche-6">
+          <span
+            className={`block h-full rounded-full ${disponibles === 0 ? "bg-tinta-8" : seAcaba ? "bg-lima-9" : "bg-turquesa-9"}`}
+            style={{ width: `${Math.min(100, (disponibles / total) * 100)}%` }}
+          />
+        </span>
+      )}
       {(disponibles > 0 || apartadas > 0) && (
-        <span className="text-xs text-texto-2">{[disponibles > 0 && t.quedan(disponibles), apartadas > 0 && t.lista.apartadas(apartadas)].filter(Boolean).join(" · ")}</span>
+        <span className="text-xs text-texto-2">
+          {[disponibles > 0 && t.lista.queda(disponibles, total), apartadas > 0 && t.lista.apartadas(apartadas)].filter(Boolean).join(" · ")}
+        </span>
       )}
     </span>
   );
@@ -61,12 +74,14 @@ const stockDe = (p: Producto, umbral: number): ResumenStock => ({
   disponibles: p.disponibles,
   apartadas: p.apartadas,
   poco: pocoStock(p, umbral),
+  total: p.cantidad,
 });
 
 const stockDelGrupo = (g: GrupoProducto, umbral: number): ResumenStock => ({
   disponibles: g.miembros.reduce((suma, m) => suma + m.disponibles, 0),
   apartadas: g.miembros.reduce((suma, m) => suma + m.apartadas, 0),
   poco: g.miembros.some((m) => pocoStock(m, umbral)),
+  total: g.miembros.reduce((suma, m) => suma + m.cantidad, 0),
 });
 
 const rangoDePrecio = (g: GrupoProducto) => {
@@ -80,7 +95,7 @@ function AgregarCosto({ codigo }: { codigo: number }) {
   return (
     <Link
       href={`/productos/${codigo}/editar`}
-      className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-full bg-chip-amarillo px-2.5 text-xs font-medium text-chip-texto-amarillo hover:brightness-95 max-md:min-h-10"
+      className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-full bg-foreground px-3 text-xs font-semibold text-background hover:opacity-85 max-md:min-h-10"
     >
       <Icon nombre="mas" className="size-3.5" />
       {t.lista.agregarCosto}
@@ -95,12 +110,12 @@ function Ganancia({ p }: { p: Producto }) {
   const ganancia = p.precio - p.costoUnitario;
   const margen = porcentaje(ganancia, p.precio) ?? 0;
   return (
-    <span className="flex items-baseline gap-1.5">
-      <span className={`font-semibold ${ganancia < 0 ? "text-error" : "text-teal"}`}>
+    <span className="flex flex-col leading-tight">
+      <span className={`text-base font-bold ${ganancia < 0 ? "text-error" : "text-turquesa-11 dark:text-turquesa-7"}`}>
         {ganancia < 0 ? "−" : "+"}
         {formatearDolares(Math.abs(ganancia))}
       </span>
-      <span className="text-xs text-texto-2">{t.lista.margen(margen)}</span>
+      <span className="text-xs text-texto-2">{t.lista.deja(margen)}</span>
     </span>
   );
 }
@@ -114,7 +129,7 @@ function GananciaGrupo({ g }: { g: GrupoProducto }) {
   const max = Math.max(...ganancias);
   const signo = (n: number) => (n < 0 ? "−" : "+");
   return (
-    <span className={`whitespace-nowrap font-semibold ${min < 0 ? "text-error" : "text-teal"}`}>
+    <span className={`whitespace-nowrap font-semibold ${min < 0 ? "text-error" : "text-turquesa-11 dark:text-turquesa-7"}`}>
       {signo(min)}
       {formatearDolares(Math.abs(min))}
       {max !== min && ` – ${signo(max)}${formatearDolares(Math.abs(max))}`}
@@ -123,11 +138,34 @@ function GananciaGrupo({ g }: { g: GrupoProducto }) {
 }
 
 // Entre md y xl: foto, producto, stock, precio (y ganancia). Desde xl entran también la categoría y lo vendido, para usar el ancho.
-const COLUMNAS_CON_GANANCIA = "md:grid-cols-[3.5rem_minmax(0,1fr)_9rem_9rem_11rem] xl:grid-cols-[3.5rem_minmax(0,2fr)_minmax(0,1fr)_9rem_6rem_9rem_11rem]";
-const COLUMNAS_SIN_GANANCIA = "md:grid-cols-[3.5rem_minmax(0,1fr)_9rem_9rem] xl:grid-cols-[3.5rem_minmax(0,2fr)_minmax(0,1fr)_9rem_6rem_9rem]";
+const COLUMNAS_CON_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_7rem_9rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_7rem_9rem_2.75rem]";
+const COLUMNAS_SIN_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_7rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_7rem_2.75rem]";
+
+function Compartir({ slug, codigo, nombre }: { slug: string; codigo: number; nombre: string }) {
+  const { avisar } = useToast();
+  return (
+    <span className="relative z-10 max-md:ml-auto md:order-7 md:justify-self-end">
+      <BotonIcono
+        icono="copiar"
+        etiqueta={t.lista.compartir(nombre)}
+        variante="suave"
+        tamano="chico"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(`${window.location.origin}/c/${slug}/${codigo}`);
+            avisar(t.lista.enlaceCopiado, { tipo: "exito" });
+          } catch {
+            avisar(t.lista.noSeCopio, { tipo: "error" });
+          }
+        }}
+      />
+    </span>
+  );
+}
 
 export function ListaProductos({
   productos,
+  slug,
   umbral,
   textoInicial,
   estadoInicial,
@@ -137,6 +175,8 @@ export function ListaProductos({
   faltaInicial,
 }: {
   productos: Producto[];
+  /** Para armar el enlace de cada producto en la vitrina */
+  slug: string;
   umbral: number;
   textoInicial: string;
   estadoInicial: FiltroEstado;
@@ -186,6 +226,8 @@ export function ListaProductos({
     () => agruparProductos(filtrarProductos(productos, { texto: "", estado: "vendido", umbral })).length,
     [productos, umbral],
   );
+  // Productos (no variantes) sin ninguna foto, sin importar los otros filtros
+  const sinFotoCuenta = useMemo(() => agruparProductos(productos).filter((g) => g.miembros.every((m) => m.fotos.length === 0)).length, [productos]);
   const veCostos = inventario.valorCosto !== null;
   // "Sin costo" solo tiene sentido para quien ve los costos
   const faltas = veCostos ? (["costo", "foto"] as const) : (["foto"] as const);
@@ -216,8 +258,9 @@ export function ListaProductos({
     });
   }
 
+  const pestanas = FILTROS_ESTADO.filter((e) => e === "todos" || e === estado || (cantidades[e] > 0 && cantidades[e] < cantidades.todos));
   const filtrando = texto.trim() !== "" || estado !== "todos" || categoria !== "" || falta !== undefined;
-  const fila = `relative grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 md:gap-x-4 ${columnas}`;
+  const fila = `relative grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 p-2.5 pr-4 md:gap-x-4 ${columnas}`;
 
   return (
     <div className="flex flex-col gap-4">
@@ -225,8 +268,14 @@ export function ListaProductos({
         resumen={inventario}
         acabando={pocoStockCuenta}
         agotados={agotadosCuenta}
+        sinFoto={sinFotoCuenta}
         verAcabando={() => elegirEstado("poco")}
         verAgotados={() => elegirEstado("vendido")}
+        verSinFoto={() => {
+          setFalta("foto");
+          setVerFiltros(true);
+          guardarEnUrl({ falta: "foto" });
+        }}
         verSinCosto={() => {
           setFalta("costo");
           setVerFiltros(true);
@@ -256,15 +305,16 @@ export function ListaProductos({
             <Icon nombre="filtros" className="size-4" />
             {t.buscar.filtros}
             {filtrosActivos > 0 && (
-              <span className="rounded-md bg-teal-oscuro px-1.5 text-xs tabular-nums text-white">{filtrosActivos}</span>
+              <span className="rounded-full bg-primary px-1.5 text-xs tabular-nums text-primary-foreground">{filtrosActivos}</span>
             )}
           </BotonKora>
         </div>
       </div>
 
+      {pestanas.length > 1 && (
       <div className="-mx-4 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-        <div role="group" aria-label={t.buscar.estados} className="flex w-max min-w-full gap-1 rounded-[14px] bg-gris-100 p-1 md:w-fit md:min-w-0">
-          {FILTROS_ESTADO.filter((e) => e === "todos" || e === estado || (cantidades[e] > 0 && cantidades[e] < cantidades.todos)).map((e) => {
+        <div role="group" aria-label={t.buscar.estados} className="flex w-max min-w-full gap-2 md:w-fit md:min-w-0">
+          {pestanas.map((e) => {
             const activo = e === estado;
             return (
               <button
@@ -276,7 +326,7 @@ export function ListaProductos({
                   setEstado(e);
                   guardarEnUrl({ estado: e });
                 }}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[10px] px-3.5 text-sm font-medium text-texto-2 transition-colors hover:text-teal-oscuro aria-pressed:border-linea aria-pressed:bg-superficie aria-pressed:text-teal-oscuro aria-pressed:shadow-xs border border-transparent md:min-h-9">
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-linea bg-superficie px-4 text-sm font-medium text-texto transition-colors hover:bg-hover-claro aria-pressed:border-foreground aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-accent-foreground dark:hover:bg-noche-4 md:min-h-10">
                 {e === "poco" ? (
                   <>
                     <span className="md:hidden">{t.buscar.pocoCorto}</span>
@@ -291,8 +341,9 @@ export function ListaProductos({
           })}
         </div>
       </div>
+      )}
 
-      <div id="filtros-productos" hidden={!verFiltros} className="flex flex-wrap items-end gap-3 rounded-3xl border border-linea bg-superficie p-4">
+      <div id="filtros-productos" hidden={!verFiltros} className={`flex flex-wrap items-end gap-3 ${TARJETA_BASE} bg-superficie p-4`}>
         {categorias.length > 0 && (
           <div className="w-full sm:w-56">
             <ListaDesplegable
@@ -331,7 +382,7 @@ export function ListaProductos({
                 setFalta(nueva);
                 guardarEnUrl({ falta: nueva });
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[14px] border border-linea bg-superficie px-4 text-sm font-medium text-teal-oscuro transition-colors hover:bg-gris-50 aria-pressed:border-teal aria-pressed:bg-teal-fondo md:min-h-10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 text-sm font-medium text-texto transition-colors hover:bg-hover-claro aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground dark:hover:bg-noche-4 md:min-h-10"
             >
               {f === "costo" ? t.buscar.sinCosto : t.buscar.sinFoto}
             </button>
@@ -361,45 +412,32 @@ export function ListaProductos({
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs">
-          {/* Encabezados de las columnas: solo en pantalla ancha, donde las columnas se alinean */}
-          <div
-            aria-hidden="true"
-            className={`hidden gap-x-4 border-b border-linea bg-gris-50 px-4 py-3 text-xs font-medium text-texto-2 md:grid ${columnas}`}
-          >
-            <span />
-            <span>{t.lista.producto}</span>
-            <span className="hidden xl:block">{t.lista.categoria}</span>
-            <span>{t.lista.stock}</span>
-            <span className="hidden text-right xl:block">{t.lista.vendidas}</span>
-            <span className="text-right">{t.lista.precio}</span>
-            {verGanancia && <span>{t.lista.ganancia}</span>}
-          </div>
-          <ul>
+        <div>
+          <ul className="flex flex-col gap-2.5">
             {grupos.map((g) => {
               const abierto = abiertos.has(g.clave);
               const p = g.principal;
               const foto = g.miembros.find((m) => m.fotos[0])?.fotos[0];
               const idLista = `variantes-${g.clave}`;
               return (
-                <li key={g.clave} className="border-t border-linea first:border-t-0">
-                  <div className={`${fila} hover:bg-gris-50`}>
+                <li key={g.clave} className="overflow-hidden rounded-tarjeta border border-linea bg-superficie transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-foreground motion-reduce:hover:translate-y-0">
+                  <div className={fila}>
                     {foto ? (
                       <Image
                         src={urlFoto(foto)}
                         alt=""
-                        width={56}
-                        height={56}
-                        className="size-14 rounded-[14px] border border-linea object-cover max-md:row-span-2 max-md:self-start"
+                        width={72}
+                        height={72}
+                        className="size-[4.5rem] rounded-[calc(var(--radius-tarjeta)-0.625rem)] border border-linea object-cover max-md:row-span-2 max-md:self-start"
                       />
                     ) : (
-                      <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-[14px] border border-linea bg-gris-100 text-texto-2 max-md:row-span-2 max-md:self-start">
+                      <span aria-hidden="true" className="flex size-[4.5rem] items-center justify-center rounded-[calc(var(--radius-tarjeta)-0.625rem)] border border-linea bg-tinta-3 text-texto-2 dark:bg-noche-4 max-md:row-span-2 max-md:self-start">
                         <Icon nombre="caja" className="size-6" />
                       </span>
                     )}
                     <div className="min-w-0">
                       {/* El enlace del nombre cubre toda la fila; "Agregar costo" y el botón de variantes quedan por encima (z-10) */}
-                      <Link href={`/productos/${p.codigo}`} className="block truncate font-semibold after:absolute after:inset-0">
+                      <Link href={`/productos/${p.codigo}`} className="block truncate text-base font-bold after:absolute after:inset-0">
                         {g.nombre}
                       </Link>
                       {g.conVariantes ? (
@@ -408,7 +446,7 @@ export function ListaProductos({
                           aria-expanded={abierto}
                           aria-controls={idLista}
                           onClick={() => alternar(g.clave)}
-                          className="relative z-10 -ml-2 inline-flex min-h-8 max-md:min-h-10 items-center gap-1 rounded-lg px-2 text-sm text-teal hover:bg-gris-50"
+                          className="relative z-10 -ml-2 inline-flex min-h-8 max-md:min-h-10 items-center gap-1 rounded-full px-2 text-sm font-medium text-primary hover:bg-hover-claro dark:hover:bg-noche-4"
                         >
                           {t.lista.variantes(g.miembros.length)}
                           <Icon nombre="flecha" className={`size-4 transition-transform duration-150 ${abierto ? "rotate-180" : ""}`} />
@@ -417,17 +455,13 @@ export function ListaProductos({
                         <p className="text-sm text-texto-2">#{p.codigo}</p>
                       )}
                       {(p.categoria || p.marca) && (
-                        <p className="truncate text-xs text-texto-2 xl:hidden">{[p.categoria, p.marca].filter(Boolean).join(" · ")}</p>
+                        <p className="truncate text-xs text-texto-2">{[p.categoria, p.marca].filter(Boolean).join(" · ")}</p>
                       )}
-                    </div>
-                    <div className="hidden min-w-0 xl:order-2 xl:block">
-                      <p className="truncate text-sm">{p.categoria ?? "—"}</p>
-                      {p.marca && <p className="truncate text-xs text-texto-2">{p.marca}</p>}
                     </div>
                     <p className="hidden text-right text-sm tabular-nums xl:order-4 xl:block">
                       {g.miembros.reduce((suma, m) => suma + m.vendidas, 0)}
                     </p>
-                    <p className="whitespace-nowrap font-semibold tabular-nums md:order-5 md:text-right">{g.conVariantes ? rangoDePrecio(g) : formatearDolares(p.precio)}</p>
+                    <p className="whitespace-nowrap font-semibold tabular-nums font-heading text-xl font-normal md:order-5 md:text-right">{g.conVariantes ? rangoDePrecio(g) : formatearDolares(p.precio)}</p>
                     <div className="col-start-2 col-span-2 flex flex-wrap items-center justify-between gap-2 md:contents">
                       <div className="md:order-3">
                         <Stock {...(g.conVariantes ? stockDelGrupo(g, umbral) : stockDe(p, umbral))} />
@@ -435,14 +469,15 @@ export function ListaProductos({
                       {verGanancia && (
                         <div className="md:order-6">{g.conVariantes ? <GananciaGrupo g={g} /> : <Ganancia p={p} />}</div>
                       )}
+                      <Compartir slug={slug} codigo={p.codigo} nombre={g.nombre} />
                     </div>
                   </div>
 
                   {g.conVariantes && abierto && (
-                    <ul id={idLista} className="ml-8 border-l-2 border-ficha-lila border-t border-t-linea bg-gris-50 md:ml-10">
+                    <ul id={idLista} className="ml-8 border-l-2 border-violeta-6 border-t border-t-linea bg-gris-50 md:ml-10">
                       {g.miembros.map((m) => (
                         <li key={m.id} className="border-t border-linea first:border-t-0">
-                          <div className={`${fila} py-2 hover:bg-gris-50`}>
+                          <div className={`${fila} py-2 hover:bg-hover-claro dark:hover:bg-noche-4`}>
                             <span aria-hidden="true" className="max-md:hidden" />
                             <div className="min-w-0 max-md:col-span-2">
                               <Link href={`/productos/${p.codigo}?variante=${m.codigo}`} className="block truncate text-sm font-medium after:absolute after:inset-0">
@@ -450,7 +485,6 @@ export function ListaProductos({
                               </Link>
                               <p className="text-xs text-texto-2">#{m.codigo}</p>
                             </div>
-                            <span aria-hidden="true" className="hidden xl:order-2 xl:block" />
                             <p className="hidden text-right text-sm tabular-nums xl:order-4 xl:block">{m.vendidas}</p>
                             <p className="text-sm font-semibold tabular-nums md:order-5 md:text-right">{formatearDolares(m.precio)}</p>
                             <div className="col-span-3 flex flex-wrap items-center justify-between gap-2 md:contents">

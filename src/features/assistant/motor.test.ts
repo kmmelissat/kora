@@ -132,7 +132,7 @@ describe("apartar", () => {
   it("si falta el cliente pregunta solo eso y luego completa", async () => {
     const { puerto, turno } = montar();
     const duda = await turno({ mensajeId: "m1" }, { intencion: "apartar", producto: "#3" });
-    expect(duda.texto).toBe("¿Para quién es? Decime el nombre o el @usuario.");
+    expect(duda.texto).toBe("¿Para quién es? Dime el nombre o el @usuario.");
     expect((duda.estado as Estado).tipo).toBe("completar");
 
     const r = await turno({ mensajeId: "m2", texto: "@luis", estado: duda.estado });
@@ -217,7 +217,7 @@ describe("liberar", () => {
   it("una cancelación siempre se confirma antes de hacerse", async () => {
     const { puerto, turno } = montar({ pedidos: [pedido(3, "Ana")] });
     const pregunta = await turno({ mensajeId: "m1" }, { intencion: "liberar", cliente: "Ana" });
-    expect(pregunta.texto).toContain("¿Liberás el apartado de Ana");
+    expect(pregunta.texto).toContain("¿Liberas el apartado de Ana");
     expect(pregunta.botones?.map((b) => b.etiqueta)).toEqual(["Confirmar", "Descartar"]);
     expect(puerto.cambiarEstado).not.toHaveBeenCalled();
 
@@ -296,7 +296,7 @@ describe("cambiar precio", () => {
     const { puerto, turno } = montar();
     const r = await turno({ mensajeId: "m1" }, { intencion: "cambiar_precio", producto: "llaveros", precio: 8 });
     expect(puerto.cambiarPrecio).toHaveBeenCalledWith("prod-3", 800);
-    expect(r.texto).toBe("Listo. Llaveros de gato pasó de $25.00 a $8.00. Ojo: queda por debajo de lo que te costó (perdés $2.00 por unidad).");
+    expect(r.texto).toBe("Listo. Llaveros de gato pasó de $25.00 a $8.00. Ojo: queda por debajo de lo que te costó (pierdes $2.00 por unidad).");
     expect(r.botones?.some((b) => b.comando.tipo === "deshacer")).toBe(true);
   });
 
@@ -328,7 +328,7 @@ describe("consultas", () => {
   it("qué tengo apartado ignora los apartados vencidos", async () => {
     const { turno } = montar({ pedidos: [pedido(1, "Ana"), pedido(2, "Luis", { venceEn: new Date("2026-10-27T11:00:00Z") })] });
     const r = await turno({ mensajeId: "m1" }, { intencion: "consultar", consulta: "apartados" });
-    expect(r.texto).toContain("Tenés 1 apartado");
+    expect(r.texto).toContain("Tienes 1 apartado");
     expect(r.texto).toContain("Ana");
     expect(r.texto).not.toContain("Luis");
   });
@@ -359,12 +359,12 @@ describe("deshacer", () => {
 describe("sin IA conectada", () => {
   it("ayuda funciona igual", async () => {
     const { turno } = montar();
-    expect((await turno({ mensajeId: "m1", texto: "ayuda" })).texto).toContain("Esto podés decirme");
+    expect((await turno({ mensajeId: "m1", texto: "ayuda" })).texto).toContain("Esto puedes decirme");
   });
 
   it("un mensaje libre explica que falta conectar la IA", async () => {
     const { turno } = montar();
-    expect((await turno({ mensajeId: "m1", texto: "apartá la chaqueta" })).texto).toContain("no está conectado");
+    expect((await turno({ mensajeId: "m1", texto: "aparta la chaqueta" })).texto).toContain("no está conectado");
   });
 });
 
@@ -422,9 +422,9 @@ describe("crear y reponer", () => {
     expect(r.estado).toMatchObject({ tipo: "completar", falta: "precio" });
   });
 
-  it("«¿me podés agregar un producto?» sin datos pide el nombre, después el precio, y lo crea", async () => {
+  it("«¿me puedes agregar un producto?» sin datos pide el nombre, después el precio, y lo crea", async () => {
     const { puerto, turno } = montar();
-    const r1 = await turno({ mensajeId: "m1", texto: "¿me podés agregar un producto?" }, { intencion: "crear_producto" });
+    const r1 = await turno({ mensajeId: "m1", texto: "¿me puedes agregar un producto?" }, { intencion: "crear_producto" });
     expect(r1.texto).toBe(textos.asistente.pregunta.nombre);
     expect(r1.estado).toMatchObject({ tipo: "completar", falta: "nombre" });
 
@@ -491,7 +491,7 @@ describe("foto + una línea", () => {
       undefined,
       { nombre: "Llavero de gato", descripcion: "Llavero rosa.", categoria: "Accesorios" },
     );
-    expect(duda.texto).toBe("Leí la foto: Llavero de gato.\n¿A cuánto lo vendés?");
+    expect(duda.texto).toBe("Leí la foto: Llavero de gato.\n¿A cuánto lo vendes?");
     expect(puerto.crearProducto).not.toHaveBeenCalled();
 
     const r = await turno({ mensajeId: "m2", texto: "$3,50", estado: duda.estado });
@@ -577,7 +577,7 @@ describe("pregunta a medias", () => {
       { mensajeId: "m2", texto: "Ana abonó diez dólares por transferencia ayer en la tarde", estado: duda.estado },
       { intencion: "ayuda" },
     );
-    expect(r.texto).toContain("Esto podés decirme");
+    expect(r.texto).toContain("Esto puedes decirme");
     expect(puerto.registrarPedido).not.toHaveBeenCalled();
   });
 });
@@ -589,7 +589,7 @@ describe("pregunta a medias: salidas", () => {
     expect(espera.estado).toMatchObject({ tipo: "completar", falta: "pedido" });
 
     const r = await turno({ mensajeId: "m2", texto: "hacer pedido", estado: espera.estado }, { intencion: "ayuda" });
-    expect(r.texto).toContain("Esto podés decirme");
+    expect(r.texto).toContain("Esto puedes decirme");
     expect(puerto.cambiarEstado).not.toHaveBeenCalled();
   });
 
@@ -597,7 +597,7 @@ describe("pregunta a medias: salidas", () => {
     const { turno } = montar();
     const espera = await turno({ mensajeId: "m1" }, { intencion: "cobrar" });
     const r = await turno({ mensajeId: "m2", texto: "nooo, quiero generar un pedido", estado: espera.estado }, { intencion: "ayuda" });
-    expect(r.texto).toContain("Esto podés decirme");
+    expect(r.texto).toContain("Esto puedes decirme");
   });
 
   it("'no' suelta la pregunta", async () => {
@@ -743,7 +743,7 @@ describe("cuando no se entiende", () => {
     };
     const deps = { ia: caida, puerto, ahora };
     const r = await procesar({ mensajeId: "m1", texto: "asdf" }, deps);
-    expect(r.texto).toContain("¿Qué querés hacer?");
+    expect(r.texto).toContain("¿Qué quieres hacer?");
     expect(r.texto).toContain("1. Registrar una venta");
     expect(r.noEntendido).toBe(true);
 
@@ -812,7 +812,7 @@ describe("el balance", () => {
   it("cuenta lo que tiene, lo que debe y lo que es suyo, con cada deuda y su cuota", async () => {
     const { turno } = montar();
     const r = await turno({ mensajeId: "m1" }, { intencion: "consultar", consulta: "balance" });
-    expect(r.texto).toContain("Hoy tenés $738.80, debés $300.00 y lo que es tuyo son $438.80.");
+    expect(r.texto).toContain("Hoy tienes $738.80, debes $300.00 y lo que es tuyo son $438.80.");
     expect(r.texto).toContain("• Efectivo: $240.00");
     expect(r.texto).toContain("• Cuenta digital: falta el saldo inicial");
     expect(r.texto).toContain("• CUSCATLAN: $300.00 (cuota de $50.00, toca el 15 nov)");
@@ -861,7 +861,7 @@ describe("preguntas de ganancia y de estado", () => {
       productos: [producto(1, "Chaqueta negra M", { disponibles: 0, cantidad: 2, vendidas: 2 }), producto(3, "Llaveros de gato")],
     });
     const r = await turno({ mensajeId: "m1" }, { intencion: "consultar", consulta: "productos_estado", estado: "vendido" });
-    expect(r.texto).toBe("Tenés 1 producto vendidos del todo:\n• #1 Chaqueta negra M");
+    expect(r.texto).toBe("Tienes 1 producto vendidos del todo:\n• #1 Chaqueta negra M");
   });
 });
 
@@ -886,7 +886,7 @@ describe("conversar", () => {
   });
 
   it("si la IA no entendió, pregunta con sus palabras en vez del texto fijo", async () => {
-    const responder = vi.fn(async () => "¿Querés apartar algo o ver tu ganancia?");
+    const responder = vi.fn(async () => "¿Quieres apartar algo o ver tu ganancia?");
     const { puerto } = montar();
     const r = await procesar(
       { mensajeId: "m1", texto: "asdf" },
@@ -896,7 +896,7 @@ describe("conversar", () => {
         ahora,
       },
     );
-    expect(r.texto).toBe("¿Querés apartar algo o ver tu ganancia?");
+    expect(r.texto).toBe("¿Quieres apartar algo o ver tu ganancia?");
   });
 
   it("si la respuesta falla, avisa sin romper el chat", async () => {

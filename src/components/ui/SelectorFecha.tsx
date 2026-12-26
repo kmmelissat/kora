@@ -77,7 +77,7 @@ export function SelectorFecha({
     const inicio = ajustarALimites(elegida || hoy, min, max);
     setFoco(inicio);
     setMes(mesDe(inicio) as Mes);
-    // De qué lado se abre se decide una sola vez, acá, midiendo el campo: si se midiera el calendario ya abierto,
+    // De qué lado se abre se decide una sola vez, aquí, midiendo el campo: si se midiera el calendario ya abierto,
     // al cambiar de mes saltaría de arriba a abajo (donde cabe, deja de caber, y al revés).
     const campo = raiz.current?.getBoundingClientRect();
     if (campo) {

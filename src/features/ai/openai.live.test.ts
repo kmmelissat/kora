@@ -6,7 +6,7 @@ import { crearProveedorOpenAI } from "./openai";
 //   RUN_LIVE_AI=1 npx vitest run src/features/ai   (con OPENAI_API_KEY en el entorno)
 describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", () => {
   const casos: [string, Partial<SalidaEntender>][] = [
-    ["apartá la chaqueta para @ana", { intencion: "apartar" }],
+    ["aparta la chaqueta para @ana", { intencion: "apartar" }],
     ["vendí 2 llaveros en persona, efectivo", { intencion: "vender", cantidad: 2, metodo: "efectivo" }],
     ["ya pagó Ana", { intencion: "marcar_pagado" }],
     ["Ana abonó $10", { intencion: "abonar", monto: 10 }],
@@ -15,29 +15,29 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", ()
     ["5 llaveros, 3 dólares, costaron 1", { intencion: "crear_producto", precio: 3, costo: 1, cantidad: 5 }],
     ["ya la envié, guía 123", { intencion: "enviar", guia: "123" }],
     ["se cayó el apartado de Ana", { intencion: "liberar" }],
-    ["cobrale a Ana", { intencion: "cobrar" }],
+    ["cóbrale a Ana", { intencion: "cobrar" }],
     ["gasté $5 en bolsas", { intencion: "gasto", monto: 5, categoria: "empaque" }],
     ["¿qué tengo apartado?", { intencion: "consultar", consulta: "apartados" }],
     ["¿quién me debe?", { intencion: "consultar", consulta: "por_cobrar" }],
     ["¿qué falta enviar?", { intencion: "consultar", consulta: "por_enviar" }],
     ["deshacer", { intencion: "deshacer" }],
     ["¿cuánto gané hoy?", { intencion: "consultar", consulta: "ganancia", periodo: "dia" }],
-    ["¿me podés agregar un producto?", { intencion: "crear_producto", producto: null }],
+    ["¿me puedes agregar un producto?", { intencion: "crear_producto", producto: null }],
     ["quiero anotar una venta", { intencion: "vender" }],
     ["¿cómo agrego un producto?", { intencion: "pregunta" }],
     ["hola Kora", { intencion: "conversar" }],
     ["¿qué se vende más?", { intencion: "conversar" }],
     ["¿qué debería reponer?", { intencion: "conversar" }],
-    ["haceme un post para Instagram de la chaqueta", { intencion: "conversar" }],
+    ["hazme un post para Instagram de la chaqueta", { intencion: "conversar" }],
     // Lo que de verdad se escribe: pedidos sin datos y frases sueltas
     ["hacer pedido", { intencion: "vender", alternativa: "apartar" }],
     ["quiero generar un pedido", { intencion: "vender", alternativa: "apartar" }],
     ["necesito crear un pedido nuevo", { intencion: "vender", alternativa: "apartar" }],
-    ["tomale un pedido a Ana", { intencion: "vender", alternativa: "apartar", cliente: "Ana" }],
+    ["tómale un pedido a Ana", { intencion: "vender", alternativa: "apartar", cliente: "Ana" }],
   ];
 
   // Kora dejó una pregunta sin responder: ¿el mensaje la responde o pide otra cosa?
-  const PREGUNTA = "¿De cuál cliente o pedido? Decime el nombre o el número, por ejemplo #3.";
+  const PREGUNTA = "¿De cuál cliente o pedido? Dime el nombre o el número, por ejemplo #3.";
   const conPregunta: [string, boolean][] = [
     ["Ana", true],
     ["la de Ana", true],
@@ -45,7 +45,7 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", ()
     ["el pedido 3", true],
     ["hacer pedido", false],
     ["nooo, quiero generar un pedido", false],
-    ["mejor anotá un gasto de $5", false],
+    ["mejor anota un gasto de $5", false],
     ["¿quién me debe?", false],
     ["no, eso no", false],
   ];
@@ -63,7 +63,7 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", ()
   }, 30_000);
 
   it("separa dos acciones de un mismo mensaje", async () => {
-    const s = await ia!.entenderMensaje("apartá la chaqueta para Ana y el cd para Luis");
+    const s = await ia!.entenderMensaje("aparta la chaqueta para Ana y el cd para Luis");
     expect(s.intencion).toBe("apartar");
     expect(s.cliente?.toLowerCase()).toContain("ana");
     expect(s.ademas).toHaveLength(1);
@@ -80,12 +80,12 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", ()
   }, 30_000);
 
   it("una sola cosa no trae acciones de más", async () => {
-    const s = await ia!.entenderMensaje("apartá la chaqueta para @ana");
+    const s = await ia!.entenderMensaje("aparta la chaqueta para @ana");
     expect(s.ademas).toEqual([]);
   }, 30_000);
 
   it("copia los nombres como los escribió la persona y deja en null lo que no dijo", async () => {
-    const s = await ia!.entenderMensaje("apartá la chaqueta negra para @ana");
+    const s = await ia!.entenderMensaje("aparta la chaqueta negra para @ana");
     expect(s.producto?.toLowerCase()).toContain("chaqueta");
     expect(s.cliente?.toLowerCase()).toContain("ana");
     expect(s.monto).toBeNull();
@@ -109,17 +109,17 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("entender mensajes con la IA real", ()
       "Ganancia después de gastos:",
       "- esta semana: vendido $114.00 en 8 pedidos, gastos $5.00, ganancia $61.00. Lo que más dejó: Funda de lunares $40.00 (5 u.).",
     ].join("\n");
-    for (const pregunta of ["¿qué debería reponer?", "hola", "apartá la chaqueta para Ana"]) {
+    for (const pregunta of ["¿qué debería reponer?", "hola", "aparta la chaqueta para Ana"]) {
       const r = await ia!.responder(pregunta, datos);
       console.log(`\n«${pregunta}»\n${r}`);
       expect(r.length).toBeGreaterThan(0);
-      // Que no diga que lo hizo ("ya la aparté", "listo, registré…"); preguntar "¿querés que aparte…?" está bien
+      // Que no diga que lo hizo ("ya la aparté", "listo, registré…"); preguntar "¿quieres que aparte…?" está bien
       expect(r.toLowerCase()).not.toMatch(/\b(ya (la |lo )?apart[eé]|(la|lo) apart[eé]|registr[eé]|listo, apart)/);
     }
   }, 60_000);
 
   it("varios sabores con su precio salen como variantes, sin precio general", async () => {
-    const s = await ia!.entenderMensaje("agregá galletas: chocolate 3.00, chicpas de chocolate 2.5, red velvet 3.5 y butter oreo 4.00");
+    const s = await ia!.entenderMensaje("agrega galletas: chocolate 3.00, chicpas de chocolate 2.5, red velvet 3.5 y butter oreo 4.00");
     expect(s.intencion).toBe("crear_producto");
     expect(s.variantes.map((v) => v.precio)).toEqual([3, 2.5, 3.5, 4]);
     expect(s.variantes[1].nombre.toLowerCase()).toContain("chispas");

@@ -52,13 +52,13 @@ export function TarjetaDeVitrina({
   /** La tienda deja comprar (no solo apartar): sin eso no hay carrito */
   puedeComprar: boolean;
   prioridad: boolean;
-  /** Lo cubre una promoción vigente (pack, "llevá y pagá") */
+  /** Lo cubre una promoción vigente (pack, "lleva y paga") */
   promo?: boolean;
   /** El nombre ocupa solo lo que mide, sin reservar dos líneas (para filas sueltas fuera de la grilla) */
   compacto?: boolean;
   /** Solo en el Marketplace: de qué tienda es. En la página de la tienda no se pasa y no se muestra */
   tienda?: { nombre: string; logo: string | null };
-  /** Solo en el Marketplace, para un pack o "llevá y pagá": lleva a la tienda, con su badge, descripción y ahorro */
+  /** Solo en el Marketplace, para un pack o "lleva y paga": lleva a la tienda, con su badge, descripción y ahorro */
   promocion?: { href: Route; badge: string; descripcion: string | null; ahorro: string | null; conPrecio: boolean };
 }) {
   const libre = p.disponibles > 0;

@@ -11,7 +11,7 @@ export type AjustesVitrina = {
   vitrinaActiva: boolean;
   /** Vende en persona desde un local: prende el Mostrador y la caja */
   tieneLocal: boolean;
-  /** Qué hace el negocio: lo guarda guardarTienda; no se lee acá porque ya viene en negocioActual */
+  /** Qué hace el negocio: lo guarda guardarTienda; no se lee aquí porque ya viene en negocioActual */
   actividad?: "compro_vendo" | "produzco" | "ambos";
   /** Lo que tarda la tienda en entregar ("Sale en 24 h"); vacío si no lo dice */
   tiempoEntrega: string | null;

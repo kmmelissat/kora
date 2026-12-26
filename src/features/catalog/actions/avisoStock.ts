@@ -11,7 +11,7 @@ const t = textos.vitrina.aviso;
 
 export type EstadoAviso = { error?: string; listo?: boolean };
 
-/** "Avisame cuando haya": el nombre y el WhatsApp de quien espera un producto agotado. */
+/** "Avísame cuando haya": el nombre y el WhatsApp de quien espera un producto agotado. */
 export async function pedirAviso(slug: string, codigo: number, _anterior: EstadoAviso, formData: FormData): Promise<EstadoAviso> {
   if (esRobot(formData)) return { error: t.errorGeneral };
   const nombre = String(formData.get("nombre") ?? "").trim().slice(0, 80);

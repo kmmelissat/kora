@@ -140,7 +140,7 @@ export async function correoDelPedido(pedidoId: string): Promise<string | null> 
   }
 }
 
-/** Si hay una sesión (para mostrar "Verificá tu cuenta" solo a quien aún no entró). */
+/** Si hay una sesión (para mostrar "Verifica tu cuenta" solo a quien aún no entró). */
 export const haySesion = async () => (await usuarioActual()) !== null;
 
 /** Después de crear un pedido: se enlaza a su comprador y este dispositivo queda reconocido como suyo. Nunca rompe la compra. */

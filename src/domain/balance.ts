@@ -91,6 +91,8 @@ export type PartesDelBalance = {
   dinero: Centavos;
   porCobrar: Centavos;
   inventario: Centavos;
+  /** Los materiales comprados que todavía no se usan, a su precio de hoy; 0 si no se lleva su existencia */
+  materiales?: Centavos;
   /** Lo que falta pagar, por tipo */
   pasivos: Record<TipoPasivo, Centavos>;
   /** Lo que se debe en tarjetas de crédito; 0 si no hay */
@@ -105,7 +107,7 @@ export type Balance = {
 };
 
 export function balanceGeneral(p: PartesDelBalance): Balance {
-  const activos = p.dinero + p.porCobrar + p.inventario;
+  const activos = p.dinero + p.porCobrar + p.inventario + (p.materiales ?? 0);
   const pasivos = p.pasivos.deuda + p.pasivos.prestamo + p.pasivos.credito + (p.tarjetas ?? 0);
   return { activos, pasivos, patrimonio: activos - pasivos };
 }

@@ -4,7 +4,7 @@ import { Icon, type NombreIcono } from "./Icon";
 type Props = { titulo: string; icono?: NombreIcono } & Omit<ComponentProps<"input">, "type" | "className" | "children" | "title">;
 
 /**
- * Una etiqueta que se prende y se apaga ("Aceptás transferencia"). Es un checkbox de verdad (teclado y lectores de pantalla
+ * Una etiqueta que se prende y se apaga ("Aceptas transferencia"). Es un checkbox de verdad (teclado y lectores de pantalla
  * lo entienden). Prendida se levanta, se tiñe de violeta suave y su círculo se llena con un check, como `OpcionRadio`.
  */
 export function OpcionCheck({ titulo, icono, ...input }: Props) {

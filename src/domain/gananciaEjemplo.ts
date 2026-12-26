@@ -2,7 +2,7 @@ import type { Centavos } from "./dinero";
 
 /**
  * Los montos de ejemplo de la landing: ventas menos costos y gastos es la ganancia. No son datos de nadie;
- * viven acá para que las pantallas no calculen (kora/montos-en-dominio) y para que sumen siempre.
+ * viven aquí para que las pantallas no calculen (kora/montos-en-dominio) y para que sumen siempre.
  */
 const VENTAS: Centavos = 14_400;
 const COSTOS: Centavos = 4_100;
@@ -18,7 +18,7 @@ export const GANANCIA_EJEMPLO = {
   ganancia: VENTAS - COSTOS - GASTOS,
 } as const;
 
-/** La chaqueta de ejemplo: lo que cobrás, lo que te costó y lo que ganás por unidad. */
+/** La chaqueta de ejemplo: lo que cobras, lo que te costó y lo que ganas por unidad. */
 export const PRODUCTO_EJEMPLO = { precio: 2_500 as Centavos, costo: 1_400 as Centavos, ganancia: 2_500 - 1_400 } as const;
 
 /** Cuánto va del conteo de la ganancia cuando la animación lleva `progreso` (de 0 a 1), en centavos enteros. */
@@ -38,7 +38,7 @@ export const PEDIDO_EJEMPLO = {
   abono2: PRODUCTO_PEDIDO + ENVIO_PEDIDO - ABONO_1,
 } as const;
 
-/** El mismo bolso visto por dentro: de lo que cobrás, cuánto es costo, envío y empaque, y cuánto te queda. */
+/** El mismo bolso visto por dentro: de lo que cobras, cuánto es costo, envío y empaque, y cuánto te queda. */
 const PRECIO_BOLSO: Centavos = 3_800;
 const COSTO_BOLSO: Centavos = 2_200;
 const ENVIO_BOLSO: Centavos = 300;

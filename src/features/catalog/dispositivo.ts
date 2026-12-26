@@ -13,7 +13,7 @@ export async function huellaDelDispositivo(): Promise<string> {
   return createHmac("sha256", secreto ?? "lote").update(ip).digest("hex").slice(0, 32);
 }
 
-/** El WhatsApp se escribe sin el +503; acá se valida y se arma. Si no es un número de El Salvador, queda vacío. */
+/** El WhatsApp se escribe sin el +503; aquí se valida y se arma. Si no es un número de El Salvador, queda vacío. */
 export function contactoDe(formData: FormData): string {
   const telefono = formData.get("telefono");
   if (telefono !== null) return telefonoElSalvador(String(telefono)) ?? "";

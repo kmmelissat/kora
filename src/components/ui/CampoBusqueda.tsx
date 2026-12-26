@@ -8,7 +8,7 @@ export function CampoBusqueda({ className = "", ...props }: ComponentProps<"inpu
       <Icon nombre="buscar" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-texto-2" />
       <input
         type="search"
-        className="h-12 w-full rounded-full border border-linea bg-superficie pl-10 pr-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/70 focus:border-primary focus:outline-none"
+        className="h-12 w-full rounded-full border border-linea bg-superficie pl-10 pr-4 text-base text-texto transition-colors placeholder:text-texto-2/70 focus:border-primary focus:outline-none"
         {...props}
       />
     </div>

@@ -12,7 +12,7 @@ export function Marcador({ children }: { children: ReactNode }) {
 }
 
 /**
- * Una respuesta de "elegí una" como tarjeta: un radio de verdad con la tarjeta como etiqueta. La elegida lleva borde teal con
+ * Una respuesta de "elige una" como tarjeta: un radio de verdad con la tarjeta como etiqueta. La elegida lleva borde teal con
  * halo, fondo teal suave y el círculo de arriba lleno con un check. El color vive en la ficha del ícono.
  */
 export function Foto({
@@ -60,7 +60,7 @@ export function Foto({
   );
 }
 
-/** Una casilla de "marcá las que uses" (cómo vendés): un checkbox de verdad con el cuadradito a la vista. */
+/** Una casilla de "marca las que uses" (cómo vendes): un checkbox de verdad con el cuadradito a la vista. */
 export function Casilla({
   nombre,
   valor,

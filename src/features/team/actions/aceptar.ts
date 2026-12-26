@@ -12,7 +12,7 @@ const t = textos.invitacion;
 export type EstadoAceptar = { error?: string };
 
 /** Acepta una invitación con la sesión de quien la recibe. Todavía no tiene negocio: no pasa por negocioActual. */
-// useActionState llama con (estado anterior, datos del formulario); acá no hace falta ninguno de los dos.
+// useActionState llama con (estado anterior, datos del formulario); aquí no hace falta ninguno de los dos.
 export async function aceptarInvitacionAction(token: string): Promise<EstadoAceptar> {
   if (!esTokenInvitacion(token)) return { error: t.invalida };
   const supabase = await createClient();

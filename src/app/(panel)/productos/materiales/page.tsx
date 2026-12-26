@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { listarMateriales } from "@/features/products/repositorioMateriales";
+import { cuentasDelNegocio, tarjetasDelNegocio } from "@/features/gestion/repositorio";
+import { existenciasDeMateriales, listarMateriales } from "@/features/products/repositorioMateriales";
 import { MaterialesLista } from "@/features/products/ui/MaterialesLista";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
@@ -14,7 +15,7 @@ export default async function MaterialesPage() {
   return (
     <>
       <h1 className="sr-only">{textos.productos.materiales.titulo}</h1>
-      <MaterialesLista materiales={materiales} />
+      <MaterialesLista materiales={materiales} existencias={Object.fromEntries(await existenciasDeMateriales(supabase, negocio.id))} cuentas={await cuentasDelNegocio(supabase, negocio.id)} tarjetas={await tarjetasDelNegocio(supabase, negocio.id)} />
     </>
   );
 }

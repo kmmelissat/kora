@@ -13,7 +13,7 @@ const mezclar = <T>(lista: readonly T[], azar: () => number) =>
     .sort((a, b) => a.orden - b.orden)
     .map(({ x }) => x);
 
-/** Nombres reales para el buscador ("Probá con…"): uno por rubro, cortos, en orden al azar. */
+/** Nombres reales para el buscador ("Prueba con…"): uno por rubro, cortos, en orden al azar. */
 export function ejemplosDeBusqueda(
   candidatos: readonly ProductoExplorar[],
   rubroDe: (p: ProductoExplorar) => RubroId | undefined,

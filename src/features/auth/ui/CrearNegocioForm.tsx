@@ -33,7 +33,7 @@ const FORMAS_PASO = [
   ["-right-40 -top-10 size-[440px] bg-ficha-amarillo", "right-[34%] -bottom-12 size-44 bg-ficha-verde", "left-[4%] bottom-[10%] size-28 bg-ficha-lila"],
 ];
 
-/** Cada respuesta de "elegí una" es una tarjeta: su ícono y el color de su ficha */
+/** Cada respuesta de "elige una" es una tarjeta: su ícono y el color de su ficha */
 const ICONO_ACTIVIDAD: Record<Actividad, { icono: NombreIcono; fondo: string }> = {
   compro_vendo: { icono: "carrito", fondo: "bg-ficha-celeste" },
   produzco: { icono: "editar", fondo: "bg-ficha-amarillo" },
@@ -43,7 +43,7 @@ const ICONO_CANAL: Record<Canal, NombreIcono> = { instagram: "camara", whatsapp:
 const CANALES_EN_ORDEN: Canal[] = ["instagram", "whatsapp", "facebook", "presencial"];
 
 /**
- * Crear el negocio en tres pantallas con todos los datos de cada tema juntos: el negocio y vos, la actividad, y cómo vendés.
+ * Crear el negocio en tres pantallas con todos los datos de cada tema juntos: el negocio y tú, la actividad, y cómo vendes.
  * Lo único obligatorio es el nombre; lo demás se puede saltar y todo se cambia después. Es un solo formulario: todos los
  * campos siguen en la página aunque su paso no se vea, y se mandan juntos al final.
  */
@@ -190,7 +190,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
 
         {/* Altura fija solo en el paso 3 (el que crece al activar canales o tienda); lo que sobra se desplaza adentro. En los otros pasos no hay recorte para que la lista de rubros se vea completa */}
         <div className={paso === 3 ? "-mx-2 h-[min(26rem,calc(100dvh-26rem))] min-h-64 overflow-y-auto overscroll-contain px-2 py-1" : ""}>
-        {/* ===== Paso 1: el negocio y vos ===== */}
+        {/* ===== Paso 1: el negocio y tú ===== */}
         <div className={`grid gap-4 sm:grid-cols-2 ${paso === 1 ? "" : "hidden"}`}>
           <div className="sm:col-span-2">
             <Field etiqueta={t.nombre} name="nombre" autoComplete="organization" autoFocus placeholder={r.nombre.nombrePlaceholder} value={nombre} onChange={(e) => setNombre(e.target.value)} error={errorNombre} />
@@ -219,7 +219,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
           </div>
         </div>
 
-        {/* ===== Paso 2: qué hacés, de qué es y una frase ===== */}
+        {/* ===== Paso 2: qué haces, de qué es y una frase ===== */}
         <div className={`flex flex-col gap-4 ${paso === 2 ? "" : "hidden"}`}>
           <fieldset>
             <legend className="mb-2 text-sm font-medium">{t.actividad.pregunta} <span className="font-normal text-texto-2">· {r.elegir}</span></legend>
@@ -253,7 +253,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
           </div>
         </div>
 
-        {/* ===== Paso 3: cómo vendés y tienda en línea ===== */}
+        {/* ===== Paso 3: cómo vendes y tienda en línea ===== */}
         <div className={`flex flex-col gap-4 ${paso === 3 ? "" : "hidden"}`}>
           <fieldset>
             <legend className="sr-only">{r.vende.antes}{r.vende.resalta}</legend>

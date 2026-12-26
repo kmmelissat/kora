@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MenuNuevoProducto } from "@/features/products/ui/MenuNuevoProducto";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { MenuAcciones } from "@/components/ui/MenuAcciones";
@@ -55,7 +56,7 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
               <ButtonLink href="/productos/importar" variante="mango" icono="hoja">
                 {textos.productos.importar.botonVacio}
               </ButtonLink>
-              <MenuNuevoProducto actividad={negocio.actividad} conBoton="secundario" />
+              <MenuNuevoProducto conBoton="secundario" />
             </div>
           }
         />
@@ -73,13 +74,12 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
     <>
       <PageHeader
         titulo={textos.productos.titulo}
-        descripcion={textos.productos.descripcion}
         accion={
           negocio.puedeGestionar ? (
             <>
               {/* En celular: lo principal ancho y lo demás guardado en el menú "⋯" */}
               <div className="flex w-full items-center gap-2 md:hidden">
-                <MenuNuevoProducto actividad={negocio.actividad} className="flex-1" />
+                <MenuNuevoProducto className="flex-1" />
                 <MenuAcciones
                   etiqueta={textos.productos.buscar.masAcciones}
                   acciones={[
@@ -99,7 +99,7 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
                     {textos.productos.materiales.entrada}
                   </EnlaceKora>
                 )}
-                <MenuNuevoProducto actividad={negocio.actividad} />
+                <MenuNuevoProducto />
               </div>
             </>
           ) : undefined
@@ -123,7 +123,16 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
           )}
         </div>
       )}
+      {!negocio.vitrinaActiva && (
+        <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-tarjeta border border-lima-7 bg-lima-3 px-4 py-3 text-sm dark:border-lima-11 dark:bg-lima-12">
+          {textos.productos.inventario.tiendaApagada}
+          <Link href="/ajustes/tienda" className="font-medium text-primary underline-offset-2 hover:underline">
+            {textos.productos.inventario.activarTienda}
+          </Link>
+        </p>
+      )}
       <ListaProductosVista
+        slug={negocio.slug}
         productos={todos.map((p) => ({ ...p, desglose: undefined }))}
         umbral={negocio.umbralPocoStock}
         textoInicial={texto}

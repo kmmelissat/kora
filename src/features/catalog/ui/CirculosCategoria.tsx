@@ -51,7 +51,7 @@ export const ESTILO: Record<RubroId, { Icono: LucideIcon; fondo: string }> = {
 const item = "group flex w-[72px] flex-col items-center gap-2 text-center sm:w-full lg:w-[110px]";
 const nombre = "line-clamp-2 max-w-[110px] text-xs font-bold leading-tight text-teal-oscuro md:text-[13px] lg:text-sm lg:font-semibold";
 
-/** "Comprá por categoría": una fila de círculos, uno por rubro, que lleva al mismo filtro que los demás enlaces de categoría. */
+/** "Compra por categoría": una fila de círculos, uno por rubro, que lleva al mismo filtro que los demás enlaces de categoría. */
 export function CirculosCategoria({
   rubros,
   enlace,

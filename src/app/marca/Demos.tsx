@@ -32,7 +32,7 @@ export function DemoCampos() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <Field etiqueta="Nombre del producto" placeholder="Aretes dorados" />
-      <Field etiqueta="Con error" defaultValue="abc" error="Escribí un número válido." />
+      <Field etiqueta="Con error" defaultValue="abc" error="Escribe un número válido." />
       <Field
         etiqueta="Con sugerencia"
         defaultValue="Blusa de lino"
@@ -43,7 +43,7 @@ export function DemoCampos() {
         <label className="mb-1.5 block text-sm font-medium text-teal-oscuro" htmlFor="demo-desc">
           Descripción
         </label>
-        <Textarea id="demo-desc" rows={3} placeholder="Contá de qué está hecho, la talla, el color…" />
+        <Textarea id="demo-desc" rows={3} placeholder="Cuenta de qué está hecho, la talla, el color…" />
       </div>
       <CampoBusqueda placeholder="Buscar productos" aria-label="Buscar" />
       <div className="flex items-center gap-2 text-sm text-texto-2">
@@ -62,7 +62,7 @@ export function DemoOpciones() {
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <p className="mb-2 text-sm text-texto-2">Lista desplegable (variante campo)</p>
-          <ListaDesplegable placeholder="Elegí la ciudad" opciones={CIUDADES} variante="campo" />
+          <ListaDesplegable placeholder="Elige la ciudad" opciones={CIUDADES} variante="campo" />
         </div>
         <div>
           <p className="mb-2 text-sm text-texto-2">Select nativo</p>
@@ -90,7 +90,7 @@ export function DemoOpciones() {
       <div>
         <p className="mb-2 text-sm text-texto-2">Opciones en tarjeta</p>
         <div className="grid gap-3 md:grid-cols-2">
-          <OpcionRadio forma="tarjeta" name="demo-plan" titulo="Pago al recibir" ayuda="Cobrás cuando entregás." icono="efectivo" defaultChecked />
+          <OpcionRadio forma="tarjeta" name="demo-plan" titulo="Pago al recibir" ayuda="Cobras cuando entregas." icono="efectivo" defaultChecked />
           <OpcionRadio forma="tarjeta" name="demo-plan" titulo="Pago por adelantado" ayuda="El cliente paga antes." icono="billetera" />
         </div>
       </div>
@@ -128,7 +128,7 @@ export function DemoFeedback() {
       <Button variante="secundario" onClick={() => toast.avisar("Guardamos los cambios.", { tipo: "exito" })}>
         Aviso de éxito
       </Button>
-      <Button variante="secundario" onClick={() => toast.avisar("No pudimos guardar. Probá de nuevo.", { tipo: "error" })}>
+      <Button variante="secundario" onClick={() => toast.avisar("No pudimos guardar. Prueba de nuevo.", { tipo: "error" })}>
         Aviso de error
       </Button>
       <Button variante="secundario" onClick={() => toast.avisar("Tu enlace se copió.", { tipo: "info" })}>

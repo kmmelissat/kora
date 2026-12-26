@@ -88,7 +88,7 @@ export async function registrarPedidoDesdeVender(formData: FormData): Promise<Re
   // Un apartado y un contra entrega son para alguien: sin nombre no se sabe quién
   if (tipo === "apartado" && !cliente) return { ok: false, error: t.errorCliente };
   // Un contacto sin nombre no se guarda en ningún lado
-  // Usuario y correo vienen sueltos; el teléfono es el `contacto` de siempre. Se normalizan acá aunque la pantalla ya lo haga.
+  // Usuario y correo vienen sueltos; el teléfono es el `contacto` de siempre. Se normalizan aquí aunque la pantalla ya lo haga.
   const usuario = contactoGuardable("usuario", limpiarContactoEscrito("usuario", String(formData.get("usuario") ?? "")));
   const correo = contactoGuardable("correo", String(formData.get("correo") ?? ""));
   if ((contacto || usuario || correo) && !cliente) return { ok: false, error: t.errorContactoSinNombre };
@@ -100,7 +100,7 @@ export async function registrarPedidoDesdeVender(formData: FormData): Promise<Re
   const entregaLeida = plan.conEntrega ? leerEntrega(formData, entrega) : null;
   if (entregaLeida && "error" in entregaLeida) return { ok: false, error: entregaLeida.error };
 
-  // El permiso y la disponibilidad los decide la base; acá solo se resuelve el negocio.
+  // El permiso y la disponibilidad los decide la base; aquí solo se resuelve el negocio.
   const { supabase, negocio } = await negocioActual();
   const r = await registrarPedido(supabase, negocio.id, {
     cliente,

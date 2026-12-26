@@ -7,14 +7,14 @@ describe("resumenDePromocion", () => {
   });
 
   it("dice cuánto se lleva y cuánto se paga", () => {
-    expect(resumenDePromocion({ tipo: "llevas_pagas", precioPack: null, lleva: 3, paga: 2 })).toBe("Llevá 3 y pagá 2");
+    expect(resumenDePromocion({ tipo: "llevas_pagas", precioPack: null, lleva: 3, paga: 2 })).toBe("Lleva 3 y paga 2");
   });
 });
 
 describe("nombrePorDefecto", () => {
   it("arma un nombre si no se escribe uno", () => {
     expect(nombrePorDefecto("pack", 2, 1)).toBe("Pack");
-    expect(nombrePorDefecto("llevas_pagas", 2, 1)).toBe("Llevá 2 y pagá 1");
+    expect(nombrePorDefecto("llevas_pagas", 2, 1)).toBe("Lleva 2 y paga 1");
   });
 });
 
@@ -43,9 +43,9 @@ describe("anuncioDePromocion", () => {
     ).toEqual({ titulo: "Pack a $12.00", detalle: "Con 2 × Funda, Vidrio" });
   });
 
-  it("anuncia un 'llevá y pagá' sin detalle si es un solo producto", () => {
+  it("anuncia un 'lleva y paga' sin detalle si es un solo producto", () => {
     expect(anuncioDePromocion({ tipo: "llevas_pagas", precioPack: null, lleva: 2, paga: 1, productos: [{ codigo: 1, cantidad: 1 }] }, nombreDe)).toEqual({
-      titulo: "Llevá 2, pagá 1",
+      titulo: "Lleva 2, paga 1",
       detalle: null,
     });
   });
@@ -53,7 +53,7 @@ describe("anuncioDePromocion", () => {
   it("dice qué productos cuentan juntos y deja afuera los que ya no se muestran", () => {
     expect(
       anuncioDePromocion({ tipo: "llevas_pagas", precioPack: null, lleva: 3, paga: 2, productos: [{ codigo: 3, cantidad: 1 }, { codigo: 4, cantidad: 1 }, { codigo: 99, cantidad: 1 }] }, nombreDe),
-    ).toEqual({ titulo: "Llevá 3, pagá 2", detalle: "Cuentan juntos: Funda azul, Funda roja" });
+    ).toEqual({ titulo: "Lleva 3, paga 2", detalle: "Cuentan juntos: Funda azul, Funda roja" });
   });
 });
 

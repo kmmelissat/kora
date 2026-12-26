@@ -63,7 +63,7 @@ function Modal({ abierto, cerrar }: { abierto: Abierto; cerrar: (r: boolean | st
       ref={dialogo}
       aria-labelledby="confirmar-titulo"
       aria-describedby={abierto.texto ? "confirmar-texto" : undefined}
-      // Esc cierra el dialog solo: el evento llega acá y cuenta como "no".
+      // Esc cierra el dialog solo: el evento llega aquí y cuenta como "no".
       onCancel={(e) => {
         e.preventDefault();
         cerrar(false);

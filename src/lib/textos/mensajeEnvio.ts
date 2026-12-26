@@ -5,7 +5,7 @@ export const mensajeEnvio = {
   propio: (cliente: string | null) =>
     `${cliente ? `Hola ${cliente}!` : "Hola!"} Tu pedido va en camino. Te avisamos cuando lleguemos.`,
   retiro: (cliente: string | null) =>
-    `${cliente ? `Hola ${cliente}!` : "Hola!"} Tu pedido ya está listo para que lo retirés.`,
-  seguimiento: (enlace: string) => `Podés ver cómo va tu pedido acá: ${enlace}`,
+    `${cliente ? `Hola ${cliente}!` : "Hola!"} Tu pedido ya está listo para que lo retires.`,
+  seguimiento: (enlace: string) => `Puedes ver cómo va tu pedido aquí: ${enlace}`,
   gracias: "Gracias por tu compra!",
 } as const;

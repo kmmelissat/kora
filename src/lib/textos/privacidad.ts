@@ -22,7 +22,7 @@ export const privacidad = {
     {
       titulo: "Qué se envía a la inteligencia artificial",
       texto:
-        "Cuando usás el asistente o \"Completar con la foto\", se envía a OpenAI el mensaje que escribiste o la foto, junto con una lista de tus productos y de los nombres de los clientes con pedidos abiertos, para que entienda de qué hablás. La inteligencia artificial propone; los números y el dinero los calcula Kora.",
+        "Cuando usas el asistente o \"Completar con la foto\", se envía a OpenAI el mensaje que escribiste o la foto, junto con una lista de tus productos y de los nombres de los clientes con pedidos abiertos, para que entienda de qué hablas. La inteligencia artificial propone; los números y el dinero los calcula Kora.",
     },
     {
       titulo: "Qué ve quien recibe un enlace de seguimiento",
@@ -37,12 +37,12 @@ export const privacidad = {
     {
       titulo: "Exportar o borrar tus datos",
       texto:
-        "Podés descargar tus productos, pedidos, clientes y gastos en Ajustes, en Exportar datos. Borrar datos desde la app todavía no se puede: está pendiente. Mientras tanto, tus datos solo los ven las personas de tu negocio.",
+        "Puedes descargar tus productos, pedidos, clientes y gastos en Ajustes, en Exportar datos. Borrar datos desde la app todavía no se puede: está pendiente. Mientras tanto, tus datos solo los ven las personas de tu negocio.",
     },
     {
       titulo: "Dudas, quejas o errores",
       texto:
-        "Si tenés una duda sobre tus datos, encontraste un error o querés contarnos algo, escribí a help@heykoraai.com.",
+        "Si tienes una duda sobre tus datos, encontraste un error o quieres contarnos algo, escribe a help@heykoraai.com.",
     },
   ],
 } as const;

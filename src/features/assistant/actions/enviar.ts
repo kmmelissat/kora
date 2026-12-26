@@ -34,10 +34,10 @@ export async function enviarAlAsistente(entrada: {
 }): Promise<Respuesta> {
   if (!esUuid(entrada.mensajeId)) return { texto: textos.asistente.errorGeneral };
 
-  // El permiso real de cada acción lo verifica la base; acá solo se resuelve quién escribe.
+  // El permiso real de cada acción lo verifica la base; aquí solo se resuelve quién escribe.
   const { supabase, negocio } = await negocioActual();
 
-  // La URL se arma acá a partir de una ruta validada: nunca se le pasa a la IA una URL que mandó el cliente.
+  // La URL se arma aquí a partir de una ruta validada: nunca se le pasa a la IA una URL que mandó el cliente.
   let foto: { ruta: string; url: string } | undefined;
   if (entrada.foto !== undefined) {
     if (!esRutaFoto(entrada.foto, negocio.id)) return { texto: textos.asistente.errorGeneral };

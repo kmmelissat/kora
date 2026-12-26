@@ -1,5 +1,6 @@
 import { InfoKora } from "@/components/ui/InfoKora";
 import { Icon } from "@/components/ui/Icon";
+import { PoseKori } from "@/components/ui/PoseKori";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import type { ResumenInventario as Resumen } from "../filtro";
@@ -7,124 +8,113 @@ import { porcentaje } from "@/domain";
 
 const t = textos.productos.inventario;
 
-const chip = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors md:min-h-9";
-const tarjeta = "rounded-3xl border border-linea bg-superficie p-5 shadow-xs";
+const pildora =
+  "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-85 md:min-h-10";
 
 const conSigno = (n: number) => (n < 0 ? `−${formatearDolares(-n)}` : formatearDolares(n));
 
 /**
- * Lo que hay y lo que vale, arriba de la lista: el stock (con atajos a lo que se acaba y a lo agotado) y, para quien ve
- * costos, la cuenta de "si vendés todo": cuánto entra, cuánto costó y cuánto queda, con una barra que lo reparte.
+ * Arriba de la lista, dos tarjetas: la lima dice cuánto te quedaría si vendes todo (con Kori chiquito y, debajo, lo que
+ * falta completar: costos y fotos) y la de tinta dice cuánto hay que reponer, con un botón que filtra la lista.
  */
 export function ResumenInventario({
   resumen,
   acabando,
   agotados,
+  sinFoto,
   verAcabando,
   verAgotados,
   verSinCosto,
+  verSinFoto,
 }: {
   resumen: Resumen;
   acabando: number;
   agotados: number;
+  sinFoto: number;
   verAcabando: () => void;
   verAgotados: () => void;
   verSinCosto: () => void;
+  verSinFoto: () => void;
 }) {
   const { unidades, productos, valorVenta, valorCosto, ventaConCosto, gananciaPotencial, sinCosto } = resumen;
   const veCostos = valorCosto !== null && ventaConCosto !== null && gananciaPotencial !== null;
   const margen = veCostos ? porcentaje(gananciaPotencial, ventaConCosto) : null;
-  const parteCosto = veCostos ? Math.min(100, porcentaje(valorCosto, ventaConCosto) ?? 0) : 0;
+  const porReponer = acabando + agotados;
+  const faltaCosto = veCostos && sinCosto > 0;
 
   return (
-    <section aria-label={t.titulo} className="grid gap-3 md:grid-cols-3 md:gap-4">
-      <div className={`${tarjeta} flex flex-col gap-3`}>
-        <h3 className="text-sm font-medium text-texto-2">{t.stock}</h3>
-        <div>
-          <p className="flex items-baseline gap-2">
-            <span className="text-3xl font-semibold tabular-nums">{unidades}</span>
-            <span className="font-bold">{t.unidades(unidades)}</span>
-          </p>
-          <p className="text-sm text-texto-2">{t.deProductos(productos)}</p>
-        </div>
-        <div className="mt-auto flex flex-wrap gap-2">
-          {acabando > 0 && (
-            <button type="button" onClick={verAcabando} className={`${chip} bg-chip-amarillo text-chip-texto-amarillo hover:brightness-95`}>
-              <Icon nombre="reloj" className="size-4" />
-              {t.acabando(acabando)}
-            </button>
-          )}
-          {agotados > 0 && (
-            <button type="button" onClick={verAgotados} className={`${chip} bg-chip-rojo text-chip-texto-rojo hover:brightness-95`}>
-              <Icon nombre="alerta" className="size-4" />
-              {t.agotados(agotados)}
-            </button>
-          )}
-          {acabando === 0 && agotados === 0 && (
-            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-teal">
-              <Icon nombre="check" className="size-4" />
-              {t.todoBien}
-            </p>
+    <section aria-label={t.titulo} className="grid gap-3 md:grid-cols-[1.6fr_1fr] md:gap-4">
+      <div className="relative flex min-h-48 flex-col gap-3 overflow-hidden rounded-tarjeta bg-accent p-5 text-accent-foreground dark:border dark:border-linea dark:bg-superficie dark:text-foreground md:p-6">
+        <div className="flex items-center gap-1.5 font-semibold">
+          {veCostos ? t.teDejarian : t.valen}
+          {veCostos && (
+            <InfoKora etiqueta={t.infoEtiqueta}>
+              <p className="font-medium">{t.infoTitulo}</p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-texto-2">
+                <li>{`${t.entran}: ${formatearDolares(valorVenta)}`}</li>
+                <li>{`${t.costo}: ${formatearDolares(valorCosto)}`}</li>
+                <li>{t.infoGanancia}</li>
+                <li>{t.infoMargen}</li>
+              </ul>
+            </InfoKora>
           )}
         </div>
-      </div>
-
-      {veCostos ? (
-        <div className={`${tarjeta} flex flex-col gap-3 md:col-span-2`}>
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="flex items-center gap-1 text-sm font-medium text-texto-2">
-              {t.siVendes}
-              <InfoKora etiqueta={t.infoEtiqueta}>
-                <p className="font-medium">{t.infoTitulo}</p>
-                <ul className="mt-2 flex flex-col gap-1.5 text-texto-2">
-                  <li>{t.infoVenta}</li>
-                  <li>{t.infoCosto}</li>
-                  <li>{t.infoGanancia}</li>
-                  <li>{t.infoMargen}</li>
-                </ul>
-              </InfoKora>
-            </h3>
-            {margen !== null && (
-              <span className="shrink-0 rounded-full bg-chip-verde px-2.5 py-0.5 text-xs font-medium text-chip-texto-verde">{t.margen(margen)}</span>
+        <p className={`font-heading text-5xl leading-none tabular-nums tracking-normal md:text-6xl ${veCostos && gananciaPotencial < 0 ? "text-error" : ""}`}>
+          {veCostos ? conSigno(gananciaPotencial) : formatearDolares(valorVenta)}
+        </p>
+        <p className="max-w-sm text-sm">
+          {t.resumen(unidades, productos)}
+          {margen !== null && (
+            <>
+              {" "}
+              · <b className="font-semibold">{t.margenCorto(margen)}</b>
+            </>
+          )}
+        </p>
+        {(faltaCosto || sinFoto > 0) && (
+          <div className="mt-auto flex flex-wrap gap-2 pr-24 md:pr-32">
+            {faltaCosto && (
+              <button type="button" onClick={verSinCosto} className={pildora}>
+                <Icon nombre="mas" className="size-4" />
+                {t.sinCostoChip}
+              </button>
+            )}
+            {sinFoto > 0 && (
+              <button type="button" onClick={verSinFoto} className={pildora}>
+                <Icon nombre="camara" className="size-4" />
+                {t.sinFoto(sinFoto)}
+              </button>
             )}
           </div>
-          <div>
-            <p className={`text-3xl font-semibold tabular-nums md:text-4xl ${gananciaPotencial < 0 ? "text-error" : ""}`}>{conSigno(gananciaPotencial)}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-texto-2">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-ficha-verde" />
-              {t.teQuedan}
+        )}
+        <PoseKori nombre="thumbsup" className="pointer-events-none absolute -bottom-1 right-3 w-20 rotate-3 md:right-5 md:w-28" />
+      </div>
+
+      <div className="flex min-h-48 flex-col gap-2 rounded-tarjeta bg-tinta-12 p-5 text-white dark:border dark:border-linea md:p-6">
+        <p className="text-sm text-tinta-6">{t.porReponer}</p>
+        {porReponer > 0 ? (
+          <>
+            <p className="font-heading text-5xl leading-none tabular-nums tracking-normal text-lima-9">{porReponer}</p>
+            <p className="font-medium">
+              {acabando > 0 ? t.seAcabando(acabando) : t.seAgotaron(agotados)}
+              {acabando > 0 && agotados > 0 && <span className="block text-sm font-normal text-tinta-6">{t.yAgotados(agotados)}</span>}
             </p>
-          </div>
-          <div aria-hidden="true" className="flex h-3 overflow-hidden rounded-full bg-ficha-verde">
-            <span className="h-full bg-ficha-rosa" style={{ width: `${parteCosto}%` }} />
-          </div>
-          <dl className="grid grid-cols-2 gap-2 text-sm">
-            <div>
-              <dt className="text-texto-2">{t.entran}</dt>
-              <dd className="font-semibold tabular-nums">{formatearDolares(valorVenta)}</dd>
-            </div>
-            <div>
-              <dt className="flex items-center gap-1.5 text-texto-2">
-                <span aria-hidden="true" className="size-2.5 rounded-full bg-ficha-rosa" />
-                {t.costo}
-              </dt>
-              <dd className="font-semibold tabular-nums">{formatearDolares(valorCosto)}</dd>
-            </div>
-          </dl>
-          {sinCosto > 0 && (
-            <button type="button" onClick={verSinCosto} className={`${chip} self-start bg-chip-amarillo text-chip-texto-amarillo hover:brightness-95`}>
-              <Icon nombre="alerta" className="size-4" />
-              {t.sinCosto(sinCosto)}
+            <button
+              type="button"
+              onClick={acabando > 0 ? verAcabando : verAgotados}
+              className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-5 font-semibold text-tinta-12 transition-opacity hover:opacity-90"
+            >
+              {t.verCuales}
+              <Icon nombre="adelante" className="size-4" />
             </button>
-          )}
-        </div>
-      ) : (
-        <div className={`${tarjeta} flex flex-col gap-2 md:col-span-2`}>
-          <h3 className="text-sm font-medium text-texto-2">{t.valen}</h3>
-          <p className="text-3xl font-semibold tabular-nums md:text-4xl">{formatearDolares(valorVenta)}</p>
-          <p className="text-sm text-texto-2">{t.valenNota}</p>
-        </div>
-      )}
+          </>
+        ) : (
+          <p className="mt-auto flex items-center gap-2 text-lg font-semibold text-lima-9">
+            <Icon nombre="check" className="size-5" />
+            {t.todoBien}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

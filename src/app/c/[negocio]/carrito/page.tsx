@@ -34,7 +34,7 @@ async function Carrito({ params }: Props) {
   const { negocio: slug } = await params;
   const negocio = await negocioPublico(slug);
   if (!negocio) notFound();
-  // Si la tienda no recibe pedidos desde la vitrina, no hay nada que comprar acá
+  // Si la tienda no recibe pedidos desde la vitrina, no hay nada que comprar aquí
   if (!negocio.permiteComprar) redirect(`/c/${slug}`);
 
   // Lo que la tienda dijo del envío (gratis, tiempo de entrega); sin datos, el resumen deja su texto de siempre

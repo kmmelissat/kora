@@ -17,6 +17,7 @@ import {
   type TipoPasivo,
 } from "@/domain";
 import { listarProductos } from "@/features/products/repositorio";
+import { valorDeMaterialesGuardados } from "@/features/products/repositorioMateriales";
 import { saldosPorCobrar } from "@/features/profit/repositorio";
 import type { Database } from "@/lib/supabase/database.types";
 import { textos } from "@/lib/textos";
@@ -493,17 +494,20 @@ export type BalanceDelNegocio = {
   porTipo: Record<TipoPasivo, Centavos>;
   porCobrar: { total: Centavos; clientas: number };
   inventario: Centavos;
+  /** Los materiales comprados que todavía no se usan, a su precio de hoy */
+  materiales: Centavos;
   /** Productos en stock sin costo cargado: no se pueden sumar al inventario */
   sinCostoEnStock: number;
   productos: Awaited<ReturnType<typeof listarProductos>>;
 };
 
-/** Todo lo que se necesita para el balance: el dinero de cada cuenta, lo que te deben, el inventario a costo y lo que debés. */
+/** Todo lo que se necesita para el balance: el dinero de cada cuenta, lo que te deben, el inventario a costo y lo que debes. */
 export async function balanceDelNegocio(supabase: Cliente, negocioId: string): Promise<BalanceDelNegocio> {
-  const [datos, porCobrar, productos] = await Promise.all([
+  const [datos, porCobrar, productos, materiales] = await Promise.all([
     datosDeGestion(supabase, negocioId),
     saldosPorCobrar(supabase, negocioId),
     listarProductos(supabase, negocioId, true),
+    valorDeMaterialesGuardados(supabase, negocioId),
   ]);
   // Lo que hay en producto: lo que costó lo que sigue disponible. Sin costo no se puede contar.
   const enStock = productos.filter((p) => p.disponibles > 0);
@@ -513,8 +517,9 @@ export async function balanceDelNegocio(supabase: Cliente, negocioId: string): P
     dinero: datos.dinero,
     porCobrar: porCobrar.total,
     inventario,
+    materiales,
     pasivos: porTipo,
     tarjetas: datos.deudaTarjetas,
   });
-  return { datos, balance, porTipo, porCobrar, inventario, sinCostoEnStock: enStock.filter((p) => p.costoUnitario === null).length, productos };
+  return { datos, balance, porTipo, porCobrar, inventario, materiales, sinCostoEnStock: enStock.filter((p) => p.costoUnitario === null).length, productos };
 }

@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 
-// Solo para el servidor. Con Cache Components, llamalo dentro de un <Suspense>.
+// Solo para el servidor. Con Cache Components, llámalo dentro de un <Suspense>.
 export async function createClient() {
   const cookieStore = await cookies();
   return createServerClient<Database>(

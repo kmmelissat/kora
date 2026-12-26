@@ -53,7 +53,7 @@ export async function guardarTarjeta(previo: EstadoGestion, datos: FormData): Pr
   return { listo: archivar ? t.archivada : t.guardada, guardados: siguiente };
 }
 
-/** Pagar la tarjeta desde una cuenta: baja la cuenta y baja lo que debés. No deja pagar más de lo que se debe. */
+/** Pagar la tarjeta desde una cuenta: baja la cuenta y baja lo que debes. No deja pagar más de lo que se debe. */
 export async function pagarLaTarjeta(previo: EstadoGestion, datos: FormData): Promise<EstadoGestion> {
   const monto = leerDolares(texto(datos, "monto"));
   if (monto === null || monto <= 0) return error(previo, t.errorMonto);

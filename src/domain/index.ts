@@ -17,6 +17,7 @@ export * from "./cuadre";
 export * from "./oferta";
 export * from "./promocion";
 export * from "./balance";
+export * from "./existenciasMateriales";
 export * from "./actividad";
 export * from "./contacto";
 export * from "./diferenciaCobrado";

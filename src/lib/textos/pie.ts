@@ -12,7 +12,7 @@ export const pie = {
   crearTienda: "Abrir mi tienda",
   privacidad: "Aviso de privacidad",
   terminos: "Términos de uso",
-  contactoTexto: "¿Algo falló, tenés una queja o te interesa Kora? Escribinos.",
+  contactoTexto: "¿Algo falló, tienes una queja o te interesa Kora? Escríbenos.",
   correo: "help@heykoraai.com",
   escribirA: "Escribir a",
   derechos: "© 2026 Kora",

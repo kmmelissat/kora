@@ -121,7 +121,7 @@ export function TarifasForm({ tarifas }: { tarifas: Tarifas }) {
         </Bloque>
 
         <Bloque titulo={t.retiroTitulo} texto={t.retiroTexto} tono="rosa">
-          {/* Sin dirección no hay retiro: el interruptor apagado manda la dirección vacía, pero lo escrito se queda por si lo prendés de nuevo */}
+          {/* Sin dirección no hay retiro: el interruptor apagado manda la dirección vacía, pero lo escrito se queda por si lo prendes de nuevo */}
           <input type="hidden" name="retiro" value={recoger ? retiro : ""} />
           <Interruptor titulo={t.retiroInterruptor} ayuda={t.retiroInterruptorAyuda} activo={recoger} onCambio={setRecoger} />
           <div className={`flex flex-col gap-1.5 ${recoger ? "" : "hidden"}`}>

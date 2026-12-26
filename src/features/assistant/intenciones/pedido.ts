@@ -142,7 +142,7 @@ export async function entregar({ d, entrada, intencion, salida }: Ctx<"entregar"
 const mismo = (a: string | null, b: string | null) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
 
 /**
- * "Apartá la chaqueta y el cd para Ana": varios productos para la misma persona son un solo pedido, no uno por producto.
+ * "Aparta la chaqueta y el cd para Ana": varios productos para la misma persona son un solo pedido, no uno por producto.
  * Devuelve null si no aplica (otras acciones, otras personas, o un producto que no se reconoce claro): entonces
  * se hace una acción por producto y el sistema pregunta lo que falte.
  */

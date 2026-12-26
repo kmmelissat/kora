@@ -71,7 +71,7 @@ describe("pendientesDePromocion", () => {
     expect(pendientesDePromocion({ tipo: "pack", productos: 2, estadoPrecio: "ok" })).toEqual([]);
   });
 
-  it("un 'llevá y pagá' solo necesita un producto", () => {
+  it("un 'lleva y paga' solo necesita un producto", () => {
     expect(pendientesDePromocion({ tipo: "llevas_pagas", productos: 0, estadoPrecio: "sin_precio" })).toEqual(["productos_llevas_pagas"]);
     expect(pendientesDePromocion({ tipo: "llevas_pagas", productos: 3, estadoPrecio: "sin_precio" })).toEqual([]);
   });
@@ -83,9 +83,9 @@ describe("nombreSugerido", () => {
     expect(nombreSugerido("pack", [], 2, 1)).toBe("Pack");
   });
 
-  it("un 'llevá y pagá' dice la regla y el producto", () => {
-    expect(nombreSugerido("llevas_pagas", ["Brownies"], 2, 1)).toBe("Llevá 2 y pagá 1: Brownies");
-    expect(nombreSugerido("llevas_pagas", ["A", "B"], 3, 2)).toBe("Llevá 3 y pagá 2");
+  it("un 'lleva y paga' dice la regla y el producto", () => {
+    expect(nombreSugerido("llevas_pagas", ["Brownies"], 2, 1)).toBe("Lleva 2 y paga 1: Brownies");
+    expect(nombreSugerido("llevas_pagas", ["A", "B"], 3, 2)).toBe("Lleva 3 y paga 2");
   });
 
   it("no pasa de 60 letras", () => {

@@ -72,7 +72,7 @@ export async function guardarEnvioDelPedido(
   return { listo: t.guardado };
 }
 
-// Lo que se le pagó a la paquetera sale de una cuenta. No es un gasto: la parte que absorbés ya cuenta en la ganancia.
+// Lo que se le pagó a la paquetera sale de una cuenta. No es un gasto: la parte que absorbes ya cuenta en la ganancia.
 export async function pagarPaqueteraDelPedido(
   pedidoId: string,
   _anterior: EstadoEnvio,

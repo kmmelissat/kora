@@ -9,7 +9,7 @@ import { proveedorIA } from "@/features/ai/index";
 import { leerInfoExtra } from "../infoExtra";
 import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
-import { leerReceta } from "../receta";
+import { leerReceta, recetaDeOpcion } from "../receta";
 import { guardarReceta } from "../repositorioMateriales";
 import { leerFilas, validarFilas, type ErrorGrupo } from "../edicionGrupo";
 import { nombresDeOpciones } from "../variantes";
@@ -46,7 +46,7 @@ export async function nuevoProducto(
   formData: FormData,
 ): Promise<EstadoNuevo> {
   const valores = valoresDe(formData);
-  // La base también lo rechaza, pero acá se avisa bien (con variantes saldría "se crearon 0 de N").
+  // La base también lo rechaza, pero aquí se avisa bien (con variantes saldría "se crearon 0 de N").
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) return { errores: { general: t.errorPermiso }, valores };
 
@@ -95,6 +95,8 @@ export async function nuevoProducto(
     const opcionesVariante = nombresDeOpciones(valores.opcionesNombres);
     const creados: number[] = [];
     let pagado = 0;
+    // Si lo prepara, cada opción guarda su receta: la base más lo que lleva de más (así Mis materiales recalcula su costo)
+    const recetaBase = leerReceta(valores.receta);
     // Las fotos de arriba que ninguna variante eligió se guardan en todas, para no perderlas
     const sueltas = fotosSueltas(fotos, validadas.filas.map((f) => fotosValidas(JSON.stringify(f.fotos), negocio.id)));
     // Una por una, para que los códigos queden en el orden de la tabla
@@ -113,6 +115,8 @@ export async function nuevoProducto(
       });
       if ("error" in r) break;
       creados.push(r.codigo);
+      const recetaOpcion = recetaBase ? recetaDeOpcion(recetaBase, valores.recetasExtras, f.etiqueta) : null;
+      if (recetaOpcion) await guardarReceta(supabase, negocio.id, r.id, recetaOpcion);
       pagado += plataDeCompra([...(f.compra === null ? [] : [{ tipo: "compra", monto: f.compra }]), ...costos], f.cantidad);
     }
     await anotarCompra(supabase, negocio.id, valores[CAMPO_PAGO_COMPRA], pagado, nombre);
@@ -158,7 +162,7 @@ export async function sugerirFicha(
   ruta: string,
 ): Promise<{ ficha: FichaSugerida } | { error: "sin_ia" | "no_se_pudo" }> {
   const { supabase, negocio } = await negocioActual();
-  // Solo quien puede crear productos, y solo con una foto de su propio negocio: la URL se arma acá.
+  // Solo quien puede crear productos, y solo con una foto de su propio negocio: la URL se arma aquí.
   if (!negocio.puedeGestionar || !esRutaFoto(ruta, negocio.id)) return { error: "no_se_pudo" };
 
   const ia = proveedorIA();

@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { leerDolares } from "@/domain/index";
+import { CAMPO_PAGO_COMPRA } from "@/features/gestion/campos";
+import { anotarCompra } from "@/features/gestion/compra";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
-import { actualizarMaterial, crearMaterial, eliminarMaterial as borrarMaterial } from "../repositorioMateriales";
+import { actualizarMaterial, crearMaterial, eliminarMaterial as borrarMaterial, leerLineasDeCompra, registrarCompraDeMateriales } from "../repositorioMateriales";
 
 const t = textos.productos.materiales;
 
@@ -52,4 +54,26 @@ export async function eliminarMaterial(id: string): Promise<void> {
   if (!negocio.puedeGestionar) return;
   await borrarMaterial(supabase, negocio.id, id);
   revalidatePath("/productos/materiales");
+}
+
+/**
+ * Anota que se compraron materiales: sube lo que hay de cada uno y, si se dijo cuánto se pagó, el dinero sale de la cuenta hoy.
+ * No baja la ganancia del mes: eso pasa cuando se hacen y se venden los productos (el costo de cada uno ya cuenta la receta).
+ * Sin monto es «ya los tenía»: solo sube lo que hay.
+ */
+export async function anotarCompraDeMateriales(_anterior: EstadoMaterial, formData: FormData): Promise<EstadoMaterial> {
+  const { supabase, negocio } = await negocioActual();
+  if (!negocio.puedeGestionar) return { error: t.errorPermiso };
+  const lineas = leerLineasDeCompra(String(formData.get("lineas") ?? ""));
+  if (!lineas.length) return { error: t.compra.errorLineas };
+  const textoMonto = String(formData.get("monto") ?? "").trim();
+  const monto = textoMonto ? leerDolares(textoMonto) : null;
+  if (textoMonto && (monto === null || monto <= 0)) return { error: t.compra.errorMonto };
+  const cuenta = String(formData.get(CAMPO_PAGO_COMPRA) ?? "");
+  if (monto && !cuenta) return { error: t.compra.errorCuenta };
+  const r = await registrarCompraDeMateriales(supabase, negocio.id, lineas, monto ?? undefined);
+  if (!r.ok) return { error: r.desconocido ? t.compra.errorMaterial(r.desconocido) : t.errorGeneral };
+  if (monto) await anotarCompra(supabase, negocio.id, cuenta, monto, `Materiales: ${lineas.map((l) => l.nombre).join(", ")}`.slice(0, 100));
+  revalidatePath("/", "layout");
+  return { listo: t.compra.listo };
 }

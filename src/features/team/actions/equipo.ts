@@ -19,7 +19,7 @@ const t = textos.equipo;
 export type Resultado = { ok: true; token?: string } | { ok: false; error: string };
 
 // Solo la dueña maneja el equipo (tabla de permisos, sección 4.10). La base lo exige también con RLS;
-// acá se corta antes para dar un mensaje claro.
+// aquí se corta antes para dar un mensaje claro.
 async function comoDuena() {
   const { supabase, negocio } = await negocioActual();
   return negocio.rol === "duena" ? { supabase, negocio } : null;

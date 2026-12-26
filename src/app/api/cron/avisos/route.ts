@@ -25,7 +25,7 @@ export async function GET(request: Request) {
       canal: canalWhatsApp(),
       ahora: new Date(),
     });
-    // Las ofertas con fechas también se ponen al día acá (una sola tarea al día)
+    // Las ofertas con fechas también se ponen al día aquí (una sola tarea al día)
     const { data: ofertas } = await supabase.rpc("sincronizar_ofertas");
     // Los gastos fijos que tocaron hoy, para que la ganancia y los avisos semanales los cuenten aunque nadie abra la app
     const { data: gastosFijos } = await supabase.rpc("aplicar_gastos_fijos_de_todos", { p_hoy: fechaLocalDe(new Date()) });

@@ -14,7 +14,7 @@ export const FALTAS = ["costo", "foto"] as const;
 export type Falta = (typeof FALTAS)[number];
 export const esFalta = (s: string | undefined): s is Falta => FALTAS.includes(s as Falta);
 
-export const ORDENES = ["recientes", "nombre", "precio_bajo", "precio_alto", "stock"] as const;
+export const ORDENES = ["recientes", "nombre", "precio_bajo", "precio_alto", "stock", "vendidos", "ganancia"] as const;
 export type Orden = (typeof ORDENES)[number];
 export const esOrden = (s: string | undefined): s is Orden => ORDENES.includes(s as Orden);
 
@@ -52,6 +52,10 @@ const precioMenor = (g: GrupoProducto) => Math.min(...g.miembros.map((m) => m.pr
 const precioMayor = (g: GrupoProducto) => Math.max(...g.miembros.map((m) => m.precio));
 const unidadesLibres = (g: GrupoProducto) => g.miembros.reduce((suma, m) => suma + m.disponibles, 0);
 
+const vendidasDe = (g: GrupoProducto) => g.miembros.reduce((suma, m) => suma + m.vendidas, 0);
+/** La mayor ganancia por unidad del grupo; lo que no tiene costo (o no se ve) cuenta como cero y queda al final. */
+const gananciaDe = (g: GrupoProducto) => Math.max(...g.miembros.map((m) => (m.costoUnitario == null ? 0 : m.precio - m.costoUnitario)));
+
 /** Ordena los productos de la lista. "Recientes" deja el orden en que llegan (los más nuevos primero). */
 export function ordenarGrupos(grupos: GrupoProducto[], orden: Orden): GrupoProducto[] {
   if (orden === "recientes") return grupos;
@@ -64,6 +68,10 @@ export function ordenarGrupos(grupos: GrupoProducto[], orden: Orden): GrupoProdu
       return copia.sort((a, b) => precioMenor(a) - precioMenor(b) || porNombre(a, b));
     case "precio_alto":
       return copia.sort((a, b) => precioMayor(b) - precioMayor(a) || porNombre(a, b));
+    case "vendidos":
+      return copia.sort((a, b) => vendidasDe(b) - vendidasDe(a) || porNombre(a, b));
+    case "ganancia":
+      return copia.sort((a, b) => gananciaDe(b) - gananciaDe(a) || porNombre(a, b));
     case "stock":
       // Lo que se está acabando primero, pero lo agotado al final: ya no hay nada que mirar
       return copia.sort((a, b) => Number(unidadesLibres(a) === 0) - Number(unidadesLibres(b) === 0) || unidadesLibres(a) - unidadesLibres(b) || porNombre(a, b));

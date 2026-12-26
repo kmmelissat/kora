@@ -1,6 +1,6 @@
 import { leerDolares, type Centavos } from "@/domain";
 
-// Editar un producto con variantes de una vez: la tabla viaja como JSON y acá se valida fila por fila.
+// Editar un producto con variantes de una vez: la tabla viaja como JSON y aquí se valida fila por fila.
 
 export const MAXIMO_VARIANTES_GRUPO = 30;
 

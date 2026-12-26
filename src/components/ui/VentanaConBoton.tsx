@@ -5,7 +5,7 @@ import { textos } from "@/lib/textos";
 import { Icon } from "./Icon";
 
 export const estiloCampo =
-  "h-12 w-full rounded-tarjeta border border-linea bg-superficie px-4 text-base focus:border-primary";
+  "h-12 w-full rounded-tarjeta border border-borde-campo bg-superficie px-4 text-base focus:border-primary";
 
 /**
  * Un botón que abre su contenido en una ventana. `boton` recibe cómo abrirla y `children` cómo cerrarla
@@ -67,7 +67,7 @@ export function VentanaConBoton({
   );
 }
 
-/** Los chips de "elegí uno" del panel (como el método de un gasto). */
+/** Los chips de "elige uno" del panel (como el método de un gasto). */
 export function ChipsElegir({
   name,
   opciones,

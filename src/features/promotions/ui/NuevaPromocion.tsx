@@ -24,7 +24,7 @@ const TIPOS: { tipo: TipoNueva; titulo: string; ayuda: string; icono: NombreIcon
 ];
 
 /**
- * Crear una promoción: primero el tipo y después lo que pide cada uno. Pack y "llevá y pagá" se arman acá; la oferta de
+ * Crear una promoción: primero el tipo y después lo que pide cada uno. Pack y "lleva y paga" se arman aquí; la oferta de
  * un producto es de otra feature y llega armada en `oferta`.
  */
 export function NuevaPromocion({ tipoInicial, productos, oferta }: { tipoInicial: TipoNueva; productos: OpcionProductoPromocion[]; oferta: ReactNode }) {

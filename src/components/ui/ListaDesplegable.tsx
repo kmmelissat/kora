@@ -4,10 +4,10 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { Icon } from "./Icon";
 
 const ESTILOS = {
-  panel: "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
-  campo: "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
-  compacto: "h-11 w-full rounded-full border border-linea bg-superficie px-3 text-sm text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
-  pildora: "h-11 w-full rounded-full border border-linea bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
+  panel: "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
+  campo: "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
+  compacto: "h-11 w-full rounded-full border border-borde-campo bg-superficie px-3 text-sm text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
+  pildora: "h-11 w-full rounded-full border border-borde-campo bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
 } as const;
 
 export type OpcionLista = { valor: string; etiqueta: string; /** Se muestra a la derecha, por ejemplo el costo de envío */ detalle?: string; /** Lo que se lee en el botón cerrado cuando esta opción está elegida (por defecto, su etiqueta) */ etiquetaBoton?: string };

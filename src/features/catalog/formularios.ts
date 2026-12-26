@@ -4,7 +4,7 @@ import { esDepartamento } from "@/lib/departamentos";
 import { textos } from "@/lib/textos";
 import { MAX_CANTIDAD, MAX_LINEAS } from "./carritoReglas";
 
-// Lo que llega de los formularios públicos no se cree: acá se revisa una sola vez, con un mensaje por campo.
+// Lo que llega de los formularios públicos no se cree: aquí se revisa una sola vez, con un mensaje por campo.
 // Apartar, comprar y comprar el carrito comparten los datos de la persona y, las dos últimas, los de entrega.
 
 const t = textos.vitrina.apartar;

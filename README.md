@@ -85,7 +85,7 @@ ESLint hace cumplir las fronteras:
 
 Y las reglas propias de Kora ([eslint/reglas-kora.mjs](eslint/reglas-kora.mjs)), cada una con un mensaje que dice cómo arreglarlo:
 
-- `kora/voseo` y `kora/dinero`: los textos hablan de vos y dicen "dinero", nunca "plata".
+- `kora/voseo` y `kora/dinero`: los textos hablan de tú (español neutro) y dicen "dinero", nunca "plata".
 - `kora/montos-en-dominio`: las pantallas no calculan ni arman `$` a mano; el cálculo va en `src/domain` y el formato en `lib/formato.ts`.
 - `kora/ruta-tipada`: nada de `as Route` fuera de `src/lib/ruta.ts`.
 - `kora/colores-de-marca`: nada de hex sueltos en las clases; los colores son tokens de `globals.css`.

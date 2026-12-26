@@ -16,7 +16,7 @@ El Cuadre de Dinero era una cuadratura de caja (contar el dinero y compararlo co
 
 ### Cuadre (balance)
 
-- **Activos** (lo que tiene): efectivo, cuenta digital, por cobrar, inventario a costo.
+- **Activos** (lo que tiene): efectivo, cuenta digital, por cobrar, inventario a costo y materiales guardados (los que se compraron para hacer productos y aún no se usan, a su precio de hoy; solo si se anotaron sus compras).
 - **Pasivos** (lo que debe): deudas, préstamos y créditos.
 - **Patrimonio** = activos − pasivos. Es lo que de verdad vale el negocio.
 - "Te deben" y "dinero parado en producto" se quedan como detalle de *por cobrar* e *inventario*.

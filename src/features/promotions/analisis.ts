@@ -48,7 +48,7 @@ export type AnalisisLlevasPagas = {
 };
 
 /**
- * Un "llevá N y pagá M" sobre unos productos, con el precio y el costo promedio de lo elegido: cuánto se rebaja y
+ * Un "lleva N y paga M" sobre unos productos, con el precio y el costo promedio de lo elegido: cuánto se rebaja y
  * cuánto le queda a la tienda por cada grupo de N unidades.
  */
 export function analizarLlevasPagas(productos: readonly { precio: Centavos; costo: Centavos | null }[], lleva: number, paga: number): AnalisisLlevasPagas {
@@ -89,6 +89,6 @@ export function nombreSugerido(
 ): string {
   const unicos = [...new Set(nombres)];
   if (tipo === "pack") return acortar(unicos.length ? unicos.join(" + ") : "Pack");
-  const regla = `Llevá ${lleva} y pagá ${paga}`;
+  const regla = `Lleva ${lleva} y paga ${paga}`;
   return acortar(unicos.length === 1 ? `${regla}: ${unicos[0]}` : regla);
 }

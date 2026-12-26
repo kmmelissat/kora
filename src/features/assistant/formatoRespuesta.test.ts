@@ -23,8 +23,8 @@ describe("bloquesDe", () => {
   });
 
   it("reconoce las listas numeradas", () => {
-    expect(bloquesDe("1. Subí fotos\n2) Respondé rápido")).toEqual([
-      { tipo: "lista", numerada: true, items: [[{ texto: "Subí fotos", negrita: false }], [{ texto: "Respondé rápido", negrita: false }]] },
+    expect(bloquesDe("1. Sube fotos\n2) Responde rápido")).toEqual([
+      { tipo: "lista", numerada: true, items: [[{ texto: "Sube fotos", negrita: false }], [{ texto: "Responde rápido", negrita: false }]] },
     ]);
   });
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { SalidaComprobante, SalidaEntender, SalidaFoto } from "./esquema";
 
 // La IA solo lee lo que dijo o mostró la persona; los totales, saldos, ganancias y porcentajes los calcula src/domain.
-// Esta prueba cuida esa frontera en el diseño: si alguien le agrega a la IA un campo calculado, falla acá.
+// Esta prueba cuida esa frontera en el diseño: si alguien le agrega a la IA un campo calculado, falla aquí.
 const LO_QUE_LA_PERSONA_DICE = new Set(["precio", "costo", "monto", "cantidad", "pedido"]);
 
 type Nodo = { type?: string | string[]; properties?: Record<string, Nodo>; items?: Nodo; anyOf?: Nodo[] };

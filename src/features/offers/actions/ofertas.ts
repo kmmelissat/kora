@@ -24,7 +24,7 @@ export type EntradaOferta = { tipo: Descuento["tipo"]; texto: string; desde: str
 
 /**
  * Programa una oferta para un producto, o para todas sus variantes con `todas`. El precio de cada una lo calcula
- * y vuelve a revisar la base; acá solo se leen las fechas y el descuento.
+ * y vuelve a revisar la base; aquí solo se leen las fechas y el descuento.
  */
 export async function programarOferta(codigo: number, todas: boolean, entrada: EntradaOferta): Promise<{ error?: string }> {
   if (!Number.isInteger(codigo)) return { error: t.errorGeneral };

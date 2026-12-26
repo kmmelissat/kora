@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { aCentavos, aDolares, costoDeReceta, type Centavos } from "@/domain/index";
+import { aCentavos, aDolares, costoDeReceta, existenciaDeMaterial, leerCantidad, valorDeMaterial, type Centavos, type ConsumoDeMaterial } from "@/domain/index";
 import type { Database } from "@/lib/supabase/database.types";
 import { claveDeMaterial, type LineaDeReceta, type Receta } from "./receta";
 
@@ -126,4 +126,81 @@ async function recalcularProductosDe(supabase: Cliente, negocioId: string, mater
     cambiados++;
   }
   return cambiados;
+}
+
+/**
+ * Cuánto queda de cada material cuyas compras se anotaron (por id): lo comprado menos lo gastado al hacer los productos con
+ * receta. Solo cuentan los productos hechos desde la primera compra anotada del material: antes no se sabía qué había. Un
+ * material sin compras anotadas no aparece. Si la base todavía no tiene la tabla, sale vacío.
+ */
+export async function existenciasDeMateriales(supabase: Cliente, negocioId: string): Promise<Map<string, number>> {
+  const [compras, recetas] = await Promise.all([
+    supabase.from("compra_material").select("material_id, cantidad, creado_en").eq("negocio_id", negocioId),
+    supabase.from("receta_material").select("material_id, cantidad, producto(rinde, creado_en, existencia(cantidad))").eq("negocio_id", negocioId),
+  ]);
+  const resultado = new Map<string, number>();
+  if (compras.error || !compras.data?.length) return resultado;
+
+  const comprado = new Map<string, { total: number; desde: string }>();
+  for (const c of compras.data) {
+    const previo = comprado.get(c.material_id);
+    comprado.set(c.material_id, { total: (previo?.total ?? 0) + Number(c.cantidad), desde: previo && previo.desde < c.creado_en ? previo.desde : c.creado_en });
+  }
+  const consumos = new Map<string, ConsumoDeMaterial[]>();
+  for (const r of recetas.data ?? []) {
+    const p = r.producto;
+    const desde = comprado.get(r.material_id)?.desde;
+    if (!p || !p.rinde || !desde || p.creado_en < desde) continue;
+    const unidades = p.existencia.reduce((suma, e) => suma + e.cantidad, 0);
+    consumos.set(r.material_id, [...(consumos.get(r.material_id) ?? []), { unidades, cantidad: Number(r.cantidad), rinde: p.rinde }]);
+  }
+  for (const [id, { total }] of comprado) resultado.set(id, existenciaDeMaterial(total, consumos.get(id) ?? []));
+  return resultado;
+}
+
+/** Lo que valen los materiales que quedan, a su precio de hoy (0 si no se lleva su existencia). */
+export async function valorDeMaterialesGuardados(supabase: Cliente, negocioId: string): Promise<Centavos> {
+  const [existencias, materiales] = await Promise.all([existenciasDeMateriales(supabase, negocioId), listarMateriales(supabase, negocioId)]);
+  return materiales.reduce((suma, m) => suma + valorDeMaterial(m.precio, existencias.get(m.id) ?? 0), 0);
+}
+
+export type LineaDeCompra = { nombre: string; cantidad: number };
+
+/** Anota lo que se compró de cada material: sube su existencia. Devuelve el nombre que no existe, o false si falló. */
+export async function registrarCompraDeMateriales(
+  supabase: Cliente,
+  negocioId: string,
+  lineas: readonly LineaDeCompra[],
+  monto?: Centavos,
+): Promise<{ ok: true } | { ok: false; desconocido?: string }> {
+  const existentes = new Map((await listarMateriales(supabase, negocioId)).map((m) => [claveDeMaterial(m.nombre), m.id]));
+  const filas: { negocio_id: string; material_id: string; cantidad: number; monto?: number }[] = [];
+  for (const l of lineas) {
+    const id = existentes.get(claveDeMaterial(l.nombre));
+    if (!id) return { ok: false, desconocido: l.nombre };
+    filas.push({ negocio_id: negocioId, material_id: id, cantidad: l.cantidad });
+  }
+  // El dinero de la compra va en la primera línea: es lo que se pagó por todo, no por cada una
+  if (filas.length && monto) filas[0].monto = aDolares(monto);
+  const { error } = await supabase.from("compra_material").insert(filas);
+  return error ? { ok: false } : { ok: true };
+}
+
+/** Lee las líneas de la compra que manda el formulario (un JSON): material y cuánto compró. Vacío si algo no cuadra. */
+export function leerLineasDeCompra(json: string | undefined): LineaDeCompra[] {
+  try {
+    const crudo: unknown = JSON.parse(json || "[]");
+    if (!Array.isArray(crudo) || crudo.length > 30) return [];
+    const lineas: LineaDeCompra[] = [];
+    for (const l of crudo as Record<string, unknown>[]) {
+      const nombre = typeof l?.nombre === "string" ? l.nombre.trim() : "";
+      const cantidad = typeof l?.cantidad === "string" ? leerCantidad(l.cantidad) : null;
+      if (!nombre && cantidad === null) continue;
+      if (!nombre || nombre.length > 80 || cantidad === null) return [];
+      lineas.push({ nombre, cantidad });
+    }
+    return lineas;
+  } catch {
+    return [];
+  }
 }

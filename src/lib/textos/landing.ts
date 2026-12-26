@@ -15,24 +15,24 @@ export const landing = {
   irAlPanel: "Ir a mi panel",
   hero: {
     etiqueta: "Tu tienda en línea y tus cuentas claras",
-    tituloInicio: "Vendé como siempre.",
-    tituloMarca: "Sabé cuánto ganás.",
-    nota: "Unite a la lista de espera",
+    tituloInicio: "Vende como siempre.",
+    tituloMarca: "Sabe cuánto ganas.",
+    nota: "Únete a la lista de espera",
   },
   // La portada: un escenario que se transforma al bajar (Escenario.tsx) y un riel de "Y además" (Mas.tsx)
   escenario: {
     ejemplo: "Datos de ejemplo",
     nav: { comoFunciona: "Cómo funciona", ademas: "Qué incluye", preguntas: "Preguntas frecuentes" },
     hero: {
-      linea1: "Vendé como siempre.",
+      linea1: "Vende como siempre.",
       linea2: "",
-      linea3: "Sabé ",
-      marca: "cuánto ganás.",
+      linea3: "Sabe ",
+      marca: "cuánto ganas.",
       cierre: "",
       apoyo: "Kora es tu tienda en línea y tus cuentas claras, en un solo lugar. Para quienes venden por Instagram y WhatsApp.",
       boton: "Unirme a la lista",
-      ver: "Mirá cómo funciona",
-      etiqueta: "¿Vendés por redes y no sabés cuánto ganás?",
+      ver: "Mira cómo funciona",
+      etiqueta: "¿Vendes por redes y no sabes cuánto ganas?",
     },
     // Celular: lo que dice cada paso mientras el teléfono se recorre solo al bajar
     movil: {
@@ -49,7 +49,7 @@ export const landing = {
         {
           antes: "Ventas de memoria",
           despues: "Cada venta registrada, con fecha",
-          objeto: ["Quiero el bolso 🙏", "Dale, ¿me lo pagás hoy?", "Ya te deposité", "¿Cuál era el pedido?"],
+          objeto: ["Quiero el bolso 🙏", "Claro, ¿me lo pagas hoy?", "Ya te deposité", "¿Cuál era el pedido?"],
           kora: [
             { rotulo: "Bolso mostaza", valor: "Vendido · jue 12" },
             { rotulo: "Sandalias", valor: "Vendido · sáb 14" },
@@ -155,12 +155,12 @@ export const landing = {
       ejemplo: "Datos de ejemplo",
     },
     notas: {
-      foto: { titulo: "Kori lee la foto", texto: "Subí una foto y Kori sugiere nombre, categoría y descripción. Vos confirmás." },
+      foto: { titulo: "Kori lee la foto", texto: "Sube una foto y Kori sugiere nombre, categoría y descripción. Tú confirmas." },
       doble: { titulo: "Sin ventas duplicadas", texto: "Si un producto ya está apartado, Kora te indica para quién." },
       variantes: { titulo: "Variantes y ofertas", texto: "Cada color o talla con su propio stock. Ofertas con fecha de inicio y de fin." },
       compran: { titulo: "Compra o apartado directo", texto: "Tu cliente elige y completa su pedido sin escribirte primero." },
-      cobro: { titulo: "Cobrá a tu manera", texto: "Transferencia, efectivo o contra entrega, con tus datos de pago a la vista." },
-      comprobante: { titulo: "Comprobante con IA", texto: "Subí la captura de la transferencia y Kori lee el monto.", ejemplo: "Transferencia" },
+      cobro: { titulo: "Cobra a tu manera", texto: "Transferencia, efectivo o contra entrega, con tus datos de pago a la vista." },
+      comprobante: { titulo: "Comprobante con IA", texto: "Sube la captura de la transferencia y Kori lee el monto.", ejemplo: "Transferencia" },
       seguimiento: { titulo: "Seguimiento para tu cliente", texto: "Un enlace público que muestra en qué etapa va su pedido." },
       costo: { titulo: "Costo real", texto: "Compra, envío, importación y empaque de cada producto." },
       balance: { titulo: "Balance", texto: "Tu dinero, lo que te deben y tu inventario en una sola pantalla." },
@@ -168,13 +168,13 @@ export const landing = {
     mas: {
       titulo: "Y además, lo del día a día de tu negocio.",
       paneles: [
-        { color: "lima", titulo: "Ventas en persona", texto: "Cobrá desde el celular; el inventario se descuenta solo.", filas: [["Zapatillas blancas", "$42"], ["Efectivo", "Cobrar"]] },
-        { color: "celeste", titulo: "Marketplace", texto: "Si lo activás, tu tienda también aparece donde otros compradores buscan.", filas: [["Belleza › Brochas", "Ver"], ["Ofertas", "Hoy"]] },
+        { color: "lima", titulo: "Ventas en persona", texto: "Cobra desde el celular; el inventario se descuenta solo.", filas: [["Zapatillas blancas", "$42"], ["Efectivo", "Cobrar"]] },
+        { color: "celeste", titulo: "Marketplace", texto: "Si lo activas, tu tienda también aparece donde otros compradores buscan.", filas: [["Belleza › Brochas", "Ver"], ["Ofertas", "Hoy"]] },
         { color: "turquesa", titulo: "Gastos automáticos", texto: "Los gastos fijos se registran cada mes. Los demás, por chat o formulario.", filas: [["Publicidad", "$30"], ["Cada mes", "Activo"]] },
-        { color: "noche", titulo: "Kori en el chat", texto: "Escribile «vendí la chaqueta, 25» y Kori registra la venta. Vos confirmás antes de guardar.", filas: [["Chaqueta negra M", "$25"], ["Confirmar", "✓"]] },
+        { color: "noche", titulo: "Kori en el chat", texto: "Escríbele «vendí la chaqueta, 25» y Kori registra la venta. Tú confirmas antes de guardar.", filas: [["Chaqueta negra M", "$25"], ["Confirmar", "✓"]] },
       ],
     },
-    frase: "Dejás de repetir precios, cada apartado queda anotado y al cerrar el mes sabés cuánto dinero te quedó.",
+    frase: "Dejas de repetir precios, cada apartado queda anotado y al cerrar el mes sabes cuánto dinero te quedó.",
   },
   historia: { pie: "Hecho en El Salvador" },
   // Lo que se ve dentro de las piezas de la portada: datos de ejemplo, no de nadie. Los precios van en centavos.
@@ -204,8 +204,8 @@ export const landing = {
     chat: [
       { texto: "Hola, ¿precio de la chaqueta?", lado: "cliente", hora: "9:12" },
       { texto: "$25", lado: "yo", hora: "9:14" },
-      { texto: "Apartámela porfa 🙏", lado: "cliente", hora: "9:15" },
-      { texto: "¿Hacés envíos a Santa Ana?", lado: "cliente", hora: "9:15" },
+      { texto: "Apártamela porfa 🙏", lado: "cliente", hora: "9:15" },
+      { texto: "¿Haces envíos a Santa Ana?", lado: "cliente", hora: "9:15" },
       { texto: "Sí, depende del departamento. Te confirmo", lado: "yo", hora: "9:31" },
       { texto: "Ya te deposité", lado: "cliente", hora: "2:40" },
       { texto: "¿Hay en M?", lado: "cliente", hora: "2:41" },
@@ -216,24 +216,24 @@ export const landing = {
     titulo: "Preguntas frecuentes",
     items: [
       { pregunta: "¿Cuánto cuesta?", respuesta: "Kora tendrá precio desde el inicio. Te contamos cuánto es antes del lanzamiento." },
-      { pregunta: "¿Tengo que descargar algo?", respuesta: "No. Kora funciona desde el navegador del celular o de la computadora, con tu correo. Si querés, podés agregarla a tu pantalla de inicio como una app." },
-      { pregunta: "¿Necesito conocimientos de contabilidad?", respuesta: "No. Registrás cada producto con su costo y Kora calcula cuánto ganaste." },
+      { pregunta: "¿Tengo que descargar algo?", respuesta: "No. Kora funciona desde el navegador del celular o de la computadora, con tu correo. Si quieres, puedes agregarla a tu pantalla de inicio como una app." },
+      { pregunta: "¿Necesito conocimientos de contabilidad?", respuesta: "No. Registras cada producto con su costo y Kora calcula cuánto ganaste." },
       {
         pregunta: "¿Sirve si vendo por WhatsApp?",
         respuesta:
-          "Sí. Registrás pedidos de WhatsApp, Instagram o en persona, y tenés mensajes de cobro y de envío listos para enviar. Los avisos automáticos por WhatsApp están en preparación.",
+          "Sí. Registras pedidos de WhatsApp, Instagram o en persona, y tienes mensajes de cobro y de envío listos para enviar. Los avisos automáticos por WhatsApp están en preparación.",
       },
       {
         pregunta: "¿Cómo me pagan mis clientes?",
-        respuesta: "Con los métodos de siempre: transferencia, efectivo o contra entrega. En Kora registrás cada pago, completo o por abonos, y el pedido queda al día. Kora no procesa cobros.",
+        respuesta: "Con los métodos de siempre: transferencia, efectivo o contra entrega. En Kora registras cada pago, completo o por abonos, y el pedido queda al día. Kora no procesa cobros.",
       },
       {
         pregunta: "¿Sirve fuera de San Salvador?",
-        respuesta: "Sí. Definís tu tarifa de envío por departamento y cada pedido guarda el departamento, el municipio y la dirección de tu cliente.",
+        respuesta: "Sí. Defines tu tarifa de envío por departamento y cada pedido guarda el departamento, el municipio y la dirección de tu cliente.",
       },
       {
         pregunta: "¿Qué pasa con mis datos?",
-        respuesta: "Tus datos solo los ve tu equipo y podés descargarlos cuando quieras desde Ajustes. El detalle está en el aviso de privacidad.",
+        respuesta: "Tus datos solo los ve tu equipo y puedes descargarlos cuando quieras desde Ajustes. El detalle está en el aviso de privacidad.",
       },
     ],
     // Faltan estas dos respuestas (no hay dato confirmado); no se muestran hasta que Melissa las defina.
@@ -241,8 +241,8 @@ export const landing = {
     verPrivacidad: "Leer el aviso de privacidad",
   },
   cierre: {
-    titulo: "Reservá tu lugar en Kora",
-    apoyo: "Estamos abriendo el acceso por etapas. Dejá tus datos y te avisamos cuando tu lugar esté disponible.",
+    titulo: "Reserva tu lugar en Kora",
+    apoyo: "Estamos abriendo el acceso por etapas. Deja tus datos y te avisamos cuando tu lugar esté disponible.",
     ticket: { etiqueta: "Lista de espera", titulo: "Tu lugar en la lista", pie: "Usamos tus datos solo para avisarte" },
   },
 } as const;

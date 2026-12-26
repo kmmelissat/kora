@@ -9,7 +9,7 @@ import { armarEscenario, entradaHero, fraseAlBajar } from "./movimientoEscenario
 
 /**
  * El movimiento de toda la portada. No pinta nada: lee los `data-*` del HTML y los anima. Las escenas de arriba viven en
- * movimientoEscenario.ts; acá van el scroll suave y lo de las demás secciones. Con "menos movimiento" no hace nada y la página queda estática y completa.
+ * movimientoEscenario.ts; aquí van el scroll suave y lo de las demás secciones. Con "menos movimiento" no hace nada y la página queda estática y completa.
  */
 export function Movimiento() {
   useEffect(() => {
@@ -171,7 +171,7 @@ export function Movimiento() {
 
       // Escritorio: el escenario de la portada, fijo y atado al scroll
       const soltarEscenario = desktop ? armarEscenario(lenis) : undefined;
-      // Celular: las tarjetas del problema entran en cascada y el teléfono se recorre solo, hasta que lo tocás
+      // Celular: las tarjetas del problema entran en cascada y el teléfono se recorre solo, hasta que lo tocas
       const soltarCelular = !desktop ? movimientoCelular() : undefined;
       return () => {
         soltarCelular?.();

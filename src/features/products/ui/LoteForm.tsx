@@ -83,6 +83,8 @@ export function LoteForm({
   const hayCosto = Object.keys(montos).length > 0 || propios.some((p) => p !== null);
   const piezas = rutas.map((r, i) => ({ cantidad: cantidadDe(r), precio: preciosFinales[i] ?? 0 }));
   const { porUnidad, compartido } = repartirCostosDeLote({ montos, segun: reparto, piezas, propios });
+  // Cuando cada pieza costó distinto, la que se dejó sin su costo queda marcada (el envío compartido no cuenta como su costo)
+  const sinCostoPropio = modoCosto === "cada" ? propios.filter((p) => p === null).length : 0;
   const ganancia = hayCosto && !sinPrecio ? gananciaDeLote(piezas, compartido) : null;
 
   function ponerNombre(ruta: string, nombre: string) {
@@ -211,6 +213,9 @@ export function LoteForm({
                               placeholder={t.categoriaPieza}
                             />
                           </div>
+                          {modoCosto === "cada" && propios[i] === null && (
+                            <span className="rounded-full bg-lima-5 px-3 py-1 text-xs font-semibold text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.sinCosto}</span>
+                          )}
                           {costo !== null && (
                             <span className={`rounded-full px-3 py-1 text-xs font-semibold ${gana !== null && gana < 0 ? "bg-error-fondo text-error" : "bg-turquesa-3 text-turquesa-11"}`}>
                               {gana === null ? t.costaCada(formatearDolares(costo)) : t.costaYGana(formatearDolares(costo), formatearDolares(gana))}
@@ -230,6 +235,7 @@ export function LoteForm({
                   );
                 })}
               </ul>
+              {sinCostoPropio > 0 && <p className="mt-2 rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.piezasSinCosto(sinCostoPropio)}</p>}
               <div className="mt-2 grid grid-cols-1 gap-4 border-t border-linea pt-4 md:grid-cols-2">
                 <CampoDinero etiqueta={t.compra.precioTodas} name="precio" placeholder={t.precioPlaceholder} value={precio} onChange={(ev) => setPrecio(ev.target.value)} />
                 <SelectorCategoria etiqueta={t.categoriaTodas} valor={categoria} onCambio={setCategoria} />

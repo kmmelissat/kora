@@ -14,7 +14,7 @@ export type EstadoGasto = { error?: string; listo?: string; guardados?: number }
 
 const t = textos.ganancia.form;
 
-// El permiso lo verifica registrar_gasto en la base; acá solo se valida lo que escribió la persona.
+// El permiso lo verifica registrar_gasto en la base; aquí solo se valida lo que escribió la persona.
 export async function agregarGasto(previo: EstadoGasto, datos: FormData): Promise<EstadoGasto> {
   const monto = leerDolares(String(datos.get("monto") ?? ""));
   if (monto === null || monto <= 0) return { ...previo, error: t.errorMonto, listo: undefined };
@@ -33,7 +33,7 @@ export async function agregarGasto(previo: EstadoGasto, datos: FormData): Promis
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) return { ...previo, error: t.errorPermiso, listo: undefined };
   // Vacío = sin método (se puede no saber). Si no, una cuenta o el lugar de siempre (su cuenta principal).
-  // `tarjeta:<id>` = se pagó con una tarjeta: no baja ninguna cuenta, sube lo que debés en ella
+  // `tarjeta:<id>` = se pagó con una tarjeta: no baja ninguna cuenta, sube lo que debes en ella
   const tarjeta = elegirTarjeta(metodoDicho.startsWith("tarjeta:") ? await tarjetasDelNegocio(supabase, negocio.id) : [], metodoDicho);
   const cuenta = metodoDicho && !tarjeta ? elegirCuenta(await cuentasDelNegocio(supabase, negocio.id), metodoDicho) : null;
   if (metodoDicho && !tarjeta && !cuenta) return { ...previo, error: t.errorMetodo, listo: undefined };

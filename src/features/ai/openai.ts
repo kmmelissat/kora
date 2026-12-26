@@ -118,7 +118,7 @@ export function crearProveedorOpenAI(): ProveedorIA {
         model: modelo,
         instructions: PROMPT_RESPONDER,
         input: ["<datos>", datosNegocio, "</datos>", "", ...historial, `Mensaje:\n${mensaje}`].join("\n"),
-        // Acá sí conversa: un poco de variación suena menos a robot, sin inventar (los datos van en el pedido)
+        // Aquí sí conversa: un poco de variación suena menos a robot, sin inventar (los datos van en el pedido)
         ...(modelo.startsWith("gpt-4") ? { temperature: 0.5 } : {}),
         store: false,
         max_output_tokens: 600,

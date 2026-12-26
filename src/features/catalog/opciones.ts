@@ -1,5 +1,5 @@
 // Las variantes que cruzan opciones (modelo × color) se guardan como una etiqueta "iPhone 17 · Rosa".
-// Acá se vuelve a separar en opciones para que la vitrina muestre una fila de fichas por cada una.
+// Aquí se vuelve a separar en opciones para que la vitrina muestre una fila de fichas por cada una.
 
 const SEPARADOR = " · ";
 

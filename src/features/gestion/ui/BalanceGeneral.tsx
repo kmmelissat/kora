@@ -97,6 +97,7 @@ function EfectivoYBancos({
   tarjetas,
   porCobrar,
   inventario,
+  materiales,
   total,
 }: {
   cuentas: readonly CuentaConSaldo[];
@@ -104,6 +105,7 @@ function EfectivoYBancos({
   tarjetas: readonly FilaTarjeta[];
   porCobrar: number;
   inventario: number;
+  materiales: number;
   total: number;
 }) {
   return (
@@ -153,6 +155,7 @@ function EfectivoYBancos({
           monto={inventario}
           ayuda={b.ayudas.inventario}
         />
+        {materiales > 0 && <Linea etiqueta={b.cuentas.materiales} monto={materiales} ayuda={b.ayudas.materiales} />}
         <Linea etiqueta={b.cuentas.totalActivos} monto={total} fuerte />
       </div>
     </section>
@@ -199,6 +202,7 @@ export function BalanceGeneral({
   tarjetasDeCredito = [],
   porCobrar,
   inventario,
+  materiales = 0,
   agenda,
   detalleUtilidad,
 }: {
@@ -210,6 +214,8 @@ export function BalanceGeneral({
   tarjetasDeCredito?: readonly FilaTarjeta[];
   porCobrar: number;
   inventario: number;
+  /** Los materiales comprados que todavía no se usan */
+  materiales?: number;
   /** Cobros y pagos pendientes */
   agenda: ReactNode;
   /** La tarjeta de utilidad con su desglose */
@@ -291,6 +297,7 @@ export function BalanceGeneral({
             tarjetas={tarjetasDeCredito}
             porCobrar={porCobrar}
             inventario={inventario}
+            materiales={materiales}
             total={balance.activos}
           />
         </div>

@@ -68,7 +68,7 @@ async function enviarUno(a: AvisoPendiente, deps: { cola: Cola; canal: CanalMens
   const decision = decidirEnvio({
     tipo: a.tipo,
     tieneTelefono: true,
-    // El consentimiento de un cliente se exige al ponerlo en la cola (encolarAviso); acá ya está verificado.
+    // El consentimiento de un cliente se exige al ponerlo en la cola (encolarAviso); aquí ya está verificado.
     aceptaWhatsapp: true,
     ventanaAbierta: ventanaAbierta(ultimo, deps.ahora),
     plantillaAprobada: a.plantillaAprobada,

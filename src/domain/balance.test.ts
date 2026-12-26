@@ -93,6 +93,11 @@ describe("elegirCuenta", () => {
 });
 
 describe("balanceGeneral", () => {
+  it("los materiales guardados suman a los activos", () => {
+    const b = balanceGeneral({ dinero: 1000, porCobrar: 0, inventario: 500, materiales: 300, pasivos: { deuda: 0, prestamo: 0, credito: 0 } });
+    expect(b).toEqual({ activos: 1800, pasivos: 0, patrimonio: 1800 });
+  });
+
   it("el patrimonio es activos menos pasivos", () => {
     const b = balanceGeneral({
       dinero: 15000,

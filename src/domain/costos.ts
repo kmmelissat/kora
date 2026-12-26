@@ -2,7 +2,7 @@ import { repartir, type Centavos } from "./dinero";
 
 /**
  * Reponer: costo unitario promedio ponderado entre lo que hay y lo que llega.
- * `enExistencia` son las unidades que todavía tenés (no vendidas).
+ * `enExistencia` son las unidades que todavía tienes (no vendidas).
  */
 export function costoPromedio(
   enExistencia: number,
@@ -105,6 +105,9 @@ export function costoDeReceta(lineas: readonly LineaDeCosto[], rinde: number): C
   return Math.round(total / Math.max(Math.floor(rinde) || 1, 1));
 }
 
+/** El costo de compra de una opción (un sabor, una talla): el de la receta base más lo que lleva de más, entre lo que rinde. */
+export const costoDeOpcion = (base: Centavos, extras: readonly LineaDeCosto[], rinde: number): Centavos => base + costoDeReceta(extras, rinde);
+
 export type PiezaDeLote = { cantidad: number; precio: Centavos };
 
 /**
@@ -140,7 +143,7 @@ export function repartirCostosDeLote(compra: {
   return { porUnidad, compartido };
 }
 
-/** Lo que te queda si vendés todo el lote: lo que cobrarías por todas las unidades menos lo que costó la compra. */
+/** Lo que te queda si vendes todo el lote: lo que cobrarías por todas las unidades menos lo que costó la compra. */
 export function gananciaDeLote(piezas: readonly PiezaDeLote[], compartido: readonly Centavos[]): Centavos {
   const ventas = piezas.reduce((suma, p) => suma + p.precio * p.cantidad, 0);
   return ventas - compartido.reduce((suma, c) => suma + c, 0);

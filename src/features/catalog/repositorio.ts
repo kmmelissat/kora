@@ -393,7 +393,7 @@ export async function obtenerPerfil(supabase: Cliente, slug: string): Promise<Pe
   }
 }
 
-/** "Avisame cuando haya": deja el contacto para un producto agotado. */
+/** "Avísame cuando haya": deja el contacto para un producto agotado. */
 export async function pedirAvisoStock(
   supabase: Cliente,
   p: { slug: string; codigo: number; nombre: string; contacto: string; huella: string },

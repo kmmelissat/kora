@@ -12,27 +12,27 @@ export const terminos = {
     {
       titulo: "Tu cuenta",
       texto:
-        "Podés entrar con Google o con tu correo. Sos responsable de lo que se hace desde tu cuenta y de cuidar tu acceso. Si invitás a alguien a tu negocio, esa persona puede ver y mover lo que le toque según su rol.",
+        "Puedes entrar con Google o con tu correo. Eres responsable de lo que se hace desde tu cuenta y de cuidar tu acceso. Si invitas a alguien a tu negocio, esa persona puede ver y mover lo que le toque según su rol.",
     },
     {
       titulo: "Tus datos y los de tus clientes",
       texto:
-        "Lo que cargás es tuyo: productos, precios, pedidos, clientes y gastos. Te pedimos que solo guardes datos de clientes para atender sus pedidos y que no los uses para otra cosa. Cómo los cuidamos está en el aviso de privacidad.",
+        "Lo que cargas es tuyo: productos, precios, pedidos, clientes y gastos. Te pedimos que solo guardes datos de clientes para atender sus pedidos y que no los uses para otra cosa. Cómo los cuidamos está en el aviso de privacidad.",
     },
     {
       titulo: "La tienda y el Marketplace",
       texto:
-        "Lo que publiqués en tu tienda lo puede ver cualquiera con el enlace, y lo que esté a la vista aparece en el Marketplace. Los precios, las fotos y las descripciones son tu responsabilidad: publicá solo lo que podés vender y entregar.",
+        "Lo que publiques en tu tienda lo puede ver cualquiera con el enlace, y lo que esté a la vista aparece en el Marketplace. Los precios, las fotos y las descripciones son tu responsabilidad: publica solo lo que puedes vender y entregar.",
     },
     {
       titulo: "Apartados, compras y cobros",
       texto:
-        "Kora te ayuda a anotar los apartados, los abonos y las entregas, pero no cobra ni mueve dinero por vos. El trato de pago y de entrega es entre quien vende y quien compra. Un apartado se vence cuando se cumple el plazo que definió el negocio.",
+        "Kora te ayuda a anotar los apartados, los abonos y las entregas, pero no cobra ni mueve dinero por ti. El trato de pago y de entrega es entre quien vende y quien compra. Un apartado se vence cuando se cumple el plazo que definió el negocio.",
     },
     {
       titulo: "Kora y la inteligencia artificial",
       texto:
-        "Kora entiende lo que le escribís y propone acciones; los números y el dinero los calcula Kora. Puede equivocarse, así que revisá lo que te muestra antes de confirmar. Lo que hace lo podés deshacer cuando se puede.",
+        "Kora entiende lo que le escribes y propone acciones; los números y el dinero los calcula Kora. Puede equivocarse, así que revisa lo que te muestra antes de confirmar. Lo que hace lo puedes deshacer cuando se puede.",
     },
     {
       titulo: "Uso correcto",
@@ -42,17 +42,17 @@ export const terminos = {
     {
       titulo: "Sin garantías",
       texto:
-        "Como Kora está en beta, se ofrece tal como está: puede tener errores, cambiar o dejar de funcionar sin aviso. No nos hacemos responsables por pérdidas de ventas, dinero o datos por usarlo. Guardá tu propia copia con Exportar datos, en Ajustes.",
+        "Como Kora está en beta, se ofrece tal como está: puede tener errores, cambiar o dejar de funcionar sin aviso. No nos hacemos responsables por pérdidas de ventas, dinero o datos por usarlo. Guarda tu propia copia con Exportar datos, en Ajustes.",
     },
     {
       titulo: "Quejas, errores e interés",
       texto:
-        "Si algo falla, tenés una queja o te interesa Kora para tu negocio, escribinos a help@heykoraai.com. Leemos todos los mensajes.",
+        "Si algo falla, tienes una queja o te interesa Kora para tu negocio, escríbenos a help@heykoraai.com. Leemos todos los mensajes.",
     },
     {
       titulo: "Cambios a estos términos",
       texto:
-        "Podemos actualizar estos términos. La fecha de arriba dice cuándo fue la última vez. Si seguís usando Kora después de un cambio, se entiende que lo aceptás.",
+        "Podemos actualizar estos términos. La fecha de arriba dice cuándo fue la última vez. Si sigues usando Kora después de un cambio, se entiende que lo aceptas.",
     },
   ],
 } as const;

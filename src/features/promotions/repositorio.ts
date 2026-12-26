@@ -12,7 +12,7 @@ export type Promocion = {
   nombre: string;
   /** Solo en un pack */
   precioPack: Centavos | null;
-  /** Solo en "llevá y pagá": se llevan `lleva` y se pagan `paga` */
+  /** Solo en "lleva y paga": se llevan `lleva` y se pagan `paga` */
   lleva: number | null;
   paga: number | null;
   desde: string | null;

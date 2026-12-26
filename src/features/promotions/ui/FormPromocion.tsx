@@ -24,7 +24,7 @@ import { PENDIENTE, VistaPreviaPromocion } from "./VistaPreviaPromocion";
 const t = textos.promociones;
 
 /**
- * Crear un pack o un "llevá y pagá". A la izquierda se arma (productos, precio o regla, fechas); a la derecha (o debajo,
+ * Crear un pack o un "lleva y paga". A la izquierda se arma (productos, precio o regla, fechas); a la derecha (o debajo,
  * en pantallas angostas) se ve cómo queda en la vitrina, cuánto ahorra el cliente, cuánto le queda a la tienda, qué
  * avisos hay y qué falta. En pantallas angostas el botón de crear queda pegado abajo.
  */
@@ -35,7 +35,7 @@ export function FormPromocion({ tipo, productos }: { tipo: TipoPromocion; produc
   const [error, setError] = useState<string>();
   const [nombre, setNombre] = useState("");
   const [elegidos, setElegidos] = useState<Elegidos>({});
-  // Lo elegido para un pack no sirve para un "llevá y pagá" (que es de un solo producto), y al revés
+  // Lo elegido para un pack no sirve para un "lleva y paga" (que es de un solo producto), y al revés
   const [tipoAnterior, setTipoAnterior] = useState(tipo);
   if (tipo !== tipoAnterior) {
     setTipoAnterior(tipo);

@@ -32,7 +32,7 @@ export type VarianteCompra = {
 
 /**
  * Elegir: no hay nada preseleccionado, el stock y el precio son los de la variante elegida, las que no hay se ven
- * tachadas y la cantidad no pasa de lo que queda. Comprar y apartar son otras pantallas: acá solo están los dos
+ * tachadas y la cantidad no pasa de lo que queda. Comprar y apartar son otras pantallas: aquí solo están los dos
  * botones, fijos abajo.
  */
 export function ZonaDeCompra({
@@ -112,7 +112,7 @@ export function ZonaDeCompra({
   const faltan = filas.filter((_, i) => elegido[i] === null).map((f) => f.titulo.toLowerCase());
 
   // Las dos pantallas llevan el código de la variante elegida y la cantidad
-  // Con las dos cosas apagadas la tienda es un catálogo: no se pide nada acá, se le escribe
+  // Con las dos cosas apagadas la tienda es un catálogo: no se pide nada aquí, se le escribe
   const pedidos = permiteComprar || permiteApartar;
   const listo = pedidos && !!seleccionada && hayStock;
   const elegida = seleccionada ?? variantes[0];

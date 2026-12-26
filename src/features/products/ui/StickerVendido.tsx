@@ -11,7 +11,7 @@ const t = textos.productos.sticker;
 
 type Props = { foto: string; nombre: string; codigo: number; negocio: string };
 
-// Los colores salen de los tokens del CSS, para no repetirlos acá.
+// Los colores salen de los tokens del CSS, para no repetirlos aquí.
 function coloresDelTema(): Colores {
   const css = getComputedStyle(document.documentElement);
   const v = (nombre: string) => css.getPropertyValue(nombre).trim();

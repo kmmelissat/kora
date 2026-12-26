@@ -10,7 +10,7 @@ import { storeThemeVars } from "@/lib/temaTienda";
 const t = textos.explorar;
 const COLORES_LOTE = storeThemeVars(null);
 
-/** Un pack o "llevá y pagá" del Marketplace, con la forma que pide la tarjeta de la vitrina. */
+/** Un pack o "lleva y paga" del Marketplace, con la forma que pide la tarjeta de la vitrina. */
 function comoTarjeta(p: PromocionExplorar): TarjetaVitrina {
   return {
     codigo: 0,
@@ -31,7 +31,7 @@ function comoTarjeta(p: PromocionExplorar): TarjetaVitrina {
   };
 }
 
-/** La tarjeta de un pack o "llevá y pagá": la misma del grid, con su badge, qué incluye y cuánto se ahorra. */
+/** La tarjeta de un pack o "lleva y paga": la misma del grid, con su badge, qué incluye y cuánto se ahorra. */
 export function TarjetaPromocion({ p, marca }: { p: PromocionExplorar; marca: MarcaDeTienda; sinBorde?: boolean }) {
   return (
     <div style={COLORES_LOTE} className="h-full">

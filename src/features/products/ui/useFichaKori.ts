@@ -20,7 +20,7 @@ const PAUSA_MS = 380;
 type Valores = Record<string, string>;
 
 /**
- * La parte de la ficha que Kora puede llenar (nombre, categoría, marca, descripción, condición y detalles) vive acá:
+ * La parte de la ficha que Kora puede llenar (nombre, categoría, marca, descripción, condición y detalles) vive aquí:
  * Kora lee la primera foto y llena lo que está vacío. También abre y cierra los bloques opcionales.
  */
 export function useFichaKori({

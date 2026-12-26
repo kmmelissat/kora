@@ -1,34 +1,34 @@
 export const gestion = {
   titulo: "Balance",
   descripcion:
-    "Todo el contexto de tu negocio: qué tenés, qué debés y cuánto vale hoy.",
+    "Todo el contexto de tu negocio: qué tienes, qué debes y cuánto vale hoy.",
   descripciones: {
     movimientos:
       "Los cobros, los gastos y otros movimientos de tu dinero, en orden.",
     cuadre:
-      "Lo que ganaste y tu balance de hoy: qué tenés, qué debés y cuánto es tuyo.",
+      "Lo que ganaste y tu balance de hoy: qué tienes, qué debes y cuánto es tuyo.",
   },
   movimientos: "Movimientos",
   cuadre: {
     etiqueta: "Detalle",
     titulo: "Balance",
     descripcion:
-      "Tu balance: lo que tenés, lo que debés y lo que de verdad vale tu negocio.",
+      "Tu balance: lo que tienes, lo que debes y lo que de verdad vale tu negocio.",
     soloDuena: "El balance es solo para quien es titular y quien administra.",
     patrimonioTitulo: "Lo que es tuyo hoy",
     patrimonioAyuda:
       "Lo que valdría tu negocio si hoy cobraras todo y pagaras tus deudas.",
     ecuacion: {
-      tenes: "Lo que tenés",
-      debes: "Lo que debés",
+      tenes: "Lo que tienes",
+      debes: "Lo que debes",
       tuyo: "Lo que es tuyo",
     },
-    activosTitulo: "Lo que tenés",
+    activosTitulo: "Lo que tienes",
     activosAyuda:
       "Dinero y cosas que valen dinero. En el balance se llaman activos.",
-    pasivosTitulo: "Lo que debés",
+    pasivosTitulo: "Lo que debes",
     pasivosAyuda:
-      "Dinero que le tenés que devolver a alguien. En el balance se llaman pasivos.",
+      "Dinero que le tienes que devolver a alguien. En el balance se llaman pasivos.",
     total: "Total",
     partes: {
       dinero: "Dinero",
@@ -39,28 +39,28 @@ export const gestion = {
       dinero: "Lo que hay en tus cuentas: la caja, el banco, las billeteras.",
       porCobrar: "Lo que tus clientes todavía te deben.",
       inventario:
-        "Lo que te costó lo que tenés para vender, no lo que vale al venderlo.",
+        "Lo que te costó lo que tienes para vender, no lo que vale al venderlo.",
     },
     tiposAyuda: {
-      deuda: "Lo que le debés a alguien, por ejemplo mercadería que te fiaron.",
+      deuda: "Lo que le debes a alguien, por ejemplo mercadería que te fiaron.",
       prestamo: "Dinero que te prestaron y todavía no devolviste.",
-      credito: "Lo que debés de un crédito o de una tarjeta del negocio.",
+      credito: "Lo que debes de un crédito o de una tarjeta del negocio.",
     },
     comoLeer: {
       titulo: "¿Cómo leo esto?",
       pregunta:
-        "El balance responde una pregunta: si hoy cobraras todo y pagaras todo lo que debés, ¿cuánto te quedaría?",
+        "El balance responde una pregunta: si hoy cobraras todo y pagaras todo lo que debes, ¿cuánto te quedaría?",
       pasos: {
         suma: (monto: string) =>
-          `Sumá lo que tenés: ${monto}. Es el dinero de tus cuentas, lo que te deben y tu mercadería a lo que te costó.`,
+          `Suma lo que tienes: ${monto}. Es el dinero de tus cuentas, lo que te deben y tu mercadería a lo que te costó.`,
         resta: (monto: string) =>
-          `Restá lo que debés: ${monto}. Son tus deudas, préstamos y créditos que todavía no pagaste.`,
+          `Resta lo que debes: ${monto}. Son tus deudas, préstamos y créditos que todavía no pagaste.`,
         queda: (monto: string) => `Lo que queda es tuyo: ${monto}.`,
       },
       notas: [
-        "Si te prestan dinero, sube lo que tenés y también lo que debés, así que lo que es tuyo no cambia.",
-        "Lo que es tuyo sube cuando vendés con ganancia y baja cuando gastás.",
-        "Lo que pagás por mercadería baja tus cuentas solo si en ese momento elegís de dónde salió el dinero. Si un saldo no calza con lo que hay, ajustalo.",
+        "Si te prestan dinero, sube lo que tienes y también lo que debes, así que lo que es tuyo no cambia.",
+        "Lo que es tuyo sube cuando vendes con ganancia y baja cuando gastas.",
+        "Lo que pagas por mercadería baja tus cuentas solo si en ese momento eliges de dónde salió el dinero. Si un saldo no calza con lo que hay, ajustalo.",
       ],
     },
     inventarioSinCosto: (n: number) =>
@@ -71,7 +71,7 @@ export const gestion = {
   cuentas: {
     titulo: "Tus cuentas",
     tarjetaAyuda:
-      "Lo que tenés en cada una. Si algo no cuadra con lo que hay de verdad, ajustá el saldo.",
+      "Lo que tienes en cada una. Si algo no cuadra con lo que hay de verdad, ajusta el saldo.",
     principal: "Principal",
     principalAyuda:
       "Lo que se cobra o se paga sin elegir cuenta cae en la principal de su tipo.",
@@ -84,7 +84,7 @@ export const gestion = {
     nombrePlaceholder: "Ej. Banco Agrícola, Tigo Money, Caja chica",
     tipo: "¿Qué es?",
     tipoAyuda: {
-      efectivo: "Dinero en mano: una caja, un sobre, lo que andás encima.",
+      efectivo: "Dinero en mano: una caja, un sobre, lo que andas encima.",
       transferencia: "Una cuenta del banco o una billetera como Tigo Money.",
     },
     hacerPrincipal: "Usarla como principal",
@@ -94,23 +94,23 @@ export const gestion = {
     archivarAyuda:
       "Deja de aparecer para elegir. Lo que ya se guardó en ella no cambia.",
     archivarConSaldo: (monto: string) =>
-      `Para archivarla, primero pasá los ${monto} que tiene a otra cuenta.`,
+      `Para archivarla, primero pasa los ${monto} que tiene a otra cuenta.`,
     noArchivarPrincipal:
-      "Es la principal: elegí otra como principal para poder archivarla.",
+      "Es la principal: elige otra como principal para poder archivarla.",
     crear: "Crear cuenta",
     guardar: "Guardar",
     guardando: "Guardando…",
     creada: "Cuenta creada.",
     guardada: "Cuenta guardada.",
     archivada: "Cuenta archivada.",
-    errorNombre: "Escribile un nombre de hasta 40 letras.",
-    errorTipo: "Elegí si es efectivo o banco.",
-    errorRepetida: "Ya tenés una cuenta con ese nombre.",
+    errorNombre: "Escríbele un nombre de hasta 40 letras.",
+    errorTipo: "Elige si es efectivo o banco.",
+    errorRepetida: "Ya tienes una cuenta con ese nombre.",
     errorSinSql:
       "Para tener varias cuentas falta correr cuentas.sql en Supabase.",
     errorPermiso:
       "Solo quien es titular o administra puede cambiar las cuentas.",
-    errorGeneral: "No pudimos guardar la cuenta. Intentalo de nuevo.",
+    errorGeneral: "No pudimos guardar la cuenta. Inténtalo de nuevo.",
     mover: {
       boton: "Mover dinero",
       titulo: "Mover dinero entre cuentas",
@@ -124,17 +124,17 @@ export const gestion = {
       listo: (monto: string, desde: string, hacia: string) =>
         `Moviste ${monto} de ${desde} a ${hacia}.`,
       errorCuentas:
-        "Elegí de qué cuenta sale y a cuál entra; tienen que ser distintas.",
-      errorMonto: "Escribí cuánto, por ejemplo 50 o 25.50.",
+        "Elige de qué cuenta sale y a cuál entra; tienen que ser distintas.",
+      errorMonto: "Escribe cuánto, por ejemplo 50 o 25.50.",
       errorExcede: (cuenta: string, monto: string) =>
         `En ${cuenta} hay ${monto}.`,
-      errorGeneral: "No pudimos mover el dinero. Intentalo de nuevo.",
+      errorGeneral: "No pudimos mover el dinero. Inténtalo de nuevo.",
     },
   },
   saldo: {
     empezaPor:
-      "Contá lo que tenés en esta cuenta en este momento y escribilo, aunque ya hayas registrado ventas o gastos. Esos movimientos ya están dentro de esa cantidad: desde ahora Kora suma solo lo que entre y salga después.",
-    saldoInicial: "Cuánto tenés ahora",
+      "Cuenta lo que tienes en esta cuenta en este momento y escríbelo, aunque ya hayas registrado ventas o gastos. Esos movimientos ya están dentro de esa cantidad: desde ahora Kora suma solo lo que entre y salga después.",
+    saldoInicial: "Cuánto tienes ahora",
     guardarInicial: "Guardar saldo inicial",
     actualizado: "Se actualiza solo con tus cobros, gastos y pagos de deudas.",
     ajustar: "Ajustar saldo",
@@ -143,10 +143,10 @@ export const gestion = {
     ajusteTitulo: (lugar: string) => `Ajustar saldo de ${lugar}`,
     inicialTitulo: (lugar: string) => `Saldo inicial de ${lugar}`,
     ajusteAyuda: (esperado: string) =>
-      `Según Kora hay ${esperado}. Contá lo que hay de verdad y Kora anota la diferencia como un ajuste.`,
+      `Según Kora hay ${esperado}. Cuenta lo que hay de verdad y Kora anota la diferencia como un ajuste.`,
     motivo: "¿Por qué la diferencia?",
     motivoPlaceholder: "Ej. un cambio que di de más, gasto que no anoté",
-    errorMotivo: "Escribí por qué ajustás, así queda claro después.",
+    errorMotivo: "Escribe por qué ajustas, así queda claro después.",
     cuadro: "Ya cuadraba: no había diferencia.",
     faltaban: (monto: string) =>
       `Faltaban ${monto}. Quedó anotado como ajuste.`,
@@ -159,11 +159,11 @@ export const gestion = {
     listoInicial: "Saldo inicial guardado.",
     listoAjuste: "Saldo ajustado.",
     errorMonto:
-      "Escribí cuánto hay, por ejemplo 120 o 85.50. Si no hay nada, escribí 0.",
-    errorLugar: "Elegí una cuenta.",
+      "Escribe cuánto hay, por ejemplo 120 o 85.50. Si no hay nada, escribe 0.",
+    errorLugar: "Elige una cuenta.",
     errorPermiso: "Tu rol no puede cambiar los saldos.",
-    errorYaTiene: "Esa cuenta ya tiene saldo inicial. Usá Ajustar.",
-    errorGeneral: "No pudimos guardar el saldo. Intentalo de nuevo.",
+    errorYaTiene: "Esa cuenta ya tiene saldo inicial. Usa Ajustar.",
+    errorGeneral: "No pudimos guardar el saldo. Inténtalo de nuevo.",
   },
   fijos: {
     titulo: "Gastos fijos",
@@ -172,7 +172,7 @@ export const gestion = {
     unaVez: "Una vez",
     cadaMesOpcion: "Cada mes",
     cuandoAyuda:
-      "Kora lo registra solo ese día de cada mes, desde hoy. Si el mes es más corto, cae el último día. Si ya lo pagaste este mes, anotalo aparte como gasto de una vez.",
+      "Kora lo registra solo ese día de cada mes, desde hoy. Si el mes es más corto, cae el último día. Si ya lo pagaste este mes, anótalo aparte como gasto de una vez.",
     editarTitulo: (nombre: string) => `Editar ${nombre}`,
     editar: "Editar",
     cerrar: "Cerrar",
@@ -184,12 +184,12 @@ export const gestion = {
     diaPlaceholder: "5",
     diaAyuda:
       "Si el mes es más corto, se registra el último día. Por ejemplo, un 31 cae el 28 en febrero.",
-    metodo: "¿Con qué lo pagás?",
+    metodo: "¿Con qué lo pagas?",
     sinMetodo: "Sin método",
     metodoAyuda:
-      "Si lo elegís, el gasto baja ese saldo en el Balance. Si no, queda sin método.",
+      "Si lo eliges, el gasto baja ese saldo en el Balance. Si no, queda sin método.",
     desdeHoy:
-      "Cuenta desde hoy: no se registran meses anteriores. Si ya pagaste este mes, anotalo aparte como un gasto normal.",
+      "Cuenta desde hoy: no se registran meses anteriores. Si ya pagaste este mes, anótalo aparte como un gasto normal.",
     guardar: "Guardar gasto fijo",
     guardarCambios: "Guardar cambios",
     guardando: "Guardando…",
@@ -206,14 +206,14 @@ export const gestion = {
     listoCreado: "Gasto fijo anotado.",
     listoEditado:
       "Cambios guardados. Valen desde el próximo mes que se registre.",
-    errorNombre: "Escribí qué es, por ejemplo alquiler.",
-    errorMonto: "Escribí un monto mayor que cero, por ejemplo 150 o 25.50.",
-    errorCategoria: "Elegí una categoría.",
+    errorNombre: "Escribe qué es, por ejemplo alquiler.",
+    errorMonto: "Escribe un monto mayor que cero, por ejemplo 150 o 25.50.",
+    errorCategoria: "Elige una categoría.",
     errorDia: "El día del mes tiene que ser un número del 1 al 31.",
-    errorMetodo: "Elegí una cuenta, o dejalo sin método.",
+    errorMetodo: "Elige una cuenta, o déjalo sin método.",
     errorPermiso: "Tu rol no puede anotar gastos fijos.",
-    errorGeneral: "No pudimos guardar el gasto fijo. Intentalo de nuevo.",
-    errorEliminar: "No pudimos quitar el gasto fijo. Intentalo de nuevo.",
+    errorGeneral: "No pudimos guardar el gasto fijo. Inténtalo de nuevo.",
+    errorEliminar: "No pudimos quitar el gasto fijo. Inténtalo de nuevo.",
   },
   pasivos: {
     titulo: "Deudas, préstamos y créditos",
@@ -223,21 +223,21 @@ export const gestion = {
     tipo: "Qué es",
     tipos: { deuda: "Deuda", prestamo: "Préstamo", credito: "Crédito" },
     tiposAyuda: {
-      deuda: "Algo que te fiaron o que le debés a alguien.",
+      deuda: "Algo que te fiaron o que le debes a alguien.",
       prestamo: "Dinero que te prestaron.",
       credito: "Un crédito del negocio.",
     },
-    acreedor: "A quién le debés",
+    acreedor: "A quién le debes",
     acreedorPlaceholder: "Ej. Don Carlos, Banco, mamá",
     monto: "Cuánto es",
-    montoPendiente: "Cuánto debés todavía",
+    montoPendiente: "Cuánto debes todavía",
     montoPendienteAyuda:
-      "Si ya pagaste una parte antes de usar Kora, escribí solo lo que falta. Lo que pagues desde ahora lo anotás con Abonar.",
+      "Si ya pagaste una parte antes de usar Kora, escribe solo lo que falta. Lo que pagues desde ahora lo anotas con Abonar.",
     montoPrestado: "Cuánto te prestaron",
     recibido: "¿Te entró dinero?",
     recibidoNo: "No me entró dinero",
     recibidoAyuda:
-      "Si te prestaron dinero y lo recibiste, elegí dónde entró para que tu saldo suba.",
+      "Si te prestaron dinero y lo recibiste, elige dónde entró para que tu saldo suba.",
     fechaLimite: "Fecha límite (opcional)",
     nota: "Nota (opcional)",
     guardar: "Guardar",
@@ -247,10 +247,10 @@ export const gestion = {
     de: (monto: string) => `de ${monto}`,
     saldado: "Saldado",
     vence: (fecha: string) => `Vence el ${fecha}`,
-    cuotaTitulo: "Cuota (si la pagás cada mes)",
-    cuotaMonto: "Cuánto pagás cada vez",
+    cuotaTitulo: "Cuota (si la pagas cada mes)",
+    cuotaMonto: "Cuánto pagas cada vez",
     cuotaCuotas: "Cuántas cuotas son",
-    cuotaDia: "Día del mes en que pagás",
+    cuotaDia: "Día del mes en que pagas",
     cuotaAyudaForm:
       "Opcional. Con esto Kora te muestra cuántas cuotas faltan y cuándo toca pagar, y llena el abono por ti.",
     cuotaResumen: (monto: string) => `Cuota de ${monto} al mes`,
@@ -260,12 +260,12 @@ export const gestion = {
     editar: "Editar",
     editarTitulo: (acreedor: string) => `Editar ${acreedor}`,
     editarAyuda:
-      "Podés cambiar a quién le debés, el monto, la fecha y la cuota. El tipo y dónde entró el dinero no se cambian: si estaban mal, quitá la deuda y anotala de nuevo.",
+      "Puedes cambiar a quién le debes, el monto, la fecha y la cuota. El tipo y dónde entró el dinero no se cambian: si estaban mal, quita la deuda y anótala de nuevo.",
     guardarCambios: "Guardar cambios",
     cambiado: "Cambios guardados.",
-    errorCuota: "Escribí la cuota como un monto, por ejemplo 50 o 25.50.",
+    errorCuota: "Escribe la cuota como un monto, por ejemplo 50 o 25.50.",
     errorCuotas:
-      "Escribí cuántas cuotas son, con un número entero, por ejemplo 12.",
+      "Escribe cuántas cuotas son, con un número entero, por ejemplo 12.",
     errorDia: "El día del mes debe ser un número del 1 al 31.",
     errorMontoBajo: (abonado: string) =>
       `Ya abonaste ${abonado}: el monto no puede ser menor.`,
@@ -273,26 +273,26 @@ export const gestion = {
     vencePronto: "Vence en menos de 30 días",
     abonar: "Abonar",
     abonarTitulo: (acreedor: string) => `Abonar a ${acreedor}`,
-    abonoMonto: "Cuánto pagás",
+    abonoMonto: "Cuánto pagas",
     abonoLugar: "¿De dónde sale?",
     guardarAbono: "Guardar abono",
     abonoListo: "Abono anotado.",
     quitar: "Quitar",
     quitarConfirmar: "¿Quitar esta deuda y sus abonos? No se puede deshacer.",
     quitado: "Quitado.",
-    errorAcreedor: "Escribí a quién le debés.",
-    errorMonto: "Escribí un monto válido, por ejemplo 100 o 25.50.",
-    errorTipo: "Elegí qué es: deuda, préstamo o crédito.",
+    errorAcreedor: "Escribe a quién le debes.",
+    errorMonto: "Escribe un monto válido, por ejemplo 100 o 25.50.",
+    errorTipo: "Elige qué es: deuda, préstamo o crédito.",
     errorFecha: "La fecha límite no es válida.",
-    errorLugar: "Elegí de dónde sale el dinero.",
+    errorLugar: "Elige de dónde sale el dinero.",
     errorExcede: "Es más de lo que falta pagar.",
     errorPermiso: "Tu rol no puede cambiar las deudas.",
-    errorGeneral: "No pudimos guardar. Intentalo de nuevo.",
+    errorGeneral: "No pudimos guardar. Inténtalo de nuevo.",
   },
   balance: {
     vacioTitulo: "Tu balance empieza con tu primera venta",
     vacioTexto:
-      "Cuando vendás o registres un gasto, acá vas a ver lo que tenés, lo que debés y lo que de verdad vale tu negocio.",
+      "Cuando vendas o registres un gasto, aquí vas a ver lo que tienes, lo que debes y lo que de verdad vale tu negocio.",
     vacioAccion: "Hacer una venta",
     descripcion:
       "Tu situación financiera: lo que posee el negocio, lo que debe y cuánto vale hoy.",
@@ -316,12 +316,14 @@ export const gestion = {
       porCobrar:
         "Lo que tus clientes aún te deben. Se vuelve efectivo cuando te pagan.",
       inventario:
-        "La mercadería que tenés para vender, valorada a lo que te costó y no a su precio de venta.",
+        "La mercadería que tienes para vender, valorada a lo que te costó y no a su precio de venta.",
+      materiales:
+        "Lo que te queda de los materiales que compraste para hacer tus productos (harina, chocolate…), a su precio de hoy.",
     },
     empieza: {
-      titulo: "Empezá por acá",
+      titulo: "Empieza por aquí",
       texto:
-        "Contá cuánto tenés hoy en cada cuenta. Con eso Kora arma tu balance y desde ahí suma lo que entra y sale.",
+        "Cuenta cuánto tienes hoy en cada cuenta. Con eso Kora arma tu balance y desde ahí suma lo que entra y sale.",
       faltan: (n: number) =>
         n === 1 ? "Falta 1 cuenta" : `Faltan ${n} cuentas`,
     },
@@ -330,10 +332,10 @@ export const gestion = {
       ayuda:
         "Cómo le fue al negocio en el periodo: lo que vendiste, menos lo que costó venderlo y lo que gastaste.",
       estimada:
-        "Algunas ventas no tienen costo registrado, así que la utilidad es un estimado. Agregá el costo a tus productos para afinarla.",
+        "Algunas ventas no tienen costo registrado, así que la utilidad es un estimado. Agrega el costo a tus productos para afinarla.",
       bruta: "Utilidad bruta",
       brutaAyuda:
-        "Lo que queda de las ventas después de restar el costo de los productos, los descuentos y el envío que pagaste vos. Todavía no descuenta tus gastos.",
+        "Lo que queda de las ventas después de restar el costo de los productos, los descuentos y el envío que pagaste tú. Todavía no descuenta tus gastos.",
     },
     agenda: {
       titulo: "Cobros y pagos pendientes",
@@ -341,7 +343,7 @@ export const gestion = {
       despues: "Más adelante",
       alDia: "Estás al día",
       vacio:
-        "No tenés cuentas por cobrar ni por pagar. Si comprás a crédito o te prestan dinero, registralo y va a aparecer acá con su fecha.",
+        "No tienes cuentas por cobrar ni por pagar. Si compras a crédito o te prestan dinero, regístralo y va a aparecer aquí con su fecha.",
       cobra: (desde: string) => `Te debe desde el ${desde}`,
       debe: "Cuenta por pagar",
       tarjeta: "Tarjeta de crédito",
@@ -352,6 +354,7 @@ export const gestion = {
       titulo: "Efectivo y bancos",
       porCobrar: "Cuentas por cobrar",
       inventario: "Inventario a costo",
+      materiales: "Materiales guardados",
       totalActivos: "Total de activos",
     },
     utilidadTitulo: "Utilidad neta",
@@ -362,7 +365,7 @@ export const gestion = {
     vendiste: "Vendiste",
     costoProductos: "Lo que costó lo que vendiste",
     descuentosMenos: "Descuentos que diste",
-    envioMenos: "Envíos que pagaste vos",
+    envioMenos: "Envíos que pagaste tú",
     gastosMenos: "Tus gastos",
     costoCorto: "Costo",
     descuentosCorto: "Descuentos",
@@ -370,7 +373,7 @@ export const gestion = {
     gastosCorto: "Gastos",
     quedoTexto: "Ganancia",
     sinVentas:
-      "Todavía no hay ventas en este periodo. Cuando cobres un pedido completo, la ganancia aparece acá.",
+      "Todavía no hay ventas en este periodo. Cuando cobres un pedido completo, la ganancia aparece aquí.",
     ganancia: "Ganancia",
     comparacionMas: (monto: string, antes: string, pct: string) =>
       `+${monto} más que ${antes}${pct}`,
@@ -397,11 +400,11 @@ export const gestion = {
     vacio: "Todavía no hay movimientos en este periodo para dibujar.",
   },
   tarjetas: {
-    titulo: "Lo que pagás a crédito",
+    titulo: "Lo que pagas a crédito",
     ayuda:
-      "Lo que pagás con una tarjeta no baja ninguna cuenta: sube lo que debés en ella. Cuando la pagás, baja la cuenta de donde sale y baja la deuda.",
+      "Lo que pagas con una tarjeta no baja ninguna cuenta: sube lo que debes en ella. Cuando la pagas, baja la cuenta de donde sale y baja la deuda.",
     vacio:
-      "Todavía no anotaste ninguna tarjeta. Agregala y elegila al pagar un gasto o la mercadería.",
+      "Todavía no anotaste ninguna tarjeta. Agrégala y elígela al pagar un gasto o la mercadería.",
     agregar: "Agregar tarjeta",
     editar: "Editar tarjeta",
     editarCorto: "Editar",
@@ -424,41 +427,41 @@ export const gestion = {
       "Ya no sale para elegir, pero lo que se pagó con ella queda en tus movimientos.",
     archivada: "Tarjeta quitada.",
     archivarConDeuda: (monto: string) =>
-      `Todavía debés ${monto}. Pagala primero para poder quitarla.`,
+      `Todavía debes ${monto}. Págala primero para poder quitarla.`,
     enBalance: "Tarjetas de crédito",
     enBalanceAyuda:
       "Lo que pagaste con tarjeta y todavía no le pagaste a la tarjeta.",
-    debes: "Debés",
+    debes: "Debes",
     alDia: "Al día",
     corte: (fecha: string) => `Corta el ${fecha}`,
-    pago: (fecha: string) => `Pagás el ${fecha}`,
+    pago: (fecha: string) => `Pagas el ${fecha}`,
     pagar: "Pagar",
     pagarTitulo: (nombre: string) => `Pagar ${nombre}`,
     pagarAyuda: (monto: string) =>
-      `Debés ${monto}. El pago baja la cuenta que elijas y baja esta deuda.`,
+      `Debes ${monto}. El pago baja la cuenta que elijas y baja esta deuda.`,
     desdeQueCuenta: "¿De qué cuenta sale?",
-    monto: "¿Cuánto pagás?",
+    monto: "¿Cuánto pagas?",
     nota: "Nota (opcional)",
     pagarGuardar: "Registrar pago",
     pagada: (monto: string, cuenta: string, tarjeta: string) =>
       `Pagaste ${monto} de ${tarjeta} con ${cuenta}.`,
-    errorNombre: "Escribí el nombre de la tarjeta (hasta 40 letras).",
+    errorNombre: "Escribe el nombre de la tarjeta (hasta 40 letras).",
     errorDia: "Los días van del 1 al 31.",
-    errorRepetida: "Ya tenés una tarjeta con ese nombre.",
+    errorRepetida: "Ya tienes una tarjeta con ese nombre.",
     errorPermiso:
       "Solo la dueña o la administradora puede manejar las tarjetas.",
-    errorGeneral: "No se pudo guardar. Intentalo de nuevo.",
-    errorMonto: "Escribí cuánto pagás.",
-    errorExcede: (monto: string) => `Es más de lo que debés (${monto}).`,
-    errorCuenta: "Elegí de qué cuenta sale el pago.",
+    errorGeneral: "No se pudo guardar. Inténtalo de nuevo.",
+    errorMonto: "Escribe cuánto pagas.",
+    errorExcede: (monto: string) => `Es más de lo que debes (${monto}).`,
+    errorCuenta: "Elige de qué cuenta sale el pago.",
   },
   compra: {
     titulo: "¿Con qué cuenta pagaste esta mercadería?",
     noAnoto: "No anotar el pago",
     ayuda:
-      "Elegí la cuenta con la que pagaste lo que costó esta mercadería y Kora se lo resta al saldo. Si no elegís ninguna, el saldo no cambia y lo podés ajustar después.",
+      "Elige la cuenta con la que pagaste lo que costó esta mercadería y Kora se lo resta al saldo. Si no eliges ninguna, el saldo no cambia y lo puedes ajustar después.",
     ayudaConTarjeta:
-      "Elegí la cuenta con la que pagaste y Kora se lo resta al saldo. Si la pagaste con una tarjeta, no baja ninguna cuenta: sube lo que debés en la tarjeta. Si no elegís ninguna, nada cambia.",
+      "Elige la cuenta con la que pagaste y Kora se lo resta al saldo. Si la pagaste con una tarjeta, no baja ninguna cuenta: sube lo que debes en la tarjeta. Si no eliges ninguna, nada cambia.",
     anotada: (nota: string) => `Compra de ${nota}`,
   },
   libro: {
@@ -480,7 +483,7 @@ export const gestion = {
       nota ? `Ajuste de ${lugar}: ${nota}` : `Ajuste de ${lugar}`,
     paquetera: (codigo: number) => `Envío del pedido #${codigo}`,
     saldoInicial: (cuenta: string) => `Saldo inicial de ${cuenta}`,
-    deudaAnotada: (acreedor: string) => `Le debés a ${acreedor}`,
+    deudaAnotada: (acreedor: string) => `Le debes a ${acreedor}`,
     pagoTarjeta: (tarjeta: string) => `Pago de ${tarjeta}`,
     compra: (nota: string) => (nota ? `Mercadería: ${nota}` : "Mercadería"),
     traslado: (desde: string, hacia: string) => `${desde} → ${hacia}`,

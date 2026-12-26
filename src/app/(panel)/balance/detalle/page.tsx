@@ -74,6 +74,7 @@ async function Contenido({
       balance,
       porCobrar: deuda,
       inventario: valorInventario,
+      materiales: valorMateriales,
       sinCostoEnStock,
     },
     clientas,
@@ -192,6 +193,7 @@ async function Contenido({
           tarjetasDeCredito={tarjetas}
           porCobrar={deuda.total}
           inventario={valorInventario}
+          materiales={valorMateriales}
           agenda={
             <LoQueViene
               items={agenda}

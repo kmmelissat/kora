@@ -379,7 +379,7 @@ export type CambiosProducto = {
   condicion: "nuevo" | "usado";
 };
 
-/** Cambia la ficha. La cantidad y el costo no van acá (se reponen); RLS deja editar solo a quien gestiona. */
+/** Cambia la ficha. La cantidad y el costo no van aquí (se reponen); RLS deja editar solo a quien gestiona. */
 export async function actualizarProducto(
   supabase: Cliente,
   productoId: string,
@@ -479,7 +479,7 @@ export async function opcionesDeVariante(supabase: Cliente, productoId: string):
 
 export type AvisoDeStock = { id: string; nombre: string; contacto: string; creadoEn: Date };
 
-/** Quiénes esperan un producto agotado ("avisame cuando haya"). Si todavía no existe la tabla (falta ficha_producto.sql), nadie. */
+/** Quiénes esperan un producto agotado ("avísame cuando haya"). Si todavía no existe la tabla (falta ficha_producto.sql), nadie. */
 export async function listarAvisosDeStock(supabase: Cliente, productoIds: string[]): Promise<AvisoDeStock[]> {
   if (!productoIds.length) return [];
   try {

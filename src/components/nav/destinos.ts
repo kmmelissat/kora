@@ -37,8 +37,6 @@ export const DESTINOS: Destino[] = [
   { href: "/asistente", titulo: textos.nav.asistente, detalle: d.asistente, icono: "chat", claves: ["asistente", "chat", "ia", "preguntar", "ayuda rapida"] },
   { href: textos.ayuda.ruta, titulo: textos.nav.ayuda, detalle: d.ayuda, icono: "info", claves: ["preguntas frecuentes", "como se hace", "tutorial", "soporte"] },
   { href: "/marketplace", titulo: d.marketplace, detalle: d.marketplaceDetalle, icono: "explorar", claves: ["explorar", "otras tiendas", "comprar"] },
-  // Las claves son lo que la persona escribe al buscar, y puede escribir de tú.
-  // eslint-disable-next-line kora/voseo
   { href: "/ajustes/tienda", titulo: textos.nav.tienda, detalle: d.tienda, icono: "tienda", claves: ["logo", "color", "nombre del negocio", "whatsapp", "instagram", "que haces", "actividad", "produzco", "revendo", "local", "tienda en linea", "vitrina", "enlace", "apartar", "plazo"], soloDuena: true },
   { href: "/ajustes/tienda?seccion=pagos", titulo: d.pagos, detalle: d.pagosDetalle, icono: "banco", claves: ["transferencia", "datos de pago", "cuenta bancaria", "contra entrega", "efectivo", "como me pagan"], soloDuena: true },
   { href: "/ajustes/tienda?seccion=envios", titulo: d.envios, detalle: d.enviosDetalle, icono: "camion", claves: ["tarifas", "entrega", "retiro", "departamentos", "costo de envio", "paquetera"], soloDuena: true },

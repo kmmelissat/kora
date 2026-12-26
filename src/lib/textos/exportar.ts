@@ -1,10 +1,10 @@
 export const exportar = {
   titulo: "Exportar datos",
-  descripcion: "Descargá lo tuyo en un archivo que abre Excel o Google Sheets.",
+  descripcion: "Descarga lo tuyo en un archivo que abre Excel o Google Sheets.",
   enlace: "Exportar datos",
   enlaceTexto: "Productos, pedidos, clientes y gastos en CSV.",
   volver: "Volver a ajustes",
-  ayuda: "Los archivos incluyen costos y saldos. Guardalos en un lugar seguro.",
+  ayuda: "Los archivos incluyen costos y saldos. Guárdalos en un lugar seguro.",
   temas: {
     productos: { titulo: "Productos", texto: "Con precio, unidades y costo por unidad." },
     pedidos: { titulo: "Pedidos", texto: "Todos los estados, con cliente, productos, total y saldo." },

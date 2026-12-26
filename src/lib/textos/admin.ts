@@ -1,6 +1,6 @@
 export const admin = {
   titulo: "Admin de Kora",
-  descripcion: "Elegí qué productos salen en Destacados, arriba del Marketplace. El último que destacás va primero.",
+  descripcion: "Elige qué productos salen en Destacados, arriba del Marketplace. El último que destacas va primero.",
   buscar: "Buscar producto o tienda",
   buscarBoton: "Buscar",
   destacados: (n: number) => (n === 1 ? "1 destacado" : `${n} destacados`),
@@ -8,7 +8,7 @@ export const admin = {
   quitar: "Quitar",
   destacado: "Destacado",
   tiendasTitulo: "Tienda del momento",
-  tiendasDescripcion: "Elegí qué tiendas pueden salir en la banda \"Tienda del momento\" del Marketplace. Sale la que marcaste más reciente. Si no marcás ninguna, sale la que más productos tiene.",
+  tiendasDescripcion: "Elige qué tiendas pueden salir en la banda \"Tienda del momento\" del Marketplace. Sale la que marcaste más reciente. Si no marcas ninguna, sale la que más productos tiene.",
   tiendasMarcadas: (n: number) => (n === 1 ? "1 tienda marcada" : `${n} tiendas marcadas`),
   productosDe: (n: number) => (n === 1 ? "1 producto" : `${n} productos`),
   marcar: "Marcar",
@@ -16,6 +16,6 @@ export const admin = {
   verMarketplace: "Ver el Marketplace",
   vacio: "No hay productos con eso.",
   sinSql: "Falta correr supabase/destacados.sql en Supabase.",
-  error: "No se pudo cambiar. Probá de nuevo.",
+  error: "No se pudo cambiar. Prueba de nuevo.",
   resenas: (estrellas: number, n: number) => `★ ${estrellas.toFixed(1)} (${n})`,
 } as const;

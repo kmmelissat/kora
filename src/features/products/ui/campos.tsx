@@ -8,7 +8,7 @@ const t = textos.productos.form;
 
 /** Igual que `Field` y `Textarea` de components/ui (y que las listas desplegables): mismo radio, borde fino, sin sombra ni halo; al enfocar, borde violeta. */
 export const estiloCampo =
-  "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/60 focus:border-primary focus:outline-none";
+  "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/80 focus:border-primary focus:outline-none";
 
 /** Lo que llenó Kora (resaltado suave) y lo que está escribiendo ahora (pulsa). */
 export const MARCA_KORI = "border-chip-texto-amarillo/40 bg-chip-amarillo/25";
@@ -154,7 +154,7 @@ export function Cantidad({
   return (
     <div className="flex flex-col gap-1.5">
       <Etiqueta htmlFor={id}>{etiqueta}</Etiqueta>
-      <div className="flex h-12 items-center overflow-hidden rounded-2xl border border-linea bg-superficie transition-colors focus-within:border-primary">
+      <div className="flex h-12 items-center overflow-hidden rounded-2xl border border-borde-campo bg-superficie transition-colors focus-within:border-primary">
         <button
           type="button"
           onClick={() => cambiar(-1)}

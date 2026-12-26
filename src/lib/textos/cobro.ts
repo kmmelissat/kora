@@ -5,12 +5,12 @@ export const cobro = {
   total: "Total",
   yaPagaste: (pagado: string) => `Ya pagaste ${pagado}.`,
   saldo: "Te faltan",
-  pagarPor: "Podés pagar por:",
+  pagarPor: "Puedes pagar por:",
   metodos: {
     transferencia: "Transferencia",
     efectivo: "Efectivo",
     contra_entrega: "Contra entrega",
   },
-  plazo: (tiempo: string) => `Tenés ${tiempo} para pagar y asegurar tus piezas.`,
+  plazo: (tiempo: string) => `Tienes ${tiempo} para pagar y asegurar tus piezas.`,
   gracias: "Gracias por tu compra!",
 } as const;

@@ -51,8 +51,8 @@ import { buscarAyuda } from "./buscarAyuda";
 
 describe("buscarAyuda", () => {
   const preguntas = [
-    { id: "cobrar", pregunta: "¿Cómo le cobro a un cliente?", respuesta: "Abrí el pedido y copiá el mensaje de cobro." },
-    { id: "importar", pregunta: "¿Cómo importo mi Excel?", respuesta: "En Productos tocá Importar." },
+    { id: "cobrar", pregunta: "¿Cómo le cobro a un cliente?", respuesta: "Abre el pedido y copia el mensaje de cobro." },
+    { id: "importar", pregunta: "¿Cómo importo mi Excel?", respuesta: "En Productos toca Importar." },
   ];
 
   it("encuentra por la pregunta, sin tildes", () => {

@@ -1,7 +1,7 @@
 import { leerDolares } from "@/domain/index";
 
 // La información que la tienda agrega a un producto: detalles (Material, Medidas…), cómo está si es usado y el precio de antes.
-// Las reglas viven acá (puras y con pruebas); el formulario y la acción las comparten.
+// Las reglas viven aquí (puras y con pruebas); el formulario y la acción las comparten.
 
 export const MAX_DETALLES = 12;
 export const MAX_NOMBRE_DETALLE = 40;

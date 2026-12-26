@@ -3,7 +3,7 @@ import { negocioPublico } from "@/features/catalog/publico";
 import { BotonCarrito } from "@/features/catalog/ui/BotonCarrito";
 import { SincronizarCarrito } from "@/features/catalog/ui/SincronizarCarrito";
 
-// Todo lo de una tienda: el carrito flotante vive acá para verse en la vitrina, en cada producto y al comprar.
+// Todo lo de una tienda: el carrito flotante vive aquí para verse en la vitrina, en cada producto y al comprar.
 export default async function NegocioLayout({ children, params }: { children: ReactNode; params: Promise<{ negocio: string }> }) {
   const { negocio } = await params;
   // El carrito termina en una compra: solo lo tienen las tiendas que dejan comprar desde la vitrina

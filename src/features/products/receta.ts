@@ -38,3 +38,18 @@ export function leerReceta(json: string | undefined): Receta | null {
 
 /** Dos nombres de material son el mismo si solo cambian las mayúsculas o los espacios de los lados. */
 export const claveDeMaterial = (nombre: string): string => nombre.trim().toLowerCase();
+
+/**
+ * La receta de cada opción de un producto con variantes: la receta base más lo que lleva de más esa opción (un JSON por etiqueta
+ * en el campo `recetasExtras`). Una opción sin extras usa solo la base. Devuelve null por etiqueta si no cuadra.
+ */
+export function recetaDeOpcion(base: Receta, extrasJson: string | undefined, etiqueta: string): Receta | null {
+  let extras: unknown;
+  try {
+    const todo: unknown = JSON.parse(extrasJson || "{}");
+    extras = todo && typeof todo === "object" ? (todo as Record<string, unknown>)[etiqueta] : undefined;
+  } catch {
+    extras = undefined;
+  }
+  return leerReceta(JSON.stringify({ rinde: base.rinde, lineas: [...base.lineas, ...(Array.isArray(extras) ? extras : [])] }));
+}

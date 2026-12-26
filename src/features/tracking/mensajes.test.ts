@@ -9,7 +9,7 @@ describe("mensajeDeEstado", () => {
   });
 
   it("en camino sin nombre de paquetera no inventa uno", () => {
-    expect(mensajeDeEstado({ ...base, paquetera: null, estado: "enviado" }).texto).toBe("Ya salió hacia vos.");
+    expect(mensajeDeEstado({ ...base, paquetera: null, estado: "enviado" }).texto).toBe("Ya salió hacia ti.");
   });
 
   it("en camino con entrega propia lo lleva el negocio", () => {

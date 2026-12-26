@@ -3,7 +3,7 @@ import { esCorreo, leerDescuento, normalizarTelefono, telefonoElSalvador } from 
 import { esUuid } from "@/lib/uuid";
 import { METODOS_DE_COBRO, type Canal, type MetodoPago } from "./repositorio";
 
-// Lo que llega del formulario de pedido nuevo: acá se normaliza una sola vez. Nada falla en seco, porque la pantalla
+// Lo que llega del formulario de pedido nuevo: aquí se normaliza una sola vez. Nada falla en seco, porque la pantalla
 // necesita devolver lo escrito junto al error; las reglas de "qué falta" las decide la acción con estos datos.
 
 export const MAXIMO_PRODUCTOS_POR_PEDIDO = 20;

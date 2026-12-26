@@ -38,7 +38,7 @@ const PASOS = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const TIPOGRAFIA = [
   { clase: "text-display", nombre: "display", medida: "72 / 76", muestra: "Tus cuentas claras" },
   { clase: "text-h1", nombre: "h1", medida: "56 / 60", muestra: "Tu tienda en línea" },
-  { clase: "text-h2", nombre: "h2", medida: "40 / 44", muestra: "Vendé desde tu celular" },
+  { clase: "text-h2", nombre: "h2", medida: "40 / 44", muestra: "Vende desde tu celular" },
   { clase: "text-h3", nombre: "h3", medida: "28 / 32", muestra: "Pedidos de hoy" },
   { clase: "text-h4", nombre: "h4", medida: "22 / 28", muestra: "Resumen de la semana" },
 ] as const;
@@ -112,7 +112,7 @@ export default function PaginaSistemaDeDiseno() {
         <Seccion id="principios" titulo="Principios">
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              ["Cercana", "Hablamos de vos y sin tecnicismos. Siempre decimos “dinero”."],
+              ["Cercana", "Hablamos de tú y sin tecnicismos. Siempre decimos “dinero”."],
               ["Clara", "Una acción principal por pantalla. Lo que no manda, va en un botón suave."],
               ["Juguetona con medida", "La landing y las vitrinas pueden jugar. El panel es más sobrio. Kori acompaña, no es protagonista."],
             ].map(([t, d]) => (
@@ -344,20 +344,20 @@ export default function PaginaSistemaDeDiseno() {
               <div>
                 <Rotulo>Paso numerado y estrellas</Rotulo>
                 <Card nivel="plano" className="space-y-4">
-                  <TituloPaso numero={1}>Contanos de tu producto</TituloPaso>
-                  <TituloPaso numero={2}>Subí las fotos</TituloPaso>
+                  <TituloPaso numero={1}>Cuéntanos de tu producto</TituloPaso>
+                  <TituloPaso numero={2}>Sube las fotos</TituloPaso>
                   <Estrellas valor={4} />
                 </Card>
               </div>
             </div>
             <div>
               <Rotulo>Pantalla vacía</Rotulo>
-              <EmptyState titulo="Todavía no tenés pedidos" texto="Compartí tu enlace y los pedidos aparecen acá." accion={<Button icono="enlace">Copiar mi enlace</Button>} />
+              <EmptyState titulo="Todavía no tienes pedidos" texto="Comparte tu enlace y los pedidos aparecen aquí." accion={<Button icono="enlace">Copiar mi enlace</Button>} />
             </div>
           </div>
         </Seccion>
 
-        <Seccion id="feedback" titulo="Avisos y ventanas" texto="Tocá cada botón para verlos funcionando.">
+        <Seccion id="feedback" titulo="Avisos y ventanas" texto="Toca cada botón para verlos funcionando.">
           <div className="space-y-8">
             <DemoFeedback />
             <div>
@@ -386,14 +386,14 @@ export default function PaginaSistemaDeDiseno() {
           </div>
         </Seccion>
 
-        <Seccion id="voz" titulo="Voz" texto="De vos, cercana, sin tecnicismos.">
+        <Seccion id="voz" titulo="Voz" texto="De tú, cercana, sin tecnicismos.">
           <div className="grid gap-4 md:grid-cols-2">
             <Card nivel="plano">
               <p className="text-overline uppercase text-turquesa-11 dark:text-turquesa-6">Así sí</p>
               <ul className="mt-3 space-y-2 text-base">
                 <li>“Tu dinero de hoy”</li>
-                <li>“Compartí tu enlace”</li>
-                <li>“Todavía no tenés pedidos”</li>
+                <li>“Comparte tu enlace”</li>
+                <li>“Todavía no tienes pedidos”</li>
               </ul>
             </Card>
             <Card nivel="plano">

@@ -4,6 +4,7 @@ import { valoresParaCopiar } from "@/features/products/copiarProducto";
 import { cuentasDelNegocio, tarjetasDelNegocio } from "@/features/gestion/repositorio";
 import { listarProductos, obtenerProducto } from "@/features/products/repositorio";
 import { listarMateriales, recetaDe } from "@/features/products/repositorioMateriales";
+import Link from "next/link";
 import { AvisoCreado } from "@/features/products/ui/AvisoCreado";
 import { NuevoProductoForm } from "@/features/products/ui/NuevoProductoForm";
 import { negocioActual } from "@/lib/negocio";
@@ -41,12 +42,20 @@ async function Formulario({ searchParams }: Pick<PageProps<"/productos/nuevo">, 
     <>
       <h1 className="sr-only">{textos.productos.form.titulo}</h1>
       <div className="flex flex-col gap-4">
+        {!original && (
+          <p className="text-sm text-texto-2">
+            {textos.productos.form.varios.pregunta}{" "}
+            <Link href="/productos/lote" className="font-semibold underline underline-offset-2">{textos.productos.form.varios.fotos}</Link>
+            {" · "}
+            <Link href="/productos/importar" className="font-semibold underline underline-offset-2">{textos.productos.form.varios.importar}</Link>
+          </p>
+        )}
         {original && (
           <p className="max-w-xl rounded-2xl border border-chip-texto-amarillo/20 bg-chip-amarillo/40 px-4 py-3 text-sm text-chip-texto-amarillo">
             {textos.productos.copiar.aviso(original.nombre)}
           </p>
         )}
-        <NuevoProductoForm negocioId={negocio.id} inicial={original ? valoresParaCopiar(original) : undefined} sugerencias={sugerencias} actividad={negocio.actividad} materiales={await listarMateriales(supabase, negocio.id)} receta={original && !original.grupo ? await recetaDe(supabase, original.id) : null} cuentas={await cuentasDelNegocio(supabase, negocio.id)} tarjetas={await tarjetasDelNegocio(supabase, negocio.id)} costoInicial={como === "preparo" ? "tanda" : undefined} />
+        <NuevoProductoForm negocioId={negocio.id} inicial={original ? valoresParaCopiar(original) : undefined} sugerencias={sugerencias} actividad={negocio.actividad} materiales={await listarMateriales(supabase, negocio.id)} receta={original && !original.grupo ? await recetaDe(supabase, original.id) : null} cuentas={await cuentasDelNegocio(supabase, negocio.id)} tarjetas={await tarjetasDelNegocio(supabase, negocio.id)} costoInicial={como === "preparo" || (como === undefined && !original && (negocio.actividad === "produzco" || negocio.actividad === "ambos")) ? "tanda" : undefined} />
       </div>
     </>
   );

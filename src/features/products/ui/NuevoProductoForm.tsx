@@ -1,7 +1,7 @@
 "use client";
 
 import { useAvisarErrores } from "@/components/ui/Toast";
-import { useActionState, useId, useRef, useState } from "react";
+import { useActionState, useCallback, useId, useRef, useState } from "react";
 import {
   type Actividad,
   type Cuenta,
@@ -30,6 +30,7 @@ import { CostoDeLaFicha } from "./CostoDeLaFicha";
 import { LugarDeCompra } from "./LugarDeCompra";
 import { SelectorCategoria } from "./SelectorCategoria";
 import { EditorVariantes } from "./EditorVariantes";
+import { ExtrasPorOpcion, type ExtrasEscritos } from "./ExtrasPorOpcion";
 import { combinaciones, estadoDesdeVariantes, estadoVacio, filaDe, type DatosFila, type EstadoEditor } from "../editorVariantes";
 import { ZonaFotos } from "./ZonaFotos";
 import { BotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
@@ -117,6 +118,11 @@ export function NuevoProductoForm({
   // Los costos compartidos que ya se escribieron, para no perderlos al pasar a variantes (ahí se piden en su bloque)
   // Si ya hay un costo, tiene sentido preguntar con qué cuenta se pagó
   const [hayCosto, setHayCosto] = useState(false);
+  // Si lo prepara, el costo es una receta: ahí todavía no hay variantes
+  const [preparo, setPreparo] = useState(receta !== null || costoInicial === "tanda");
+  // Con variantes y receta: la receta base y lo que lleva de más cada opción
+  const [base, setBase] = useState({ compra: 0, rinde: 1 });
+  const [extras, setExtras] = useState<ExtrasEscritos>({});
   const [extrasPrevios, setExtrasPrevios] = useState<Record<string, string>>({});
   const [precio, setPrecio] = useState(v.precio ?? "");
   const [rutas, setRutas] = useState<string[]>(editando ? modo.fotos : []);
@@ -127,7 +133,7 @@ export function NuevoProductoForm({
       ? estadoDesdeVariantes(variantesIniciales.filas, variantesIniciales.nombres, { precio: "", cantidad: "1", compra: "" })
       : estadoVacio({ precio: v.precio ?? "", cantidad: v.cantidad ?? "1", compra: v.compra ?? "" }),
   );
-  // Al pasar a variantes, lo que ya escribiste (precio, cantidad y costo) se reparte: cada combinación arranca con eso y lo cambiás donde difiera
+  // Al pasar a variantes, lo que ya escribiste (precio, cantidad y costo) se reparte: cada combinación arranca con eso y lo cambias donde difiera
   const pasarAVariantes = () => {
     const datos = new FormData(formulario.current ?? undefined);
     const compra = datos.get("compra");
@@ -177,6 +183,15 @@ export function NuevoProductoForm({
     cambiarFotos(nuevas, rutas);
   }
 
+  // El costo de compra de cada opción sale de la receta: se pone en su fila (solo si cambió, para no pisar de más)
+  const ponerCompras = useCallback((compras: Record<string, string>) => {
+    setEditor((ed) => {
+      const cambiadas = Object.entries(compras).filter(([et, compra]) => filaDe(ed, et).compra !== compra);
+      if (!cambiadas.length) return ed;
+      return { ...ed, filas: { ...ed.filas, ...Object.fromEntries(cambiadas.map(([et, compra]) => [et, { ...filaDe(ed, et), compra }])) } };
+    });
+  }, []);
+  const setHayCostoDe = useCallback((costo: number | null) => setHayCosto(costo !== null), []);
   const precioCentavos = leerDolares(precio);
   const unidades = Number.isInteger(Number(cantidad)) && Number(cantidad) > 0 ? Number(cantidad) : 1;
   const e2 = textos.productos.editar;
@@ -203,9 +218,8 @@ export function NuevoProductoForm({
       })()
     : undefined;
 
-  // Quien prepara lo que vende (o ya tiene receta) cuenta la tanda en la pantalla, no en una ventana; las recetas no tienen variantes todavía
-  const enLinea = !conVariantes && (costoInicial === "tanda" || receta !== null);
-  const propiedadCosto = { valores: v, extras: costosExtra, unidades, precio: precioCentavos, actividad, materiales, receta, modoInicial: costoInicial, onUsarPrecio: (centavos: number) => setPrecio(dolaresTexto(centavos)), onCosto: (costo: number | null) => setHayCosto(costo !== null) };
+  // El costo vive en la columna de la derecha; con variantes, cada opción lleva el suyo
+  const propiedadCosto = { valores: v, extras: costosExtra, unidades, precio: precioCentavos, materiales, receta, modoInicial: costoInicial, onUsarPrecio: (centavos: number) => setPrecio(dolaresTexto(centavos)), onCosto: setHayCostoDe, onPreparo: setPreparo, onBase: setBase };
   const guardarTexto = pendiente ? (editando ? e2.guardando : t.guardando) : editando ? e2.guardar : t.guardar;
 
   return (
@@ -251,15 +265,6 @@ export function NuevoProductoForm({
               trabajando={brillo("nombre")}
               error={e.nombre}
             />
-            {!enLinea && !variantesIniciales && (
-              <fieldset className="flex flex-col gap-1.5">
-                <legend className="mb-1.5 text-sm font-medium">{t.opciones.pregunta}</legend>
-                <div className="flex flex-wrap gap-2">
-                  <OpcionRadio name="tiene-opciones" form="sin-formulario" checked={!conVariantes} onChange={() => setTipo("simple")} titulo={t.opciones.no} />
-                  <OpcionRadio name="tiene-opciones" form="sin-formulario" checked={conVariantes} onChange={pasarAVariantes} titulo={t.opciones.si} />
-                </div>
-              </fieldset>
-            )}
             {conVariantes ? (
               <p className="text-sm text-texto-2">{t.tarjetas.precioVariantes}</p>
             ) : (
@@ -275,34 +280,12 @@ export function NuevoProductoForm({
                 />
                 {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
                 {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
-                {!enLinea && <CostoDeLaFicha {...propiedadCosto} />}
               </>
             )}
           </Card>
         </div>
 
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          {enLinea && <CostoDeLaFicha {...propiedadCosto} enLinea />}
-          {/* Sus opciones: a la vista en cuanto se dice que las tiene (en vez de un botón «+» escondido) */}
-          {conVariantes && (
-            <Card className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <h2 className="text-base font-semibold">{t.opciones.titulo}</h2>
-                <p className="text-sm text-texto-2">{t.opciones.ayuda}</p>
-              </div>
-              {extrasKori.variantes && <p className="text-sm font-medium">{l.variantesVistas}</p>}
-              <EditorVariantes
-                deKori={extrasKori.variantes}
-                negocioId={negocioId}
-                fotosProducto={rutas}
-                estado={editor}
-                onCambio={setEditor}
-                error={e.variantes}
-                idLibre={editando && !variantesIniciales ? modo.id : null}
-              />
-              {variantesIniciales && <p className="text-sm text-texto-2">{t.tipo.bloqueado}</p>}
-            </Card>
-          )}
           <Card className="flex flex-col gap-4">
             <SelectorCategoria
               etiqueta={t.categoria}
@@ -313,8 +296,8 @@ export function NuevoProductoForm({
               trabajando={brillo("categoria")}
             />
             {!conVariantes && (
-              <div className="sm:max-w-[50%]">
-                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={enLinea ? t.cantidadPreparo : undefined} />
+              <div className="sm:max-w-60">
+                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={preparo ? t.cantidadPreparo : undefined} />
               </div>
             )}
             <div className="flex flex-col gap-1.5">
@@ -334,6 +317,12 @@ export function NuevoProductoForm({
 
           {/* Lo opcional es un botón «+»: se abre solo si hace falta */}
           <div className="flex flex-wrap items-start gap-2">
+              {!conVariantes && !variantesIniciales && (
+                <BotonKora type="button" variante="secundario" onClick={pasarAVariantes}>
+                  <Icon nombre="mas" className="size-4" />
+                  {b.variantes.pastilla}
+                </BotonKora>
+              )}
               <BloqueForm
                 pastilla={b.masInfo.pastilla}
                 titulo={b.masInfo.titulo}
@@ -406,8 +395,42 @@ export function NuevoProductoForm({
               )}
           </div>
 
+          {/* Sus opciones: a la vista en cuanto se dice que las tiene (en vez de un botón «+» escondido) */}
+          {conVariantes && (
+            <Card className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1">
+                <h2 className="text-base font-semibold">{t.opciones.titulo}</h2>
+                <p className="text-sm text-texto-2">{t.opciones.ayuda}</p>
+              </div>
+              {extrasKori.variantes && <p className="text-sm font-medium">{l.variantesVistas}</p>}
+              <EditorVariantes
+                deKori={extrasKori.variantes}
+                negocioId={negocioId}
+                fotosProducto={rutas}
+                estado={editor}
+                onCambio={setEditor}
+                error={e.variantes}
+                idLibre={editando && !variantesIniciales ? modo.id : null}
+              />
+              {variantesIniciales ? (
+                <p className="text-sm text-texto-2">{t.tipo.bloqueado}</p>
+              ) : (
+                <BotonKora type="button" variante="secundario" className="self-start" onClick={() => setTipo("simple")}>
+                  {t.tarjetas.quitarVariantes}
+                </BotonKora>
+              )}
+            </Card>
+          )}
+          {(!conVariantes || preparo) && <CostoDeLaFicha {...propiedadCosto} conVariantes={conVariantes} />}
+          {conVariantes && preparo && combinaciones(editor).length > 0 && (
+            <Card>
+              <ExtrasPorOpcion etiquetas={combinaciones(editor)} materiales={materiales} extras={extras} base={base} onExtras={setExtras} onCompras={ponerCompras} />
+            </Card>
+          )}
+
           {/* Fuera de los bloques, que vienen cerrados: así se ve sin tener que abrirlos */}
-          {!editando && (hayCosto || conVariantes) && (
+          {/* Si lo prepara, el dinero de los materiales sale cuando se anota su compra (Mis materiales): pedirlo aquí también lo contaría dos veces */}
+          {!editando && !preparo && (hayCosto || conVariantes) && (
             <Card>
               <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} />
             </Card>

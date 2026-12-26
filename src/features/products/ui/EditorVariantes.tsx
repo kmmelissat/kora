@@ -35,9 +35,9 @@ const g = textos.productos.editar.grupo;
 
 const campo = `${estiloCampo} h-11 px-3`;
 /** La tabla: variante, precio, cantidad, costo y la acción de la fila. En el celular las columnas se angostan, no se apilan. */
-const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.75rem_3.5rem_4.75rem_2.25rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
+const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.25rem_3rem_4.25rem_2rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
 const campoNumero =
-  "h-11 w-full rounded-full border border-linea bg-superficie px-3 text-right text-sm tabular-nums placeholder:text-texto-2/60 focus:border-primary disabled:border-transparent disabled:bg-transparent";
+  "h-11 w-full rounded-full border border-borde-campo bg-superficie px-3 text-right text-sm tabular-nums placeholder:text-texto-2/80 focus:border-primary disabled:border-transparent disabled:bg-transparent";
 
 /** El título de cada paso del editor: un número y qué se hace ahí */
 function PasoTitulo({ n, texto, hecho = false }: { n: number; texto: string; hecho?: boolean }) {
@@ -71,7 +71,7 @@ function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: st
 
   const alTeclear = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" || e.key === ",") {
-      // Enter acá agrega el valor: no debe pasar al campo siguiente ni guardar el formulario
+      // Enter aquí agrega el valor: no debe pasar al campo siguiente ni guardar el formulario
       e.preventDefault();
       e.stopPropagation();
       agregar(texto);
@@ -89,7 +89,7 @@ function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: st
   };
 
   return (
-    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-[20px] border border-linea bg-superficie px-3 py-2 focus-within:border-primary">
+    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-2xl border border-borde-campo bg-superficie px-3 py-2 focus-within:border-primary">
       {valores.map((v) => (
         <span key={v} className="inline-flex items-center gap-1 rounded-full bg-turquesa-3 px-3 py-0.5 text-sm font-medium text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6">
           {v}
@@ -111,7 +111,7 @@ function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: st
         onBlur={() => agregar(texto)}
         placeholder={valores.length ? "" : t.valoresPlaceholder}
         aria-label={etiqueta}
-        className="h-8 min-w-32 flex-1 bg-transparent text-base outline-none placeholder:text-texto-2/60"
+        className="h-8 min-w-32 flex-1 bg-transparent text-base outline-none placeholder:text-texto-2/80"
       />
     </div>
   );
@@ -153,6 +153,8 @@ export function EditorVariantes({
   const grupos = gruposDe(e);
   const conValores = e.opciones.filter((o) => o.valores.length);
   const sobran = huerfanas(e);
+  // «Nueva» solo dice algo cuando el producto ya tenía variantes: al crear, todas son nuevas
+  const hayExistentes = filas.some((et) => filaDe(e, et).id);
   const unidades = filas.reduce((suma, etiqueta) => suma + (Number(filaDe(e, etiqueta).cantidad) || 0), 0);
 
   // Mi galería: todas las fotos del producto, estén en la variante que estén
@@ -204,7 +206,7 @@ export function EditorVariantes({
         }}
         aria-label={g.verFotos(nombre)}
         title={g.verFotos(nombre)}
-        className={`flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors hover:border-primary ${
+        className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors md:size-11 hover:border-primary ${
           foto ? "border-linea" : "border-dashed border-linea bg-superficie"
         }`}
       >
@@ -224,7 +226,7 @@ export function EditorVariantes({
             {miniatura([etiqueta], f.fotos, nombre)}
             <p className="min-w-0 font-bold">
               <span className="block truncate">{nombre}</span>
-              {!f.id && <span className="rounded-full bg-celeste-3 px-2 text-xs font-medium text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">{g.nueva}</span>}
+              {!f.id && hayExistentes && <span className="rounded-full bg-celeste-3 px-2 text-xs font-medium text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">{g.nueva}</span>}
             </p>
           </div>
           {(["precio", "cantidad", "compra"] as const).map((k) => (
@@ -349,11 +351,11 @@ export function EditorVariantes({
         <div className="flex flex-col gap-2" aria-live="polite">
           <PasoTitulo n={2} texto={t.paso2} />
           {agrupado && <p className="text-sm text-texto-2">{t.ayudaGrupo}</p>}
-          <div className="overflow-hidden rounded-tarjeta border border-linea">
+          <div className="overflow-hidden rounded-tarjeta border border-borde-campo">
             <div aria-hidden="true" className={`${COLUMNAS} bg-hover-claro px-3 py-2 text-xs font-medium uppercase dark:bg-noche-3 tracking-wide text-texto-2`}>
               <span>{t.columnaVariante}</span>
               <span className="text-right">{g.precio}</span>
-              <span className="text-right">{g.cantidad}</span>
+              <span className="text-right"><span className="md:hidden">Cant.</span><span className="max-md:hidden">{g.cantidad}</span></span>
               <span className="text-right">{g.compra}</span>
               <span />
             </div>

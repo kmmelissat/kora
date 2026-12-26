@@ -1,5 +1,5 @@
 // Todos los textos de la interfaz, en español salvadoreño con voseo. Cada pantalla o tema tiene su archivo en esta carpeta
-// y acá se juntan, así que en el resto del código se sigue importando `textos` de "@/lib/textos".
+// y aquí se juntan, así que en el resto del código se sigue importando `textos` de "@/lib/textos".
 import { comun } from "./comun";
 import { nav } from "./nav";
 import { migas } from "./migas";

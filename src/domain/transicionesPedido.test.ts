@@ -8,7 +8,7 @@ const documento = () =>
   [
     "# Estados del pedido",
     "",
-    "Generado por `src/domain/transicionesPedido.test.ts`. No se edita a mano: si cambia la regla, corré `pnpm diagramas`.",
+    "Generado por `src/domain/transicionesPedido.test.ts`. No se edita a mano: si cambia la regla, corre `pnpm diagramas`.",
     "",
     "```mermaid",
     diagramaDePedido(),
@@ -47,7 +47,7 @@ describe("transiciones del pedido", () => {
       mkdirSync("docs/diagramas", { recursive: true });
       writeFileSync(DIAGRAMA, documento());
     }
-    expect(existsSync(DIAGRAMA), "Falta el diagrama: corré pnpm diagramas").toBe(true);
-    expect(readFileSync(DIAGRAMA, "utf8"), "El diagrama quedó viejo: corré pnpm diagramas y revisalo").toBe(documento());
+    expect(existsSync(DIAGRAMA), "Falta el diagrama: corre pnpm diagramas").toBe(true);
+    expect(readFileSync(DIAGRAMA, "utf8"), "El diagrama quedó viejo: corre pnpm diagramas y revísalo").toBe(documento());
   });
 });

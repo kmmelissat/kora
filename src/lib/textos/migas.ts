@@ -1,4 +1,4 @@
-// Nombre de cada tramo de la ruta en las migas de pan; lo que no está acá se muestra tal cual.
+// Nombre de cada tramo de la ruta en las migas de pan; lo que no está aquí se muestra tal cual.
 export const migas = {
   inicio: "Inicio",
   productos: "Productos",

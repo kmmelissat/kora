@@ -79,6 +79,13 @@ describe("ordenarGrupos", () => {
     expect(nombres("precio_alto")).toEqual(["Zapatos", "Bolso", "Aretes"]);
   });
   it("por stock deja lo que se acaba primero y lo agotado al final", () => expect(nombres("stock")).toEqual(["Bolso", "Zapatos", "Aretes"]));
+  it("por ventas y por ganancia deja primero lo que más se vende y lo que más deja (sin costo, al final)", () => {
+    const r = (codigo: number, nombre: string, precio: number, vendidas: number, costoUnitario: number | null): Producto =>
+      ({ id: String(codigo), codigo, nombre, precio, vendidas, costoUnitario, disponibles: 1, grupo: null, variante: null, estado: "disponible" }) as unknown as Producto;
+    const g = agruparProductos([r(1, "Zapatos", 3000, 2, 2500), r(2, "Aretes", 500, 9, 100), r(3, "Bolso", 2000, 5, null)]);
+    expect(ordenarGrupos(g, "vendidos").map((x) => x.nombre)).toEqual(["Aretes", "Bolso", "Zapatos"]);
+    expect(ordenarGrupos(g, "ganancia").map((x) => x.nombre)).toEqual(["Zapatos", "Aretes", "Bolso"]);
+  });
 });
 
 describe("resumenDeInventario", () => {

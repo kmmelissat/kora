@@ -124,7 +124,7 @@ export async function cambiarPasivo(previo: EstadoGestion, datos: FormData): Pro
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) return { ...previo, error: p.errorPermiso, listo: undefined };
 
-  // La base tampoco deja bajar el monto por debajo de lo ya abonado, pero acá se dice con claridad
+  // La base tampoco deja bajar el monto por debajo de lo ya abonado, pero aquí se dice con claridad
   const actual = (await datosDeGestion(supabase, negocio.id)).pasivos.find((x) => x.id === pasivoId);
   if (!actual) return { ...previo, error: p.errorGeneral, listo: undefined };
   if (monto < actual.abonado) return { ...previo, error: p.errorMontoBajo(formatearDolares(actual.abonado)), listo: undefined };
@@ -149,7 +149,7 @@ export async function agregarAbono(previo: EstadoGestion, datos: FormData): Prom
   const gestion = await datosDeGestion(supabase, negocio.id);
   const cuenta = elegirCuenta(gestion.cuentas, texto(datos, "cuenta"));
   if (!cuenta) return { ...previo, error: p.errorLugar, listo: undefined };
-  // La base no deja pagar de más, pero acá se dice con claridad.
+  // La base no deja pagar de más, pero aquí se dice con claridad.
   const pasivo = gestion.pasivos.find((x) => x.id === pasivoId);
   if (!pasivo) return { ...previo, error: p.errorGeneral, listo: undefined };
   if (monto > pasivo.saldo) return { ...previo, error: p.errorExcede, listo: undefined };

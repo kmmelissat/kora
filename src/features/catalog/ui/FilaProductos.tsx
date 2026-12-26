@@ -13,7 +13,7 @@ export function FilaProductos({
 }: {
   titulo: string;
   productos: ProductoExplorar[];
-  /** Packs y "llevá y pagá": van primero, antes de los productos */
+  /** Packs y "lleva y paga": van primero, antes de los productos */
   promociones?: PromocionExplorar[];
   marcaDe: (p: { tiendaSlug: string }) => MarcaDeTienda;
   eager?: boolean;

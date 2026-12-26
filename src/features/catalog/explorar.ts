@@ -153,7 +153,7 @@ export async function explorarOfertas(supabase: Cliente, limite: number): Promis
   return error ? [] : data.map(deFilaDestacada);
 }
 
-/** Una promoción vigente (pack o "llevá y pagá") tal como se ofrece en el Marketplace. */
+/** Una promoción vigente (pack o "lleva y paga") tal como se ofrece en el Marketplace. */
 export type PromocionExplorar = {
   id: string;
   tiendaSlug: string;
@@ -168,7 +168,7 @@ export type PromocionExplorar = {
   precios: { antes: Centavos; ahora: Centavos } | null;
 };
 
-/** Los packs y "llevá y pagá" vigentes, para la fila de ofertas. Vacío si todavía falta su SQL. */
+/** Los packs y "lleva y paga" vigentes, para la fila de ofertas. Vacío si todavía falta su SQL. */
 export async function explorarPromociones(supabase: Cliente, limite: number): Promise<PromocionExplorar[]> {
   const { data, error } = await supabase.rpc("explorar_promociones", { p_limite: limite });
   if (error) return [];

@@ -11,7 +11,7 @@ import type { EstadoGestion } from "./gestion";
 
 const t = textos.gestion.fijos;
 
-/** Crea un gasto fijo, o corrige el que trae `id`. El permiso lo verifica la base; acá se valida lo que se escribió. */
+/** Crea un gasto fijo, o corrige el que trae `id`. El permiso lo verifica la base; aquí se valida lo que se escribió. */
 export async function guardarFijo(previo: EstadoGestion, datos: FormData): Promise<EstadoGestion> {
   const nombre = String(datos.get("nombre") ?? "").trim().slice(0, 120);
   if (!nombre) return { ...previo, error: t.errorNombre, listo: undefined };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { BotonKora } from "@/components/ui/BotonesKora";
 import { Card } from "@/components/ui/Card";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
@@ -8,9 +8,11 @@ import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { dolaresTexto } from "@/lib/formato";
 import { textos } from "@/lib/textos";
-import { agregarMaterial, eliminarMaterial, guardarMaterial, type EstadoMaterial } from "../actions/materiales";
+import { cantidadParaMostrar, type Cuenta, type Tarjeta } from "@/domain";
+import { agregarMaterial, anotarCompraDeMateriales, eliminarMaterial, guardarMaterial, type EstadoMaterial } from "../actions/materiales";
 import type { Material } from "../repositorioMateriales";
-import { Campo, CampoDinero } from "./campos";
+import { Campo, CampoDinero, estiloCampo } from "./campos";
+import { LugarDeCompra } from "./LugarDeCompra";
 
 const t = textos.productos.materiales;
 
@@ -31,7 +33,7 @@ function Aviso({ estado }: { estado: EstadoMaterial }) {
 }
 
 /** Material, unidad, precio y acciones en una línea (en pantalla angosta se apilan) */
-const FILA = "grid grid-cols-1 items-end gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_8rem] lg:grid-cols-[minmax(0,1fr)_10rem_9rem_auto]";
+const FILA = "grid grid-cols-1 items-end gap-3 sm:grid-cols-[minmax(0,1fr)_10rem_8rem] lg:grid-cols-[minmax(0,1fr)_13rem_9rem_auto]";
 
 function NuevoMaterial() {
   const [estado, accion, pendiente] = useActionState<EstadoMaterial, FormData>(agregarMaterial, {});
@@ -54,7 +56,68 @@ function NuevoMaterial() {
   );
 }
 
-function FilaMaterial({ material }: { material: Material }) {
+/** «Compré materiales»: sube lo que hay de cada uno; si se paga, el dinero sale de la cuenta pero la ganancia solo baja al hacer y vender */
+function CompraDeMateriales({ materiales, cuentas, tarjetas }: { materiales: readonly Material[]; cuentas: readonly Cuenta[]; tarjetas: readonly Tarjeta[] }) {
+  const [estado, accion, pendiente] = useActionState<EstadoMaterial, FormData>(anotarCompraDeMateriales, {});
+  const [lineas, setLineas] = useState([{ nombre: "", cantidad: "" }]);
+  const [monto, setMonto] = useState("");
+  const c = t.compra;
+  const cambiar = (i: number, cambio: Partial<(typeof lineas)[number]>) => setLineas((l) => l.map((x, j) => (j === i ? { ...x, ...cambio } : x)));
+  // Al terminar bien, el formulario vuelve a empezar (cada respuesta del servidor es un objeto nuevo)
+  const [respuesta, setRespuesta] = useState(estado);
+  if (estado !== respuesta) {
+    setRespuesta(estado);
+    if (estado.listo) {
+      setLineas([{ nombre: "", cantidad: "" }]);
+      setMonto("");
+    }
+  }
+  return (
+    <Card>
+      <form action={accion} className="flex flex-col gap-4">
+        <EncabezadoTarjeta icono="mas" color="verde" titulo={c.titulo} />
+        <p className="text-sm text-texto-2">{c.ayuda}</p>
+        <input type="hidden" name="lineas" value={JSON.stringify(lineas)} />
+        <datalist id="materiales-de-compra">
+          {materiales.map((m) => (
+            <option key={m.id} value={m.nombre} />
+          ))}
+        </datalist>
+        <div className="flex flex-col gap-2">
+          {lineas.map((l, i) => (
+            <div key={i} className="grid grid-cols-[minmax(0,1fr)_7rem_2.5rem] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_10rem_2.5rem]">
+              <input aria-label={c.material} list="materiales-de-compra" autoComplete="off" placeholder={c.material} value={l.nombre} onChange={(ev) => cambiar(i, { nombre: ev.target.value })} className={estiloCampo} />
+              <input aria-label={c.cantidad} autoComplete="off" inputMode="decimal" placeholder={c.cantidad} value={l.cantidad} onChange={(ev) => cambiar(i, { cantidad: ev.target.value })} className={estiloCampo} />
+              <button
+                type="button"
+                aria-label={c.quitar(i + 1)}
+                onClick={() => setLineas((x) => (x.length > 1 ? x.filter((_, j) => j !== i) : [{ nombre: "", cantidad: "" }]))}
+                className="flex size-9 items-center justify-center rounded-full text-texto-2 transition-colors hover:bg-gris-100 dark:hover:bg-noche-4"
+              >
+                <Icon nombre="x" className="size-4" />
+              </button>
+            </div>
+          ))}
+          <BotonKora type="button" variante="secundario" className="self-start" onClick={() => setLineas((x) => [...x, { nombre: "", cantidad: "" }])}>
+            <Icon nombre="mas" className="size-4" />
+            {c.otro}
+          </BotonKora>
+        </div>
+        <div className="sm:max-w-60">
+          <CampoDinero etiqueta={c.monto} name="monto" value={monto} onChange={(ev) => setMonto(ev.target.value)} />
+        </div>
+        {monto.trim() && <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} />}
+        <BotonKora type="submit" disabled={pendiente} className="self-start max-sm:w-full">
+          <Icon nombre="check" className="size-4" />
+          {c.boton}
+        </BotonKora>
+        <Aviso estado={estado} />
+      </form>
+    </Card>
+  );
+}
+
+function FilaMaterial({ material, existencia }: { material: Material; existencia?: number }) {
   const [estado, accion, pendiente] = useActionState<EstadoMaterial, FormData>(guardarMaterial.bind(null, material.id), {});
   return (
     <li>
@@ -77,6 +140,11 @@ function FilaMaterial({ material }: { material: Material }) {
               )}
             </div>
           </div>
+          {existencia !== undefined && (
+            <p className={`text-sm font-medium ${existencia <= 0 ? "text-error" : ""}`}>
+              {existencia <= 0 ? t.existencias.seAcabo : t.existencias.tienes(String(cantidadParaMostrar(existencia)), material.unidad)}
+            </p>
+          )}
           <p className="text-sm text-texto-2">
             {t.usos(material.usos)}
             {material.usos > 0 && ` · ${t.sinBorrar}`}
@@ -89,7 +157,7 @@ function FilaMaterial({ material }: { material: Material }) {
 }
 
 /** Mis materiales: agregar uno y ver o cambiar los que ya hay. Cambiar un precio actualiza los productos que lo usan. */
-export function MaterialesLista({ materiales }: { materiales: readonly Material[] }) {
+export function MaterialesLista({ materiales, existencias = {}, cuentas = [], tarjetas = [] }: { materiales: readonly Material[]; /** Cuánto queda de cada material cuyas compras se anotaron, por id */ existencias?: Record<string, number>; cuentas?: readonly Cuenta[]; tarjetas?: readonly Tarjeta[] }) {
   return (
     <div className="flex w-full max-w-6xl flex-col gap-4">
       <datalist id="unidades-comunes">
@@ -99,12 +167,13 @@ export function MaterialesLista({ materiales }: { materiales: readonly Material[
       </datalist>
       <p className="max-w-2xl text-sm text-texto-2">{t.descripcion}</p>
       <NuevoMaterial />
+      <CompraDeMateriales materiales={materiales} cuentas={cuentas} tarjetas={tarjetas} />
       {materiales.length === 0 ? (
         <p className="text-sm text-texto-2">{t.vacio}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {materiales.map((m) => (
-            <FilaMaterial key={`${m.id}-${m.precio}-${m.unidad}-${m.nombre}`} material={m} />
+            <FilaMaterial key={`${m.id}-${m.precio}-${m.unidad}-${m.nombre}`} material={m} existencia={existencias[m.id]} />
           ))}
         </ul>
       )}

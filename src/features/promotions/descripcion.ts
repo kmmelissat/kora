@@ -5,7 +5,7 @@ import { diasEntre } from "@/lib/calendario";
 
 const t = textos.promociones;
 
-/** Lo que ofrece una promoción en una frase corta: "A $12.00 el pack" o "Llevá 2 y pagá 1". */
+/** Lo que ofrece una promoción en una frase corta: "A $12.00 el pack" o "Lleva 2 y paga 1". */
 export function resumenDePromocion(p: { tipo: "pack" | "llevas_pagas"; precioPack: Centavos | null; lleva: number | null; paga: number | null }): string {
   if (p.tipo === "pack") return t.resumenPack(formatearDolares(p.precioPack ?? 0));
   return t.resumenLlevasPagas(p.lleva ?? 0, p.paga ?? 0);
@@ -36,7 +36,7 @@ export function anuncioDePromocion(
     const nombre = nombreDe(x.codigo);
     return nombre ? [t.cantidadDe(p.tipo === "pack" ? x.cantidad : 1, nombre)] : [];
   });
-  // En "llevá y pagá" los productos suelen ser variantes de uno mismo: se nombra una vez
+  // En "lleva y paga" los productos suelen ser variantes de uno mismo: se nombra una vez
   const unicos = [...new Set(nombres)];
   if (p.tipo === "pack") {
     return { titulo: t.etiquetaPack(formatearDolares(p.precioPack ?? 0)), detalle: unicos.length ? t.enPack(unicos.join(", ")) : null };
@@ -65,7 +65,7 @@ export type AnuncioPromocion = {
   clave: string;
   titulo: string;
   detalle: string | null;
-  /** Lo que cuesta sin la promoción y con ella; null si no se puede decir (productos de distinto precio en "llevá y pagá") */
+  /** Lo que cuesta sin la promoción y con ella; null si no se puede decir (productos de distinto precio en "lleva y paga") */
   precios: { antes: string; ahora: string; ahorro: string } | null;
   fotos: string[];
 };

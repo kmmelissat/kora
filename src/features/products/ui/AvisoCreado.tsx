@@ -5,7 +5,7 @@ import { useToast } from "@/components/ui/Toast";
 import { textos } from "@/lib/textos";
 
 /**
- * Si venís de guardar algo (un producto, un lote de fotos o un pedido), lo celebra con un aviso y limpia la dirección
+ * Si vienes de guardar algo (un producto, un lote de fotos o un pedido), lo celebra con un aviso y limpia la dirección
  * para que no se repita. La acción manda la señal en la dirección porque después de un redirect no hay otro lugar.
  */
 export function AvisoCreado() {

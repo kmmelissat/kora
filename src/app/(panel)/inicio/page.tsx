@@ -132,10 +132,10 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
 
         {actual && !sinDatos && (
           <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <CifraPeriodo principal etiqueta="Ganancia" contra={contra} color="bg-card text-primary" nota={actual.estimada ? "Estimada: faltan costos" : undefined} tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)} valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" icono="ganancia" />
-            <CifraPeriodo etiqueta="Ingresos" contra={contra} color="bg-ficha-verde text-chip-texto-verde" valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" icono="moneda" />
-            <CifraPeriodo etiqueta="Egresos" contra={contra} color="bg-chip-rojo text-chip-texto-rojo" valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" icono="billetera" />
-            <CifraPeriodo etiqueta="Pedidos" contra={contra} color="bg-ficha-celeste text-chip-texto-celeste" valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" icono="pedidos" />
+            <CifraPeriodo principal etiqueta="Ganancia" contra={contra} nota={actual.estimada ? "Estimada: faltan costos" : undefined} tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)} valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" />
+            <CifraPeriodo etiqueta="Ingresos" contra={contra} valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" />
+            <CifraPeriodo etiqueta="Egresos" contra={contra} valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" />
+            <CifraPeriodo etiqueta="Pedidos" contra={contra} valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" />
           </section>
         )}
 

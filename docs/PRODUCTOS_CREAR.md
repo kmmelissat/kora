@@ -1,6 +1,6 @@
 # Crear un producto: lo pedido, lo decidido y lo que falta
 
-Para retomar en otra sesión. Resume el rediseño de **Nuevo producto** (`/productos/nuevo`, que también sirve para editar) y de **Varias fotos a la vez** (`/productos/lote`).
+Para retomar en otra sesión. Resume el rediseño de **Nuevo producto** (`/productos/nuevo`, que también sirve para editar), **Varias fotos a la vez** (`/productos/lote`), **Importar** (`/productos/importar`) y **Mis materiales** (`/productos/materiales`). **Empezá por la tercera ronda**: es el estado actual; lo anterior es historia (lo que cambió después está marcado ahí).
 
 ## Lo que se pidió
 
@@ -28,7 +28,7 @@ Reglas de trabajo que salieron en la conversación:
 
 **Parte 1: la pantalla** (`NuevoProductoForm.tsx`, `BloqueForm.tsx`)
 - A la izquierda la ficha: foto con Kori, nombre, precio y la línea de costo. Debajo, «Varias fotos a la vez» e «Importar».
-- A la derecha: categoría, cantidad, descripción, y los botones «+ Variantes», «+ Marca y detalles» y «+ Envío, importación y otros costos».
+- A la derecha: categoría, cantidad, descripción, y los botones «+ Marca y detalles» y «+ Envío, importación y otros costos» (con variantes). Las variantes dejaron de ser un botón «+» en la tercera ronda.
 - «¿Con qué cuenta pagaste?» solo aparece cuando ya hay un costo (o hay variantes).
 - La barra de guardar es una tarjeta flotante (`BarraFormulario.tsx`), no una franja pegada al borde. Cambia también en las demás pantallas que la usan.
 - El título («Nuevo producto» y «Varias fotos a la vez») y la flecha de volver están en `BarraArriba.tsx` (mapa `TITULO_DE_SUBPANTALLA`); `Migas.tsx` no las muestra en esas rutas.
@@ -43,7 +43,7 @@ Reglas de trabajo que salieron en la conversación:
 **Parte 3: varias fotos** (`LoteForm.tsx`, `actions/lote.ts`)
 - Kori lee cada foto apenas se sube y pone el nombre. Cada pieza lleva su precio y sus unidades.
 - «¿Pagaste todo junto?»: productos, envío, importación y otros se anotan una vez y se reparten entre las piezas **por unidades o por valor** (`repartirCostosDeLote` y `gananciaDeLote` en `src/domain/costos.ts`, sin perder un centavo). En Movimientos queda una sola salida de dinero.
-- Desde Nuevo producto, si se suben dos o más fotos, un aviso ofrece pasar a este flujo con esas fotos (`/productos/lote?fotos=…`, validadas con `esRutaFoto`).
+- ~~Aviso en Nuevo producto que ofrecía pasar a este flujo con las fotos~~ (quitado en la tercera ronda; `/productos/lote?fotos=…` sigue aceptando fotos validadas con `esRutaFoto`).
 
 Además se actualizó `docs/FEATURES.md`.
 
@@ -65,26 +65,62 @@ Además se actualizó `docs/FEATURES.md`.
 
 ## Tercera ronda (21 dic): un camino por escenario
 
-- **Caminos** (`MenuNuevoProducto.tsx`): el botón «Nuevo producto» de la lista de Productos es un menú con 4 caminos (se probó una pantalla de entrada con tarjetas y se descartó: era una pantalla de más). `/productos/nuevo` sigue abriendo directo el formulario; «Algo que preparo yo» lo abre con `?como=preparo` (`costoInicial`).
-- **Se quitó** la pregunta «¿veo varias fotos?» (`useFichaKori`) y las tarjetas «Varias fotos / Importar» bajo la ficha (`AccionesCargarVarios.tsx`).
-- **Varias fotos** rehecha en filas compactas, con «¿Cuánto pagaste por todo?».
-- **Importar** (`ImportarCsv.tsx`, `PiezasImportar.tsx`, `FotoFila.tsx`): pasa a `estiloCard`, píldoras y las escalas actuales (sin `teal`, `chip-*`, `ficha-*`).
-- Mockup: `crear-por-escenario.html` (scratchpad).
-- **Variantes:** la pregunta «¿Viene en tallas, colores o tamaños?» está bajo el nombre (dos opciones); con «Sí» sale la tarjeta «Sus opciones» con el editor de siempre. Se quitó el bloque «+ Variantes». Con receta no se ofrece (las recetas con variantes siguen pendientes).
-- **Editor de variantes en dos pasos** (`EditorVariantes.tsx`): «1 · ¿En qué cambia?» (opciones con sus valores) y «2 · Precio, unidades y costo de cada una» (la tabla). La tabla trae una fila «Para todas» (precio y costo) que se pone en todas las combinaciones, y sigue agrupada por la primera opción. Estilo pasado a píldoras y escalas actuales.
-- **Costo distinto por pieza** (Varias fotos): «¿Cuánto pagaste por todo?» tiene una tercera respuesta, *Cada uno costó distinto*. Cada fila trae «Te costó c/u»; el envío, la importación y otros se siguen repartiendo (por unidades o valor). Dominio: `repartirCostosDeLote({ propios })`; el servidor lee `modo_costo` y `costos` (`actions/lote.ts`). Sin cambios en la base.
-- **Receta:** con `?como=preparo` o un producto que ya tiene receta, `CostoDeLaFicha` se pinta en línea (`enLinea`): tarjeta «Lo que lleva» arriba de la columna derecha, sin pestañas ni ventana. El precio y la categoría quedan igual.
-- **Falta:** verlo en pantalla con `pnpm capturas` (el panel pide sesión).
+**Idea:** en vez de un solo formulario que lo mezcla todo, cada escenario pide solo lo suyo, incluido el costo. Se eligió así: «Nuevo producto» abre directo el formulario de un producto, y el botón de la lista de Productos abre un modal con los 4 caminos. (Se probó una pantalla de entrada con tarjetas y se descartó: era una pantalla de más.)
+
+| Escenario | Cómo se llega | Pantalla | Cómo se pide el costo |
+|---|---|---|---|
+| Un producto | `/productos/nuevo` | `NuevoProductoForm.tsx` | Línea «¿Cuánto te costó?» → ventana con *Cada una* / *Un total* / *Lo hago yo* (`CostoDeLaFicha.tsx`) |
+| Con opciones (tallas, colores) | Pregunta «¿Viene en tallas, colores o tamaños?» en la ficha | Tarjeta «Sus opciones» (`EditorVariantes.tsx`) | Costo en cada fila de la tabla; fila «Para todas» |
+| Algo que preparo yo | `/productos/nuevo?como=preparo` (o un producto que ya tiene receta) | Tarjeta «Lo que lleva» en la columna derecha | Materiales (de Mis materiales) + tiempo + otros ÷ lo que rinde |
+| Varios de una misma compra | `/productos/lote` | `LoteForm.tsx` | «¿Cuánto pagaste por todo?»: *No sé*, *Pagué todo junto* (se reparte) o *Cada uno costó distinto* |
+| Desde Excel o CSV | `/productos/importar` | `ImportarCsv.tsx`, `PiezasImportar.tsx`, `FotoFila.tsx` | Columna «costo por unidad» del archivo |
+
+### Qué se hizo
+
+- **Modal de caminos** (`MenuNuevoProducto.tsx`): lo usa `productos/page.tsx` (lista con productos y estado vacío). Filas con ícono de color, sin cápsulas con borde; quien produce ve primero «Algo que preparo yo». En el estado vacío el botón usa `conBoton="secundario"` para medir igual que «Importar mi Excel».
+- **Un producto:** se quitó la pregunta «¿veo varias fotos?» (`useFichaKori`) y las tarjetas «Varias fotos / Importar» bajo la ficha (`AccionesCargarVarios.tsx`, borrado). El botón de guardar va **justo debajo de la ficha** y queda fijo al bajar (la grilla de `NuevoProductoForm` usa `lg:grid-rows-[auto_1fr]` y la columna derecha ocupa dos filas); en celular va al final.
+- **Variantes:** la pregunta está bajo el nombre; con «Sí» sale «Sus opciones». Se quitó el bloque «+ Variantes». `EditorVariantes.tsx` en dos pasos: «1 · ¿En qué cambia?» y «2 · Precio, unidades y costo de cada una», con fila «Para todas» (precio y costo). La etiqueta «Nueva» solo sale si el producto ya tenía variantes. En celular los encabezados se acortan («Cant.»).
+- **Receta en línea:** `CostoDeLaFicha` con la opción `enLinea` pinta la tarjeta en pantalla, sin pestañas ni ventana. Materiales en una tabla compacta (material, cuánto usás, costo, quitar); si el material es nuevo, una franja pide «Se compra por» y «Cuesta cada». El resultado y el margen solo salen cuando hay costo. El enlace «Mis materiales» está arriba a la derecha. La «Cantidad» de esa pantalla dice «Cuántas tenés listas ahora». Las recetas con variantes siguen sin existir (no se ofrece la pregunta de opciones en ese modo).
+- **Varias fotos:** dos columnas en pantalla ancha (fotos y filas a la izquierda; pago y botón de crear a la derecha, fijos). Una fila compacta por foto (nombre, precio, unidades, categoría y ganancia). Costo distinto por pieza: `repartirCostosDeLote({ propios })` en `domain/costos.ts` (con prueba) y el servidor lee `modo_costo` y `costos` (`actions/lote.ts`). La zona de fotos dice «Subí las fotos de tu compra» (`ZonaFotos` tiene la prop `titulo`).
+- **Importar:** pasó a `estiloCard`, píldoras y las escalas actuales (sin `teal`, `chip-*`, `ficha-*`). En celular cada fila muestra un check o una alerta junto al número porque la columna de estado queda fuera de la vista.
+- **Mis materiales:** cada material es una fila en una línea (nombre, unidad, precio, Guardar/Borrar) con «Lo usan N productos» debajo; el ancho máximo es `max-w-6xl`.
+- **Vocabulario:** en textos visibles no se usa «tanda» (no se dice en El Salvador): se dice «cada vez que lo hacés» o «receta». Los identificadores del código (`tanda`, `modo: "tanda"`, `costoInicial="tanda"`) se quedaron.
+
+### Cómo se revisó (por si hay que repetirlo)
+
+El panel pide sesión y no hay credenciales para capturas automáticas. Se hizo con una página temporal y pública (`src/app/marca/revision-tmp/page.tsx`, porque `/marca` es pública) que dibuja `NuevoProductoForm`, `LoteForm`, `ImportarCsv`, `MaterialesLista` y `MenuNuevoProducto` con datos de prueba, y un script de Playwright (1440 px y 390 px, `fullPage`, midiendo `scrollWidth - innerWidth` para detectar desbordes). En `LoteForm` hay que responder la acción `sugerirFicha` con una respuesta falsa (`text/x-component`) o la página redirige al login. **La página temporal ya se borró; no debe quedar en el repo.** Todavía no se revisaron con datos reales la lista de Productos ni el detalle de un producto.
+
+### Archivos que se tocaron en esta ronda
+
+`MenuNuevoProducto.tsx` (nuevo), `NuevoProductoForm.tsx`, `CostoDeLaFicha.tsx`, `EditorVariantes.tsx`, `LoteForm.tsx`, `ZonaFotos.tsx`, `MaterialesLista.tsx`, `useFichaKori.ts`, `campos.tsx` (`Cantidad` acepta `etiqueta`), `actions/lote.ts`, `actions/nuevo.ts` (destino al guardar), `domain/costos.ts` y su prueba, `features/import/ui/*`, `app/(panel)/productos/page.tsx` y `nuevo/page.tsx`, `lib/textos/productos.ts`. Se borraron `AccionesCargarVarios.tsx` y `VistaPreviaProducto.tsx`.
+
+## Cuarta ronda (23 dic): un solo costo por unidad
+
+Decidido (mockup `costo-unificado.html` en el scratchpad): todo producto termina en *costo por unidad → ganancia y margen*; solo cambia cómo se llega. **Fase 1 hecha:** interruptor «Lo compré / Lo preparo yo» + tarjeta de resumen «Cuánto ganas» (`CostoDeLaFicha.tsx`, ya sin ventana ni pestañas), y «+ Variantes» como botón junto a «+ Marca y detalles» (se quitó la pregunta «¿Viene en tallas…?»).
+
+**Fase 2 hecha (sin migración):**
+- **Variantes de lo que se prepara.** Cada variante ya era su propio producto, y cada producto ya tiene su receta (`receta_material.producto_id`), así que **no hizo falta `variante_id`**. Con «+ Variantes» y «Lo preparo yo» la tarjeta de costo pasa a «Receta base: lo que llevan todas» y aparece «Lo que lleva de más cada opción» (`ExtrasPorOpcion.tsx`, con la tabla compartida `TablaMateriales.tsx`). El costo de compra de cada opción = base + extras ÷ lo que rinde (`costoDeOpcion` en `domain/costos.ts`) y se pone solo en su fila. Al guardar (`actions/nuevo.ts`), cada opción guarda su receta completa (base + extras, `recetaDeOpcion` en `receta.ts`), así Mis materiales recalcula su costo. Solo al crear: al editar un grupo de variantes no se editan los extras.
+- **Compra de materiales** (Mis materiales → «Anotar una compra de materiales», `CompraDeMateriales` en `MaterialesLista.tsx`, acción `anotarCompraDeMateriales`): usa la misma compra de mercadería de siempre (`anotarCompra`): baja la cuenta, no es gasto, no baja la ganancia.
+
+**Stock de materiales (24 dic):** la existencia de un material **no se guarda: se calcula** = lo comprado (`compra_material.cantidad`) − lo gastado al hacer los productos (unidades de cada producto con receta × lo que lleva ÷ lo que rinde; `existenciaDeMaterial` en `domain/existenciasMateriales.ts`). Se cuenta **al hacer** los productos, no al venderlos, porque lo hecho ya está en el «Inventario a costo» (si no, se contaría dos veces). Solo cuentan los productos creados desde la primera compra anotada de ese material. «Anotar una compra de materiales» ahora lleva líneas (material y cuánto), y el monto es opcional (sin monto = «ya los tenía»). Mis materiales muestra «Tienes X» o «Se acabó», y el Balance suma «Materiales guardados» a los activos (`valorDeMaterialesGuardados`). Código: `repositorioMateriales.ts` (`existenciasDeMateriales`, `registrarCompraDeMateriales`). Pide la tabla `compra_material` (ver abajo). Límite: si se repone un producto con receta, sus unidades nuevas cuentan solo si suben su existencia; no hay merma ni ajuste de materiales.
+
+**Piezas sin costo (24 dic):** en Varias fotos, con «Cada uno costó distinto», la pieza sin su costo muestra «Sin costo» y debajo de la lista un aviso con cuántas faltan. En Importar, cada fila buena sin costo lleva «Sin costo» en su estado y un aviso arriba con el total (también cuando el archivo no trae columna de costo). No bloquea: se crean igual.
+
+**Pendiente:**
+- Si lo prepara, el formulario ya no pide «¿Con qué cuenta pagaste?»: el dinero de los materiales sale al anotar su compra en Mis materiales (si no, se contaría dos veces). «Reponer» de un producto con receta todavía lo pide.
+- Editar los extras de un grupo de variantes que ya existe.
 
 ## Lo que falta o se decidió dejar para después
 
-1. **Verlo en pantalla** con `pnpm capturas` (con `pnpm dev`): Nuevo producto vacío, con foto, con variantes, editar, el modal de costo en sus tres pestañas, Mis materiales y Varias fotos. Nada de esto se vio en pantalla todavía.
-2. **Kori que agrupa fotos** (dos fotos del mismo producto): necesita que la IA mire varias imágenes juntas.
-3. **Recetas con variantes:** hoy solo productos sueltos.
-4. **Redondeo:** un total que no divide exacto se redondea al centavo por unidad.
-5. **Color de la línea de costo:** usa el tono limón de `Card` (aviso), no el verde de las fichas.
+1. **Mirar con datos reales** (con sesión y `pnpm capturas`): lista de Productos (botón y modal), detalle de un producto, editar un producto con variantes, editar uno con receta, y el flujo completo guardando (nada se guardó de verdad en la revisión).
+2. **Pendientes de pulido ya vistos:** en la receta vacía la fila de material muestra un guion suelto en «Costo»; en celular el cuadro del margen (margen, precio sugerido y «Usar este precio») ocupa mucho alto y podría ir en una fila; el campo «Categoría» y otros campos de `campos.tsx` siguen con `rounded-2xl` y colores viejos (`teal-oscuro`), fuera de las reglas de `BRANDING.md`.
+3. **Kori que agrupa fotos** (dos fotos del mismo producto): necesita que la IA mire varias imágenes juntas.
+4. **Recetas con variantes:** hoy solo productos sueltos.
+5. **Redondeo:** un total que no divide exacto se redondea al centavo por unidad.
+6. **Color de la línea de costo:** usa el tono limón de `Card` (aviso), no el verde de las fichas.
+7. **SQL de materiales:** si todavía no lo corriste, ver la sección «SQL que debe correr la persona» más arriba (tablas `material`, `receta_material`, columna `producto.rinde`, RLS). Esta ronda no pide SQL nuevo.
 
 ## Mockups
 
 Quedaron como HTML temporales en el scratchpad de la sesión (pueden haberse borrado):
-`nuevo-producto.html` (tres variantes de la pantalla), `crear-producto-flujo.html` (el flujo por pasos que se descartó) y `una-pantalla.html` (la propuesta elegida, con los casos de costo).
+`crear-por-escenario.html` (los 5 escenarios con su pregunta de costo; es la base de la tercera ronda), `nuevo-producto.html` (tres variantes de la pantalla), `crear-producto-flujo.html` (el flujo por pasos que se descartó) y `una-pantalla.html` (la propuesta elegida, con los casos de costo).

@@ -135,7 +135,7 @@ const PALABRAS_DE_RESPUESTA = 5;
 // El nombre de un producto nuevo puede ser largo ("funda de silicona para iPhone 15 rosa"): se le da más margen.
 const PALABRAS_DE_NOMBRE = 10;
 // Soltar la pregunta: "no", "nada", "cancelar"
-const SOLTAR = /^(no+|nel|nada|cancelar|cancel[aá]|olvidalo|dejalo)\W*$/i;
+const SOLTAR = /^(no+|nel|nada|cancelar|cancel[aá]|olvídalo|déjalo)\W*$/i;
 function esMensajeNuevo(falta: Falta, texto: string): boolean {
   if (falta === "precio" || falta === "monto" || falta === "montoGasto" || falta === "cantidad") return false;
   return texto.split(/\s+/).length > (falta === "nombre" ? PALABRAS_DE_NOMBRE : PALABRAS_DE_RESPUESTA);

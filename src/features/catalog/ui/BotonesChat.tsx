@@ -31,7 +31,7 @@ export function BotonesChat({
   facebook?: string | null;
   tiktok?: string | null;
   mensaje: string;
-  /** En vez de botones, una línea con enlaces: "¿Preferís escribirle a Velvet? WhatsApp · Instagram". Se pasa el nombre de la tienda. */
+  /** En vez de botones, una línea con enlaces: "¿Prefieres escribirle a Velvet? WhatsApp · Instagram". Se pasa el nombre de la tienda. */
   discreto?: string;
   /** WhatsApp como botón de contorno, más chico */
   secundario?: boolean;

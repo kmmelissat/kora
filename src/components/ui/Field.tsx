@@ -17,7 +17,7 @@ export function Field({ etiqueta, error, sugerido, etiquetaOculta, className = "
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`h-12 rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/60 focus:border-primary focus:outline-none ${className}`}
+        className={`h-12 rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/80 focus:border-primary focus:outline-none ${className}`}
         {...props}
         onChange={(e) => {
           e.target.value = limpiarSiNumero(e.target.value, props.inputMode, props.type);

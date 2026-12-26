@@ -15,7 +15,7 @@ const t = textos.nav.paleta;
 
 type Opcion = { clave: string; grupo: string; titulo: string; detalle?: string; href: Route; icono: NombreIcono };
 
-/** El buscador de todo (⌘K): acciones y pantallas al instante, y productos, clientes y pedidos mientras escribís. */
+/** El buscador de todo (⌘K): acciones y pantallas al instante, y productos, clientes y pedidos mientras escribes. */
 export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; tieneLocal: boolean; esDuena: boolean }) {
   const router = useRouter();
   const [consulta, setConsulta] = useState("");
@@ -33,7 +33,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
     };
   }, []);
 
-  // Busca un instante después de que dejás de escribir; si llega otra tecla, la anterior se descarta.
+  // Busca un instante después de que dejas de escribir; si llega otra tecla, la anterior se descarta.
   useEffect(() => {
     if (consulta.trim().length < 2) return;
     let vigente = true;

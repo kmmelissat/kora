@@ -13,7 +13,7 @@ const t = textos.promociones;
 
 export const MAXIMO_POR_PACK = 20;
 
-/** Cuántas unidades lleva el pack de cada producto elegido (id -> cantidad). En "llevá y pagá" siempre es 1. */
+/** Cuántas unidades lleva el pack de cada producto elegido (id -> cantidad). En "lleva y paga" siempre es 1. */
 export type Elegidos = Record<string, number>;
 
 function Foto({ foto, tamano = "size-12" }: { foto: string | null; tamano?: string }) {
@@ -75,7 +75,7 @@ export function Cantidad({ p, n, cambiar }: { p: OpcionProductoPromocion; n: num
 
 /**
  * Para elegir qué entra en la promoción: una lista con buscador donde cada producto aparece una sola vez y sus variantes
- * se despliegan debajo. En un pack cada producto se agrega con su cantidad; en "llevá y pagá" se elige un producto
+ * se despliegan debajo. En un pack cada producto se agrega con su cantidad; en "lleva y paga" se elige un producto
  * entero (con todas sus variantes).
  */
 export function SelectorProductos({
@@ -90,7 +90,7 @@ export function SelectorProductos({
   elegidos: Elegidos;
   /** Pack: suma o resta unidades de un producto */
   cambiar: (id: string, diferencia: number) => void;
-  /** Llevá y pagá: elige un producto con todas sus variantes */
+  /** Lleva y paga: elige un producto con todas sus variantes */
   elegirGrupo: (grupo: GrupoDeProductos) => void;
 }) {
   const [busqueda, setBusqueda] = useState("");
@@ -175,7 +175,7 @@ export function SelectorProductos({
                   )}
                 </div>
 
-                {/* En un pack se agrega cada variante; en "llevá y pagá" el producto entra completo */}
+                {/* En un pack se agrega cada variante; en "lleva y paga" el producto entra completo */}
                 {!unico && modo === "pack" && abierto && (
                   <ul className="border-t border-linea bg-fondo/60">
                     {g.miembros.map((m) => (
@@ -228,7 +228,7 @@ export function EnTuPack({ productos, elegidos, cambiar }: { productos: OpcionPr
   );
 }
 
-/** El producto de un "llevá y pagá": su nombre, qué variantes entran (se pueden quitar) y cómo cambiarlo. */
+/** El producto de un "lleva y paga": su nombre, qué variantes entran (se pueden quitar) y cómo cambiarlo. */
 export function ProductoElegido({
   grupo,
   elegidos,

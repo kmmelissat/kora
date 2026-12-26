@@ -16,7 +16,7 @@ describe("armarMensajeEnvio", () => {
 
   it("entrega propia y retiro tienen su propio texto", () => {
     expect(armarMensajeEnvio({ cliente: null, modo: "propio", paquetera: null, guia: null })).toContain("va en camino");
-    expect(armarMensajeEnvio({ cliente: null, modo: "retiro", paquetera: null, guia: null })).toContain("retirés");
+    expect(armarMensajeEnvio({ cliente: null, modo: "retiro", paquetera: null, guia: null })).toContain("retires");
   });
 
   it("con enlace agrega el seguimiento, y sin enlace no", () => {

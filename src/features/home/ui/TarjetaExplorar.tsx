@@ -5,7 +5,7 @@ import { textos } from "@/lib/textos";
 
 const t = textos.inicio.explorar;
 
-/** Explorar es donde otras personas descubren tu tienda. Acá se ve si estás y, si no, cómo entrar. */
+/** Explorar es donde otras personas descubren tu tienda. Aquí se ve si estás y, si no, cómo entrar. */
 export function TarjetaExplorar({ visible }: { visible: boolean }) {
   return (
     <Panel role="region" aria-labelledby="explorar-inicio" className="flex h-full flex-wrap items-center justify-between gap-3">

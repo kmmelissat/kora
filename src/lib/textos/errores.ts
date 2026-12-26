@@ -2,11 +2,11 @@ export const errores = {
   etiqueta: "Un tropiezo",
   titulo: "Algo se nos cayó",
   texto: "No pudimos cargar esta pantalla. No se perdió nada de lo que ya estaba guardado.",
-  pistasTitulo: "Podés intentar:",
+  pistasTitulo: "Puedes intentar:",
   pistas: [
     "Probar de nuevo: a veces es un momento de la red.",
     "Ir al inicio y entrar otra vez a la misma pantalla.",
-    "Revisá si tu conexión está bien.",
+    "Revisa si tu conexión está bien.",
   ],
   reintentar: "Probar de nuevo",
   inicio: "Ir al inicio",

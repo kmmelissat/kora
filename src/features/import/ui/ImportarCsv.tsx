@@ -50,6 +50,8 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
   );
   const buenas = validadas.filter((v) => v.ok).length;
   const malas = validadas.length - buenas;
+  // Las filas buenas que no traen costo: se crean igual, pero sin costo no se sabe cuánto se gana
+  const sinCosto = validadas.filter((v) => v.ok && v.fila.costo === null).length;
   const grupos = new Set(validadas.flatMap((v) => (v.ok && v.fila.grupo ? [v.fila.grupo] : []))).size;
   const tieneRequeridos = REQUERIDOS.every((c) => mapeo[c] !== undefined);
   // Las categorías del archivo que no se parecen a ninguna del catálogo de Kora: esos productos se crean sin categoría
@@ -309,6 +311,9 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
               <p role="status" className="mt-1 text-texto-2">
                 {t.resumen(buenas, malas)}
               </p>
+              {buenas > 0 && sinCosto > 0 && (
+                <p className="mt-2 max-w-xl rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.sinCosto(sinCosto)}</p>
+              )}
               {categoriasFaltan.length > 0 && (
                 <p className="mt-2 max-w-xl rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">
                   {t.categoriasSinReconocer(categoriasFaltan)}
@@ -359,7 +364,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                     <td className="px-3 py-2 text-texto-2">
                       <span className="flex items-center gap-1.5">
                         {i + 2}
-                        {/* En el celular la columna de estado queda fuera de la vista: acá se ve de un vistazo si la fila sirve */}
+                        {/* En el celular la columna de estado queda fuera de la vista: aquí se ve de un vistazo si la fila sirve */}
                         <Icon nombre={v.ok ? "check" : "alerta"} className={`size-4 md:hidden ${v.ok ? "text-turquesa-11 dark:text-turquesa-6" : "text-error"}`} />
                       </span>
                     </td>
@@ -400,6 +405,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                         <span className="inline-flex items-center gap-1 font-medium text-turquesa-11 dark:text-turquesa-6">
                           <Icon nombre="check" className="size-4" />
                           {v.fila.etiqueta ? t.okVariante(v.fila.etiqueta) : t.ok}
+                          {v.fila.costo === null && <span className="rounded-full bg-lima-5 px-2 py-0.5 text-xs font-semibold text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.chipSinCosto}</span>}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 font-medium text-error">

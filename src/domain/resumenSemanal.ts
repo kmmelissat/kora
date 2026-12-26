@@ -13,7 +13,7 @@ export type ResumenSemanal = {
 };
 
 /**
- * Las cifras del resumen semanal. Todo sale de `resumenDelPeriodo`: acá solo se comparan y se eligen,
+ * Las cifras del resumen semanal. Todo sale de `resumenDelPeriodo`: aquí solo se comparan y se eligen,
  * el texto lo arma la pantalla. La IA no interviene, así que no puede inventar un número.
  */
 export function resumenSemanal(actual: ResumenPeriodo, anterior: ResumenPeriodo): ResumenSemanal {
