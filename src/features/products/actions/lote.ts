@@ -3,10 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { rastrearAccion } from "@/lib/analiticaServidor";
 import { redirect } from "next/navigation";
-import { leerDolares, repartirCostoTotal } from "@/domain/index";
+import { leerDolares, repartirCostosDeLote, type DesgloseCosto, type MontosPorRubro } from "@/domain/index";
 import { CAMPO_PAGO_COMPRA } from "@/features/gestion/campos";
 import { anotarCompra } from "@/features/gestion/compra";
 import { MAXIMO_LOTE } from "../limites";
+import { categoriaNoExiste } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
 import { esRutaFoto } from "@/lib/fotos";
 import { negocioActual } from "@/lib/negocio";
@@ -25,7 +26,7 @@ function lista(json: FormDataEntryValue | null): unknown[] {
   }
 }
 
-/** Una foto = un producto de una unidad. El costo total del lote se reparte entre todas las piezas. */
+/** Una foto = un producto, con las unidades que traiga. Lo que costó la compra (productos, envío, importación y otros) se reparte entre todas las piezas. */
 export async function crearLote(_anterior: EstadoLote, formData: FormData): Promise<EstadoLote> {
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) return { error: t.errorPermiso };
@@ -56,12 +57,46 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
     precios.push(monto);
   }
 
-  const textoCosto = String(formData.get("costoTotal") ?? "").trim();
-  const costoTotal = textoCosto ? leerDolares(textoCosto) : null;
-  if (textoCosto && costoTotal === null) return { error: textos.productos.form.errorCosto };
-  const partes = costoTotal === null ? [] : repartirCostoTotal(costoTotal, rutas.length);
+  // Cuántas unidades trae cada pieza (una foto puede ser un producto con varias unidades)
+  const traidas = lista(formData.get("cantidades"));
+  if (traidas.length !== fotos.length) return { error: t.errorGeneral };
+  const cantidades = traidas.map((c) => Number(typeof c === "string" ? c.trim() || "1" : c));
+  if (cantidades.some((c) => !Number.isInteger(c) || c < 1 || c > 9999)) return { error: t.errorCantidades };
 
-  const categoria = String(formData.get("categoria") ?? "").trim() || undefined;
+  // Lo que costó la compra: productos, envío, importación y otros, que se reparten entre las piezas
+  const montos: MontosPorRubro = {};
+  for (const [campo, tipo] of [["costo_compra", "compra"], ["costo_envio", "envio"], ["costo_importacion", "importacion"], ["costo_otro", "otro"]] as const) {
+    const texto = String(formData.get(campo) ?? "").trim();
+    if (!texto) continue;
+    const monto = leerDolares(texto);
+    if (monto === null) return { error: textos.productos.form.errorCosto };
+    montos[tipo] = monto;
+  }
+  // «Cada uno costó distinto»: lo que costó cada unidad de cada pieza; el envío y lo demás se siguen repartiendo
+  const costosDeCada: (number | null)[] = [];
+  if (formData.get("modo_costo") === "cada") {
+    const costosPieza = lista(formData.get("costos"));
+    if (costosPieza.length !== fotos.length) return { error: t.errorGeneral };
+    for (const c of costosPieza) {
+      const texto = typeof c === "string" ? c.trim() : "";
+      const monto = texto ? leerDolares(texto) : null;
+      if (texto && monto === null) return { error: textos.productos.form.errorCosto };
+      costosDeCada.push(monto);
+    }
+  }
+  const { porUnidad, compartido } = repartirCostosDeLote({
+    montos,
+    segun: formData.get("reparto") === "valor" ? "valor" : "unidades",
+    piezas: rutas.map((_, i) => ({ cantidad: cantidades[i], precio: precios[i] })),
+    propios: costosDeCada,
+  });
+
+  // La categoría de cada pieza; la que no tiene usa la de todas
+  const propias = lista(formData.get("categorias"));
+  if (propias.length !== fotos.length) return { error: t.errorGeneral };
+  const categoriaComun = String(formData.get("categoria") ?? "").trim();
+  const categorias = propias.map((c) => (typeof c === "string" && c.trim() ? c.trim() : categoriaComun) || undefined);
+  if (categorias.some((c) => categoriaNoExiste(c ?? ""))) return { error: textos.productos.form.categorias.errorNoExiste };
   const condicion = formData.get("condicion") === "usado" ? "usado" : "nuevo";
 
   // Cada pieza es independiente: si una falla, las otras se crean igual y se avisa cuántas.
@@ -70,18 +105,18 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
       crearProducto(supabase, negocio.id, {
         nombre: limpios[i],
         precio: precios[i],
-        cantidad: 1,
-        categoria,
+        cantidad: cantidades[i],
+        categoria: categorias[i],
         condicion,
         fotos: [ruta],
-        costos: partes[i] ? [{ tipo: "compra", monto: partes[i] }] : [],
+        costos: (Object.entries(porUnidad[i]) as [keyof DesgloseCosto, number][]).flatMap(([tipo, monto]) => (monto > 0 ? [{ tipo, monto }] : [])),
       }),
     ),
   );
   const creados = resultados.filter((r) => r.status === "fulfilled" && !("error" in r.value)).length;
 
-  // Lo que costaron las piezas que sí se crearon
-  const pagado = resultados.reduce((s, r, i) => s + (r.status === "fulfilled" && !("error" in r.value) ? (partes[i] ?? 0) : 0), 0);
+  // Lo que costaron las piezas que sí se crearon: una sola salida de dinero para toda la compra
+  const pagado = resultados.reduce((s, r, i) => s + (r.status === "fulfilled" && !("error" in r.value) ? compartido[i] : 0), 0);
   await anotarCompra(supabase, negocio.id, String(formData.get(CAMPO_PAGO_COMPRA) ?? ""), pagado, t.titulo.toLowerCase());
 
   await rastrearAccion("lote_creado", { productos: creados });

@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { BotonKora } from "@/components/ui/BotonesKora";
+import { estiloCard } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import { ChipKori } from "./campos";
@@ -28,6 +30,7 @@ export function BloqueForm({
   opcional = false,
   kori = false,
   resumen,
+  pastilla,
   abierto = true,
   onAlternar,
   children,
@@ -42,6 +45,8 @@ export function BloqueForm({
   /** Kora llenó este bloque: se marca con su chip para que se note qué revisar */
   kori?: boolean;
   resumen?: string;
+  /** Un bloque opcional cerrado se ve como un botón «+ …» con este texto; abierto, como un bloque normal */
+  pastilla?: string;
   abierto?: boolean;
   onAlternar?: () => void;
   children: ReactNode;
@@ -69,8 +74,23 @@ export function BloqueForm({
       </span>
     </>
   );
+  if (pastilla && opcional && !abierto) {
+    return (
+      <>
+        <BotonKora type="button" variante="secundario" aria-expanded={false} aria-controls={idPanel} onClick={onAlternar}>
+          <Icon nombre="mas" className="size-4" />
+          {pastilla}
+          {kori && <ChipKori />}
+        </BotonKora>
+        {/* Cerrado sigue en la página, para que lo escrito viaje al guardar */}
+        <div id={idPanel} className="hidden">
+          {children}
+        </div>
+      </>
+    );
+  }
   return (
-    <section className="flex flex-col gap-4">
+    <section className={estiloCard({ className: "flex w-full flex-col gap-4" })}>
       {opcional ? (
         <button
           type="button"

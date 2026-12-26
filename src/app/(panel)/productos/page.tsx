@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MenuNuevoProducto } from "@/features/products/ui/MenuNuevoProducto";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { MenuAcciones } from "@/components/ui/MenuAcciones";
 import { ButtonLink } from "@/components/ui/Button";
@@ -54,9 +55,7 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
               <ButtonLink href="/productos/importar" variante="mango" icono="hoja">
                 {textos.productos.importar.botonVacio}
               </ButtonLink>
-              <ButtonLink href="/productos/nuevo" variante="secundario" icono="mas">
-                {textos.productos.agregar}
-              </ButtonLink>
+              <MenuNuevoProducto actividad={negocio.actividad} conBoton="secundario" />
             </div>
           }
         />
@@ -80,31 +79,27 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
             <>
               {/* En celular: lo principal ancho y lo demás guardado en el menú "⋯" */}
               <div className="flex w-full items-center gap-2 md:hidden">
-                <EnlaceKora href="/productos/nuevo" variante="primario" className="flex-1">
-                  <Icon nombre="mas" className="size-4" />
-                  {textos.productos.agregar}
-                </EnlaceKora>
+                <MenuNuevoProducto actividad={negocio.actividad} className="flex-1" />
                 <MenuAcciones
                   etiqueta={textos.productos.buscar.masAcciones}
                   acciones={[
-                    { etiqueta: textos.productos.importar.boton, icono: "hoja", href: "/productos/importar" },
                     { etiqueta: textos.promociones.entrada, icono: "etiqueta", href: "/productos/promociones" },
+                    ...(negocio.actividad === "compro_vendo" ? [] : [{ etiqueta: textos.productos.materiales.entrada, icono: "caja" as const, href: "/productos/materiales" as const }]),
                   ]}
                 />
               </div>
               <div className="hidden flex-wrap items-center gap-2 md:flex">
-                <EnlaceKora href="/productos/importar">
-                  <Icon nombre="hoja" className="size-4" />
-                  {textos.productos.importar.boton}
-                </EnlaceKora>
                 <EnlaceKora href="/productos/promociones">
                   <Icon nombre="etiqueta" className="size-4" />
                   {textos.promociones.entrada}
                 </EnlaceKora>
-                <EnlaceKora href="/productos/nuevo" variante="primario">
-                  <Icon nombre="mas" className="size-4" />
-                  {textos.productos.agregar}
-                </EnlaceKora>
+                {negocio.actividad !== "compro_vendo" && (
+                  <EnlaceKora href="/productos/materiales">
+                    <Icon nombre="caja" className="size-4" />
+                    {textos.productos.materiales.entrada}
+                  </EnlaceKora>
+                )}
+                <MenuNuevoProducto actividad={negocio.actividad} />
               </div>
             </>
           ) : undefined

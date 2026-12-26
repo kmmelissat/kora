@@ -529,6 +529,87 @@ export type Database = {
           },
         ]
       }
+      material: {
+        Row: {
+          creado_en: string
+          id: string
+          negocio_id: string
+          nombre: string
+          precio: number
+          unidad: string
+        }
+        Insert: {
+          creado_en?: string
+          id?: string
+          negocio_id: string
+          nombre: string
+          precio: number
+          unidad: string
+        }
+        Update: {
+          creado_en?: string
+          id?: string
+          negocio_id?: string
+          nombre?: string
+          precio?: number
+          unidad?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_negocio_id_fkey"
+            columns: ["negocio_id"]
+            isOneToOne: false
+            referencedRelation: "negocio"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      receta_material: {
+        Row: {
+          cantidad: number
+          id: string
+          material_id: string
+          negocio_id: string
+          producto_id: string
+        }
+        Insert: {
+          cantidad: number
+          id?: string
+          material_id: string
+          negocio_id: string
+          producto_id: string
+        }
+        Update: {
+          cantidad?: number
+          id?: string
+          material_id?: string
+          negocio_id?: string
+          producto_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receta_material_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "material"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receta_material_negocio_id_fkey"
+            columns: ["negocio_id"]
+            isOneToOne: false
+            referencedRelation: "negocio"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receta_material_producto_id_fkey"
+            columns: ["producto_id"]
+            isOneToOne: false
+            referencedRelation: "producto"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       metodo_pago_negocio: {
         Row: {
           activo: boolean
@@ -1741,6 +1822,7 @@ export type Database = {
           detalles?: Json
           estado_detalle?: string | null
           precio_anterior?: number | null
+          rinde?: number | null
         }
         Insert: {
           categoria?: string | null
@@ -1763,6 +1845,7 @@ export type Database = {
           detalles?: Json
           estado_detalle?: string | null
           precio_anterior?: number | null
+          rinde?: number | null
         }
         Update: {
           categoria?: string | null
@@ -1785,6 +1868,7 @@ export type Database = {
           detalles?: Json
           estado_detalle?: string | null
           precio_anterior?: number | null
+          rinde?: number | null
         }
         Relationships: [
           {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costoPromedio, costoUnitario, desgloseDeFilas, repartirCostoTotal } from "./costos";
+import { costoPromedio, costoUnitario, desgloseDeFilas, repartirCostoTotal, costosPorUnidad, repartirCostosDeLote, gananciaDeLote, leerCantidad, costoDeMaterial, costoDeReceta } from "./costos";
 
 describe("desgloseDeFilas", () => {
   it("sin filas no hay desglose", () => {
@@ -97,5 +97,124 @@ describe("mano de obra", () => {
     );
     expect(d?.mano_obra).toBe(200);
     expect(costoUnitario(d)).toBe(550);
+  });
+});
+
+describe("costosPorUnidad", () => {
+  it("por unidad deja los montos como están", () => {
+    expect(costosPorUnidad({ modo: "unidad", montos: { compra: 2000, envio: 150 } })).toEqual({ compra: 2000, envio: 150 });
+  });
+
+  it("un total se divide entre las unidades", () => {
+    const d = costosPorUnidad({ modo: "total", unidades: 4, montos: { compra: 8000, envio: 600 } });
+    expect(d).toEqual({ compra: 2000, envio: 150 });
+    expect(costoUnitario(d)).toBe(2150);
+  });
+
+  it("un total que no divide exacto se redondea al centavo", () => {
+    expect(costosPorUnidad({ modo: "total", unidades: 3, montos: { compra: 1000 } })).toEqual({ compra: 333 });
+  });
+
+  it("una sola unidad deja el total tal cual", () => {
+    expect(costosPorUnidad({ modo: "total", unidades: 1, montos: { compra: 1250 } })).toEqual({ compra: 1250 });
+  });
+
+  it("una tanda suma los ingredientes y reparte entre lo que rinde", () => {
+    const d = costosPorUnidad({ modo: "tanda", rinde: 6, materiales: [120, 180, 350], tiempo: 600 });
+    expect(d).toEqual({ compra: 108, mano_obra: 100 });
+  });
+
+  it("una tanda sin ingredientes no inventa costo de materiales", () => {
+    expect(costosPorUnidad({ modo: "tanda", rinde: 6, materiales: [], otros: 300 })).toEqual({ otro: 50 });
+  });
+
+  it("rinde 0 o roto cuenta como 1, nunca divide entre cero", () => {
+    expect(costosPorUnidad({ modo: "tanda", rinde: 0, materiales: [500] })).toEqual({ compra: 500 });
+  });
+});
+
+describe("repartirCostosDeLote", () => {
+  const piezas = [
+    { cantidad: 2, precio: 4500 },
+    { cantidad: 8, precio: 1500 },
+  ];
+
+  it("por unidades: cada unidad carga lo mismo, incluido el envío", () => {
+    const r = repartirCostosDeLote({ montos: { compra: 10000, envio: 1000 }, segun: "unidades", piezas });
+    // 10 unidades: $10.00 de compra y $1.00 de envío → $1.10 por unidad
+    expect(r.porUnidad[0]).toEqual({ compra: 1000, envio: 100 });
+    expect(r.porUnidad[1]).toEqual({ compra: 1000, envio: 100 });
+    expect(r.compartido).toEqual([2200, 8800]);
+  });
+
+  it("por valor: lo caro carga más", () => {
+    const r = repartirCostosDeLote({ montos: { compra: 12000 }, segun: "valor", piezas });
+    // valores 9000 y 12000: a la primera le toca 3/7 del total
+    expect(r.compartido[0] + r.compartido[1]).toBe(12000);
+    expect(r.compartido[0]).toBe(5143);
+    expect(r.porUnidad[0].compra).toBe(Math.round(5143 / 2));
+  });
+
+  it("cada pieza con su costo: lo propio va directo y el envío se reparte", () => {
+    const r = repartirCostosDeLote({ montos: { envio: 1000 }, segun: "unidades", piezas, propios: [500, null] });
+    // 10 unidades: $1.00 de envío → $0.10 por unidad; la primera suma su costo propio de $5.00 por unidad
+    expect(r.porUnidad[0]).toEqual({ envio: 100, compra: 500 });
+    expect(r.porUnidad[1]).toEqual({ envio: 100 });
+    expect(r.compartido).toEqual([200 + 1000, 800]);
+  });
+
+  it("nunca pierde un centavo: lo repartido suma el total", () => {
+    const r = repartirCostosDeLote({ montos: { compra: 1000, otro: 333 }, segun: "unidades", piezas: [{ cantidad: 1, precio: 1 }, { cantidad: 1, precio: 1 }, { cantidad: 1, precio: 1 }] });
+    expect(r.compartido.reduce((a, b) => a + b, 0)).toBe(1333);
+  });
+
+  it("sin montos no hay costo", () => {
+    const r = repartirCostosDeLote({ montos: {}, segun: "unidades", piezas });
+    expect(r.porUnidad).toEqual([{}, {}]);
+    expect(r.compartido).toEqual([0, 0]);
+  });
+
+  it("por valor con precios en cero reparte parejo", () => {
+    const r = repartirCostosDeLote({ montos: { compra: 1000 }, segun: "valor", piezas: [{ cantidad: 1, precio: 0 }, { cantidad: 1, precio: 0 }] });
+    expect(r.compartido).toEqual([500, 500]);
+  });
+});
+
+describe("gananciaDeLote", () => {
+  it("es lo que cobrarías por todo menos lo que costó la compra", () => {
+    const piezas = [
+      { cantidad: 2, precio: 4500 },
+      { cantidad: 8, precio: 1500 },
+    ];
+    const { compartido } = repartirCostosDeLote({ montos: { compra: 10000, envio: 1000 }, segun: "unidades", piezas });
+    expect(gananciaDeLote(piezas, compartido)).toBe(21000 - 11000);
+  });
+});
+
+describe("leerCantidad", () => {
+  it("entiende enteros, decimales con punto o coma y fracciones", () => {
+    expect(leerCantidad("2")).toBe(2);
+    expect(leerCantidad("0,5")).toBe(0.5);
+    expect(leerCantidad(".25")).toBe(0.25);
+    expect(leerCantidad("1/4")).toBe(0.25);
+  });
+
+  it("rechaza cero, negativos, texto y fracciones rotas", () => {
+    for (const malo of ["", "0", "-1", "abc", "1/0", "1/", "1.2.3"]) expect(leerCantidad(malo)).toBeNull();
+  });
+});
+
+describe("costos de una receta", () => {
+  it("un material cuesta su precio por la cantidad usada, al centavo", () => {
+    expect(costoDeMaterial(500, 0.25)).toBe(125);
+    expect(costoDeMaterial(333, 0.5)).toBe(167);
+    expect(costoDeMaterial(500, 0)).toBe(0);
+  });
+
+  it("la receta suma sus materiales y los reparte entre lo que rinde", () => {
+    // Harina: $5 la bolsa, 1/4 de bolsa; huevos: $0.20 cada uno, 6 → $1.25 + $1.20 = $2.45 entre 12
+    expect(costoDeReceta([{ precio: 500, cantidad: 0.25 }, { precio: 20, cantidad: 6 }], 12)).toBe(20);
+    expect(costoDeReceta([{ precio: 500, cantidad: 1 }], 0)).toBe(500);
+    expect(costoDeReceta([], 6)).toBe(0);
   });
 });

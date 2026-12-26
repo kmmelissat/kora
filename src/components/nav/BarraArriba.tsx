@@ -20,6 +20,13 @@ import { useCerrarAfuera } from "./useCerrarAfuera";
 
 const t = textos.nav;
 
+/** Pantallas dentro de una pestaña que llevan su propio título (y la flecha de volver) en la barra de arriba, sin migas ni encabezado */
+const TITULO_DE_SUBPANTALLA: Record<string, string> = {
+  "/productos/nuevo": textos.productos.form.titulo,
+  "/productos/lote": textos.productos.lote.titulo,
+  "/productos/materiales": textos.productos.materiales.titulo,
+};
+
 const BUSCADOR = `${estiloBoton("secundario", "barra")} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`;
 const CAMPANA = `relative ${estiloBotonIcono("secundario", "barra")}`;
 
@@ -47,12 +54,12 @@ export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGes
       <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-2 transition-[max-width] duration-300 ease-in-out group-has-data-[state=collapsed]/menu:max-w-full md:gap-3">
       {pathname === "/inicio" ? (
           <h1 className="min-w-0 flex-1 truncate text-[22px] leading-[28px]">{textos.inicio.saludo(usuario.nombre)}</h1>
-        ) : pathname === "/productos/nuevo" ? (
+        ) : TITULO_DE_SUBPANTALLA[pathname] ? (
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <Link href="/productos" aria-label={textos.productos.volver} title={textos.productos.volver} className="flex size-9 shrink-0 items-center justify-center rounded-[10px] text-texto-2 transition-colors hover:bg-gris-100 hover:text-teal-oscuro max-md:size-11">
               <ChevronLeft className="size-5" />
             </Link>
-            <p className="min-w-0 truncate font-heading text-[22px] leading-[28px]">{textos.productos.form.titulo}</p>
+            <p className="min-w-0 truncate font-heading text-[22px] leading-[28px]">{TITULO_DE_SUBPANTALLA[pathname]}</p>
           </div>
         ) : (
           <p className="min-w-0 flex-1 truncate font-heading text-[22px] leading-[28px]">{titulo}</p>

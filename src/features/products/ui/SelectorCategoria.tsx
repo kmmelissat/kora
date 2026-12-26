@@ -72,7 +72,6 @@ export function SelectorCategoria({
         />
       </div>
       <MensajeCampo id={`${id}-error`}>{error}</MensajeCampo>
-      <p className="text-xs text-texto-2">{t.ayuda}</p>
     </div>
   );
 }

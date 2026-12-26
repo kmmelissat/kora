@@ -11,6 +11,18 @@ export type FotoDeGaleria = { ruta: string; creado: string };
 
 const sinTabla = (code?: string) => code === "42P01" || code === "PGRST205";
 
+/** Cuántas fotos puede guardar un negocio en su galería: es lo que cuida el espacio de almacenamiento. */
+export const MAXIMO_GALERIA = 200;
+
+/** Una foto recién subida puede estar en un formulario sin guardar: no se borra por «sin uso» hasta que pasen estas horas. */
+const HORAS_DE_GRACIA = 24;
+
+/** Cuántas fotos hay en la galería (null si todavía no existe la tabla, y entonces no hay tope). */
+export async function contarGaleria(supabase: SupabaseClient, negocioId: string): Promise<number | null> {
+  const { count, error } = await supabase.from("galeria").select("ruta", { count: "exact", head: true }).eq("negocio_id", negocioId);
+  return error ? null : (count ?? 0);
+}
+
 /** Anota las fotos recién subidas. No falla: si no se pudo, la foto igual se usa donde se subió. */
 export async function registrarEnGaleria(supabase: SupabaseClient, negocioId: string, rutas: string[]): Promise<void> {
   if (!rutas.length) return;
@@ -49,4 +61,27 @@ export async function borrarDeGaleria(supabase: SupabaseClient, negocioId: strin
   if (error) return false;
   await supabase.storage.from("productos").remove([ruta]);
   return true;
+}
+
+/**
+ * Las fotos de la galería que ningún producto usa y se pueden borrar sin riesgo: sin uso, no protegidas (las que están en la
+ * pantalla ahora) y con más de un día. Se calcula contra la base, no contra lo que se ve.
+ */
+export async function fotosSinUso(supabase: SupabaseClient, negocioId: string, protegidas: readonly string[] = []): Promise<string[]> {
+  const [fotos, usos] = await Promise.all([listarGaleria(supabase, negocioId, 1000), usosDeFotos(supabase, negocioId)]);
+  const limite = Date.now() - HORAS_DE_GRACIA * 3_600_000;
+  return fotos.filter((f) => !usos.get(f.ruta) && !protegidas.includes(f.ruta) && new Date(f.creado).getTime() < limite).map((f) => f.ruta);
+}
+
+/** Saca esas fotos de la galería y borra sus archivos, de a 100. Devuelve cuántas se borraron. */
+export async function borrarFotos(supabase: SupabaseClient, negocioId: string, rutas: readonly string[]): Promise<number> {
+  let borradas = 0;
+  for (let i = 0; i < rutas.length; i += 100) {
+    const tanda = rutas.slice(i, i + 100);
+    const { error } = await supabase.from("galeria").delete().eq("negocio_id", negocioId).in("ruta", tanda);
+    if (error) break;
+    await supabase.storage.from("productos").remove(tanda);
+    borradas += tanda.length;
+  }
+  return borradas;
 }

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { TARJETA_BASE } from "./tarjeta";
+import { RADIO_DENTRO, TARJETA_BASE, type RellenoDeTarjeta } from "./tarjeta";
 
 /** Plano: borde fino, para lo que se lee. Tarjeta: el contenido principal. Interactivo: lo que se toca (se aclara al pasar el mouse). */
 const niveles = {
@@ -17,19 +17,25 @@ const tonos = {
   error: "bg-error-fondo",
 } as const;
 
-type Props = { nivel?: keyof typeof niveles; tono?: keyof typeof tonos };
+type Props = {
+  nivel?: keyof typeof niveles;
+  tono?: keyof typeof tonos;
+  /** Si va dentro de otra tarjeta: el relleno de esa tarjeta. Su radio pasa a ser el de afuera menos ese relleno (esquinas concéntricas). */
+  dentroDe?: RellenoDeTarjeta;
+};
 
 /**
  * La tarjeta de la marca. Trae fondo y relleno (16 px en celular, 20 px en escritorio); el fondo sale de `tono` y
  * ambos se pueden cambiar pasando su propia clase (`bg-*`, `p-*`): así no chocan dos clases del mismo tipo.
  */
-export function Card({ nivel = "tarjeta", tono = "neutra", className = "", ...props }: Props & ComponentProps<"div">) {
-  return <div className={estiloCard({ nivel, tono, className })} {...props} />;
+export function Card({ nivel = "tarjeta", tono = "neutra", dentroDe, className = "", ...props }: Props & ComponentProps<"div">) {
+  return <div className={estiloCard({ nivel, tono, dentroDe, className })} {...props} />;
 }
 
 /** Las clases de una tarjeta, para lo que no es un <div> (por ejemplo, una tarjeta que es un enlace). */
-export function estiloCard({ nivel = "tarjeta", tono = "neutra", className = "" }: Props & { className?: string } = {}) {
+export function estiloCard({ nivel = "tarjeta", tono = "neutra", dentroDe, className = "" }: Props & { className?: string } = {}) {
   const fondo = /(^|\s)bg-/.test(className) ? "" : tonos[tono];
   const relleno = /(^|\s)p-/.test(className) ? "" : "p-4 md:p-5";
-  return `${niveles[nivel]} ${fondo} ${relleno} ${className}`;
+  const base = dentroDe ? niveles[nivel].replace("rounded-tarjeta", RADIO_DENTRO[dentroDe]) : niveles[nivel];
+  return `${base} ${fondo} ${relleno} ${className}`;
 }

@@ -16,6 +16,8 @@ import {
   obtenerProducto,
   reemplazarCostos,
 } from "../repositorio";
+import { leerReceta } from "../receta";
+import { guardarReceta } from "../repositorioMateriales";
 import type { EstadoNuevo } from "./nuevo";
 import { nombreConVariante } from "@/domain";
 import { borrarSiNadieLasUsa } from "@/lib/fotosSueltas";
@@ -94,6 +96,9 @@ export async function editarProducto(
 
   if (cantidad !== producto.cantidad && (await ajustarExistencia(supabase, producto.id, cantidad)) !== "ok") return general;
   if (!(await reemplazarCostos(supabase, negocio.id, producto.id, costos))) return general;
+  // La receta de una tanda solo la lleva un producto suelto; sin ella (o si se cambió la forma de contar) se quita.
+  // Falla sin avisar: el costo ya quedó guardado y no depende de esto.
+  if (!producto.grupo) await guardarReceta(supabase, negocio.id, producto.id, leerReceta(valores.receta));
 
   // Detalles, estado y precio de antes: los dos primeros son de todas las variantes; el precio, de esta.
   // Sin ficha_producto.sql esto falla: solo se avisa si la persona de verdad llenó algo.

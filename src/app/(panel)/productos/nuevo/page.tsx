@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { valoresParaCopiar } from "@/features/products/copiarProducto";
 import { cuentasDelNegocio, tarjetasDelNegocio } from "@/features/gestion/repositorio";
 import { listarProductos, obtenerProducto } from "@/features/products/repositorio";
-import { AccionesCargarVarios } from "@/features/products/ui/AccionesCargarVarios";
+import { listarMateriales, recetaDe } from "@/features/products/repositorioMateriales";
 import { AvisoCreado } from "@/features/products/ui/AvisoCreado";
 import { NuevoProductoForm } from "@/features/products/ui/NuevoProductoForm";
 import { negocioActual } from "@/lib/negocio";
@@ -21,7 +21,8 @@ export default function NuevoProductoPage({ searchParams }: PageProps<"/producto
 }
 
 async function Formulario({ searchParams }: Pick<PageProps<"/productos/nuevo">, "searchParams">) {
-  const copiar = Number((await searchParams).copiar);
+  const { copiar: copiarParam, como } = await searchParams;
+  const copiar = Number(copiarParam);
   const { supabase, negocio } = await negocioActual();
   if (!negocio.puedeGestionar) notFound();
 
@@ -45,7 +46,7 @@ async function Formulario({ searchParams }: Pick<PageProps<"/productos/nuevo">, 
             {textos.productos.copiar.aviso(original.nombre)}
           </p>
         )}
-        <NuevoProductoForm negocioId={negocio.id} inicial={original ? valoresParaCopiar(original) : undefined} sugerencias={sugerencias} actividad={negocio.actividad} cuentas={await cuentasDelNegocio(supabase, negocio.id)} tarjetas={await tarjetasDelNegocio(supabase, negocio.id)} acciones={original ? undefined : <AccionesCargarVarios />} />
+        <NuevoProductoForm negocioId={negocio.id} inicial={original ? valoresParaCopiar(original) : undefined} sugerencias={sugerencias} actividad={negocio.actividad} materiales={await listarMateriales(supabase, negocio.id)} receta={original && !original.grupo ? await recetaDe(supabase, original.id) : null} cuentas={await cuentasDelNegocio(supabase, negocio.id)} tarjetas={await tarjetasDelNegocio(supabase, negocio.id)} costoInicial={como === "preparo" ? "tanda" : undefined} />
       </div>
     </>
   );

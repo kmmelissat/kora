@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useEffectEvent, useMemo, useState, useTransition, type ChangeEvent } from "react";
-import { BotonKora, EnlaceKora, TARJETA_KORA } from "@/components/ui/BotonesKora";
+import { BotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
+import { estiloCard } from "@/components/ui/Card";
 import { categoriasSinReconocer } from "@/features/catalog/rubros";
 import { useConfirmar } from "@/components/ui/Confirmar";
 import { Icon } from "@/components/ui/Icon";
@@ -184,11 +185,11 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
     return (
       <div className="flex max-w-xl flex-col gap-4">
         <Pasos actual={3} />
-        <section className={`${TARJETA_KORA} flex flex-col gap-2`}>
-          <span className={`flex size-10 items-center justify-center rounded-xl ${deshecha ? "bg-ficha-amarillo text-chip-texto-amarillo" : "bg-ficha-verde text-chip-texto-verde"}`}>
+        <section className={estiloCard({ className: "flex flex-col gap-2" })}>
+          <span className={`flex size-10 items-center justify-center rounded-full ${deshecha ? "bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5" : "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6"}`}>
             <Icon nombre="check" className="size-5" strokeWidth={2.5} />
           </span>
-          <h2 className="mt-2 text-lg font-semibold text-teal-oscuro">{deshecha ? t.deshechaTitulo : t.listoTitulo}</h2>
+          <h2 className="mt-2 text-lg font-semibold">{deshecha ? t.deshechaTitulo : t.listoTitulo}</h2>
           <p role="status" className="max-w-md text-texto-2">
             {deshecha || t.listoTexto(resultado.creados, resultado.saltadas)}
           </p>
@@ -196,7 +197,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
             <p className="max-w-md text-sm text-texto-2">{t.listoFotos}</p>
           )}
           {!deshecha && resultado.sinCategoria.length > 0 && (
-            <p className="max-w-md rounded-[14px] bg-chip-amarillo px-3 py-2 text-sm font-medium text-chip-texto-amarillo">{t.categoriasFaltanLuego(resultado.sinCategoria)}</p>
+            <p className="max-w-md rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.categoriasFaltanLuego(resultado.sinCategoria)}</p>
           )}
           <MensajeError>{error}</MensajeError>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -238,7 +239,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
         <span className="flex items-center gap-2 text-sm font-medium">
           {t.campos[campo]}
           {requerido && (
-            <span className="rounded-lg bg-gris-100 px-2 py-0.5 text-xs font-medium text-texto-2">{textos.productos.form.requerido}</span>
+            <span className="rounded-full bg-hover-claro px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4">{textos.productos.form.requerido}</span>
           )}
         </span>
         <ListaDesplegable
@@ -267,20 +268,20 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
     <div className="flex flex-col gap-5">
       <Pasos actual={tieneRequeridos ? 3 : 2} />
 
-      <div className={`${TARJETA_KORA} flex flex-wrap items-center gap-3 !p-4`}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-ficha-verde text-chip-texto-verde">
+      <div className={estiloCard({ className: "flex flex-wrap items-center gap-3 p-4" })}>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6">
           <Icon nombre="check" className="size-4" strokeWidth={2.5} />
         </span>
-        <p className="min-w-0 flex-1 font-medium text-teal-oscuro">{t.archivoListo(archivo.nombre, archivo.filas.length)}</p>
+        <p className="min-w-0 flex-1 font-medium">{t.archivoListo(archivo.nombre, archivo.filas.length)}</p>
         <BotonKora type="button" variante="secundario" disabled={pendiente} onClick={reiniciar}>
           {t.cambiar}
         </BotonKora>
       </div>
 
       {tieneRequeridos ? (
-        <details className={`${TARJETA_KORA} !py-3`}>
-          <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 font-medium text-teal-oscuro">
-            <Icon nombre="check" className="size-5 text-teal" />
+        <details className={estiloCard({ className: "p-3 md:px-5" })}>
+          <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 font-medium">
+            <Icon nombre="check" className="size-5 text-turquesa-11 dark:text-turquesa-6" />
             {t.columnasListas(usadas.size)}
             <span className="text-sm text-texto-2 underline">{t.cambiarColumnas}</span>
           </summary>
@@ -290,9 +291,9 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
           </div>
         </details>
       ) : (
-        <section className={`${TARJETA_KORA} flex flex-col gap-4`}>
+        <section className={estiloCard({ className: "flex flex-col gap-4" })}>
           <div>
-            <h2 className="text-base font-semibold text-teal-oscuro">{t.pasoColumnas}</h2>
+            <h2 className="text-base font-semibold">{t.pasoColumnas}</h2>
             <p className="mt-1 text-texto-2">{t.pasoColumnasAyuda}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">{CAMPOS.map(selectorColumna)}</div>
@@ -301,32 +302,32 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
       )}
 
       {tieneRequeridos && (
-        <section className={`${TARJETA_KORA} flex flex-col gap-3`}>
+        <section className={estiloCard({ className: "flex flex-col gap-3" })}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-teal-oscuro">{t.vistaPrevia}</h2>
+              <h2 className="text-base font-semibold">{t.vistaPrevia}</h2>
               <p role="status" className="mt-1 text-texto-2">
                 {t.resumen(buenas, malas)}
               </p>
               {categoriasFaltan.length > 0 && (
-                <p className="mt-2 max-w-xl rounded-[14px] bg-chip-amarillo px-3 py-2 text-sm font-medium text-chip-texto-amarillo">
+                <p className="mt-2 max-w-xl rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">
                   {t.categoriasSinReconocer(categoriasFaltan)}
                 </p>
               )}
             </div>
             {malas > 0 && (
-              <div className="flex rounded-xl bg-gris-100 p-1 text-sm font-medium">
+              <div className="flex rounded-full border border-linea bg-superficie p-0.5 text-sm font-medium">
                 <button
                   type="button"
                   onClick={() => setSoloErrores(false)}
-                  className={`rounded-lg px-3 py-1.5 ${soloErrores ? "text-texto-2" : "bg-superficie text-teal-oscuro shadow-xs"}`}
+                  className={`rounded-full px-3 py-1.5 ${soloErrores ? "text-texto-2" : "bg-primary text-primary-foreground"}`}
                 >
                   {t.todas}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSoloErrores(true)}
-                  className={`rounded-lg px-3 py-1.5 ${soloErrores ? "bg-superficie text-teal-oscuro shadow-xs" : "text-texto-2"}`}
+                  className={`rounded-full px-3 py-1.5 ${soloErrores ? "bg-primary text-primary-foreground" : "text-texto-2"}`}
                 >
                   {t.soloErrores}
                 </button>
@@ -334,13 +335,13 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
             )}
           </div>
           {grupos > 0 && (
-            <p role="status" className="rounded-[14px] bg-chip-celeste px-4 py-3 text-sm font-medium text-chip-texto-celeste">
+            <p role="status" className="rounded-[12px] px-4 py-3 text-sm font-medium bg-celeste-3 text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">
               {t.resumenVariantes(grupos)}
             </p>
           )}
-          <div className="max-h-[34rem] overflow-auto rounded-2xl border border-linea">
+          <div className="max-h-[34rem] overflow-auto rounded-[12px] border border-linea">
             <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 z-10 bg-gris-50 text-texto-2">
+              <thead className="sticky top-0 z-10 bg-hover-claro text-texto-2 dark:bg-noche-3">
                 <tr>
                   <th className="px-3 py-2 font-medium">{t.fila}</th>
                   <th className="px-3 py-2 font-medium">{t.foto}</th>
@@ -354,8 +355,14 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
               </thead>
               <tbody>
                 {filasVista.slice(0, FILAS_EN_PANTALLA).map(({ v, i }) => (
-                  <tr key={i} className={`border-t border-linea ${v.ok ? "" : "bg-chip-rojo/30"}`}>
-                    <td className="px-3 py-2 text-texto-2">{i + 2}</td>
+                  <tr key={i} className={`border-t border-linea ${v.ok ? "" : "bg-error-fondo/30"}`}>
+                    <td className="px-3 py-2 text-texto-2">
+                      <span className="flex items-center gap-1.5">
+                        {i + 2}
+                        {/* En el celular la columna de estado queda fuera de la vista: acá se ve de un vistazo si la fila sirve */}
+                        <Icon nombre={v.ok ? "check" : "alerta"} className={`size-4 md:hidden ${v.ok ? "text-turquesa-11 dark:text-turquesa-6" : "text-error"}`} />
+                      </span>
+                    </td>
                     <td className="px-3 py-2">
                       {v.ok && (
                         <FotoFila
@@ -390,7 +397,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                     ))}
                     <td className="px-3 py-2">
                       {v.ok ? (
-                        <span className="inline-flex items-center gap-1 font-medium text-chip-texto-verde">
+                        <span className="inline-flex items-center gap-1 font-medium text-turquesa-11 dark:text-turquesa-6">
                           <Icon nombre="check" className="size-4" />
                           {v.fila.etiqueta ? t.okVariante(v.fila.etiqueta) : t.ok}
                         </span>

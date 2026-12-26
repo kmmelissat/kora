@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
-import { BotonKora, TARJETA_KORA, estiloBotonKora } from "@/components/ui/BotonesKora";
+import { BotonKora, estiloBotonKora } from "@/components/ui/BotonesKora";
+import { estiloCard } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { textos } from "@/lib/textos";
@@ -14,19 +15,19 @@ export const REQUERIDOS: Campo[] = ["nombre", "precio"];
 
 export function Pasos({ actual }: { actual: 1 | 2 | 3 }) {
   const pasos = [t.pasos.traer, t.pasos.columnas, t.pasos.revisar] as const;
-  const fichas = ["bg-ficha-celeste text-chip-texto-celeste", "bg-ficha-rosa text-chip-texto-rosa", "bg-ficha-amarillo text-chip-texto-amarillo"];
   return (
     <ol className="flex flex-wrap gap-2">
       {pasos.map((p, i) => {
         const n = (i + 1) as 1 | 2 | 3;
         const hecho = n < actual;
+        const ahora = n === actual;
         return (
           <li
             key={p}
-            aria-current={n === actual ? "step" : undefined}
-            className={`flex items-center gap-2 rounded-[14px] border px-3 py-1.5 text-sm font-medium ${n === actual ? "border-teal bg-superficie text-teal-oscuro ring-[3px] ring-teal/15" : "border-linea bg-superficie text-texto-2"}`}
+            aria-current={ahora ? "step" : undefined}
+            className={`flex items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm font-medium ${ahora ? "border-primary bg-superficie" : "border-linea bg-superficie text-texto-2"}`}
           >
-            <span className={`flex size-6 items-center justify-center rounded-lg text-xs font-semibold ${hecho ? "bg-ficha-verde text-chip-texto-verde" : fichas[i]}`}>
+            <span className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${hecho ? "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6" : ahora ? "bg-primary text-primary-foreground" : "bg-hover-claro dark:bg-noche-4"}`}>
               {hecho ? <Icon nombre="check" className="size-3.5" strokeWidth={2.5} /> : n}
             </span>
             {p}
@@ -72,16 +73,16 @@ export function ZonaCarga({
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setEncima(false);
         }}
         onDrop={soltadas}
-        className={`relative flex flex-1 flex-col items-center justify-center gap-5 rounded-3xl border border-dashed px-5 py-10 text-center transition-colors duration-150 lg:min-h-96 ${encima ? "border-teal bg-ficha-celeste/40" : "border-linea/60 bg-gris-50"}`}
+        className={`relative flex flex-1 flex-col items-center justify-center gap-5 rounded-tarjeta border border-dashed px-5 py-10 text-center transition-colors duration-150 lg:min-h-96 ${encima ? "border-primary bg-violeta-2 dark:bg-noche-4" : "border-linea bg-superficie"}`}
       >
-        <span className="absolute right-4 top-4 hidden rounded-lg bg-gris-100 px-2 py-0.5 text-xs font-medium text-texto-2 sm:block">
+        <span className="absolute right-4 top-4 hidden rounded-full bg-hover-claro px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4 sm:block">
           {t.hasta(MAXIMO_FILAS)}
         </span>
-        <span className={`flex size-14 items-center justify-center rounded-2xl bg-ficha-celeste text-chip-texto-celeste transition-transform duration-150 ${encima ? "scale-110" : ""}`}>
+        <span className={`flex size-14 items-center justify-center rounded-full bg-celeste-3 text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5 transition-transform duration-150 ${encima ? "scale-110" : ""}`}>
           <Icon nombre="subir" className="size-7" />
         </span>
         <div className="flex flex-col gap-1">
-          <p id={`${id}-t`} className="text-lg font-semibold leading-snug text-teal-oscuro">
+          <p id={`${id}-t`} className="text-lg font-semibold leading-snug">
             {t.zonaTitulo}
           </p>
           <p className="max-w-sm text-sm text-texto-2">{t.zonaTexto}</p>
@@ -101,30 +102,30 @@ export function Ayuda() {
   const g = t.guiaVariantes;
   const opcionales = CAMPOS.filter((c) => !REQUERIDOS.includes(c));
   return (
-    <aside className={`${TARJETA_KORA} flex flex-col gap-4`}>
+    <aside className={estiloCard({ className: "flex flex-col gap-4" })}>
       <div>
-        <h2 className="text-base font-semibold text-teal-oscuro">{t.columnasTitulo}</h2>
+        <h2 className="text-base font-semibold">{t.columnasTitulo}</h2>
         <p className="mt-1 text-texto-2">{t.columnasAyuda}</p>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {REQUERIDOS.map((c) => (
-          <li key={c} className="rounded-lg border border-chip-texto-amarillo/30 bg-chip-amarillo px-2.5 py-1 text-sm font-medium text-chip-texto-amarillo">
+          <li key={c} className="rounded-full px-3 py-1 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">
             {t.campos[c]}
           </li>
         ))}
         {opcionales.slice(0, 5).map((c) => (
-          <li key={c} className="rounded-lg border border-linea bg-superficie px-2.5 py-1 text-sm font-medium text-teal-oscuro">
+          <li key={c} className="rounded-full border border-linea bg-superficie px-3 py-1 text-sm font-medium">
             {t.campos[c]}
           </li>
         ))}
         <li className="px-1 py-1 text-sm font-medium text-texto-2">+{opcionales.length - 5}</li>
       </ul>
-      <div className="rounded-2xl bg-gris-50 p-4">
-        <p className="font-semibold text-teal-oscuro">{g.titulo}</p>
+      <div className="rounded-[12px] bg-hover-claro p-3 dark:bg-noche-3">
+        <p className="font-semibold">{g.titulo}</p>
         <p className="mt-1 text-sm text-texto-2">{g.texto}</p>
-        <div className="mt-3 overflow-hidden rounded-[14px] border border-linea bg-superficie">
+        <div className="mt-3 overflow-hidden rounded-[8px] border border-linea bg-superficie">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gris-50">
+            <thead className="bg-hover-claro dark:bg-noche-3">
               <tr>
                 {g.encabezados.map((h) => (
                   <th key={h} className="px-3 py-1.5 font-medium">
@@ -148,7 +149,7 @@ export function Ayuda() {
         </div>
       </div>
       <details>
-        <summary className="cursor-pointer text-sm font-medium text-teal-oscuro">{t.ayudaTitulo}</summary>
+        <summary className="cursor-pointer text-sm font-medium">{t.ayudaTitulo}</summary>
         <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
           {CAMPOS.map((campo) => (
             <div key={campo} className="contents">

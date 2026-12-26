@@ -37,7 +37,22 @@ const campo = `${estiloCampo} h-11 px-3`;
 /** La tabla: variante, precio, cantidad, costo y la acción de la fila. En el celular las columnas se angostan, no se apilan. */
 const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.75rem_3.5rem_4.75rem_2.25rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
 const campoNumero =
-  "h-10 w-full rounded-[12px] border border-linea bg-superficie px-2 text-right text-sm tabular-nums placeholder:text-texto-2/60 focus:border-teal disabled:border-transparent disabled:bg-transparent";
+  "h-11 w-full rounded-full border border-linea bg-superficie px-3 text-right text-sm tabular-nums placeholder:text-texto-2/60 focus:border-primary disabled:border-transparent disabled:bg-transparent";
+
+/** El título de cada paso del editor: un número y qué se hace ahí */
+function PasoTitulo({ n, texto, hecho = false }: { n: number; texto: string; hecho?: boolean }) {
+  return (
+    <p className="flex items-center gap-2 text-sm font-semibold">
+      <span
+        aria-hidden="true"
+        className={`flex size-6 items-center justify-center rounded-full text-xs ${hecho ? "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6" : "bg-primary text-primary-foreground"}`}
+      >
+        {hecho ? <Icon nombre="check" className="size-3.5" strokeWidth={2.5} /> : n}
+      </span>
+      {texto}
+    </p>
+  );
+}
 
 /** Valores como fichas: se agregan con Enter o coma, y al pegar una lista (por línea o separada por comas) se parte sola. */
 function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: string[]; onCambio: (v: string[]) => void }) {
@@ -74,15 +89,15 @@ function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: st
   };
 
   return (
-    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-[14px] border border-linea bg-superficie px-3 py-2 focus-within:border-teal">
+    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-[20px] border border-linea bg-superficie px-3 py-2 focus-within:border-primary">
       {valores.map((v) => (
-        <span key={v} className="inline-flex items-center gap-1 rounded-lg border border-linea bg-teal-fondo px-2.5 py-0.5 text-sm font-medium text-teal-oscuro">
+        <span key={v} className="inline-flex items-center gap-1 rounded-full bg-turquesa-3 px-3 py-0.5 text-sm font-medium text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6">
           {v}
           <button
             type="button"
             aria-label={t.quitarValor(v)}
             onClick={() => onCambio(valores.filter((x) => x !== v))}
-            className="-mr-1 flex size-5 items-center justify-center rounded-full hover:bg-white/70"
+            className="-mr-1 flex size-5 items-center justify-center rounded-full hover:bg-black/10"
           >
             <Icon nombre="x" className="size-3" strokeWidth={2.5} />
           </button>
@@ -189,8 +204,8 @@ export function EditorVariantes({
         }}
         aria-label={g.verFotos(nombre)}
         title={g.verFotos(nombre)}
-        className={`flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border transition-colors hover:border-teal ${
-          foto ? "border-linea" : "border-dashed border-linea/60 bg-gris-50"
+        className={`flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors hover:border-primary ${
+          foto ? "border-linea" : "border-dashed border-linea bg-superficie"
         }`}
       >
         {foto ? <Image src={urlFoto(foto)} alt="" width={44} height={44} className="size-full object-cover" /> : <Icon nombre="camara" className="size-5 text-texto-2" />}
@@ -203,13 +218,13 @@ export function EditorVariantes({
     const f = filaDe(e, etiqueta);
     const nombre = agrupado ? restoDe(etiqueta) : etiqueta;
     return (
-      <li key={etiqueta} className={hijo ? "bg-gris-50" : ""}>
+      <li key={etiqueta} className={hijo ? "bg-hover-claro dark:bg-noche-3" : ""}>
         <div className={`${COLUMNAS} border-t border-linea px-3 py-2 ${hijo ? "pl-6 md:pl-10" : ""}`}>
           <div className="flex min-w-0 items-center gap-2">
             {miniatura([etiqueta], f.fotos, nombre)}
             <p className="min-w-0 font-bold">
               <span className="block truncate">{nombre}</span>
-              {!f.id && <span className="rounded-lg bg-chip-celeste px-2 text-xs font-medium text-chip-texto-celeste">{g.nueva}</span>}
+              {!f.id && <span className="rounded-full bg-celeste-3 px-2 text-xs font-medium text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">{g.nueva}</span>}
             </p>
           </div>
           {(["precio", "cantidad", "compra"] as const).map((k) => (
@@ -229,7 +244,7 @@ export function EditorVariantes({
             disabled={f.comprometidas > 0}
             aria-label={t.quitarCombinacion(etiqueta)}
             title={f.comprometidas > 0 ? g.noSePuedeQuitar(f.comprometidas) : t.quitarCombinacion(etiqueta)}
-            className="flex size-9 items-center justify-center justify-self-end rounded-xl text-texto-2 hover:bg-error-fondo hover:text-error disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-texto-2"
+            className="flex size-9 items-center justify-center justify-self-end rounded-full text-texto-2 hover:bg-error-fondo hover:text-error disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-texto-2"
           >
             <Icon nombre="x" className="size-4" />
           </button>
@@ -254,7 +269,8 @@ export function EditorVariantes({
         {t.cruceTitulo}
       </h3>
 
-      {/* 1. Empezar: qué cambia entre las variantes */}
+      {/* Paso 1: qué cambia entre las variantes */}
+      <PasoTitulo n={1} texto={t.paso1} hecho={conValores.length > 0 && editando === null} />
       {conValores.length === 0 && editando === null && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-texto-2">{t.vacio}</p>
@@ -276,7 +292,7 @@ export function EditorVariantes({
         {e.opciones.map((o) => {
           if (o.id === editando) {
             return (
-              <li key={o.id} className="flex flex-col gap-3 rounded-2xl border border-teal p-4 ring-[3px] ring-teal/15">
+              <li key={o.id} className="flex flex-col gap-3 rounded-tarjeta border border-primary p-4">
                 <label className="flex flex-col gap-1">
                   <span className="text-sm font-bold">{t.opcionNombre}</span>
                   <input
@@ -305,14 +321,14 @@ export function EditorVariantes({
           }
           if (!o.valores.length) return null;
           return (
-            <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-linea bg-gris-50 px-4 py-2.5">
+            <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-tarjeta border border-linea bg-superficie px-4 py-2.5">
               <b className="min-w-16">
                 {o.nombre}
                 {deKori && <ChipKori />}
               </b>
               <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                 {o.valores.map((v) => (
-                  <span key={v} className="rounded-lg border border-linea bg-superficie px-2.5 py-0.5 text-sm font-medium">
+                  <span key={v} className="rounded-full bg-hover-claro px-3 py-0.5 text-sm font-medium dark:bg-noche-4">
                     {v}
                   </span>
                 ))}
@@ -331,15 +347,39 @@ export function EditorVariantes({
       {/* 3. Una fila por variante, agrupadas por la primera opción */}
       {filas.length > 0 && editando === null && (
         <div className="flex flex-col gap-2" aria-live="polite">
+          <PasoTitulo n={2} texto={t.paso2} />
           {agrupado && <p className="text-sm text-texto-2">{t.ayudaGrupo}</p>}
-          <div className="overflow-hidden rounded-2xl border border-linea">
-            <div aria-hidden="true" className={`${COLUMNAS} bg-gris-50 px-3 py-2 text-xs font-medium uppercase tracking-wide text-texto-2`}>
+          <div className="overflow-hidden rounded-tarjeta border border-linea">
+            <div aria-hidden="true" className={`${COLUMNAS} bg-hover-claro px-3 py-2 text-xs font-medium uppercase dark:bg-noche-3 tracking-wide text-texto-2`}>
               <span>{t.columnaVariante}</span>
               <span className="text-right">{g.precio}</span>
               <span className="text-right">{g.cantidad}</span>
               <span className="text-right">{g.compra}</span>
               <span />
             </div>
+            {filas.length > 1 && (
+              <div className={`${COLUMNAS} border-b border-linea bg-turquesa-2 px-3 py-2 dark:bg-turquesa-12`} title={t.paraTodasAyuda}>
+                <span className="text-sm font-bold">{t.paraTodas}</span>
+                <input
+                  value={compartido(filas, "precio")}
+                  inputMode="decimal"
+                  placeholder={hayVarios(filas, "precio") ? t.varios : "0.00"}
+                  aria-label={`${g.precio}: ${t.paraTodas}`}
+                  onChange={(ev) => poner(filas, { precio: soloNumero(ev.target.value, true) })}
+                  className={campoNumero}
+                />
+                <span />
+                <input
+                  value={compartido(filas, "compra")}
+                  inputMode="decimal"
+                  placeholder={hayVarios(filas, "compra") ? t.varios : "–"}
+                  aria-label={`${g.compra}: ${t.paraTodas}`}
+                  onChange={(ev) => poner(filas, { compra: soloNumero(ev.target.value, true) })}
+                  className={campoNumero}
+                />
+                <span />
+              </div>
+            )}
             <ul>
               {agrupado
                 ? grupos.map((grupo, i) => {
@@ -383,7 +423,7 @@ export function EditorVariantes({
                             aria-expanded={abierto}
                             aria-label={abierto ? t.cerrarGrupo(grupo.clave) : t.abrirGrupo(grupo.clave)}
                             onClick={() => setAbiertos((a) => ({ ...a, [grupo.clave]: !abierto }))}
-                            className="flex size-9 items-center justify-center justify-self-end rounded-[12px] text-texto-2 hover:bg-gris-100"
+                            className="flex size-9 items-center justify-center justify-self-end rounded-full text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4"
                           >
                             <Icon nombre="flecha" className={`size-5 transition-transform ${abierto ? "rotate-180" : ""}`} />
                           </button>
@@ -400,7 +440,7 @@ export function EditorVariantes({
       )}
 
       {e.quitadas.length > 0 && (
-        <button type="button" onClick={() => onCambio({ ...e, quitadas: [] })} className="self-start text-sm font-bold text-teal underline">
+        <button type="button" onClick={() => onCambio({ ...e, quitadas: [] })} className="self-start text-sm font-bold text-primary underline">
           {t.restaurar(e.quitadas.length)}
         </button>
       )}

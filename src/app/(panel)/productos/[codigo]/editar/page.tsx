@@ -12,6 +12,7 @@ import {
   obtenerProducto,
   opcionesDeVariante,
 } from "@/features/products/repositorio";
+import { listarMateriales, recetaDe } from "@/features/products/repositorioMateriales";
 import { NuevoProductoForm } from "@/features/products/ui/NuevoProductoForm";
 import { nombreBase } from "@/domain";
 import { negocioActual } from "@/lib/negocio";
@@ -45,7 +46,7 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
   if (!p) notFound();
 
   const conVariante = p.grupo !== null && p.variante !== null;
-  const [existentes, extra, [miembros, nombresDeVariante]] = await Promise.all([
+  const [existentes, extra, [miembros, nombresDeVariante], materiales, receta] = await Promise.all([
     // Lo que ya usó, para completar categoría y marca mientras escribe
     listarProductos(supabase, negocio.id, false),
     obtenerInfoExtra(supabase, p.id),
@@ -53,6 +54,8 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
     conVariante
       ? listarGrupo(supabase, negocio.id, p.grupo!, true).then(async (m) => [m, m.length ? await opcionesDeVariante(supabase, m[0].id) : []] as const)
       : ([[], []] as const),
+    listarMateriales(supabase, negocio.id),
+    conVariante ? null : recetaDe(supabase, p.id),
   ]);
   const unicos = (valores: (string | null)[]) => [...new Set(valores.filter((x): x is string => !!x?.trim()))].sort();
   const sugerencias = { marcas: unicos(existentes.map((x) => x.marca)) };
@@ -98,6 +101,8 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
       inicial={inicial}
       sugerencias={sugerencias}
       actividad={negocio.actividad}
+      materiales={materiales}
+      receta={receta}
       modo={{
         tipo: "editar",
         codigo: p.codigo,

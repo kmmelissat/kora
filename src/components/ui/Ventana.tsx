@@ -29,13 +29,16 @@ export function Ventana({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className={`m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] ${amplia ? "w-[min(46rem,calc(100vw-1.5rem))]" : "w-[min(32rem,calc(100vw-1.5rem))]"} overflow-y-auto rounded-tarjeta border border-linea bg-superficie p-0 shadow-lg backdrop:bg-teal-oscuro/40`}
+      className={`m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] ${amplia ? "w-[min(46rem,calc(100vw-1.5rem))]" : "w-[min(32rem,calc(100vw-1.5rem))]"} overflow-y-auto rounded-tarjeta border focus:outline-none border-linea bg-superficie p-0 shadow-lg backdrop:bg-teal-oscuro/40`}
       onClick={(e) => e.target === e.currentTarget && cerrar()}
+      // Al abrir, el foco va a la ventana y no al botón de cerrar (que se veía con un aro grueso sin que nadie lo tocara)
+      tabIndex={-1}
+      onToggle={(e) => e.newState === "open" && e.currentTarget.focus()}
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={id} className="text-lg font-semibold text-teal-oscuro">
+            <h2 id={id} className="text-left text-lg font-semibold text-teal-oscuro">
               {titulo}
             </h2>
             {ayuda && <p className="text-sm text-texto-2">{ayuda}</p>}

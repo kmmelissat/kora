@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useImperativeHandle, useRef, useState, type ChangeEvent, type RefObject } from "react";
-import { borrarDeGaleria, listarGaleria, SIN_TABLA, usosDeFotos } from "@/lib/galeria";
+import { borrarDeGaleria, borrarFotos, fotosSinUso, listarGaleria, MAXIMO_GALERIA, SIN_TABLA, usosDeFotos } from "@/lib/galeria";
 import { urlFoto } from "@/lib/fotos";
-import { subirFotos } from "@/lib/subirFotos";
+import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
 import { createClient } from "@/lib/supabase/client";
 import { textos } from "@/lib/textos";
 import { BotonKora, estiloBotonKora } from "./BotonesKora";
@@ -75,6 +75,8 @@ export function SelectorGaleria({
   const [subiendo, setSubiendo] = useState(false);
   const [encima, setEncima] = useState(false);
   const [error, setError] = useState("");
+  const [limpiando, setLimpiando] = useState(false);
+  const [aviso, setAviso] = useState("");
 
   // La lista sale apenas llega; cuántos productos usa cada foto llega después y no frena nada
   const cargar = async () => setFotos(await traer(negocioId, setFotos));
@@ -87,6 +89,7 @@ export function SelectorGaleria({
   async function abrir(iniciales: string[] = []) {
     setElegidas(iniciales);
     setError("");
+    setAviso("");
     setVisibles(POR_PAGINA);
     setFotos(recuerdo.get(negocioId) ?? null);
     ventana.current?.showModal();
@@ -118,7 +121,12 @@ export function SelectorGaleria({
     for (const archivo of archivos) {
       try {
         nuevas.push(...(await subirFotos([archivo], negocioId)));
-      } catch {
+      } catch (e) {
+        // La galería llena no se arregla con otra foto: se avisa y se deja de intentar
+        if (e instanceof ErrorDeFoto) {
+          setError(e.message);
+          break;
+        }
         fallaron++;
       }
     }
@@ -144,6 +152,26 @@ export function SelectorGaleria({
       if (resto) recuerdo.set(negocioId, resto);
       return resto;
     });
+  }
+
+  // Borra de una vez las fotos que ningún producto usa (menos las de esta pantalla y las de hoy)
+  async function limpiar() {
+    setError("");
+    setAviso("");
+    setLimpiando(true);
+    try {
+      const protegidas = [...yaPuestas, ...elegidas, ...tambien];
+      const sobran = await fotosSinUso(createClient(), negocioId, protegidas);
+      if (!sobran.length) return setAviso(t.nadaQueLimpiar);
+      if (!window.confirm(t.confirmarLimpiar(sobran.length))) return;
+      const borradas = await borrarFotos(createClient(), negocioId, sobran);
+      await cargar();
+      setAviso(t.limpiadas(borradas));
+    } catch {
+      setError(t.errorBorrar);
+    } finally {
+      setLimpiando(false);
+    }
   }
 
   const todas = fotos && [...fotos, ...tambien.filter((r) => !fotos.some((f) => f.ruta === r)).map((ruta) => ({ ruta, usos: 0 }))];
@@ -194,8 +222,8 @@ export function SelectorGaleria({
             setEncima(false);
             void subir([...e.dataTransfer.files]);
           }}
-          className={`flex min-h-48 flex-col gap-3 rounded-tarjeta border border-dashed p-3 transition-colors ${
-            encima ? "border-primary bg-violeta-2 dark:bg-violeta-12" : "border-linea bg-gris-50"
+          className={`flex min-h-48 flex-col gap-4 rounded-tarjeta transition-colors ${
+            encima ? "border-2 border-dashed border-primary bg-violeta-2 p-3 dark:bg-violeta-12" : ""
           }`}
         >
           {encima ? (
@@ -204,14 +232,27 @@ export function SelectorGaleria({
             <p role="status" className="m-auto py-10 text-sm text-texto-2">
               {t.cargando}
             </p>
+          ) : (todas ?? []).length === 0 ? (
+            // Sin fotos: una sola zona ancha, en vez de un recuadro chico perdido y un texto suelto abajo
+            <button
+              type="button"
+              disabled={subiendo}
+              onClick={() => entrada.current?.click()}
+              className="flex min-h-48 w-full flex-col items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-linea bg-gris-50 p-6 text-center transition-colors hover:border-primary hover:bg-turquesa-3 disabled:opacity-60 dark:hover:bg-turquesa-12"
+            >
+              <Icon nombre="subir" className="size-7 text-teal-oscuro" />
+              <span className="font-medium text-teal-oscuro">{subiendo ? t.subiendo : t.arrastrar}</span>
+              <span className="max-w-sm text-sm text-texto-2">{t.vacia}</span>
+              <input ref={entrada} type="file" accept="image/*" multiple hidden onChange={subidas} aria-label={t.subir} />
+            </button>
           ) : (
-            <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+            <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
               <li>
                 <button
                   type="button"
                   disabled={subiendo}
                   onClick={() => entrada.current?.click()}
-                  className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-tarjeta border border-dashed border-linea bg-superficie p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-primary hover:bg-turquesa-3 dark:hover:bg-turquesa-12 disabled:opacity-60"
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-[18px] border-2 border-dashed border-linea bg-gris-50 p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-primary hover:bg-turquesa-3 dark:hover:bg-turquesa-12 disabled:opacity-60"
                 >
                   <Icon nombre="subir" className="size-6" />
                   {subiendo ? t.subiendo : fotos.length ? t.subir : t.arrastrar}
@@ -230,21 +271,21 @@ export function SelectorGaleria({
                       aria-pressed={onElegir ? marcada : undefined}
                       aria-label={t.foto(i + 1)}
                       onClick={() => alternar(f.ruta)}
-                      className={`relative block aspect-square w-full overflow-hidden rounded-tarjeta border bg-superficie transition-[border-color,box-shadow,opacity] ${
-                        marcada ? "border-primary" : "border-linea"
+                      className={`relative block aspect-square w-full overflow-hidden rounded-[18px] border bg-superficie transition-[border-color,box-shadow,opacity] ${
+                        marcada ? "border-primary ring-2 ring-primary" : "border-linea"
                       } ${onElegir && !puesta ? "hover:border-primary" : ""} ${puesta ? "opacity-50" : ""}`}
                     >
                       <Image src={urlFoto(f.ruta)} alt="" width={160} height={160} sizes="160px" className="size-full object-cover" />
                       {orden >= 0 && (
-                        <span className="absolute left-1.5 top-1.5 flex size-6 items-center justify-center rounded-tarjeta bg-teal-oscuro text-xs font-medium text-white">
+                        <span className="absolute left-2 top-2 flex size-6 items-center justify-center rounded-full bg-teal-oscuro text-xs font-medium text-white shadow-xs">
                           {orden + 1}
                         </span>
                       )}
                       {puesta && (
-                        <span className="absolute inset-x-0 bottom-0 bg-teal-oscuro/80 px-1 py-0.5 text-center text-[11px] font-medium text-white">{t.yaPuesta}</span>
+                        <span className="absolute bottom-2 left-2 rounded-full bg-teal-oscuro/85 px-2 py-0.5 text-[11px] font-medium text-white">{t.yaPuesta}</span>
                       )}
                       {!puesta && f.usos > 0 && (
-                        <span className="absolute inset-x-0 bottom-0 bg-black/55 px-1 py-0.5 text-center text-[11px] text-white">{t.enUso(f.usos)}</span>
+                        <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">{t.enUso(f.usos)}</span>
                       )}
                     </button>
                     {f.usos === 0 && !puesta && (
@@ -252,7 +293,7 @@ export function SelectorGaleria({
                         type="button"
                         aria-label={t.borrar(i + 1)}
                         onClick={() => borrar(f.ruta)}
-                        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-tarjeta border border-linea bg-white/95 text-error hover:bg-error-fondo md:opacity-0 md:transition-opacity md:focus:opacity-100 md:group-hover:opacity-100"
+                        className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full border border-linea bg-white/95 shadow-xs text-error hover:bg-error-fondo md:opacity-0 md:transition-opacity md:focus:opacity-100 md:group-hover:opacity-100"
                       >
                         <Icon nombre="x" className="size-4" strokeWidth={2.5} />
                       </button>
@@ -263,14 +304,28 @@ export function SelectorGaleria({
             </ul>
           )}
           {todas && todas.length > visibles && !encima && (
-            <BotonKora type="button" className="self-center" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
+            <BotonKora type="button" variante="secundario" className="self-center" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
               {t.verMas(todas.length - visibles)}
             </BotonKora>
           )}
-          {fotos?.length === 0 && !encima && <p className="text-center text-sm text-texto-2">{t.vacia}</p>}
         </div>
-        <div className="sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-3 border-t border-linea bg-superficie px-5 py-3">
-          <p className="text-sm text-texto-2">{onElegir ? t.elegidas(elegidas.length) : fotos ? t.cuantas(fotos.length) : ""}</p>
+        {aviso && (
+          <p role="status" className="text-sm font-medium text-teal">
+            {aviso}
+          </p>
+        )}
+        <div className="sticky bottom-0 -mx-5 -mb-5 flex flex-wrap items-center justify-between gap-3 border-t border-linea bg-superficie px-5 py-3">
+          <div className="flex min-w-0 flex-col gap-0.5">
+            {onElegir && <p className="text-sm text-texto-2">{t.elegidas(elegidas.length)}</p>}
+            {fotos && fotos.length > 0 && (
+              <p className="flex flex-wrap items-center gap-x-3 text-sm text-texto-2">
+                <span>{t.cuantasDe(fotos.length, MAXIMO_GALERIA)}</span>
+                <button type="button" disabled={limpiando} onClick={() => void limpiar()} className="font-medium text-teal underline disabled:opacity-60">
+                  {limpiando ? t.limpiando : t.limpiar}
+                </button>
+              </p>
+            )}
+          </div>
           {onElegir ? (
             <div className="flex items-center gap-2">
               <BotonKora type="button" variante="secundario" onClick={() => ventana.current?.close()}>

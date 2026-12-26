@@ -9,8 +9,9 @@ import { SelectorGaleria } from "@/components/ui/SelectorGaleria";
 import { urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
 import { MAXIMO_FOTOS } from "../limites";
-import { subirFotos } from "@/lib/subirFotos";
+import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
 
+import { RADIO_DENTRO, type RellenoDeTarjeta } from "@/components/ui/tarjeta";
 const t = textos.productos.fotos;
 const l = textos.productos.form.kori;
 
@@ -41,8 +42,12 @@ export function ZonaFotos({
   maximo = MAXIMO_FOTOS,
   conMiniaturas = true,
   variantesDe,
+  dentroDe = "p-4 md:p-5",
+  titulo,
 }: {
   negocioId: string;
+  /** El título de la zona cuando todavía no hay fotos (por ejemplo, en Varias fotos) */
+  titulo?: string;
   rutas: string[];
   onCambio: (rutas: string[]) => void;
   /** Solo donde Kora de verdad lee la foto y llena la ficha: así la zona no promete lo que no hace */
@@ -55,6 +60,8 @@ export function ZonaFotos({
   conMiniaturas?: boolean;
   /** Con variantes: a cuál(es) pertenece cada foto (por ruta). `texto` va debajo de la foto y `titulo` es el detalle al pasar el mouse */
   variantesDe?: Record<string, { texto: string; titulo: string }>;
+  /** El relleno de la tarjeta donde va la zona: su esquina sigue la de la tarjeta (el radio de afuera menos ese relleno) */
+  dentroDe?: RellenoDeTarjeta;
 }) {
   const id = useId();
   const camara = useRef<HTMLInputElement>(null);
@@ -73,8 +80,8 @@ export function ZonaFotos({
     setSubiendo(true);
     try {
       onCambio([...rutas, ...(await subirFotos(imagenes, negocioId))]);
-    } catch {
-      setError(t.errorSubir);
+    } catch (e) {
+      setError(e instanceof ErrorDeFoto ? e.message : t.errorSubir);
     } finally {
       setSubiendo(false);
     }
@@ -258,7 +265,7 @@ export function ZonaFotos({
         onDragLeave={() => setEncima(false)}
         onDrop={soltadas}
         className={`relative flex flex-col items-center gap-3 overflow-hidden border border-dashed text-center transition-colors duration-150 ${
-          compacto ? "rounded-2xl p-3 sm:flex-row sm:text-left" : "rounded-3xl p-5"
+          compacto ? `${RADIO_DENTRO[dentroDe]} p-3 sm:flex-row sm:text-left` : `${RADIO_DENTRO[dentroDe]} p-5`
         } ${encima ? "border-teal bg-ficha-celeste/40" : "border-linea/60 bg-gris-50"} ${rutas.length && !compacto ? "sm:flex-row sm:text-left" : ""}`}
       >
         {conKori && !compacto && (
@@ -276,7 +283,7 @@ export function ZonaFotos({
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {!compacto && (
             <>
-              <p className="text-base font-semibold leading-snug text-teal-oscuro">{rutas.length ? l.agregarOtra : conKori ? l.zonaTitulo : t.zonaTituloSimple}</p>
+              <p className="text-base font-semibold leading-snug text-teal-oscuro">{rutas.length ? l.agregarOtra : (titulo ?? (conKori ? l.zonaTitulo : t.zonaTituloSimple))}</p>
               {!rutas.length && <p className="text-sm text-texto-2">{conKori ? l.zonaTexto : t.zonaTextoSimple}</p>}
             </>
           )}

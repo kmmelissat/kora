@@ -1,27 +1,51 @@
-import { registrarEnGaleria } from "@/lib/galeria";
+import { contarGaleria, MAXIMO_GALERIA, registrarEnGaleria } from "@/lib/galeria";
 import { createClient } from "@/lib/supabase/client";
+import { textos } from "@/lib/textos";
 
-const LADO_MAXIMO = 1080;
-/** Calidad del webp de las fotos de producto: a 0.75 pesan cerca de la mitad que a 0.82 y casi no se nota en pantalla. */
-const CALIDAD = 0.75;
+/** Lo que pesa, como mucho, una foto de producto ya comprimida (el bucket rechaza más de 400 KB). */
+const PESO_MAXIMO = 150 * 1024;
+/**
+ * De la mejor calidad a la más ligera: se usa la primera que deje la foto en el peso máximo. Casi todas salen en el primer
+ * paso (1080 px, 0.75); una foto muy detallada baja de calidad y, si hace falta, de tamaño. Si ni el último alcanza, se sube igual.
+ */
+const PASOS = [
+  { lado: 1080, calidad: 0.75 },
+  { lado: 1080, calidad: 0.65 },
+  { lado: 1080, calidad: 0.55 },
+  { lado: 900, calidad: 0.55 },
+  { lado: 800, calidad: 0.5 },
+] as const;
+
+/** Un error con un mensaje que ya se puede mostrar tal cual (la galería llena, por ejemplo). */
+export class ErrorDeFoto extends Error {}
 
 // Reduce la foto antes de subir: el celular manda 4-8 MB y la vitrina no los necesita.
-async function comprimir(archivo: File, ladoMaximo = LADO_MAXIMO): Promise<Blob> {
+async function comprimir(archivo: File): Promise<Blob> {
   const imagen = await createImageBitmap(archivo);
-  const escala = Math.min(1, ladoMaximo / Math.max(imagen.width, imagen.height));
-  const lienzo = document.createElement("canvas");
-  lienzo.width = Math.round(imagen.width * escala);
-  lienzo.height = Math.round(imagen.height * escala);
-  lienzo.getContext("2d")!.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  imagen.close();
-  return new Promise((resolver, rechazar) =>
-    lienzo.toBlob((b) => (b ? resolver(b) : rechazar(new Error("No se pudo comprimir"))), "image/webp", CALIDAD),
-  );
+  try {
+    let blob: Blob | null = null;
+    for (const { lado, calidad } of PASOS) {
+      const escala = Math.min(1, lado / Math.max(imagen.width, imagen.height));
+      const lienzo = document.createElement("canvas");
+      lienzo.width = Math.round(imagen.width * escala);
+      lienzo.height = Math.round(imagen.height * escala);
+      lienzo.getContext("2d")!.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      blob = await new Promise<Blob | null>((resolver) => lienzo.toBlob(resolver, "image/webp", calidad));
+      if (!blob) throw new Error("No se pudo comprimir");
+      if (blob.size <= PESO_MAXIMO) break;
+    }
+    return blob!;
+  } finally {
+    imagen.close();
+  }
 }
 
 /** Comprime y sube las fotos. Devuelve las rutas dentro del bucket. */
 export async function subirFotos(archivos: File[], negocioId: string): Promise<string[]> {
   const supabase = createClient();
+  // Tope de la galería: así el espacio no crece sin fin. Sin la tabla (galeria.sql) no hay tope.
+  const guardadas = await contarGaleria(supabase, negocioId);
+  if (guardadas !== null && guardadas + archivos.length > MAXIMO_GALERIA) throw new ErrorDeFoto(textos.galeria.errorLlena(MAXIMO_GALERIA));
   const rutas: string[] = [];
   for (const archivo of archivos) {
     const ruta = `${negocioId}/${crypto.randomUUID()}.webp`;

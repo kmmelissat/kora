@@ -11,6 +11,7 @@
 ## Reglas de unificación (components/ui)
 
 - **Radios:** solo dos: `rounded-full` (botones, campos de una línea, opciones, chips) y `rounded-tarjeta` (24 px: tarjetas, ventanas, menús, texto largo y piezas chicas). No existe `rounded-campo`.
+- **Esquinas dentro de una tarjeta:** lo que va dentro de otra tarjeta lleva el radio de la de afuera menos el relleno de esa (24 px − 12 px = 12 px con `p-3`), así las esquinas quedan concéntricas y no chocan. `Card` y `estiloCard` lo hacen con `dentroDe="p-3 md:p-4"` (el relleno de la tarjeta de afuera); para lo que no es una tarjeta, `RADIO_DENTRO[relleno]` de `components/ui/tarjeta.ts`. Aplicado en la ficha de Nuevo producto (zona de fotos, cartel de Kori, línea de costo); falta revisar el resto de la app.
 - **Alturas:** control normal 48 px (`h-12`), chico 44 px (`h-11`). Campos y botones miden igual. Texto de campo: `text-base`.
 - **Color:** acción y selección en `primary` (violeta). Estados con las escalas (turquesa bien, celeste en camino, lima atención, violeta enviado, tinta cerrado, peligro cancelado). Sin nombres viejos (`teal`, `mango`, `rosa`, `ficha-*`, `chip-*`) en el panel.
 - **Bordes:** siempre `border-linea`; al enfocar, `border-primary`. Sin anillos ni halos.

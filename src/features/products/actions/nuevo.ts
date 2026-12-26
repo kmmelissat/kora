@@ -9,6 +9,8 @@ import { proveedorIA } from "@/features/ai/index";
 import { leerInfoExtra } from "../infoExtra";
 import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
+import { leerReceta } from "../receta";
+import { guardarReceta } from "../repositorioMateriales";
 import { leerFilas, validarFilas, type ErrorGrupo } from "../edicionGrupo";
 import { nombresDeOpciones } from "../variantes";
 import { fotosDeVariante, fotosSueltas } from "../fotosVariantes";
@@ -128,6 +130,10 @@ export async function nuevoProducto(
     const general = resultado.error === "sin_permiso" ? t.errorPermiso : t.errorGeneral;
     return { errores: { general }, valores };
   }
+  // Si lo hace por tanda, se guarda su receta: así Mis materiales puede actualizar el costo cuando cambie un precio.
+  // Falla sin avisar: el costo del producto ya quedó guardado y no depende de esto.
+  const receta = leerReceta(valores.receta);
+  if (receta) await guardarReceta(supabase, negocio.id, resultado.id, receta);
   await anotarCompra(supabase, negocio.id, valores[CAMPO_PAGO_COMPRA], plataDeCompra(costos, cantidad), nombre);
   revalidatePath("/", "layout");
   await rastrearServidor("producto_creado", negocio.usuarioId, { variantes: 1 });

@@ -6,7 +6,7 @@ import { MensajeError } from "@/components/ui/MensajeError";
 import { urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
 import { MAXIMO_FOTOS } from "../limites";
-import { subirFotos } from "@/lib/subirFotos";
+import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
 
 const t = textos.productos.fotos;
 
@@ -40,8 +40,8 @@ export function FotoInput({ negocioId, name, onCambio, maximo = MAXIMO_FOTOS, me
     setSubiendo(true);
     try {
       cambiar([...rutas, ...(await subirFotos(archivos, negocioId))]);
-    } catch {
-      setError(t.errorSubir);
+    } catch (e) {
+      setError(e instanceof ErrorDeFoto ? e.message : t.errorSubir);
     } finally {
       setSubiendo(false);
     }

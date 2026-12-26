@@ -6,8 +6,9 @@ import { textos } from "@/lib/textos";
 
 const t = textos.productos.form;
 
+/** Igual que `Field` y `Textarea` de components/ui (y que las listas desplegables): mismo radio, borde fino, sin sombra ni halo; al enfocar, borde violeta. */
 export const estiloCampo =
-  "h-12 w-full rounded-[14px] border border-linea bg-superficie px-4 text-base text-teal-oscuro shadow-xs transition-colors placeholder:text-texto-2/60 focus:border-teal focus:outline-none focus:ring-[3px] focus:ring-teal/20";
+  "h-12 w-full rounded-2xl border border-linea bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/60 focus:border-primary focus:outline-none";
 
 /** Lo que llenó Kora (resaltado suave) y lo que está escribiendo ahora (pulsa). */
 export const MARCA_KORI = "border-chip-texto-amarillo/40 bg-chip-amarillo/25";
@@ -139,25 +140,27 @@ export function Cantidad({
   onCambio,
   error,
   name = "cantidad",
+  etiqueta = t.cantidad,
 }: {
   valor: string;
   onCambio: (v: string) => void;
   error?: string;
   name?: string;
+  etiqueta?: string;
 }) {
   const id = useId();
   const n = Number(valor);
   const cambiar = (delta: number) => onCambio(String(Math.max(1, (Number.isInteger(n) ? n : 1) + delta)));
   return (
     <div className="flex flex-col gap-1.5">
-      <Etiqueta htmlFor={id}>{t.cantidad}</Etiqueta>
-      <div className="flex h-12 items-center rounded-[14px] border border-linea bg-superficie shadow-xs">
+      <Etiqueta htmlFor={id}>{etiqueta}</Etiqueta>
+      <div className="flex h-12 items-center overflow-hidden rounded-2xl border border-linea bg-superficie transition-colors focus-within:border-primary">
         <button
           type="button"
           onClick={() => cambiar(-1)}
           disabled={!(n > 1)}
           aria-label={t.cantidadMenos}
-          className="flex h-full w-12 items-center justify-center rounded-l-[13px] text-xl text-teal-oscuro hover:bg-gris-50 disabled:opacity-30"
+          className="flex h-full w-12 items-center justify-center text-xl text-teal-oscuro hover:bg-hover-claro disabled:opacity-30 dark:hover:bg-noche-4"
         >
           −
         </button>
@@ -175,7 +178,7 @@ export function Cantidad({
           type="button"
           onClick={() => cambiar(1)}
           aria-label={t.cantidadMas}
-          className="flex h-full w-12 items-center justify-center rounded-r-[13px] text-xl text-teal-oscuro hover:bg-gris-50"
+          className="flex h-full w-12 items-center justify-center text-xl text-teal-oscuro hover:bg-hover-claro dark:hover:bg-noche-4"
         >
           +
         </button>
