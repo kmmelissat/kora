@@ -50,7 +50,7 @@ export function CalendarioRango({
   return (
     <div className="w-full select-none">
       <div className="mb-2 flex items-center justify-between">
-        <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro">
+        <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-superficie-2 active:bg-superficie-3 hover:text-teal-oscuro">
           <Icon nombre="flecha" className="size-4 rotate-90" />
         </button>
         <p className="text-sm font-semibold capitalize" aria-live="polite">
@@ -61,7 +61,7 @@ export function CalendarioRango({
           onClick={() => mover(1)}
           disabled={!hayProximo}
           aria-label="Mes siguiente"
-          className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro disabled:opacity-30 disabled:hover:bg-transparent"
+          className="flex size-9 items-center justify-center rounded-tarjeta text-texto-2 hover:bg-superficie-2 active:bg-superficie-3 hover:text-teal-oscuro disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <Icon nombre="flecha" className="size-4 -rotate-90" />
         </button>

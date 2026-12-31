@@ -86,7 +86,7 @@ function Pastilla({ children, actual, href, panel }: { children: ReactNode; actu
       : "inline-flex max-w-full items-center gap-1 truncate text-base font-medium text-texto-2 hover:text-teal-oscuro"
     : actual
     ? `inline-flex max-w-full items-center gap-1 truncate rounded-full px-2.5 py-0.5 text-sm font-extrabold text-teal-oscuro ${panel ? "bg-teal-fondo" : "bg-chip-amarillo"}`
-    : `inline-flex max-w-full items-center gap-1 truncate rounded-full px-2.5 py-0.5 text-sm font-bold text-texto-2 ${panel ? "hover:bg-teal-fondo hover:text-teal-oscuro" : "hover:bg-gris-50 hover:text-teal-oscuro"}`;
+    : `inline-flex max-w-full items-center gap-1 truncate rounded-full px-2.5 py-0.5 text-sm font-bold text-texto-2 ${panel ? "hover:bg-teal-fondo hover:text-teal-oscuro" : "hover:bg-superficie-2 hover:text-teal-oscuro"}`;
   if (actual || !href) {
     return (
       <span aria-current={actual ? "page" : undefined} className={clase}>

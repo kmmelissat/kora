@@ -38,10 +38,10 @@ export function NuevaPromocion({ tipoInicial, productos, oferta }: { tipoInicial
           {TIPOS.map((x) => (
             <label
               key={x.tipo}
-              className="group flex cursor-pointer items-start gap-3 rounded-3xl border border-linea bg-superficie p-4 shadow-xs transition-colors hover:bg-gris-50 has-[:checked]:border-teal-oscuro has-[:checked]:ring-[3px] has-[:checked]:ring-teal/20 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-teal/30"
+              className="group flex cursor-pointer items-start gap-3 rounded-3xl border border-linea bg-superficie p-4 shadow-xs transition-colors hover:bg-superficie-2 has-[:checked]:border-teal-oscuro has-[:checked]:ring-[3px] has-[:checked]:ring-teal/20 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-teal/30"
             >
               <input type="radio" name="tipo" className="sr-only" checked={tipo === x.tipo} onChange={() => setTipo(x.tipo)} />
-              <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-[14px] ${FICHA[x.tipo]}`}>
+              <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${FICHA[x.tipo]}`}>
                 <Icon nombre={x.icono} className="size-5" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">

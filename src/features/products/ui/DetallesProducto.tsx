@@ -16,8 +16,8 @@ export function DetallesProducto({ filas, onCambio }: { filas: Detalle[]; onCamb
 
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend className="text-sm font-medium">{t.titulo}</legend>
-      <p className="-mt-1 text-sm text-texto-2">{t.ayuda}</p>
+      {/* El título y la línea de apoyo los pone la sección que lo contiene */}
+      <legend className="sr-only">{t.titulo}</legend>
       <input type="hidden" name="detalles" value={JSON.stringify(filas)} />
       <datalist id={`${id}-nombres`}>
         {t.sugeridos.map((n) => (
@@ -56,7 +56,7 @@ export function DetallesProducto({ filas, onCambio }: { filas: Detalle[]; onCamb
                 type="button"
                 onClick={() => onCambio(filas.filter((_, k) => k !== i))}
                 aria-label={t.quitar(i + 1)}
-                className="flex size-11 shrink-0 items-center justify-center rounded-[14px] text-texto-2 hover:bg-gris-100 hover:text-teal-oscuro"
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl text-texto-2 hover:bg-superficie-2 hover:text-teal-oscuro"
               >
                 <Icon nombre="x" />
               </button>

@@ -30,7 +30,7 @@ export function PageHeader({
             href={volver.href}
             aria-label={volver.etiqueta}
             title={volver.etiqueta}
-            className="mt-px flex size-8 max-md:size-11 shrink-0 items-center justify-center rounded-[10px] text-texto-2 transition-colors hover:bg-gris-100 hover:text-teal-oscuro"
+            className="mt-px flex size-8 max-md:size-11 shrink-0 items-center justify-center rounded-xl text-texto-2 transition-colors hover:bg-superficie-2 hover:text-teal-oscuro"
           >
             <Icon nombre="flecha" className="size-4 rotate-90" />
           </Link>

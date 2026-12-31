@@ -19,7 +19,7 @@ export function PantallaCaida({ error, retry }: { error?: unknown; retry: () => 
   const codigo = codigoDe(error);
 
   return (
-    <main className="flex min-h-dvh flex-col items-center bg-gris-50 px-4 py-8">
+    <main className="flex min-h-dvh flex-col items-center bg-superficie-2 px-4 py-8">
       <Link href="/" className="inline-flex items-center gap-2 self-start font-bold text-teal-oscuro sm:self-center">
         <img src="/kora/kori-moneda.svg" alt="" aria-hidden="true" className="size-9" />
         {textos.nombre}

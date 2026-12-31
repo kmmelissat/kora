@@ -170,3 +170,28 @@ export function estadoDesdeVariantes(
   const existentes = new Set(variantes.map((v) => v.etiqueta));
   return { ...sinQuitar, quitadas: combinaciones(sinQuitar).filter((c) => !existentes.has(c)) };
 }
+
+/**
+ * Reparte fotos entre las versiones: cada foto va a la combinación (o al diseño completo, si hay cruce) cuyo
+ * primer valor nombra. Solo llena las que todavía no tienen fotos, para no pisar lo que la persona ya eligió.
+ * Devuelve el estado nuevo y las etiquetas que tocó, para poder deshacerlo.
+ */
+export function repartirFotosPorValor(e: EstadoEditor, asignaciones: { ruta: string; valor: string | null }[]): { estado: EstadoEditor; tocadas: string[] } {
+  const porValor = new Map<string, string[]>();
+  for (const a of asignaciones) {
+    if (!a.valor) continue;
+    const k = a.valor.trim().toLowerCase();
+    porValor.set(k, [...(porValor.get(k) ?? []), a.ruta]);
+  }
+  const agrupa = seAgrupaPorPrimera(e);
+  const filas = { ...e.filas };
+  const tocadas: string[] = [];
+  for (const etiqueta of combinaciones(e)) {
+    const clave = (agrupa ? (partesDe(etiqueta)[0] ?? etiqueta) : etiqueta).toLowerCase();
+    const fotos = porValor.get(clave);
+    if (!fotos || filaDe(e, etiqueta).fotos.length) continue;
+    filas[etiqueta] = { ...filaDe(e, etiqueta), fotos };
+    tocadas.push(etiqueta);
+  }
+  return { estado: { ...e, filas }, tocadas };
+}

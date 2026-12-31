@@ -105,7 +105,7 @@ export function CerrarCajaForm({
         {cuadre && (
           <p
             aria-live="polite"
-            className={`rounded-xl p-3 text-sm font-medium ${cuadre.estado === "cuadra" ? "bg-chip-verde text-chip-texto-verde" : "bg-chip-amarillo text-chip-texto-amarillo"}`}
+            className={`rounded-xl p-3 text-sm font-medium ${cuadre.estado === "cuadra" ? "bg-estado-ok-fondo text-estado-ok-texto" : "bg-estado-aviso-fondo text-estado-aviso-texto"}`}
           >
             {cuadre.estado === "cuadra"
               ? t.cierre.cuadra

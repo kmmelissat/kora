@@ -50,8 +50,10 @@ export async function generateMetadata({
   if (!negocio || !p) return { title: t.titulo, robots: { index: false } };
   // Las variantes son casi la misma página: todas le dicen al buscador que la buena es la de menor código
   const canonica = `/c/${slug}/${codigoCanonico(p, todos)}`;
-  const titulo = `${nombreBase(p.nombre, p.variante)} · ${negocio.nombre}`;
+  // Lo que el negocio escribió para Google manda; si no, el nombre con la tienda y la descripción del producto
+  const titulo = p.seoTitulo || `${nombreBase(p.nombre, p.variante)} · ${negocio.nombre}`;
   const descripcion =
+    p.seoDescripcion ||
     p.descripcion?.trim() ||
     t.seo.descripcionProducto(
       nombreBase(p.nombre, p.variante),

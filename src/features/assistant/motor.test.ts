@@ -87,13 +87,14 @@ function montar(opciones: { productos?: ProductoAsistente[]; pedidos?: PedidoAsi
     deshacerAccion: vi.fn(async () => ({ ok: true as const, valor: "apartado de Chaqueta" })),
     ...opciones.puerto,
   };
-  const fichaBase: SalidaFoto = { nombre: "Producto", descripcion: "", categoria: null, marca: null, opciones: [], detalle: null, condicion: null, detalles: [], precio: null, costo: null, cantidad: null, variantes: [], opcionVariante: null };
+  const fichaBase: SalidaFoto = { nombre: "Producto", descripcion: "", categoria: null, marca: null, opciones: [], detalle: null, condicion: null, detalles: [], seoTitulo: null, seoDescripcion: null, estadoDetalle: null, precio: null, costo: null, cantidad: null, variantes: [], opcionVariante: null };
   const ia = (salida?: Partial<SalidaEntender> & Pick<SalidaEntender, "intencion">, foto?: Partial<SalidaFoto> | Error) => ({
     entenderMensaje: async () => ({ ...salidaVacia(salida?.intencion ?? "no_entiendo"), ...salida }),
     entenderFoto: async () => {
       if (foto instanceof Error) throw foto;
       return { ...fichaBase, ...foto };
     },
+    asignarFotosAVersiones: async () => ({ fotos: [] }),
     leerComprobante: async () => ({ esComprobante: false, monto: null, fecha: null, referencia: null }),
     responder: async () => "Respuesta de Kora",
   });
@@ -646,6 +647,7 @@ describe("la IA decide si es la respuesta", () => {
       entenderFoto: async () => {
         throw new Error("x");
       },
+      asignarFotosAVersiones: async () => { throw new Error("no se usa"); },
       leerComprobante: async () => {
         throw new Error("x");
       },
@@ -733,6 +735,7 @@ describe("cuando no se entiende", () => {
       entenderFoto: async () => {
         throw new Error("x");
       },
+      asignarFotosAVersiones: async () => { throw new Error("no se usa"); },
       leerComprobante: async () => {
         throw new Error("x");
       },
@@ -781,7 +784,7 @@ describe("cuando la IA duda", () => {
     const { puerto } = montar({ pedidos: [pedido(1, "Ana")] });
     await procesar(
       { mensajeId: "m1", texto: "hola" },
-      { ia: { entenderMensaje, entenderFoto: vi.fn(), leerComprobante: vi.fn(), responder: vi.fn() }, puerto, ahora },
+      { ia: { entenderMensaje, entenderFoto: vi.fn(), asignarFotosAVersiones: vi.fn(), leerComprobante: vi.fn(), responder: vi.fn() }, puerto, ahora },
     );
     expect(entenderMensaje).toHaveBeenCalledWith("hola", {
       productos: [
@@ -802,7 +805,7 @@ describe("cuando la IA duda", () => {
     ];
     await procesar(
       { mensajeId: "m1", texto: "¿y el mes pasado?", historial },
-      { ia: { entenderMensaje, entenderFoto: vi.fn(), leerComprobante: vi.fn(), responder: vi.fn() }, puerto, ahora },
+      { ia: { entenderMensaje, entenderFoto: vi.fn(), asignarFotosAVersiones: vi.fn(), leerComprobante: vi.fn(), responder: vi.fn() }, puerto, ahora },
     );
     expect(entenderMensaje).toHaveBeenCalledWith("¿y el mes pasado?", expect.objectContaining({ conversacion: historial }));
   });
@@ -872,7 +875,7 @@ describe("conversar", () => {
     const r = await procesar(
       { mensajeId: "m1", texto: "¿qué se vende más?" },
       {
-        ia: { entenderMensaje: async () => salidaVacia("conversar"), entenderFoto: vi.fn(), leerComprobante: vi.fn(), responder },
+        ia: { entenderMensaje: async () => salidaVacia("conversar"), entenderFoto: vi.fn(), asignarFotosAVersiones: vi.fn(), leerComprobante: vi.fn(), responder },
         puerto,
         ahora,
       },
@@ -891,7 +894,7 @@ describe("conversar", () => {
     const r = await procesar(
       { mensajeId: "m1", texto: "asdf" },
       {
-        ia: { entenderMensaje: async () => salidaVacia("no_entiendo"), entenderFoto: vi.fn(), leerComprobante: vi.fn(), responder },
+        ia: { entenderMensaje: async () => salidaVacia("no_entiendo"), entenderFoto: vi.fn(), asignarFotosAVersiones: vi.fn(), leerComprobante: vi.fn(), responder },
         puerto,
         ahora,
       },
@@ -907,6 +910,7 @@ describe("conversar", () => {
         ia: {
           entenderMensaje: async () => salidaVacia("conversar"),
           entenderFoto: vi.fn(),
+          asignarFotosAVersiones: vi.fn(),
           leerComprobante: vi.fn(),
           responder: vi.fn(async () => {
             throw new Error("caída");

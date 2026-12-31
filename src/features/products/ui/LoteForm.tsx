@@ -7,6 +7,8 @@ import { BotonKora } from "@/components/ui/BotonesKora";
 import { Card } from "@/components/ui/Card";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
 import { Icon } from "@/components/ui/Icon";
+import { Interruptor } from "@/components/ui/Interruptor";
+import { StatusChip } from "@/components/ui/StatusChip";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { ListaDesplegable } from "@/components/ui/ListaDesplegable";
 import { RUBROS } from "@/features/catalog/rubros";
@@ -71,6 +73,9 @@ export function LoteForm({
   const sinPrecio = preciosFinales.some((p) => p === null);
   const sinNombre = rutas.filter((r) => !nombres[r]?.trim()).length;
   const listo = rutas.length > 0 && sinNombre === 0 && !sinPrecio;
+  const [visibleEnTienda, setVisibleEnTienda] = useState(true);
+  const filaLista = (ruta: string, i: number) => Boolean(nombres[ruta]?.trim()) && preciosFinales[i] !== null;
+  const listosN = rutas.filter((r, i) => filaLista(r, i)).length;
 
   // Lo que costó la compra, repartido entre las piezas
   const montos: MontosPorRubro = {};
@@ -137,7 +142,7 @@ export function LoteForm({
       <div className={`grid w-full gap-4 ${rutas.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start" : "max-w-3xl"}`}>
         <div className="flex min-w-0 flex-col gap-4">
         <Card className="flex flex-col gap-4">
-          <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={setRutas} maximo={MAXIMO_LOTE} conMiniaturas={false} titulo={t.zonaTitulo} compacto={rutas.length > 0} />
+          <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={setRutas} maximo={MAXIMO_LOTE} conMiniaturas={false} titulo={t.zonaTitulo} compacto={rutas.length > 0} recortar={false} />
           {rutas.length === 0 && <p className="text-center text-sm text-texto-2">{t.ayudaVacio(MAXIMO_LOTE)}</p>}
           {rutas.length > 0 && (
             <p role="status" className="flex items-center gap-2 text-sm text-texto-2">
@@ -157,6 +162,23 @@ export function LoteForm({
             {/* Una fila por foto: lo que se escribe es poco (nombre, precio, unidades), así que no necesita una tarjeta cada una */}
             <Card className="flex flex-col gap-1">
               <EncabezadoTarjeta icono="productos" color="celeste" titulo={t.piezasTitulo} ayuda={t.piezasAyuda} />
+              <div className="mt-3 grid grid-cols-1 gap-4 border-b border-linea pb-5 md:grid-cols-2">
+                <CampoDinero etiqueta={t.compra.precioTodas} name="precio" placeholder={t.precioPlaceholder} value={precio} onChange={(ev) => setPrecio(ev.target.value)} />
+                <SelectorCategoria etiqueta={t.categoriaTodas} valor={categoria} onCambio={setCategoria} />
+                <fieldset className="flex flex-col">
+                  <legend className="mb-1.5 text-sm font-medium">{f.condicion}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {(["nuevo", "usado"] as const).map((c) => (
+                      <OpcionRadio key={c} name="condicion" value={c} defaultChecked={c === "nuevo"} titulo={f[c]} />
+                    ))}
+                  </div>
+                  <p className="mt-1 text-sm text-texto-2">{t.detallesAyuda}</p>
+                </fieldset>
+                              <div className="flex flex-col justify-end md:col-span-2">
+                  <input type="hidden" name="visible_en_tienda" value={visibleEnTienda ? "1" : "0"} />
+                  <Interruptor titulo={f.tienda.mostrar} ayuda={visibleEnTienda ? f.tienda.mostrarAyuda : f.tienda.ocultoAyuda} activo={visibleEnTienda} onCambio={setVisibleEnTienda} />
+                </div>
+              </div>
               <ul className="mt-2 flex flex-col">
                 {rutas.map((ruta, i) => {
                   const costo = costoUnitario(porUnidad[i]);
@@ -204,7 +226,7 @@ export function LoteForm({
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <div className="w-full sm:w-64">
+                          <div className="w-full sm:w-80">
                             <ListaDesplegable
                               variante="compacto"
                               valor={categorias[ruta] ?? ""}
@@ -213,11 +235,15 @@ export function LoteForm({
                               placeholder={t.categoriaPieza}
                             />
                           </div>
+                          <StatusChip
+                            estado={filaLista(ruta, i) ? "disponible" : "pendiente"}
+                            texto={filaLista(ruta, i) ? t.filaLista : !nombres[ruta]?.trim() ? t.filaFaltaNombre : t.filaFaltaPrecio}
+                          />
                           {modoCosto === "cada" && propios[i] === null && (
-                            <span className="rounded-full bg-lima-5 px-3 py-1 text-xs font-semibold text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.sinCosto}</span>
+                            <span className="rounded-full bg-estado-aviso-fondo px-3 py-1 text-xs font-semibold text-estado-aviso-texto  ">{t.sinCosto}</span>
                           )}
                           {costo !== null && (
-                            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${gana !== null && gana < 0 ? "bg-error-fondo text-error" : "bg-turquesa-3 text-turquesa-11"}`}>
+                            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${gana !== null && gana < 0 ? "bg-estado-error-fondo text-estado-error-texto" : "bg-estado-ok-fondo text-estado-ok-texto"}`}>
                               {gana === null ? t.costaCada(formatearDolares(costo)) : t.costaYGana(formatearDolares(costo), formatearDolares(gana))}
                             </span>
                           )}
@@ -227,7 +253,7 @@ export function LoteForm({
                         type="button"
                         aria-label={t.quitarPieza(i + 1)}
                         onClick={() => quitar(ruta)}
-                        className="flex size-9 shrink-0 items-center justify-center rounded-full text-texto-2 transition-colors hover:bg-hover-claro dark:hover:bg-noche-4"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-full text-texto-2 transition-colors hover:bg-superficie-2 active:bg-superficie-3"
                       >
                         <Icon nombre="x" className="size-4" />
                       </button>
@@ -235,20 +261,7 @@ export function LoteForm({
                   );
                 })}
               </ul>
-              {sinCostoPropio > 0 && <p className="mt-2 rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.piezasSinCosto(sinCostoPropio)}</p>}
-              <div className="mt-2 grid grid-cols-1 gap-4 border-t border-linea pt-4 md:grid-cols-2">
-                <CampoDinero etiqueta={t.compra.precioTodas} name="precio" placeholder={t.precioPlaceholder} value={precio} onChange={(ev) => setPrecio(ev.target.value)} />
-                <SelectorCategoria etiqueta={t.categoriaTodas} valor={categoria} onCambio={setCategoria} />
-                <fieldset className="flex flex-col">
-                  <legend className="mb-1.5 text-sm font-medium">{f.condicion}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {(["nuevo", "usado"] as const).map((c) => (
-                      <OpcionRadio key={c} name="condicion" value={c} defaultChecked={c === "nuevo"} titulo={f[c]} />
-                    ))}
-                  </div>
-                  <p className="mt-1 text-sm text-texto-2">{t.detallesAyuda}</p>
-                </fieldset>
-              </div>
+              {sinCostoPropio > 0 && <p className="mt-2 rounded-xl px-3 py-2 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">{t.piezasSinCosto(sinCostoPropio)}</p>}
             </Card>
             </>
           )}
@@ -291,7 +304,7 @@ export function LoteForm({
                     {ganancia !== null ? (
                       <p className="flex flex-wrap items-baseline gap-x-2">
                         <span className="text-sm text-texto-2">{t.gananciaLote}</span>
-                        <strong className={`text-xl tabular-nums ${ganancia < 0 ? "text-error" : "text-turquesa-11"}`}>{formatearDolares(ganancia)}</strong>
+                        <strong className={`text-xl tabular-nums ${ganancia < 0 ? "text-error" : "text-estado-ok-texto"}`}>{formatearDolares(ganancia)}</strong>
                       </p>
                     ) : (
                       <p className="text-sm text-texto-2">{t.sinGanancia}</p>
@@ -302,6 +315,9 @@ export function LoteForm({
             </Card>
             <MensajeError>{estado.error}</MensajeError>
             <div className="flex flex-col gap-3">
+              <p role="status" className="text-sm font-medium">
+                {t.resumen(listosN, rutas.length - listosN)}
+              </p>
               {!listo && (
                 <p className="text-sm text-texto-2" aria-live="polite">
                   {sinNombre > 0 ? t.nombresFaltan(sinNombre) : t.errorSinPrecio}

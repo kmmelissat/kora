@@ -21,7 +21,7 @@ export function CopiarGuia({ guia, paquetera }: { guia: string; paquetera: strin
   }
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-3xl border border-linea bg-gris-50 p-4">
+    <div className="flex items-center justify-between gap-3 rounded-3xl border border-linea bg-superficie-2 p-4">
       <div className="min-w-0">
         <p className="text-sm font-medium text-texto-2">{paquetera ? t.guiaDe(paquetera) : t.guia}</p>
         <p className="break-all font-logo text-2xl font-semibold tracking-wide">{guia}</p>

@@ -15,19 +15,19 @@ const GRUPOS: { titulo: string; opciones: Opcion[] }[] = [
   {
     titulo: textos.ajustes.grupos.negocio,
     opciones: [
-      { href: "/ajustes/resenas", icono: "estrella", tono: "bg-chip-amarillo", titulo: textos.resenas.enlace, texto: textos.resenas.enlaceTexto },
-      { href: "/ajustes/equipo", icono: "clientes", tono: "bg-teal-fondo", titulo: textos.equipo.enlace, texto: textos.equipo.enlaceTexto, soloDuena: true },
-      { href: "/ajustes/exportar", icono: "subir", tono: "bg-teal-fondo", titulo: textos.exportar.enlace, texto: textos.exportar.enlaceTexto, soloGestion: true },
+      { href: "/ajustes/resenas", icono: "estrella", tono: "bg-superficie-2 text-texto", titulo: textos.resenas.enlace, texto: textos.resenas.enlaceTexto },
+      { href: "/ajustes/equipo", icono: "clientes", tono: "bg-superficie-2 text-texto", titulo: textos.equipo.enlace, texto: textos.equipo.enlaceTexto, soloDuena: true },
+      { href: "/ajustes/exportar", icono: "subir", tono: "bg-superficie-2 text-texto", titulo: textos.exportar.enlace, texto: textos.exportar.enlaceTexto, soloGestion: true },
     ],
   },
   {
     titulo: textos.ajustes.grupos.ayuda,
-    opciones: [{ href: textos.ayuda.ruta, icono: "info", tono: "bg-chip-amarillo", titulo: textos.ayuda.enlace, texto: textos.ayuda.enlaceTexto }],
+    opciones: [{ href: textos.ayuda.ruta, icono: "info", tono: "bg-superficie-2 text-texto", titulo: textos.ayuda.enlace, texto: textos.ayuda.enlaceTexto }],
   },
 ];
 
 const TARJETA_OPCION =
-  "group flex min-h-20 items-center gap-4 rounded-[20px] border border-linea bg-superficie p-4 transition-[transform,box-shadow] duration-150 ease-out  ";
+  "group flex min-h-20 items-center gap-4 rounded-tarjeta border border-linea bg-superficie p-4 transition-[border-color,box-shadow,transform] duration-[120ms] ease-kora hover:border-linea-fuerte hover:shadow-menu active:scale-[0.995]";
 
 export default async function Page() {
   const { negocio } = await negocioActual();
@@ -40,16 +40,16 @@ export default async function Page() {
         {esDuena && (
           <Link
             href="/ajustes/tienda"
-            className="group flex min-h-24 items-center gap-4 rounded-[20px] border border-linea bg-chip-amarillo p-5 shadow-xs transition-[transform,box-shadow] duration-150 ease-out  "
+            className={TARJETA_OPCION}
           >
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-linea bg-superficie text-teal-oscuro">
-              <Icon nombre="tienda" className="size-7" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-estado-accion-fondo text-estado-accion-texto">
+              <Icon nombre="tienda" className="size-6" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-lg font-bold">{textos.ajustes.tienda.enlace}</span>
-              <span className="text-sm text-teal-oscuro/80">{textos.ajustes.tienda.enlaceTexto}</span>
+              <span className="font-semibold">{textos.ajustes.tienda.enlace}</span>
+              <span className="text-sm text-texto-2">{textos.ajustes.tienda.enlaceTexto}</span>
             </span>
-            <Icon nombre="diagonal" className="size-5 shrink-0 text-teal-oscuro" />
+            <Icon nombre="diagonal" className="size-5 shrink-0 text-texto-2 transition-colors group-hover:text-texto" />
           </Link>
         )}
         {GRUPOS.map((g) => {
@@ -65,14 +65,14 @@ export default async function Page() {
                   // Si una tarjeta queda sola en su fila, ocupa las dos columnas en vez de dejar un hueco
                   <li key={o.href} className="md:last:odd:col-span-2">
                     <Link href={o.href} className={TARJETA_OPCION}>
-                      <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl border border-linea text-teal-oscuro ${o.tono}`}>
+                      <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${o.tono}`}>
                         <Icon nombre={o.icono} className="size-6" />
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="font-bold">{o.titulo}</span>
+                        <span className="font-semibold">{o.titulo}</span>
                         <span className="text-sm text-texto-2">{o.texto}</span>
                       </span>
-                      <Icon nombre="diagonal" className="size-5 shrink-0 text-texto-2 transition-colors group-hover:text-teal-oscuro" />
+                      <Icon nombre="diagonal" className="size-5 shrink-0 text-texto-2 transition-colors group-hover:text-texto" />
                     </Link>
                   </li>
                 ))}

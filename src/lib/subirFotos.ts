@@ -20,16 +20,28 @@ const PASOS = [
 export class ErrorDeFoto extends Error {}
 
 // Reduce la foto antes de subir: el celular manda 4-8 MB y la vitrina no los necesita.
-async function comprimir(archivo: File): Promise<Blob> {
+// Con `cuadrada`, una foto que no es cuadrada queda entera en un cuadrado con el resto en blanco: las fotos de la tienda son siempre 1:1.
+async function comprimir(archivo: File, cuadrada: boolean): Promise<Blob> {
   const imagen = await createImageBitmap(archivo);
   try {
     let blob: Blob | null = null;
     for (const { lado, calidad } of PASOS) {
       const escala = Math.min(1, lado / Math.max(imagen.width, imagen.height));
       const lienzo = document.createElement("canvas");
-      lienzo.width = Math.round(imagen.width * escala);
-      lienzo.height = Math.round(imagen.height * escala);
-      lienzo.getContext("2d")!.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      const ancho = Math.round(imagen.width * escala);
+      const alto = Math.round(imagen.height * escala);
+      const ctx = lienzo.getContext("2d")!;
+      if (cuadrada && ancho !== alto) {
+        const lado = Math.max(ancho, alto);
+        lienzo.width = lienzo.height = lado;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, lado, lado);
+        ctx.drawImage(imagen, Math.round((lado - ancho) / 2), Math.round((lado - alto) / 2), ancho, alto);
+      } else {
+        lienzo.width = ancho;
+        lienzo.height = alto;
+        ctx.drawImage(imagen, 0, 0, ancho, alto);
+      }
       blob = await new Promise<Blob | null>((resolver) => lienzo.toBlob(resolver, "image/webp", calidad));
       if (!blob) throw new Error("No se pudo comprimir");
       if (blob.size <= PESO_MAXIMO) break;
@@ -40,8 +52,11 @@ async function comprimir(archivo: File): Promise<Blob> {
   }
 }
 
-/** Comprime y sube las fotos. Devuelve las rutas dentro del bucket. */
-export async function subirFotos(archivos: File[], negocioId: string): Promise<string[]> {
+/**
+ * Comprime y sube las fotos. Devuelve las rutas dentro del bucket. Las fotos de producto quedan cuadradas (ver `comprimir`);
+ * `cuadrada: false` es para lo que no es una foto de producto, como la foto que se le manda al asistente.
+ */
+export async function subirFotos(archivos: File[], negocioId: string, { cuadrada = true }: { cuadrada?: boolean } = {}): Promise<string[]> {
   const supabase = createClient();
   // Tope de la galería: así el espacio no crece sin fin. Sin la tabla (galeria.sql) no hay tope.
   const guardadas = await contarGaleria(supabase, negocioId);
@@ -51,7 +66,7 @@ export async function subirFotos(archivos: File[], negocioId: string): Promise<s
     const ruta = `${negocioId}/${crypto.randomUUID()}.webp`;
     const { error } = await supabase.storage
       .from("productos")
-      .upload(ruta, await comprimir(archivo), { contentType: "image/webp" });
+      .upload(ruta, await comprimir(archivo, cuadrada), { contentType: "image/webp" });
     if (error) throw error;
     rutas.push(ruta);
   }

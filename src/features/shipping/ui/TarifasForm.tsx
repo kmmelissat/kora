@@ -34,7 +34,7 @@ function Dolares({ id, name, value, onChange, placeholder, className }: { id: st
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(limpiarSiNumero(e.target.value, "decimal"))}
-        className="h-11 w-full rounded-[14px] border border-linea bg-superficie pl-7 pr-3 text-right text-base font-semibold tabular-nums focus:border-teal"
+        className="h-11 w-full rounded-xl border border-linea bg-superficie pl-7 pr-3 text-right text-base font-semibold tabular-nums focus:border-teal"
       />
     </span>
   );
@@ -52,7 +52,7 @@ function Quien() {
           key={o.clave}
           className={`flex items-start gap-3 ${o.disponible ? "" : "opacity-70"}`}
         >
-          <span className={`flex size-10 shrink-0 items-center justify-center rounded-[12px] text-teal-oscuro ${o.disponible ? "bg-ficha-celeste" : "bg-gris-100"}`}>
+          <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-teal-oscuro ${o.disponible ? "bg-ficha-celeste" : "bg-superficie-3"}`}>
             <Icon nombre={o.icono} className="size-5" />
           </span>
           <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -60,8 +60,8 @@ function Quien() {
             <span className="text-sm text-texto-2">{o.texto}</span>
           </span>
           <span
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full px-4 text-sm font-bold ${
-              o.disponible ? "bg-teal text-white" : "border border-linea bg-gris-100 text-texto-2"
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 self-center rounded-lg px-4 text-sm font-bold ${
+              o.disponible ? "bg-teal text-white" : "border border-linea bg-superficie-3 text-texto-2"
             }`}
           >
             {o.disponible && <Icon nombre="check" className="size-4" />}
@@ -116,11 +116,11 @@ export function TarifasForm({ tarifas }: { tarifas: Tarifas }) {
   return (
     <form action={accion} className="flex min-w-0 flex-1 flex-col gap-4">
       <Seccion id="envios">
-        <Bloque titulo={t.quienTitulo} texto={t.quienTexto} tono="celeste">
+        <Bloque titulo={t.quienTitulo} texto={t.quienTexto}>
           <Quien />
         </Bloque>
 
-        <Bloque titulo={t.retiroTitulo} texto={t.retiroTexto} tono="rosa">
+        <Bloque titulo={t.retiroTitulo} texto={t.retiroTexto}>
           {/* Sin dirección no hay retiro: el interruptor apagado manda la dirección vacía, pero lo escrito se queda por si lo prendes de nuevo */}
           <input type="hidden" name="retiro" value={recoger ? retiro : ""} />
           <Interruptor titulo={t.retiroInterruptor} ayuda={t.retiroInterruptorAyuda} activo={recoger} onCambio={setRecoger} />
@@ -146,11 +146,11 @@ export function TarifasForm({ tarifas }: { tarifas: Tarifas }) {
           )}
         </Bloque>
 
-        <Bloque titulo={t.zonas.titulo} texto={t.zonas.texto} tono="limon">
+        <Bloque titulo={t.zonas.titulo} texto={t.zonas.texto}>
           <ZonasEntregaInput todo={todo} onTodo={setTodo} marcadas={marcadas} onMarcadas={setMarcadas} />
         </Bloque>
 
-        <Bloque titulo={t.tarifasTitulo} texto={t.tarifasTexto} tono="mango">
+        <Bloque titulo={t.tarifasTitulo} texto={t.tarifasTexto}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 flex-col gap-0.5">
               <label htmlFor="tarifa-defecto" className="text-base font-bold">
@@ -173,7 +173,7 @@ export function TarifasForm({ tarifas }: { tarifas: Tarifas }) {
                   <div
                     key={d}
                     className={`${visibles.includes(d) ? "flex" : "hidden"} items-center justify-between gap-3 rounded-xl border px-3 py-2 ${
-                      propia ? "border-teal-oscuro bg-teal-fondo" : "border-transparent bg-gris-100/50"
+                      propia ? "border-teal-oscuro bg-teal-fondo" : "border-transparent bg-superficie-3/50"
                     }`}
                   >
                     <label htmlFor={`tarifa-${i}`} className="min-w-0 truncate text-sm font-semibold">

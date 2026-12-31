@@ -1,5 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import { limpiarSiNumero } from "@/lib/entrada";
+import { CAMPO, ERROR_CAMPO, ETIQUETA_CAMPO } from "./camposKora";
 import { Sugerido } from "./Sugerido";
 
 type Props = { etiqueta: string; error?: string; sugerido?: boolean; etiquetaOculta?: boolean } & ComponentProps<"input">;
@@ -9,7 +10,7 @@ export function Field({ etiqueta, error, sugerido, etiquetaOculta, className = "
   const errorId = `${id}-error`;
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className={etiquetaOculta ? "sr-only" : "text-sm font-medium"}>
+      <label htmlFor={id} className={etiquetaOculta ? "sr-only" : ETIQUETA_CAMPO}>
         {etiqueta}
         {sugerido && <Sugerido />}
       </label>
@@ -17,7 +18,7 @@ export function Field({ etiqueta, error, sugerido, etiquetaOculta, className = "
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`h-12 rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/80 focus:border-primary focus:outline-none ${className}`}
+        className={`${CAMPO} ${className}`}
         {...props}
         onChange={(e) => {
           e.target.value = limpiarSiNumero(e.target.value, props.inputMode, props.type);
@@ -25,7 +26,7 @@ export function Field({ etiqueta, error, sugerido, etiquetaOculta, className = "
         }}
       />
       {error && (
-        <p id={errorId} className="text-base text-error">
+        <p id={errorId} className={ERROR_CAMPO}>
           {error}
         </p>
       )}

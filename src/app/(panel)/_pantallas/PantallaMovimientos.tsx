@@ -312,12 +312,6 @@ export async function PantallaMovimientos({
                     valor: v,
                     etiqueta: t.tipos[v],
                     href: enlace({ tipo: v, pagina: 1 }),
-                    punto:
-                      v === "entrada"
-                        ? "bg-turquesa-9"
-                        : v === "salida"
-                          ? "bg-violeta-9"
-                          : undefined,
                   }))}
                 />
                 <p className="text-sm text-texto-2">{rango}</p>

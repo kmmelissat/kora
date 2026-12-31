@@ -77,7 +77,7 @@ export function CobroPedido({
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className={`grid size-8 shrink-0 place-items-center rounded-[10px] text-teal-oscuro ${saldo === 0 && total > 0 ? "bg-ficha-verde" : "bg-ficha-amarillo"}`}
+          className={`grid size-8 shrink-0 place-items-center rounded-xl text-teal-oscuro ${saldo === 0 && total > 0 ? "bg-ficha-verde" : "bg-ficha-amarillo"}`}
         >
           <Icon
             nombre={saldo === 0 && total > 0 ? "check" : "moneda"}
@@ -89,7 +89,7 @@ export function CobroPedido({
         </h2>
         {abierto && total > 0 && (
           <span
-            className={`rounded-lg border px-2.5 py-0.5 text-xs font-medium ${saldo === 0 ? "border-linea bg-chip-verde text-chip-texto-verde" : "border-linea bg-chip-amarillo text-chip-texto-amarillo"}`}
+            className={`rounded-lg border px-2.5 py-0.5 text-xs font-medium ${saldo === 0 ? "border-linea bg-estado-ok-fondo text-estado-ok-texto" : "border-linea bg-estado-aviso-fondo text-estado-aviso-texto"}`}
           >
             {saldo === 0 ? t.chipPagado : t.chipSaldo}
           </span>
@@ -125,7 +125,7 @@ export function CobroPedido({
 
       {/* Contra entrega: el cobro llega al entregar, así que el mensaje de cobro no aplica */}
       {alEntregar && (
-        <div className="flex flex-col gap-1 rounded-[14px] border border-linea bg-chip-amarillo p-3 text-chip-texto-amarillo md:px-4">
+        <div className="flex flex-col gap-1 rounded-xl border border-linea bg-chip-amarillo p-3 text-chip-texto-amarillo md:px-4">
           <p className="font-semibold">
             {t.contraEntregaCobro(formatearDolares(saldo))}
           </p>
@@ -154,7 +154,7 @@ export function CobroPedido({
       {/* key: al registrar un pago cambia el saldo y el formulario arranca limpio */}
       {puedeCobrar &&
         (alEntregar ? (
-          <details className="rounded-[14px] border border-linea">
+          <details className="rounded-xl border border-linea">
             <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-semibold">
               {t.abonoAdelantado}
             </summary>

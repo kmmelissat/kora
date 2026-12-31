@@ -74,7 +74,7 @@ export function LoQueTeDeja({ productos, hrefCosto }: { productos: Producto[]; h
       {solo && solo.costoUnitario !== null && solo.costoUnitario !== undefined && (
         <details className="mt-1">
           <summary className="cursor-pointer text-teal-oscuro">{t.verCosto}</summary>
-          <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1 rounded-2xl bg-gris-50 p-3">
+          <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1 rounded-2xl bg-superficie-2 p-3">
             {rubros.map(([tipo, monto]) => (
               <div key={tipo} className="contents">
                 <dt>{t.desglose[tipo]}</dt>

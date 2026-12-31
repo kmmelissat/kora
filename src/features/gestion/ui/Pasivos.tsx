@@ -113,7 +113,7 @@ function QuitarPasivo({ id, cerrar }: { id: string; cerrar: () => void }) {
             else cerrar();
           });
         }}
-        className="inline-flex h-10 items-center rounded-[12px] px-3 text-sm font-semibold text-chip-texto-rojo hover:bg-chip-rojo/30 disabled:opacity-50"
+        className="inline-flex h-10 items-center rounded-xl px-3 text-sm font-semibold text-chip-texto-rojo hover:bg-chip-rojo/30 disabled:opacity-50"
       >
         {t.quitar}
       </button>
@@ -216,7 +216,7 @@ function FormPasivo({
         </fieldset>
       )}
 
-      <fieldset className="flex flex-col gap-3 rounded-2xl bg-gris-50 p-4">
+      <fieldset className="flex flex-col gap-3 rounded-2xl bg-superficie-2 p-4">
         <legend className="px-1 text-sm font-semibold">{t.cuotaTitulo}</legend>
         <p className="text-sm text-texto-2">{t.cuotaAyudaForm}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

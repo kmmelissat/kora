@@ -13,6 +13,7 @@ import { listarAvisosDeStock, listarGrupo, obtenerProducto, pedidosDeProducto, t
 import { resumenFicha } from "@/features/products/resumenFicha";
 import { AccionesProducto } from "@/features/products/ui/AccionesProducto";
 import { AvisoCreado } from "@/features/products/ui/AvisoCreado";
+import { BannerCreado } from "@/features/products/ui/BannerCreado";
 import { AvisosDeStock } from "@/features/products/ui/AvisosDeStock";
 import { BorrarProducto } from "@/features/products/ui/BorrarProducto";
 import { EncabezadoTarjeta } from "@/components/ui/EncabezadoTarjeta";
@@ -41,7 +42,7 @@ export const metadata: Metadata = { title: t.titulo };
 export default function ProductoPage({ params, searchParams }: PageProps<"/productos/[codigo]">) {
   return (
     <>
-      <AvisoCreado />
+      <AvisoCreado omitirCreado />
       <Detalle params={params} searchParams={searchParams} />
     </>
   );
@@ -50,7 +51,7 @@ export default function ProductoPage({ params, searchParams }: PageProps<"/produ
 async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[codigo]">, "params" | "searchParams">) {
   const codigo = Number((await params).codigo);
   if (!Number.isInteger(codigo)) notFound();
-  const { variante } = await searchParams;
+  const { variante, creado } = await searchParams;
   const elegida = typeof variante === "string" ? Number(variante) : null;
 
   const { supabase, negocio } = await negocioActual();
@@ -92,17 +93,18 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
   const etiquetas = [p.categoria, p.marca, p.condicion === "usado" ? t.form.usado : t.form.nuevo].filter((x): x is string => !!x);
   const sumaVariantes = variantes.map((v) => ({ codigo: v.codigo, etiqueta: v.variante ?? v.nombre }));
   const d = t.detalle;
+  const d2 = t.form.estados.creado;
 
   const estado = estadoVisible(p, negocio.umbralPocoStock);
   const chipEstado =
     r.disponibles === 0 && r.vendidas > 0 && r.apartadas === 0
-      ? { texto: d.estadoVendido, clase: "bg-chip-celeste text-chip-texto-celeste" }
+      ? { texto: d.estadoVendido, clase: "bg-estado-neutro-fondo text-estado-neutro-texto" }
       : r.disponibles === 0
         ? { texto: t.lista.agotado, clase: "bg-chip-rojo text-chip-texto-rojo" }
         : estado === "poco_stock"
-          ? { texto: textos.productos.pocoStock, clase: "bg-chip-amarillo text-chip-texto-amarillo" }
-          : { texto: d.estadoDisponible, clase: "bg-chip-verde text-chip-texto-verde" };
-  const chips = [chipEstado, ...etiquetas.map((texto) => ({ texto, clase: "bg-gris-100 text-texto-2" }))];
+          ? { texto: textos.productos.pocoStock, clase: "bg-estado-aviso-fondo text-estado-aviso-texto" }
+          : { texto: d.estadoDisponible, clase: "bg-estado-ok-fondo text-estado-ok-texto" };
+  const chips = [chipEstado, ...etiquetas.map((texto) => ({ texto, clase: "bg-superficie-3 text-texto-2" }))];
 
   const avisosFranja = [
     avisos.length > 0 ? d.esperanAviso(avisos.length) : null,
@@ -162,6 +164,16 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
 
   return (
     <div className="flex flex-col gap-5">
+      {/* Recién guardado: dice qué sigue y qué le falta. La señal viaja en la dirección (?creado=nombre) */}
+      {typeof creado === "string" && creado && negocio.puedeGestionar && (
+        <BannerCreado
+          nombre={creado}
+          enlace={negocio.slug && negocio.vitrinaActiva ? `/c/${negocio.slug}/${p.codigo}` : null}
+          editarHref={ruta(`/productos/${p.codigo}/editar`)}
+          faltaCosto={(general ? variantes : [p]).some((x) => x.costoUnitario === null)}
+          faltan={[...(fotos.length === 0 ? [d2.foto] : []), ...(p.categoria ? [] : [d2.categoria])]}
+        />
+      )}
       <CabeceraProducto
         foto={fotos[0] ?? null}
         nombre={nombreFoto}

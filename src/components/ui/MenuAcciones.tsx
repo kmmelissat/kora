@@ -1,6 +1,7 @@
 "use client";
 
 import type { Route } from "next";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent as TeclaReact } from "react";
 import { hoverFila } from "./Button";
@@ -12,7 +13,7 @@ export type AccionMenu = { etiqueta: string; icono: NombreIcono } & ({ href: Rou
  * Las acciones que no se usan siempre, guardadas en un cuadrito "⋯" para no llenar la pantalla de botones.
  * Se cierra al elegir, con Escape o tocando afuera. En el celular es una hoja, para que no se salga de la pantalla.
  */
-export function MenuAcciones({ etiqueta, acciones }: { etiqueta: string; acciones: AccionMenu[] }) {
+export function MenuAcciones({ etiqueta, acciones, conTexto = false }: { etiqueta: string; acciones: AccionMenu[]; /** El botón dice su nombre (y lleva flecha) en vez de ser un «⋯» */ conTexto?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -46,7 +47,7 @@ export function MenuAcciones({ etiqueta, acciones }: { etiqueta: string; accione
     items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
   }
 
-  const claseItem = `flex min-h-11 w-full items-center gap-3 rounded-tarjeta px-3 text-left text-sm font-medium text-teal-oscuro ${hoverFila}`;
+  const claseItem = `flex min-h-[40px] w-full items-center gap-3 rounded-lg px-3 text-left text-base font-medium text-texto ${hoverFila}`;
 
   return (
     <div ref={caja} className="relative">
@@ -59,28 +60,44 @@ export function MenuAcciones({ etiqueta, acciones }: { etiqueta: string; accione
         aria-expanded={abierto}
         aria-controls={id}
         onClick={() => setAbierto((a) => !a)}
-        className="flex size-11 shrink-0 items-center justify-center rounded-tarjeta border border-linea bg-superficie text-teal-oscuro transition-colors hover:bg-hover-claro dark:hover:bg-noche-4 aria-expanded:bg-gris-100 md:size-10"
+        className={`flex h-[40px] shrink-0 items-center justify-center gap-2 rounded-lg border border-linea-fuerte bg-superficie text-texto transition-[color,background-color,border-color,transform] duration-[120ms] ease-kora hover:bg-superficie-2 focus-visible:border-primary focus-visible:outline-none active:scale-[0.98] active:bg-superficie-3 aria-expanded:bg-superficie-3 ${conTexto ? "px-4 text-base font-semibold" : "w-[40px]"}`}
       >
-        <Icon nombre="mas_opciones" className="size-5" />
+        {conTexto ? (
+          <>
+            {etiqueta}
+            <Icon nombre="flecha" className="size-4 text-texto-2" />
+          </>
+        ) : (
+          <Icon nombre="mas_opciones" className="size-5" />
+        )}
       </button>
+      <AnimatePresence>
       {abierto && (
         <>
-          <div
+          <motion.div
             aria-hidden="true"
-            className="fixed inset-0 z-40 bg-teal-oscuro/40 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-40 bg-black/40 md:hidden"
             onClick={() => setAbierto(false)}
           />
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
             id={id}
             role="menu"
             aria-label={etiqueta}
             onKeyDown={mover}
-            className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-50 flex max-h-[min(20rem,calc(100dvh-8rem))] w-auto flex-col gap-0.5 overflow-y-auto rounded-tarjeta border border-linea bg-superficie p-1.5 shadow-lg md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-full md:z-30 md:mt-2 md:max-h-none md:w-60"
+            className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-50 flex max-h-[min(20rem,calc(100dvh-8rem))] w-auto flex-col gap-0.5 overflow-y-auto rounded-xl border border-linea bg-superficie p-1 shadow-menu md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-full md:z-30 md:mt-2 md:max-h-none md:w-60"
           >
             {acciones.map((a) =>
               "href" in a ? (
                 <Link key={a.etiqueta} href={a.href} role="menuitem" className={claseItem} onClick={() => setAbierto(false)}>
-                  <Icon nombre={a.icono} className="size-5 shrink-0 text-turquesa-11 dark:text-turquesa-7" />
+                  <Icon nombre={a.icono} className="size-5 shrink-0 text-texto-2" />
                   {a.etiqueta}
                 </Link>
               ) : (
@@ -94,14 +111,15 @@ export function MenuAcciones({ etiqueta, acciones }: { etiqueta: string; accione
                     a.alElegir();
                   }}
                 >
-                  <Icon nombre={a.icono} className="size-5 shrink-0 text-turquesa-11 dark:text-turquesa-7" />
+                  <Icon nombre={a.icono} className="size-5 shrink-0 text-texto-2" />
                   {a.etiqueta}
                 </button>
               ),
             )}
-          </div>
+          </motion.div>
         </>
       )}
+      </AnimatePresence>
     </div>
   );
 }

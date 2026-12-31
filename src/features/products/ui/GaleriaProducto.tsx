@@ -9,7 +9,7 @@ const t = textos.productos;
  * qué variante es cada foto (las que no están son de todas): se muestra sobre la foto.
  */
 export function GaleriaProducto({ fotos, nombre, de = {} }: { fotos: string[]; nombre: string; de?: Record<string, string> }) {
-  if (!fotos.length) return <p className="rounded-2xl bg-gris-50 px-4 py-3 text-sm text-texto-2">{t.detalle.sinFotos}</p>;
+  if (!fotos.length) return <p className="rounded-2xl bg-superficie-2 px-4 py-3 text-sm text-texto-2">{t.detalle.sinFotos}</p>;
   return (
     <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-6">
       {fotos.map((ruta, i) => (
@@ -19,7 +19,7 @@ export function GaleriaProducto({ fotos, nombre, de = {} }: { fotos: string[]; n
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${nombre}, ${t.fotos.foto(i + 1).toLowerCase()}${de[ruta] ? ` · ${de[ruta]}` : ""} (se abre en una pestaña nueva)`}
-            className="group relative block aspect-square overflow-hidden rounded-2xl border border-linea bg-gris-50"
+            className="group relative block aspect-square overflow-hidden rounded-2xl border border-linea bg-superficie-2"
           >
             <Image
               src={urlFoto(ruta)}

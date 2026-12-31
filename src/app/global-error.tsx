@@ -1,6 +1,6 @@
 "use client";
 
-import { Cal_Sans, DM_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import { useEffect } from "react";
 import { PantallaCaida } from "@/components/ui/PantallaCaida";
 import { textos } from "@/lib/textos";
@@ -8,8 +8,7 @@ import "./globals.css";
 
 const t = textos.errores;
 
-const calSans = Cal_Sans({ subsets: ["latin"], weight: "400", variable: "--font-cal-sans" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 // Último recurso: si falla hasta el layout raíz. Reemplaza toda la página, por eso trae su propio <html> y no usa el layout.
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
@@ -18,7 +17,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   }, [error]);
 
   return (
-    <html lang="es" className={`${calSans.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="es" className={`${onest.variable} h-full antialiased`}>
       <body className="min-h-full">
         <title>{`${t.titulo} · ${textos.nombre}`}</title>
         <PantallaCaida error={error} retry={retry} />

@@ -1865,6 +1865,11 @@ export type Database = {
           estado_detalle?: string | null
           precio_anterior?: number | null
           rinde?: number | null
+          sku?: string | null
+          incluye_iva?: boolean
+          visible_en_tienda?: boolean
+          seo_titulo?: string | null
+          seo_descripcion?: string | null
         }
         Insert: {
           categoria?: string | null
@@ -1888,6 +1893,11 @@ export type Database = {
           estado_detalle?: string | null
           precio_anterior?: number | null
           rinde?: number | null
+          sku?: string | null
+          incluye_iva?: boolean
+          visible_en_tienda?: boolean
+          seo_titulo?: string | null
+          seo_descripcion?: string | null
         }
         Update: {
           categoria?: string | null
@@ -1911,6 +1921,11 @@ export type Database = {
           estado_detalle?: string | null
           precio_anterior?: number | null
           rinde?: number | null
+          sku?: string | null
+          incluye_iva?: boolean
+          visible_en_tienda?: boolean
+          seo_titulo?: string | null
+          seo_descripcion?: string | null
         }
         Relationships: [
           {
@@ -2743,6 +2758,8 @@ export type Database = {
           precio_anterior?: number | null
           creado_en?: string
           vendidas?: number
+          seo_titulo?: string | null
+          seo_descripcion?: string | null
         }[]
       }
       vitrina_perfil: {

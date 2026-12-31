@@ -1,7 +1,5 @@
 "use client";
 
-import { Icon } from "./Icon";
-
 /** Interruptor con título: es un checkbox de verdad (teclado y lectores de pantalla lo entienden). */
 export function Interruptor({
   titulo,
@@ -26,11 +24,11 @@ export function Interruptor({
   soloSwitch?: boolean;
 }) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-center gap-3 has-[:disabled]:cursor-wait has-[:disabled]:opacity-60">
+    <label className="group flex min-h-[40px] cursor-pointer items-center gap-3 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-45">
       {!soloSwitch && (
 
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-base font-bold leading-snug">{titulo}</span>
+        <span className="text-base font-semibold leading-snug">{titulo}</span>
         {ayuda && <span className="mt-0.5 text-sm leading-snug text-texto-2">{ayuda}</span>}
       </span>
       )}
@@ -46,11 +44,9 @@ export function Interruptor({
       />
       <span
         aria-hidden="true"
-        className="relative h-8 w-14 shrink-0 rounded-full border border-linea bg-gris-100 transition-colors duration-150 peer-checked:bg-primary peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:[&>span]:translate-x-6 peer-checked:[&>span>svg]:opacity-100"
+        className="relative h-[24px] w-[42px] shrink-0 rounded-full bg-linea-fuerte transition-colors duration-[180ms] ease-kora group-hover:bg-texto-3 peer-checked:bg-primary peer-checked:group-hover:bg-primary-hover peer-focus-visible:outline-[1.5px] peer-focus-visible:outline-offset-1 peer-focus-visible:outline-primary peer-checked:[&>span]:translate-x-[18px]"
       >
-        <span className="absolute left-[3px] top-[3px] flex size-6 items-center justify-center rounded-full border border-linea bg-superficie text-teal-oscuro transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
-          <Icon nombre="check" className="size-3.5 opacity-0 transition-opacity duration-150" />
-        </span>
+        <span className="absolute top-[2px] left-[2px] size-[20px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.27)] transition-transform duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-x-110" />
       </span>
     </label>
   );

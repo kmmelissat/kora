@@ -94,7 +94,7 @@ function ResumenEnvio({ envio, seguimiento }: { envio: Envio; seguimiento?: Reac
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3 rounded-[24px] bg-gris-50 p-3">
+      <div className="flex items-center gap-3 rounded-tarjeta bg-superficie-2 p-3">
         <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-ficha-celeste text-teal-oscuro">
           <Icon nombre={ICONO_MODO[envio.modo]} className="size-5" />
         </span>
@@ -198,7 +198,7 @@ function FormEnvio({
           {MODOS.map((m) => (
             <label
               key={m}
-              className={`flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border px-2 py-2 text-center text-sm font-medium transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-teal/30 ${
+              className={`flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center text-sm font-medium transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-teal/30 ${
                 modo === m ? "border-teal bg-teal-fondo text-teal-oscuro ring-[3px] ring-teal/15" : "border-linea bg-superficie text-texto-2 hover:border-linea"
               }`}
             >
@@ -217,7 +217,7 @@ function FormEnvio({
       {modo !== "retiro" && (
         <>
           {modo === "paquetera" && (
-            <div className="flex flex-col gap-4 rounded-[20px] bg-gris-50 p-4">
+            <div className="flex flex-col gap-4 rounded-tarjeta bg-superficie-2 p-4">
               <Field etiqueta={t.paquetera} name="paquetera" defaultValue={envio?.paquetera ?? ""} />
               <Field etiqueta={t.guia} name="guia" defaultValue={envio?.guia ?? ""} />
             </div>

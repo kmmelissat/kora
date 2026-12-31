@@ -14,7 +14,7 @@ export function VerVariantes({ opciones }: { opciones: { href: Route; texto: str
           key={x.href}
           href={x.href}
           aria-current={x.actual ? "page" : undefined}
-          className="inline-flex min-h-10 items-center rounded-[10px] border border-transparent px-3.5 text-sm font-medium text-texto-2 transition-colors hover:text-teal-oscuro aria-[current=page]:border-linea aria-[current=page]:bg-gris-100 aria-[current=page]:text-teal-oscuro"
+          className="inline-flex min-h-10 items-center rounded-xl border border-transparent px-3.5 text-sm font-medium text-texto-2 transition-colors hover:text-teal-oscuro aria-[current=page]:border-linea aria-[current=page]:bg-gris-100 aria-[current=page]:text-teal-oscuro"
         >
           {x.texto}
         </Link>

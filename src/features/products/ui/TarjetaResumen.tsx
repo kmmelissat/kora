@@ -34,7 +34,7 @@ export function TarjetaResumen({
       className={`flex min-w-0 flex-col gap-3 rounded-3xl border bg-superficie p-5 shadow-xs ${aviso ? "border-ambar" : "border-linea"}`}
     >
       <p className="flex items-center gap-2 text-sm font-medium text-texto-2">
-        <span aria-hidden="true" className={`grid size-7 place-items-center rounded-[9px] text-teal-oscuro ${FICHAS[color]}`}>
+        <span aria-hidden="true" className={`grid size-7 place-items-center rounded-md text-teal-oscuro ${FICHAS[color]}`}>
           <Icon nombre={icono} className="size-4" />
         </span>
         {etiqueta}

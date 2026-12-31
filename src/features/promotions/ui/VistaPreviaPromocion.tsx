@@ -86,7 +86,7 @@ export function VistaPreviaPromocion({
         <p className="text-sm text-texto-2">{t.previaVacio}</p>
       ) : (
         <>
-          <div className="flex flex-col gap-3 rounded-[20px] border border-linea bg-gris-50 p-4">
+          <div className="flex flex-col gap-3 rounded-tarjeta border border-linea bg-superficie-2 p-4">
             <Fotos fotos={fotos} />
             <p className="line-clamp-2 font-bold leading-tight">{nombre}</p>
             {anuncio && (
@@ -158,7 +158,7 @@ export function VistaPreviaPromocion({
       </p>
 
       {avisos.length > 0 && (
-        <div className="flex flex-col gap-2 rounded-[20px] border border-linea bg-ficha-amarillo p-3 text-sm">
+        <div className="flex flex-col gap-2 rounded-tarjeta border border-linea bg-ficha-amarillo p-3 text-sm">
           <h3 className="font-bold">{t.avisos}</h3>
           <ul className="flex list-disc flex-col gap-1 pl-5">
             {avisos.map((a) => (

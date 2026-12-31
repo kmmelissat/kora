@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition, type Dispatch, type SetStateAction } from "react";
 import { categoriaPorTexto } from "@/features/catalog/rubros";
-import { sugerirFicha, type FichaSugerida } from "../actions/nuevo";
-import { estadoVacio, opcionNueva, type EstadoEditor } from "../editorVariantes";
+import { asignarFotosAVersiones, sugerirFicha, type FichaSugerida } from "../actions/nuevo";
+import { estadoVacio, opcionNueva, repartirFotosPorValor, type EstadoEditor } from "../editorVariantes";
 import { leerDetalles, type Detalle } from "../infoExtra";
 import type { EstadoKori } from "./CartelKori";
 
@@ -14,6 +14,9 @@ const ORDEN_KORI: CampoKori[] = [
   "marca",
   "descripcion",
 ];
+/** Lo que Kora llenó fuera de los cuatro campos de texto, para poder deshacerlo */
+const SIN_EXTRAS = { variantes: false, detalles: false, condicion: false, seo: false, estado: false };
+
 /** Lo que tarda Kora en "escribir" cada campo, para que se sienta que va llenando uno por uno */
 const PAUSA_MS = 380;
 
@@ -31,6 +34,7 @@ export function useFichaKori({
   setEditor,
   setTipo,
   setRutas,
+  seo,
 }: {
   fotoInicial: string | null;
   v: Valores;
@@ -39,12 +43,15 @@ export function useFichaKori({
   setEditor: Dispatch<SetStateAction<EstadoEditor>>;
   setTipo: (tipo: "simple" | "variantes") => void;
   setRutas: (rutas: string[]) => void;
+  /** Cómo aparece en Google: vive en el formulario porque la tarjeta de Google lo edita */
+  seo: { titulo: string; descripcion: string; ponerTitulo: (s: string) => void; ponerDescripcion: (s: string) => void };
 }) {
   const [nombre, setNombre] = useState(v.nombre ?? "");
   const [categoria, setCategoria] = useState(v.categoria ?? "");
   const [marca, setMarca] = useState(v.marca ?? "");
   const [descripcion, setDescripcion] = useState(v.descripcion ?? "");
   const [condicion, setCondicion] = useState<"nuevo" | "usado">(v.condicion === "usado" ? "usado" : "nuevo");
+  const [estadoDetalle, setEstadoDetalle] = useState(v.estado_detalle ?? "");
   // Lo que le da confianza a quien compra: detalles en lista y, si es usado, cómo está
   const [detalles, setDetalles] = useState<Detalle[]>(() => leerDetalles(v.detalles));
 
@@ -58,15 +65,19 @@ export function useFichaKori({
     };
   });
   // Lo que Kora llenó además de los campos de texto, para poder deshacerlo
-  const [extrasKori, setExtrasKori] = useState({ variantes: false, detalles: false, condicion: false });
+  const [extrasKori, setExtrasKori] = useState(SIN_EXTRAS);
 
   // Kora: lo que llenó, qué está haciendo y cuál foto ya leyó
   const [deKori, setDeKori] = useState<Set<CampoKori>>(new Set());
   const [estadoKori, setEstadoKori] = useState<EstadoKori>("quieto");
+  // Lo que Kora no pudo ver en la foto (la marca, la categoría, talla o material), para decirlo en vez de inventarlo
+  const [noVisto, setNoVisto] = useState<("marca" | "categoria" | "detalles")[]>([]);
   const [escribiendo, setEscribiendo] = useState<Set<CampoKori>>(new Set());
   const [, empezarLectura] = useTransition();
   // Al editar, la foto que ya tiene no se vuelve a leer: Kora solo mira las que se agregan
   const leida = useRef<string | null>(fotoInicial);
+  // Las fotos que Kora puso en cada versión, para quitarlas si se deshace su propuesta
+  const fotosPuestas = useRef<string[]>([]);
   const temporizadores = useRef<number[]>([]);
   useEffect(() => () => temporizadores.current.forEach(clearTimeout), []);
 
@@ -87,6 +98,11 @@ export function useFichaKori({
   function aplicar(visto: FichaSugerida) {
     // Lo que Kora vio se pasa a la categoría del catálogo que más se parece; si no dice nada, queda vacío
     const f = { ...visto, categoria: categoriaPorTexto(visto.categoria)?.nombre ?? null };
+    setNoVisto([
+      ...(f.marca ? [] : (["marca"] as const)),
+      ...(f.categoria ? [] : (["categoria"] as const)),
+      ...(visto.detalles.length ? [] : (["detalles"] as const)),
+    ]);
     const llenar = ORDEN_KORI.filter(
       (c) => f[c] && (!actuales[c].trim() || deKori.has(c)),
     );
@@ -111,7 +127,8 @@ export function useFichaKori({
     if (!llenar.length) setEstadoKori("listo");
 
     // Lo demás que vio: condición, detalles y, si hay varias versiones, las variantes. Nunca pisa lo que ya puso la persona.
-    const extras = { variantes: false, detalles: false, condicion: false };
+    const extras = { ...SIN_EXTRAS };
+    const condicionFinal = visto.condicion && (condicion === "nuevo" || extrasKori.condicion) ? visto.condicion : condicion;
     if (visto.condicion && (condicion === "nuevo" || extrasKori.condicion)) {
       setCondicion(visto.condicion);
       extras.condicion = visto.condicion === "usado";
@@ -127,22 +144,53 @@ export function useFichaKori({
       setTipo("variantes");
       extras.variantes = true;
     }
+    // El estado solo se pide si es usado; lo que la persona ya escribió no se pisa
+    if (visto.estadoDetalle && condicionFinal === "usado" && (!estadoDetalle.trim() || extrasKori.estado)) {
+      setEstadoDetalle(visto.estadoDetalle);
+      extras.estado = true;
+    }
+    // Cómo aparece en Google: cada texto por separado, solo si está vacío o lo había puesto Kora
+    if (visto.seoTitulo && (!seo.titulo.trim() || extrasKori.seo)) {
+      seo.ponerTitulo(visto.seoTitulo);
+      extras.seo = true;
+    }
+    if (visto.seoDescripcion && (!seo.descripcion.trim() || extrasKori.seo)) {
+      seo.ponerDescripcion(visto.seoDescripcion);
+      extras.seo = true;
+    }
     setExtrasKori(extras);
 
     // Todo lo que Kora llenó se abre: así se ve de una vez qué hay que revisar
-    const llenoMasInfo = Boolean(f.marca && (!marca.trim() || deKori.has("marca"))) || extras.detalles || extras.condicion;
+    const llenoMasInfo = Boolean(f.marca && (!marca.trim() || deKori.has("marca"))) || extras.detalles || extras.condicion || extras.estado;
     setAbiertos((a) => ({ ...a, ...(extras.variantes ? { variantes: true } : {}), ...(llenoMasInfo ? { masInfo: true } : {}) }));
+    // Si armó variantes, las versiones de la primera opción (por ejemplo los colores) para repartirles las fotos
+    return extras.variantes && visto.opciones[0] ? { versiones: visto.opciones[0].valores } : null;
   }
 
   // Apenas hay una foto nueva arranca solo: un solo gesto, sin botón de "analizar".
-  function leerFoto(ruta: string) {
+  function leerFoto(ruta: string, todas: readonly string[] = [ruta]) {
     leida.current = ruta;
+    // Sin internet no hay a quién preguntarle: se dice, en vez de dejar a Kori "leyendo" para siempre
+    if (!navigator.onLine) {
+      setEstadoKori("sin_red");
+      return;
+    }
     setEstadoKori("leyendo");
+    setNoVisto([]);
     setEscribiendo(new Set(ORDEN_KORI.filter((c) => !actuales[c].trim())));
     empezarLectura(async () => {
       const r = await sugerirFicha(ruta);
-      if ("ficha" in r) aplicar(r.ficha);
-      else {
+      if ("ficha" in r) {
+        const armo = aplicar(r.ficha);
+        // Varias fotos y varias versiones: Kora dice cuál foto es de cuál. Solo llena las versiones que no tienen fotos.
+        if (armo && todas.length >= 2) {
+          const a = await asignarFotosAVersiones([...todas], armo.versiones);
+          if ("asignaciones" in a && a.asignaciones.some((x) => x.valor)) {
+            fotosPuestas.current = a.asignaciones.filter((x) => x.valor).map((x) => x.ruta);
+            setEditor((ed) => repartirFotosPorValor(ed, a.asignaciones).estado);
+          }
+        }
+      } else {
         setEscribiendo(new Set());
         setEstadoKori(r.error === "sin_ia" ? "sin_ia" : "borrosa");
       }
@@ -152,7 +200,7 @@ export function useFichaKori({
   /** Solo lee la foto principal si es una foto nueva: reordenar o quitar fotos que ya estaban no vuelve a llenar la ficha. */
   function cambiarFotos(nuevas: string[], anteriores: readonly string[] = []) {
     setRutas(nuevas);
-    if (nuevas[0] && nuevas[0] !== leida.current && !anteriores.includes(nuevas[0])) leerFoto(nuevas[0]);
+    if (nuevas[0] && nuevas[0] !== leida.current && !anteriores.includes(nuevas[0])) leerFoto(nuevas[0], nuevas);
   }
 
   const editar = (campo: CampoKori) => (valor: string) => {
@@ -171,24 +219,47 @@ export function useFichaKori({
     setDeKori(new Set());
     if (extrasKori.condicion) setCondicion("nuevo");
     if (extrasKori.detalles) setDetalles([]);
+    if (fotosPuestas.current.length) {
+      const puestas = new Set(fotosPuestas.current);
+      setEditor((ed) => ({ ...ed, filas: Object.fromEntries(Object.entries(ed.filas).map(([k, f]) => [k, { ...f, fotos: f.fotos.filter((x) => !puestas.has(x)) }])) }));
+      fotosPuestas.current = [];
+    }
+    if (extrasKori.estado) setEstadoDetalle("");
+    if (extrasKori.seo) {
+      seo.ponerTitulo("");
+      seo.ponerDescripcion("");
+    }
     if (extrasKori.variantes) {
       setTipo("simple");
       setEditor((ed) => ({ ...ed, opciones: estadoVacio().opciones }));
     }
-    setExtrasKori({ variantes: false, detalles: false, condicion: false });
+    setExtrasKori(SIN_EXTRAS);
     setEscribiendo(new Set());
+    setNoVisto([]);
     setEstadoKori("quieto");
   }
 
+  /** La persona da por buena la propuesta: queda lo escrito, pero ya no se marca como de Kori. */
+  function aceptarKori() {
+    setDeKori(new Set());
+    setExtrasKori(SIN_EXTRAS);
+    setNoVisto([]);
+    setEstadoKori("quieto");
+  }
+
+  /** «Llenarlo yo»: se cierra el cartel y lo que ya estaba escrito se queda. */
+  const cerrarCartel = () => setEstadoKori("quieto");
+
   const brillo = (c: CampoKori) => escribiendo.has(c);
-  const hayKori = deKori.size > 0 || extrasKori.variantes || extrasKori.detalles || extrasKori.condicion;
+  const hayKori = deKori.size > 0 || Object.values(extrasKori).some(Boolean);
 
   // Los bloques opcionales vienen cerrados; la persona los abre. Si tienen un error, o Kora llenó algo ahí, se abren solos.
   const estaAbierto = (id: string, defecto = false, forzar = false) => forzar || (abiertos[id] ?? defecto);
   const alternar = (id: string, defecto = false, forzar = false) => setAbiertos((a) => ({ ...a, [id]: !estaAbierto(id, defecto, forzar) }));
 
   return {
-    ficha: { nombre, categoria, marca, descripcion, condicion, detalles },
+    ficha: { nombre, categoria, marca, descripcion, condicion, detalles, estadoDetalle },
+    setEstadoDetalle,
     setCondicion,
     setDetalles,
     deKori,
@@ -199,6 +270,9 @@ export function useFichaKori({
     cambiarFotos,
     editar,
     deshacerKori,
+    aceptarKori,
+    cerrarCartel,
+    noVisto,
     estaAbierto,
     alternar,
   };

@@ -1,10 +1,9 @@
 "use client";
 
-import { Menu } from "lucide-react";
 import { useEffect, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { textos } from "@/lib/textos";
 import { aplicarTema, SCRIPT_TEMA, suscribirTema } from "./tema";
-import { ProveedorMenu, useMenu } from "./MenuLateral";
+import { ProveedorMenu } from "./MenuLateral";
 import { CLAVE_CERRADO, EVENTO_MENU, menuCerrado, suscribirMenu } from "./menu";
 
 const t = textos.nav;
@@ -14,21 +13,8 @@ function Fondo({ vidrio }: { vidrio: boolean }) {
   return <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-tinta-12" data-fondo-kora="" data-vidrio={vidrio || undefined} />;
 }
 
-function EncabezadoCelular() {
-  const { setCajonAbierto, cajonAbierto } = useMenu();
-  return (
-    <header className="relative flex items-center gap-2 px-3 py-2 text-tinta-2 md:hidden">
-      <button type="button" onClick={() => setCajonAbierto(true)} aria-label={t.menuAbrir} aria-expanded={cajonAbierto} aria-haspopup="dialog" className="flex size-11 items-center justify-center">
-        <Menu className="size-6" />
-      </button>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kora/logo-blanco.svg" alt="kora" className="h-9 w-auto" />
-    </header>
-  );
-}
-
 /**
- * El marco de la app: la barra lateral sobre el fondo con brillos y, al lado, el panel redondeado con la pantalla.
+ * El marco de la app: la barra lateral (tinta) y, al lado, el panel con la pantalla como una hoja redondeada (32 px) que flota sobre el marco (en el celular va a sangre).
  * Recuerda si dejaste la barra recogida.
  */
 export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra: ReactNode; arriba: ReactNode; children: ReactNode; cerradoInicial: boolean }) {
@@ -71,14 +57,13 @@ export function CarcasaKora({ barra, arriba, children, cerradoInicial }: { barra
       >
         {t.saltar}
       </a>
-      {/* La barra no pinta fondo: se ven los brillos de atrás */}
+      {/* La barra no pinta fondo: se ve el tinta del marco de atrás */}
       <div className="dark contents">{barra}</div>
-      <EncabezadoCelular />
       <main
         id="contenido"
         data-vidrio={vidrio || undefined}
         tabIndex={-1}
-        className={`relative flex w-full flex-1 flex-col min-h-0 min-w-0 overflow-hidden rounded-[28px] shadow-xs max-md:mx-2 max-md:mb-2 max-md:w-auto md:my-[16px] md:mr-[16px] ${vidrio ? "" : "bg-panel dark:bg-background"}`}
+        className={`relative flex w-full flex-1 flex-col min-h-0 min-w-0 overflow-hidden md:m-2 md:ml-0 md:rounded-[32px] md:ring-1 md:ring-white/5 ${vidrio ? "" : "bg-panel dark:bg-background"}`}
       >
         {arriba}
         {children}

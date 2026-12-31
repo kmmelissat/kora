@@ -22,6 +22,7 @@
     "capturas": "node scripts/capturas.mts"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.5.2",
     "@gsap/react": "^2.1.2",
     "@number-flow/react": "^0.6.2",
     "@supabase/ssr": "^0.12.7",

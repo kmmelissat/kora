@@ -1,7 +1,11 @@
 "use client";
 
-import { useAvisarErrores } from "@/components/ui/Toast";
-import { useActionState, useCallback, useId, useRef, useState } from "react";
+import { useToast } from "@/components/ui/Toast";
+import { useRouter } from "next/navigation";
+import { useActionState, useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
+import { useEnLinea } from "@/lib/useEnLinea";
+import { ruta } from "@/lib/ruta";
+import { sumarAlQueYaTengo } from "../actions/detalle";
 import {
   type Actividad,
   type Cuenta,
@@ -33,7 +37,15 @@ import { EditorVariantes } from "./EditorVariantes";
 import { ExtrasPorOpcion, type ExtrasEscritos } from "./ExtrasPorOpcion";
 import { combinaciones, estadoDesdeVariantes, estadoVacio, filaDe, type DatosFila, type EstadoEditor } from "../editorVariantes";
 import { ZonaFotos } from "./ZonaFotos";
+import Link from "next/link";
+import { BarraFormulario } from "@/components/ui/BarraFormulario";
 import { BotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
+import { Interruptor } from "@/components/ui/Interruptor";
+import { SeccionFicha, useEnPantallaChica } from "./SeccionFicha";
+import { TarjetaAsiSeVera, TarjetaGoogle, type DatosTienda } from "./PanelTienda";
+import { formatearDolares } from "@/lib/formato";
+import { CampoCodigoBarras } from "./CampoCodigoBarras";
+import { Aviso } from "@/components/ui/Aviso";
 import { Card } from "@/components/ui/Card";
 import { OpcionRadio } from "@/components/ui/OpcionRadio";
 import { Textarea } from "@/components/ui/Textarea";
@@ -43,6 +55,10 @@ import type { Material } from "../repositorioMateriales";
 
 const t = textos.productos.form;
 const l = t.kori;
+const es = t.estados;
+
+/** Para comparar nombres sin importar mayúsculas, acentos ni espacios de más. */
+const normalizar = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 const campoCosto = ["compra", "envio", "importacion", "mano_obra", "otro"] as const;
 /** Los costos que se piden además del principal: quien produce suma su mano de obra y no importa; quien revende, al revés. */
@@ -79,8 +95,17 @@ export function NuevoProductoForm({
   cuentas = [],
   tarjetas = [],
   costoInicial,
+  existentes = [],
+  primero = false,
+  tienda,
 }: {
+  /** Para el enlace y las vistas previas (Google, «así se verá») */
+  tienda: DatosTienda;
   negocioId: string;
+  /** Lo que ya tiene el negocio (código, nombre y cuántos quedan): sirve para avisar si el producto ya existe */
+  existentes?: readonly { codigo: number; nombre: string; disponibles: number }[];
+  /** Es el primer producto del negocio: se le da la bienvenida */
+  primero?: boolean;
   /** Las cuentas del negocio, para elegir de cuál salió el dinero de la compra */
   /** (solo al crear; al editar no hay compra) */
   cuentas?: readonly Cuenta[];
@@ -106,9 +131,25 @@ export function NuevoProductoForm({
     editando ? modo.accion : nuevoProducto,
     {},
   );
-  useAvisarErrores(estado);
+  // Los errores de campo salen en un resumen arriba (y la vista va hacia él): no se repiten como aviso flotante
   const e = estado.errores ?? {};
+  const mensajesError = Object.entries(e).filter(([k, m]) => k !== "general" && m).map(([, m]) => m as string);
+  const resumenErrores = useRef<HTMLDivElement>(null);
+  // Si algo falló, se lleva la vista al resumen: en el celular los campos con error pueden quedar muy abajo
+  useEffect(() => {
+    if (mensajesError.length) resumenErrores.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo cuando llega un resultado nuevo de la acción
+  }, [estado]);
+  const enLinea = useEnLinea();
+  const router = useRouter();
+  const { avisar } = useToast();
+  const [sumando, empezarSuma] = useTransition();
+  const [parecidoDescartado, setParecidoDescartado] = useState("");
   const v = estado.valores ?? inicial ?? {};
+  // La tienda: si se muestra y cómo aparece en Google (vacío = el texto de siempre)
+  const [visible, setVisible] = useState(v.visible_en_tienda !== "0");
+  const [seoTitulo, setSeoTitulo] = useState(v.seo_titulo ?? "");
+  const [seoDescripcion, setSeoDescripcion] = useState(v.seo_descripcion ?? "");
   // Simple o con variantes: dos pestañas. Un producto que ya tiene variantes se queda en la de variantes.
   const [tipo, setTipo] = useState<"simple" | "variantes">(variantesIniciales || v.tipo === "variantes" ? "variantes" : "simple");
   const conVariantes = tipo === "variantes";
@@ -125,6 +166,7 @@ export function NuevoProductoForm({
   const [extras, setExtras] = useState<ExtrasEscritos>({});
   const [extrasPrevios, setExtrasPrevios] = useState<Record<string, string>>({});
   const [precio, setPrecio] = useState(v.precio ?? "");
+  const [incluyeIva, setIncluyeIva] = useState(v.incluye_iva === "on");
   const [rutas, setRutas] = useState<string[]>(editando ? modo.fotos : []);
   const [cantidad, setCantidad] = useState(v.cantidad ?? "1");
   // Las variantes: al editar, armadas desde las que existen; al crear, vacías con la base del precio y la cantidad
@@ -149,7 +191,8 @@ export function NuevoProductoForm({
     setTipo("variantes");
   };
   const {
-    ficha: { nombre, categoria, marca, descripcion, condicion, detalles },
+    ficha: { nombre, categoria, marca, descripcion, condicion, detalles, estadoDetalle },
+    setEstadoDetalle,
     setCondicion,
     setDetalles,
     deKori,
@@ -160,6 +203,9 @@ export function NuevoProductoForm({
     cambiarFotos,
     editar,
     deshacerKori,
+    aceptarKori,
+    cerrarCartel,
+    noVisto,
     estaAbierto,
     alternar,
   } = useFichaKori({
@@ -170,6 +216,7 @@ export function NuevoProductoForm({
     setEditor,
     setTipo,
     setRutas,
+    seo: { titulo: seoTitulo, descripcion: seoDescripcion, ponerTitulo: setSeoTitulo, ponerDescripcion: setSeoDescripcion },
   });
 
   // Una foto que se quita de la galería (arriba) también sale de las variantes que la tenían
@@ -222,6 +269,32 @@ export function NuevoProductoForm({
   const propiedadCosto = { valores: v, extras: costosExtra, unidades, precio: precioCentavos, materiales, receta, modoInicial: costoInicial, onUsarPrecio: (centavos: number) => setPrecio(dolaresTexto(centavos)), onCosto: setHayCostoDe, onPreparo: setPreparo, onBase: setBase };
   const guardarTexto = pendiente ? (editando ? e2.guardando : t.guardando) : editando ? e2.guardar : t.guardar;
 
+  // Al editar, el enlace ya tiene su código; al crear se arma al guardar
+  const tiendaConCodigo: DatosTienda = { ...tienda, codigo: editando ? modo.codigo : undefined };
+  const listoParaGuardar = nombre.trim().length > 0 && (conVariantes || precio.trim().length > 0);
+
+  // Si ya tiene uno con ese nombre, se pregunta antes de crear otro igual: lo más probable es que solo lleguen más unidades
+  const clave = normalizar(nombre);
+  const parecido = !editando && clave.length >= 3 ? existentes.find((x) => normalizar(x.nombre) === clave) : undefined;
+  const verParecido = parecido !== undefined && parecidoDescartado !== clave;
+  const bienvenida = primero && !editando && rutas.length === 0 && !nombre.trim();
+  const sumarAlExistente = () => {
+    if (!parecido) return;
+    empezarSuma(async () => {
+      const r = await sumarAlQueYaTengo(parecido.codigo, unidades);
+      if ("error" in r) {
+        avisar(r.error || es.parecido.error, { tipo: "error" });
+        return;
+      }
+      avisar(es.parecido.sumado(unidades, parecido.nombre), { tipo: "exito" });
+      router.push(ruta(`/productos/${parecido.codigo}`));
+    });
+  };
+
+  // Donde sube el resumen de ganancia en pantallas grandes (la columna derecha)
+  const [ranura, setRanura] = useState<HTMLElement | null>(null);
+  const pantallaChica = useEnPantallaChica();
+
   return (
     <form
       data-formulario="producto"
@@ -229,31 +302,94 @@ export function NuevoProductoForm({
       ref={formulario}
       action={accion}
       onKeyDown={atajosDeFormulario}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-4"
     >
       <input type="hidden" name="tipo" value={tipo} />
-      {/* En pantalla ancha: a la izquierda la ficha (foto, nombre y precio) y a la derecha lo demás; lo opcional son botones «+».
-          En la angosta: una sola columna. Guardar va en la barra de abajo. */}
-      <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[26rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-        {/* La ficha: es el producto como lo verá el cliente, y es donde se escribe lo principal */}
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
-          <Card className="flex flex-col gap-4 p-3 md:p-4">
-            <section className="flex flex-col gap-4">
-              <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotosYVariantes} conKori variantesDe={variantesDeFotos} dentroDe="p-3 md:p-4" />
-              <input type="hidden" name="fotos" value={JSON.stringify(rutas)} />
-              <CartelKori
-                estado={estadoKori}
-                dentroDe="p-3 md:p-4"
-                accion={
-                  hayKori && estadoKori === "listo" ? (
-                    <button type="button" onClick={deshacerKori} className="font-medium text-teal underline">
-                      {l.deshacer}
-                    </button>
-                  ) : undefined
-                }
-              />
-            </section>
+      {!enLinea && (
+        <Aviso tipo="alerta">
+          <b className="font-semibold">{es.sinInternet}.</b> {es.sinInternetTexto}
+        </Aviso>
+      )}
+      {mensajesError.length > 0 && (
+        <div ref={resumenErrores} role="alert" className="flex flex-col gap-1 rounded-xl bg-estado-error-fondo px-3.5 py-3 text-estado-error-texto">
+          <p className="font-semibold">{es.errores.titulo}</p>
+          <p className="text-sm">{es.errores.ayuda}</p>
+          <ul className="list-disc pl-5 text-sm">
+            {mensajesError.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {bienvenida && (
+        <div className="flex animate-entra items-center gap-3 rounded-tarjeta bg-estado-accion-fondo p-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/kora/kori-saludo.svg" alt="" aria-hidden="true" className="aspect-square size-16 shrink-0 object-contain" />
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-estado-accion-texto">{es.primero.titulo}</h2>
+            <p className="text-sm text-texto-2">{es.primero.texto}</p>
+          </div>
+        </div>
+      )}
+      {/* Una sola pantalla: a la izquierda lo que se define del producto, de arriba abajo en el orden en que se piensa (qué es,
+          cuánto cuesta venderlo, cuánto costó, cuántos hay, qué opciones tiene); a la derecha, cómo se organiza. Lo único
+          obligatorio es el nombre y el precio: todo lo demás se puede completar después. */}
+      <div className="grid w-full grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="flex min-w-0 flex-col gap-4">
+          <SeccionFicha titulo={b.fotos.titulo} ayuda={b.fotos.ayuda}>
+            <ZonaFotos
+              negocioId={negocioId}
+              rutas={rutas}
+              onCambio={cambiarFotosYVariantes}
+              onReemplazar={(de, a) =>
+                setEditor((ed) => ({
+                  ...ed,
+                  filas: Object.fromEntries(Object.entries(ed.filas).map(([k, f]) => [k, { ...f, fotos: f.fotos.map((x) => (x === de ? a : x)) }])),
+                }))
+              }
+              conKori
+              variantesDe={variantesDeFotos}
+              dentroDe="p-4"
+            />
+            <input type="hidden" name="fotos" value={JSON.stringify(rutas)} />
+            <CartelKori
+              estado={estadoKori}
+              dentroDe="p-4"
+              onOtraFoto={() => document.querySelector<HTMLElement>("[data-otra-foto]:not([disabled])")?.click()}
+              onCerrar={cerrarCartel}
+              propuesta={
+                hayKori
+                  ? {
+                      campos: deKori.size + Number(extrasKori.detalles) + Number(extrasKori.condicion) + Number(extrasKori.variantes) + Number(extrasKori.estado) + Number(extrasKori.seo),
+                      noVisto: noVisto.length ? noVisto.map((c) => ({ marca: l.noViMarca, categoria: l.noViCategoria, detalles: l.noViDetalles })[c]).join(" ni ") : null,
+                      onAceptar: aceptarKori,
+                      onQuitar: deshacerKori,
+                    }
+                  : undefined
+              }
+            />
+            {!editando && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="text-sm text-texto-2 max-sm:w-full">{t.varios.pregunta}</p>
+                {[
+                  { href: "/productos/lote" as const, icono: "camara" as const, etiqueta: t.varios.fotos, ayuda: t.varios.fotosAyuda },
+                  { href: "/productos/importar" as const, icono: "hoja" as const, etiqueta: t.varios.importar, ayuda: t.varios.importarAyuda },
+                ].map((o) => (
+                  <Link
+                    key={o.href}
+                    href={o.href}
+                    title={o.ayuda}
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-linea bg-superficie px-3 text-sm font-medium transition-colors hover:bg-superficie-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden max-sm:w-full"
+                  >
+                    <Icon nombre={o.icono} className="size-4 text-primary" />
+                    {o.etiqueta}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </SeccionFicha>
 
+          <SeccionFicha titulo={b.informacion.titulo} ayuda={b.informacion.ayuda} kori={deKori.has("nombre") || deKori.has("descripcion") || deKori.has("marca") || deKori.has("categoria")}>
             <Campo
               etiqueta={conVariantes ? e2.nombreVariantes : t.nombre}
               name="nombre"
@@ -265,41 +401,6 @@ export function NuevoProductoForm({
               trabajando={brillo("nombre")}
               error={e.nombre}
             />
-            {conVariantes ? (
-              <p className="text-sm text-texto-2">{t.tarjetas.precioVariantes}</p>
-            ) : (
-              <>
-                <CampoDinero
-                  etiqueta={t.precio}
-                  name="precio"
-                  requerido
-                  placeholder={t.precioPlaceholder}
-                  value={precio}
-                  onChange={(ev) => setPrecio(ev.target.value)}
-                  error={e.precio}
-                />
-                {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
-                {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
-              </>
-            )}
-          </Card>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <Card className="flex flex-col gap-4">
-            <SelectorCategoria
-              etiqueta={t.categoria}
-              valor={categoria}
-              onCambio={editar("categoria")}
-              error={e.categoria}
-              kori={deKori.has("categoria")}
-              trabajando={brillo("categoria")}
-            />
-            {!conVariantes && (
-              <div className="sm:max-w-60">
-                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={preparo ? t.cantidadPreparo : undefined} />
-              </div>
-            )}
             <div className="flex flex-col gap-1.5">
               <Etiqueta htmlFor={`${id}-descripcion`} kori={deKori.has("descripcion")}>
                 {t.descripcionCampo}
@@ -313,146 +414,224 @@ export function NuevoProductoForm({
                 className={`w-full ${brillo("descripcion") ? TRABAJANDO_KORI : ""} ${deKori.has("descripcion") ? MARCA_KORI : ""}`}
               />
             </div>
-          </Card>
-
-          {/* Lo opcional es un botón «+»: se abre solo si hace falta */}
-          <div className="flex flex-wrap items-start gap-2">
-              {!conVariantes && !variantesIniciales && (
-                <BotonKora type="button" variante="secundario" onClick={pasarAVariantes}>
-                  <Icon nombre="mas" className="size-4" />
-                  {b.variantes.pastilla}
-                </BotonKora>
-              )}
-              <BloqueForm
-                pastilla={b.masInfo.pastilla}
-                titulo={b.masInfo.titulo}
-                ayuda={b.masInfo.ayuda}
-                opcional
-                kori={deKori.has("marca") || extrasKori.detalles || extrasKori.condicion}
-                resumen={[marca.trim(), condicion === "usado" ? t.usado : t.nuevo].filter(Boolean).join(" · ")}
-                abierto={estaAbierto("masInfo")}
-                onAlternar={() => alternar("masInfo")}
-              >
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Campo
-                    etiqueta={t.marca}
-                    name="marca"
-                    list={`${id}-marcas`}
-                    placeholder={t.marcaPlaceholder}
-                    value={marca}
-                    onChange={(ev) => editar("marca")(ev.target.value)}
-                    kori={deKori.has("marca")}
-                    trabajando={brillo("marca")}
-                  />
-                  <fieldset className="flex flex-col gap-1.5">
-                    <legend className="mb-1.5 text-sm font-medium">{t.condicion}</legend>
-                    <div className="flex flex-wrap gap-2">
-                      {(["nuevo", "usado"] as const).map((c) => (
-                        <OpcionRadio key={c} name="condicion" value={c} checked={condicion === c} onChange={() => setCondicion(c)} titulo={t[c]} />
-                      ))}
-                    </div>
-                  </fieldset>
-                </div>
-                <datalist id={`${id}-marcas`}>
-                  {sugerencias.marcas.map((m) => (
-                    <option key={m} value={m} />
-                  ))}
-                </datalist>
-                {condicion === "usado" && (
-                  <div className="flex flex-col gap-1.5">
-                    <Etiqueta htmlFor={`${id}-estado`}>{t.estadoDetalle.etiqueta}</Etiqueta>
-                    <input
-                      id={`${id}-estado`}
-                      name="estado_detalle"
-                      maxLength={200}
-                      defaultValue={v.estado_detalle}
-                      placeholder={t.estadoDetalle.placeholder}
-                      className={estiloCampo}
-                    />
-                  </div>
-                )}
-                <DetallesProducto filas={detalles} onCambio={setDetalles} />
-              </BloqueForm>
-
-              {/* Con una sola versión los costos se piden en la línea de la ficha; con variantes, los compartidos van aquí */}
-              {conVariantes && (
-                <BloqueForm
-                  pastilla={b.costos.pastilla}
-                  titulo={b.costos.titulo}
-                  ayuda={b.costos.ayuda}
-                  opcional
-                  resumen={b.costos.compartidos}
-                  abierto={estaAbierto("costos", false, errorCostos)}
-                  onAlternar={() => alternar("costos", false, errorCostos)}
-                >
-                  <p className="text-sm text-texto-2">{e2.grupo.compartidos}</p>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {costosExtra.map((k) => (
-                      <CampoDinero key={k} etiqueta={t[k]} name={k} defaultValue={extrasPrevios[k] ?? v[k]} error={e[k]} />
-                    ))}
-                  </div>
-                </BloqueForm>
-              )}
-          </div>
-
-          {/* Sus opciones: a la vista en cuanto se dice que las tiene (en vez de un botón «+» escondido) */}
-          {conVariantes && (
-            <Card className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <h2 className="text-base font-semibold">{t.opciones.titulo}</h2>
-                <p className="text-sm text-texto-2">{t.opciones.ayuda}</p>
-              </div>
-              {extrasKori.variantes && <p className="text-sm font-medium">{l.variantesVistas}</p>}
-              <EditorVariantes
-                deKori={extrasKori.variantes}
-                negocioId={negocioId}
-                fotosProducto={rutas}
-                estado={editor}
-                onCambio={setEditor}
-                error={e.variantes}
-                idLibre={editando && !variantesIniciales ? modo.id : null}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Campo
+                etiqueta={t.marca}
+                name="marca"
+                list={`${id}-marcas`}
+                placeholder={t.marcaPlaceholder}
+                value={marca}
+                onChange={(ev) => editar("marca")(ev.target.value)}
+                kori={deKori.has("marca")}
+                trabajando={brillo("marca")}
               />
-              {variantesIniciales ? (
-                <p className="text-sm text-texto-2">{t.tipo.bloqueado}</p>
-              ) : (
-                <BotonKora type="button" variante="secundario" className="self-start" onClick={() => setTipo("simple")}>
-                  {t.tarjetas.quitarVariantes}
+              <fieldset className="flex flex-col gap-1.5">
+                <legend className="mb-1.5 text-sm font-medium">{t.condicion}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["nuevo", "usado"] as const).map((c) => (
+                    <OpcionRadio key={c} name="condicion" value={c} checked={condicion === c} onChange={() => setCondicion(c)} titulo={t[c]} />
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+            <datalist id={`${id}-marcas`}>
+              {sugerencias.marcas.map((m) => (
+                <option key={m} value={m} />
+              ))}
+            </datalist>
+            {condicion === "usado" && (
+              <div className="flex flex-col gap-1.5">
+                <Etiqueta htmlFor={`${id}-estado`}>{t.estadoDetalle.etiqueta}</Etiqueta>
+                <input id={`${id}-estado`} name="estado_detalle" maxLength={200} value={estadoDetalle} onChange={(ev) => setEstadoDetalle(ev.target.value)} placeholder={t.estadoDetalle.placeholder} className={estiloCampo} />
+              </div>
+            )}
+            <SelectorCategoria
+            etiqueta={t.categoria}
+            valor={categoria}
+            onCambio={editar("categoria")}
+            error={e.categoria}
+            kori={deKori.has("categoria")}
+            trabajando={brillo("categoria")}
+            />
+          </SeccionFicha>
+
+          {verParecido && parecido && (
+            <div role="status" className="flex flex-col gap-3 rounded-tarjeta bg-estado-aviso-fondo p-4 text-estado-aviso-texto">
+              <div>
+                <h2 className="text-base font-semibold leading-tight">{es.parecido.titulo(parecido.nombre)}</h2>
+                <p className="mt-0.5 text-sm">
+                  {es.parecido.quedan(parecido.disponibles)} {es.parecido.pregunta}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <BotonKora type="button" variante="secundario" disabled={sumando} onClick={sumarAlExistente}>
+                  {es.parecido.sumar(unidades)}
                 </BotonKora>
-              )}
-            </Card>
+                <BotonKora type="button" variante="secundario" onClick={() => setParecidoDescartado(clave)}>
+                  {es.parecido.otro}
+                </BotonKora>
+              </div>
+            </div>
           )}
-          {(!conVariantes || preparo) && <CostoDeLaFicha {...propiedadCosto} conVariantes={conVariantes} />}
+
+          {/* Las variantes siempre a la vista, con su interruptor: así no hay que buscar un botón «+» para saber que existen */}
+          <SeccionFicha
+            titulo={b.variantes.titulo}
+            kori={extrasKori.variantes}
+            ayuda={conVariantes ? (extrasKori.variantes ? l.variantesVistas : t.opciones.ayuda) : t.tarjetas.variantesTexto}
+            resumen={conVariantes ? b.resumen.variantes(combinaciones(editor).length) : b.resumen.sinVariantes}
+            abrir={conVariantes || Boolean(e.variantes)}
+            derecha={
+              <Interruptor
+                soloSwitch
+                titulo={t.variantes.activar}
+                activo={conVariantes}
+                disabled={Boolean(variantesIniciales)}
+                onCambio={(activo) => (activo ? pasarAVariantes() : setTipo("simple"))}
+              />
+            }
+          >
+            {conVariantes && (
+              <>
+                <EditorVariantes
+                  deKori={extrasKori.variantes}
+                  negocioId={negocioId}
+                  fotosProducto={rutas}
+                  estado={editor}
+                  onCambio={setEditor}
+                  error={e.variantes}
+                  idLibre={editando && !variantesIniciales ? modo.id : null}
+                />
+                {variantesIniciales && <p className="text-sm text-texto-2">{t.tipo.bloqueado}</p>}
+              </>
+            )}
+          </SeccionFicha>
+
+          <SeccionFicha titulo={b.precio.titulo} ayuda={conVariantes ? t.tarjetas.precioVariantes : undefined}>
+            {conVariantes ? null : (
+              <>
+                <div className="sm:max-w-60">
+                  <CampoDinero
+                    etiqueta={t.precio}
+                    name="precio"
+                    requerido
+                    placeholder={t.precioPlaceholder}
+                    value={precio}
+                    onChange={(ev) => setPrecio(ev.target.value)}
+                    error={e.precio}
+                  />
+                </div>
+                {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
+                {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
+              </>
+            )}
+            <Interruptor name="incluye_iva" titulo={t.iva.titulo} ayuda={t.iva.ayuda} activo={incluyeIva} onCambio={setIncluyeIva} />
+          </SeccionFicha>
+
+          <CostoDeLaFicha {...propiedadCosto} conVariantes={conVariantes} ranuraGanancia={pantallaChica ? null : ranura} />
+
+          {/* Con variantes, los costos compartidos de todas van aquí */}
+          {conVariantes && (
+            <BloqueForm
+              pastilla={b.costos.pastilla}
+              titulo={b.costos.titulo}
+              ayuda={b.costos.ayuda}
+              opcional
+              resumen={b.costos.compartidos}
+              abierto={estaAbierto("costos", false, errorCostos)}
+              onAlternar={() => alternar("costos", false, errorCostos)}
+            >
+              <p className="text-sm text-texto-2">{e2.grupo.compartidos}</p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {costosExtra.map((k) => (
+                  <CampoDinero key={k} etiqueta={t[k]} name={k} defaultValue={extrasPrevios[k] ?? v[k]} error={e[k]} />
+                ))}
+              </div>
+            </BloqueForm>
+          )}
           {conVariantes && preparo && combinaciones(editor).length > 0 && (
             <Card>
               <ExtrasPorOpcion etiquetas={combinaciones(editor)} materiales={materiales} extras={extras} base={base} onExtras={setExtras} onCompras={ponerCompras} />
             </Card>
           )}
 
-          {/* Fuera de los bloques, que vienen cerrados: así se ve sin tener que abrirlos */}
           {/* Si lo prepara, el dinero de los materiales sale cuando se anota su compra (Mis materiales): pedirlo aquí también lo contaría dos veces */}
           {!editando && !preparo && (hayCosto || conVariantes) && (
-            <Card>
-              <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} />
-            </Card>
+            <SeccionFicha titulo={textos.gestion.compra.titulo}>
+              <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} conTitulo={false} />
+            </SeccionFicha>
           )}
+
+          {!conVariantes && (
+            <SeccionFicha titulo={b.cantidad.titulo} ayuda={b.cantidad.ayuda} resumen={b.resumen.unidades(unidades)} abrir={Boolean(e.cantidad || e.codigo_barras)}>
+              <div className="sm:max-w-60">
+                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={preparo ? t.cantidadPreparo : undefined} />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Campo etiqueta={t.sku.etiqueta} name="sku" maxLength={40} placeholder={t.sku.placeholder} defaultValue={v.sku} />
+                <CampoCodigoBarras inicial={v.codigo_barras} error={e.codigo_barras} />
+              </div>
+            </SeccionFicha>
+          )}
+
+
+
+          <SeccionFicha
+            titulo={b.detalles.titulo}
+            ayuda={b.detalles.ayuda}
+            kori={extrasKori.detalles}
+            resumen={detalles.length ? b.resumen.detalles(detalles.length) : b.resumen.sinDetalles}
+            abrir={extrasKori.detalles}
+          >
+            <DetallesProducto filas={detalles} onCambio={setDetalles} />
+          </SeccionFicha>
+
+          <TarjetaGoogle
+            tienda={tiendaConCodigo}
+            nombre={nombre}
+            descripcionDeSiempre={descripcion.trim() || textos.vitrina.seo.descripcionProducto(nombre.trim() || textos.productos.form.google.sinNombre, precioCentavos === null ? "" : formatearDolares(precioCentavos), tienda.nombre)}
+            titulo={seoTitulo}
+            descripcion={seoDescripcion}
+            onTitulo={setSeoTitulo}
+            onDescripcion={setSeoDescripcion}
+            abrir={extrasKori.seo}
+            kori={extrasKori.seo}
+          />
+
 
           <MensajeError>{e.general}</MensajeError>
         </div>
 
-      {/* Un solo botón para guardar, justo debajo de la ficha (en la angosta, al final de todo). */}
-      <div className="flex flex-col gap-3 lg:sticky lg:top-4 lg:col-start-1 lg:row-start-2">
-        <BotonKora type="submit" disabled={pendiente} className="w-full">
+        <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0">
+          <TarjetaAsiSeVera
+            visible={visible}
+            onVisible={setVisible}
+            conVariantes={conVariantes}
+            tienda={tiendaConCodigo}
+            foto={rutas[0] ?? null}
+            categoria={categoria}
+            nombre={nombre}
+            precio={conVariantes ? textos.productos.form.asi.variasOpciones : precioCentavos === null ? null : formatearDolares(precioCentavos)}
+            oculto={!visible}
+          />
+          {/* Aquí sube el resumen de ganancia en pantallas grandes: se ve mientras escribes el precio y el costo */}
+          <div ref={setRanura} className="empty:hidden" />
+        </div>
+      </div>
+
+      {/* Guardar siempre a la vista: dice qué falta y deja cancelar o guardar */}
+      <BarraFormulario>
+        <p role="status" className={`min-w-0 flex-1 truncate text-sm ${listoParaGuardar ? "font-medium text-estado-ok-texto" : "text-texto-2"}`}>
+          {listoParaGuardar ? b.barra.listo : b.barra.falta}
+        </p>
+        <EnlaceKora href={editando ? `/productos/${modo.codigo}` : "/productos"} variante="secundario" className="max-sm:hidden">
+          {e2.cancelar}
+        </EnlaceKora>
+        <BotonKora type="submit" disabled={pendiente || !enLinea}>
           <Icon nombre="check" className="size-4" />
-          {guardarTexto}
+          {enLinea ? guardarTexto : es.guardarSinRed}
         </BotonKora>
-        {editando ? (
-          <EnlaceKora href={`/productos/${modo.codigo}`} variante="secundario" className="w-full">
-            {e2.cancelar}
-          </EnlaceKora>
-        ) : null}
-      </div>
-      </div>
+      </BarraFormulario>
     </form>
   );
 }
-

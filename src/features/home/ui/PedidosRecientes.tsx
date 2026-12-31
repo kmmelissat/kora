@@ -21,7 +21,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
         </div>
         <Link
           href="/pedidos"
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-turquesa-3 px-4 text-sm font-semibold text-teal-oscuro transition-colors hover:bg-turquesa-4 dark:bg-secondary dark:hover:bg-noche-4"
+          className="inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-md border border-linea-fuerte bg-superficie px-3 text-[13px] font-semibold text-texto transition-[color,background-color,border-color,transform] duration-[120ms] ease-kora hover:bg-superficie-2 active:scale-[0.98] active:bg-superficie-3 focus-visible:border-primary focus-visible:outline-none max-md:h-[40px]"
         >
           {t.verPedidos}
           <Icon nombre="adelante" className="size-4" />
@@ -29,7 +29,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
       </div>
 
       {pedidos.length === 0 ? (
-        <p className="rounded-2xl bg-gris-50 px-4 py-6 text-center text-texto-2">{t.sinPedidos}</p>
+        <p className="rounded-2xl bg-superficie-2 px-4 py-6 text-center text-texto-2">{t.sinPedidos}</p>
       ) : (
         <ul className="flex flex-col">
           {pedidos.map((p) => {
@@ -40,7 +40,7 @@ export function PedidosRecientes({ pedidos }: { pedidos: Pedido[] }) {
               <li key={p.id} className="border-t border-linea first:border-t-0">
                 <Link
                   href={ruta(`/pedidos/${p.codigo}`)}
-                  className="flex min-h-16 items-center gap-3 rounded-[14px] px-2 py-2.5 transition-colors hover:bg-gris-50"
+                  className="flex min-h-16 items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-superficie-2"
                 >
                   {foto ? (
                     <Image src={urlFoto(foto)} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full border border-linea object-cover" />

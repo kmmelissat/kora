@@ -1,5 +1,7 @@
 # Kora — especificación base de la app
 
+> **Aviso (25 dic 2026):** la visión del producto cambió: ya no es solo "tu tienda en línea y tus cuentas claras", sino un sistema para todo el negocio. Lo que diga este archivo sobre qué es Kora, para quién y el eslogan queda reemplazado por [VISION.md](VISION.md). El resto (detalle de funciones) sigue sirviendo hasta que se revise módulo por módulo ([PLANES.md](PLANES.md)).
+
 > Este archivo es la fuente de verdad del producto. Claude Code lo lee antes de construir cualquier cosa. Si algo no está acá, se pregunta; no se inventa. Qué está hecho hoy y dónde vive: [FEATURES.md](FEATURES.md). La marca: [BRANDING.md](BRANDING.md). Revisado el 14 de diciembre de 2026.
 > Nombre: **Kora**, con Kori (una moneda lima) como personaje. El nombre vive en un solo archivo de textos. Eslogan: "Tu tienda en línea y tus cuentas claras."
 

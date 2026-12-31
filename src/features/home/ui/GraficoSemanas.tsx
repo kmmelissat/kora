@@ -57,7 +57,7 @@ export function GraficoSemanas({ semanas }: { semanas: SemanaResumen[] }) {
   const pedidos = semanas.reduce((suma, s) => suma + s.resumen.pedidos, 0);
   const totales: { etiqueta: string; valor: string; color?: string }[] = [
     { etiqueta: t.flujoVendido, valor: formatearDolares(vendido), color: "bg-turquesa-9" },
-    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-violeta-6" },
+    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-violeta-9" },
     { etiqueta: t.flujoGanancia, valor: formatearDolares(ganancia), color: "bg-teal" },
     { etiqueta: t.flujoPedidos, valor: String(pedidos) },
   ];

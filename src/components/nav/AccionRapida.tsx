@@ -29,7 +29,7 @@ export function ModalAcciones({ cerrar }: { cerrar: () => void }) {
         aria-modal="true"
         aria-label={t.rapida.titulo}
         onMouseDown={(e) => e.stopPropagation()}
-        className="flex max-h-[min(85dvh,100dvh-1.5rem)] w-full max-w-md animate-entra flex-col overflow-hidden rounded-[24px] border border-linea bg-gris-50 shadow-xs"
+        className="flex max-h-[min(85dvh,100dvh-1.5rem)] w-full max-w-md animate-entra flex-col overflow-hidden rounded-tarjeta border border-linea bg-superficie-2 shadow-xs"
       >
         <div className="flex shrink-0 items-center justify-between gap-3 bg-chip-celeste px-5 py-4">
           <h2 className="text-lg font-bold">{t.rapida.titulo}</h2>
@@ -68,7 +68,7 @@ export function AccionRapida({ abierta, alternar }: { abierta: boolean; alternar
       aria-expanded={abierta}
       aria-haspopup="dialog"
       title={`${t.rapida.titulo} (${t.rapida.atajo})`}
-      className="flex h-11 w-full items-center justify-center gap-2 rounded-[14px] bg-teal-oscuro text-base font-medium text-white hover:bg-teal"
+      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-oscuro text-base font-medium text-white hover:bg-teal"
     >
       <Icon nombre="mas" className="size-6" strokeWidth={2.25} />
       <span className="group-data-[cerrado]:hidden">{t.rapida.titulo}</span>

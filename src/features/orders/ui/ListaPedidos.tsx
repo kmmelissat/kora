@@ -23,10 +23,10 @@ export const clasesUrgencia = {
 function chipDe(p: Pedido) {
   if (p.estado === "pendiente") {
     return p.contraEntrega
-      ? { texto: t.lista.contraEntrega, clase: "bg-chip-celeste text-chip-texto-celeste", icono: "camion" as const }
-      : { texto: t.lista.esperandoPago, clase: "bg-chip-amarillo text-chip-texto-amarillo", icono: "reloj" as const };
+      ? { texto: t.lista.contraEntrega, clase: "bg-estado-neutro-fondo text-estado-neutro-texto", icono: "camion" as const }
+      : { texto: t.lista.esperandoPago, clase: "bg-estado-aviso-fondo text-estado-aviso-texto", icono: "reloj" as const };
   }
-  return { texto: t.canales[p.canal], clase: "bg-gris-100 text-chip-texto-neutro", icono: null };
+  return { texto: t.canales[p.canal], clase: "bg-superficie-3 text-chip-texto-neutro", icono: null };
 }
 
 function Chip({ p, mostrarEstado }: { p: Pedido; mostrarEstado: boolean }) {
@@ -59,9 +59,9 @@ function Avisos({ p, ahora }: { p: Pedido; ahora: Date }) {
 function Foto({ p }: { p: Pedido }) {
   const foto = p.items.find((i) => i.foto)?.foto;
   return foto ? (
-    <Image src={urlFoto(foto)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-[14px] border border-linea object-cover" />
+    <Image src={urlFoto(foto)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-xl border border-linea object-cover" />
   ) : (
-    <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-ficha-celeste text-teal-oscuro">
+    <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ficha-celeste text-teal-oscuro">
       <Icon nombre="caja" className="size-5" />
     </span>
   );

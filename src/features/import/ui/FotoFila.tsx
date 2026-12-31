@@ -43,7 +43,7 @@ export function FotoFila({ negocioId, nombre, ruta, alCambiar }: Props) {
       <label
         htmlFor={id}
         title={fallo ? t.error : undefined}
-        className={`relative flex size-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-linea bg-superficie text-texto-2 transition-colors hover:border-primary hover:bg-hover-claro focus-within:border-primary dark:hover:bg-noche-4 ${fallo ? "border-error text-error" : ""} ${ruta ? "border-solid" : ""}`}
+        className={`relative flex size-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-linea bg-superficie text-texto-2 transition-colors hover:border-primary hover:bg-superficie-2 active:bg-superficie-3 focus-within:border-primary dark:hover:bg-noche-4 ${fallo ? "border-error text-error" : ""} ${ruta ? "border-solid" : ""}`}
       >
         {ruta ? (
           <Image src={urlFoto(ruta)} alt={t.alt(nombre)} width={44} height={44} className="size-full object-cover" />

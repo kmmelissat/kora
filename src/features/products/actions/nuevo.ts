@@ -9,6 +9,10 @@ import { proveedorIA } from "@/features/ai/index";
 import { leerInfoExtra } from "../infoExtra";
 import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
+import { leerFichaVenta } from "../fichaVenta";
+import { guardarFichaVentaAlCrear, productoConCodigo } from "../repositorioFichaVenta";
+import { MAX_SEO_DESCRIPCION, conMayuscula, leerFichaTienda, recortarEnPalabra, tieneFichaTienda, tituloDeGoogle } from "../fichaTienda";
+import { guardarFichaTienda } from "../repositorioFichaTienda";
 import { leerReceta, recetaDeOpcion } from "../receta";
 import { guardarReceta } from "../repositorioMateriales";
 import { leerFilas, validarFilas, type ErrorGrupo } from "../edicionGrupo";
@@ -25,7 +29,7 @@ import { textos } from "@/lib/textos";
 const t = textos.productos.form;
 
 export type EstadoNuevo = {
-  errores?: Partial<Record<"nombre" | "precio" | "cantidad" | "variantes" | "variante" | "categoria" | "compra" | "envio" | "importacion" | "mano_obra" | "otro" | "general", string>>;
+  errores?: Partial<Record<"nombre" | "precio" | "cantidad" | "variantes" | "variante" | "categoria" | "compra" | "envio" | "importacion" | "mano_obra" | "otro" | "codigo_barras" | "general", string>>;
   valores?: Record<string, string>;
 };
 
@@ -73,8 +77,16 @@ export async function nuevoProducto(
   const { costos, errores: erroresCostos } = leerCostos(conVariantes ? { ...valores, compra: "" } : valores);
   Object.assign(errores, erroresCostos);
 
+  // El código propio y el de barras son de un producto suelto; con variantes solo vale el IVA, que es de todas
+  const ficha = leerFichaVenta(conVariantes ? { ...valores, sku: "", codigo_barras: "" } : valores);
+  if (ficha.codigoBarras) {
+    const usa = await productoConCodigo(supabase, negocio.id, ficha.codigoBarras);
+    if (usa) errores.codigo_barras = t.barras.repetido(usa);
+  }
+
   if (Object.keys(errores).length) return { errores, valores };
 
+  const tienda = leerFichaTienda(valores);
   const fotos = fotosValidas(valores.fotos, negocio.id);
   const comun = {
     nombre,
@@ -115,6 +127,8 @@ export async function nuevoProducto(
       });
       if ("error" in r) break;
       creados.push(r.codigo);
+      await guardarFichaVentaAlCrear(supabase, r.id, ficha);
+      await guardarFichaTienda(supabase, { todas: [r.id], seo: [r.id] }, tienda, false);
       const recetaOpcion = recetaBase ? recetaDeOpcion(recetaBase, valores.recetasExtras, f.etiqueta) : null;
       if (recetaOpcion) await guardarReceta(supabase, negocio.id, r.id, recetaOpcion);
       pagado += plataDeCompra([...(f.compra === null ? [] : [{ tipo: "compra", monto: f.compra }]), ...costos], f.cantidad);
@@ -138,6 +152,16 @@ export async function nuevoProducto(
   // Falla sin avisar: el costo del producto ya quedó guardado y no depende de esto.
   const receta = leerReceta(valores.receta);
   if (receta) await guardarReceta(supabase, negocio.id, resultado.id, receta);
+  // El producto ya quedó creado: si el código o el IVA no se pudieron guardar (falta el SQL), se avisa en vez de callar
+  if (!(await guardarFichaVentaAlCrear(supabase, resultado.id, ficha))) {
+    revalidatePath("/", "layout");
+    return { errores: { general: t.errorFichaVenta(nombre) }, valores };
+  }
+  // Mostrar u ocultar y el texto de Google: solo se intenta si la persona cambió algo (así crear no depende del SQL)
+  if (!(await guardarFichaTienda(supabase, { todas: [resultado.id], seo: [resultado.id] }, tienda, false)) && tieneFichaTienda(tienda)) {
+    revalidatePath("/", "layout");
+    return { errores: { general: t.errorFichaTienda(nombre) }, valores };
+  }
   await anotarCompra(supabase, negocio.id, valores[CAMPO_PAGO_COMPRA], plataDeCompra(costos, cantidad), nombre);
   revalidatePath("/", "layout");
   await rastrearServidor("producto_creado", negocio.usuarioId, { variantes: 1 });
@@ -155,7 +179,42 @@ export type FichaSugerida = {
   condicion: "nuevo" | "usado" | null;
   /** Datos concretos que se ven o se leen (material, compatibilidad…) */
   detalles: { nombre: string; valor: string }[];
+  /** Cómo aparecería en Google; null si Kori no propuso nada */
+  seoTitulo: string | null;
+  seoDescripcion: string | null;
+  /** Solo si es usado: lo que se ve de su estado */
+  estadoDetalle: string | null;
 };
+
+/**
+ * Kori mira las fotos de un producto con versiones y dice cuál muestra cada una (qué color, qué sabor).
+ * Solo propone: la persona puede cambiarlo, y lo que no se ve claro queda sin asignar.
+ */
+export async function asignarFotosAVersiones(
+  rutas: string[],
+  versiones: string[],
+): Promise<{ asignaciones: { ruta: string; valor: string | null }[] } | { error: "sin_ia" | "no_se_pudo" }> {
+  const { negocio } = await negocioActual();
+  const lista = [...new Set(versiones.map((v) => v.trim()).filter(Boolean))].slice(0, 12);
+  const fotos = rutas.slice(0, 8);
+  // Solo fotos del propio negocio: las URLs se arman aquí
+  if (!negocio.puedeGestionar || fotos.length < 2 || lista.length < 2 || !fotos.every((r) => esRutaFoto(r, negocio.id))) return { error: "no_se_pudo" };
+  const ia = proveedorIA();
+  if (!ia) return { error: "sin_ia" };
+  try {
+    const r = await ia.asignarFotosAVersiones(fotos.map(urlFoto), lista);
+    // Solo vale una versión de la lista, tal cual; cualquier otra cosa queda sin asignar
+    const canonicas = new Map(lista.map((v) => [v.toLowerCase(), v]));
+    return {
+      asignaciones: fotos.map((ruta, i) => {
+        const dicha = r.fotos.find((f) => f.foto === i + 1)?.version?.trim().toLowerCase();
+        return { ruta, valor: (dicha && canonicas.get(dicha)) || null };
+      }),
+    };
+  } catch {
+    return { error: "no_se_pudo" };
+  }
+}
 
 /** "Completar con la foto": la IA lee la foto y propone nombre, descripción y categoría. Todo editable. */
 export async function sugerirFicha(
@@ -183,6 +242,9 @@ export async function sugerirFicha(
         opciones: f.opciones.filter((o) => o.valores.length > 1).slice(0, 3),
         condicion: f.condicion,
         detalles: detalles.slice(0, 6),
+        seoTitulo: tituloDeGoogle(f.seoTitulo, negocio.nombre),
+        seoDescripcion: f.seoDescripcion?.trim() ? conMayuscula(recortarEnPalabra(f.seoDescripcion, MAX_SEO_DESCRIPCION)) : null,
+        estadoDetalle: f.condicion === "usado" && f.estadoDetalle?.trim() ? f.estadoDetalle.trim().slice(0, 200) : null,
       },
     };
   } catch {

@@ -38,10 +38,10 @@ function Stock({ disponibles, apartadas, poco, total }: ResumenStock) {
     estado === "vendido"
       ? "bg-tinta-6 text-tinta-12 dark:bg-noche-6 dark:text-tinta-2"
       : estado === "apartado"
-        ? "bg-celeste-6 text-celeste-12 dark:bg-celeste-11 dark:text-white"
+        ? "bg-estado-neutro-fondo text-estado-neutro-texto  dark:text-white"
         : poco
-          ? "bg-lima-6 text-lima-12 dark:bg-lima-11 dark:text-white"
-          : "bg-turquesa-6 text-turquesa-12 dark:bg-turquesa-11 dark:text-white";
+          ? "bg-estado-aviso-fondo text-estado-aviso-texto"
+          : "bg-estado-ok-fondo text-estado-ok-texto  dark:text-white";
   return (
     <span className="flex flex-col items-start gap-1">
       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${tono}`}>
@@ -95,7 +95,7 @@ function AgregarCosto({ codigo }: { codigo: number }) {
   return (
     <Link
       href={`/productos/${codigo}/editar`}
-      className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-full bg-foreground px-3 text-xs font-semibold text-background hover:opacity-85 max-md:min-h-10"
+      className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-lg bg-foreground px-3 text-xs font-semibold text-background hover:opacity-85 max-md:min-h-10"
     >
       <Icon nombre="mas" className="size-3.5" />
       {t.lista.agregarCosto}
@@ -111,7 +111,7 @@ function Ganancia({ p }: { p: Producto }) {
   const margen = porcentaje(ganancia, p.precio) ?? 0;
   return (
     <span className="flex flex-col leading-tight">
-      <span className={`text-base font-bold ${ganancia < 0 ? "text-error" : "text-turquesa-11 dark:text-turquesa-7"}`}>
+      <span className={`text-base font-bold ${ganancia < 0 ? "text-error" : "text-estado-ok-texto "}`}>
         {ganancia < 0 ? "−" : "+"}
         {formatearDolares(Math.abs(ganancia))}
       </span>
@@ -129,7 +129,7 @@ function GananciaGrupo({ g }: { g: GrupoProducto }) {
   const max = Math.max(...ganancias);
   const signo = (n: number) => (n < 0 ? "−" : "+");
   return (
-    <span className={`whitespace-nowrap font-semibold ${min < 0 ? "text-error" : "text-turquesa-11 dark:text-turquesa-7"}`}>
+    <span className={`whitespace-nowrap font-semibold ${min < 0 ? "text-error" : "text-estado-ok-texto "}`}>
       {signo(min)}
       {formatearDolares(Math.abs(min))}
       {max !== min && ` – ${signo(max)}${formatearDolares(Math.abs(max))}`}
@@ -138,8 +138,8 @@ function GananciaGrupo({ g }: { g: GrupoProducto }) {
 }
 
 // Entre md y xl: foto, producto, stock, precio (y ganancia). Desde xl entran también la categoría y lo vendido, para usar el ancho.
-const COLUMNAS_CON_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_7rem_9rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_7rem_9rem_2.75rem]";
-const COLUMNAS_SIN_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_7rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_7rem_2.75rem]";
+const COLUMNAS_CON_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_9.5rem_9rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_9.5rem_9rem_2.75rem]";
+const COLUMNAS_SIN_GANANCIA = "md:grid-cols-[4.5rem_minmax(0,1fr)_9rem_9.5rem_2.75rem] xl:grid-cols-[4.5rem_minmax(0,1fr)_9rem_5rem_9.5rem_2.75rem]";
 
 function Compartir({ slug, codigo, nombre }: { slug: string; codigo: number; nombre: string }) {
   const { avisar } = useToast();
@@ -326,7 +326,7 @@ export function ListaProductos({
                   setEstado(e);
                   guardarEnUrl({ estado: e });
                 }}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-linea bg-superficie px-4 text-sm font-medium text-texto transition-colors hover:bg-hover-claro aria-pressed:border-foreground aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-accent-foreground dark:hover:bg-noche-4 md:min-h-10">
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-linea bg-superficie px-4 text-sm font-medium text-texto transition-colors hover:bg-superficie-2 active:bg-superficie-3 aria-pressed:border-foreground aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-accent-foreground dark:hover:bg-noche-4 md:min-h-10">
                 {e === "poco" ? (
                   <>
                     <span className="md:hidden">{t.buscar.pocoCorto}</span>
@@ -382,7 +382,7 @@ export function ListaProductos({
                 setFalta(nueva);
                 guardarEnUrl({ falta: nueva });
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 text-sm font-medium text-texto transition-colors hover:bg-hover-claro aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground dark:hover:bg-noche-4 md:min-h-10"
+              className="inline-flex h-[32px] items-center gap-1.5 rounded-full border border-linea-fuerte bg-superficie px-3.5 text-[13px] font-medium text-texto-2 transition-colors duration-[120ms] hover:bg-superficie-2 hover:text-texto active:bg-superficie-3 aria-pressed:border-texto aria-pressed:bg-texto aria-pressed:text-superficie max-md:h-[40px]"
             >
               {f === "costo" ? t.buscar.sinCosto : t.buscar.sinFoto}
             </button>
@@ -446,7 +446,7 @@ export function ListaProductos({
                           aria-expanded={abierto}
                           aria-controls={idLista}
                           onClick={() => alternar(g.clave)}
-                          className="relative z-10 -ml-2 inline-flex min-h-8 max-md:min-h-10 items-center gap-1 rounded-full px-2 text-sm font-medium text-primary hover:bg-hover-claro dark:hover:bg-noche-4"
+                          className="relative z-10 -ml-2 inline-flex min-h-8 max-md:min-h-10 items-center gap-1 rounded-lg px-2 text-sm font-medium text-primary hover:bg-superficie-2 active:bg-superficie-3"
                         >
                           {t.lista.variantes(g.miembros.length)}
                           <Icon nombre="flecha" className={`size-4 transition-transform duration-150 ${abierto ? "rotate-180" : ""}`} />
@@ -474,10 +474,10 @@ export function ListaProductos({
                   </div>
 
                   {g.conVariantes && abierto && (
-                    <ul id={idLista} className="ml-8 border-l-2 border-violeta-6 border-t border-t-linea bg-gris-50 md:ml-10">
+                    <ul id={idLista} className="ml-8 border-l-2 border-transparent border-t border-t-linea bg-superficie-2 md:ml-10">
                       {g.miembros.map((m) => (
                         <li key={m.id} className="border-t border-linea first:border-t-0">
-                          <div className={`${fila} py-2 hover:bg-hover-claro dark:hover:bg-noche-4`}>
+                          <div className={`${fila} py-2 hover:bg-superficie-2 active:bg-superficie-3`}>
                             <span aria-hidden="true" className="max-md:hidden" />
                             <div className="min-w-0 max-md:col-span-2">
                               <Link href={`/productos/${p.codigo}?variante=${m.codigo}`} className="block truncate text-sm font-medium after:absolute after:inset-0">

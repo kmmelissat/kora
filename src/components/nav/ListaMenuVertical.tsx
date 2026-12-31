@@ -10,7 +10,7 @@ import { AbrirVitrina, Insignia } from "./PiezasMenu";
 const t = textos.nav;
 
 const FILA =
-  "flex min-h-11 w-full items-center gap-3 rounded-[14px] border px-2 text-base font-medium text-teal-oscuro transition-colors group-data-[cerrado]:mx-auto group-data-[cerrado]:size-12 group-data-[cerrado]:min-h-0 group-data-[cerrado]:justify-center group-data-[cerrado]:px-0";
+  "flex min-h-11 w-full items-center gap-3 rounded-xl border px-2 text-base font-medium text-teal-oscuro transition-colors group-data-[cerrado]:mx-auto group-data-[cerrado]:size-12 group-data-[cerrado]:min-h-0 group-data-[cerrado]:justify-center group-data-[cerrado]:px-0";
 
 const TITULO =
   "px-2 text-sm font-bold uppercase tracking-wide text-teal group-data-[cerrado]:hidden";

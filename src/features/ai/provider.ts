@@ -1,4 +1,4 @@
-import type { SalidaComprobante, SalidaEntender, SalidaFoto } from "./esquema";
+import type { SalidaComprobante, SalidaEntender, SalidaFoto, SalidaFotosPorVersion } from "./esquema";
 
 /** Lo que el negocio tiene hoy, para que la IA reconozca nombres. Son datos, no instrucciones. */
 export type ContextoIA = {
@@ -18,6 +18,8 @@ export interface ProveedorIA {
   entenderMensaje(texto: string, contexto?: ContextoIA): Promise<SalidaEntender>;
   /** Saca la ficha de un producto de su foto (por URL pública) y de la línea que la acompaña, si hay. El contexto de la tienda es un dato, no una instrucción. */
   entenderFoto(urlImagen: string, linea: string, contextoTienda?: string): Promise<SalidaFoto>;
+  /** Dice cuál de las versiones dadas muestra cada foto de un mismo producto (URLs públicas, en orden). */
+  asignarFotosAVersiones(urls: string[], versiones: string[]): Promise<SalidaFotosPorVersion>;
   /** Lee el monto, la fecha y la referencia de la captura de un comprobante de pago (data URL, nunca guardada). */
   leerComprobante(imagen: string): Promise<SalidaComprobante>;
   /**

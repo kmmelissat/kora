@@ -1,13 +1,15 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { CAMPO_BASE, ERROR_CAMPO } from "./camposKora";
 import { Icon } from "./Icon";
 
 const ESTILOS = {
-  panel: "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
-  campo: "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors focus:border-primary focus:outline-none aria-expanded:border-primary",
-  compacto: "h-11 w-full rounded-full border border-borde-campo bg-superficie px-3 text-sm text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
-  pildora: "h-11 w-full rounded-full border border-borde-campo bg-superficie pl-4 pr-2 text-sm font-medium text-teal-oscuro focus:border-primary focus:outline-none aria-expanded:border-primary",
+  panel: `${CAMPO_BASE} h-[40px] px-3 aria-expanded:border-primary`,
+  campo: `${CAMPO_BASE} h-[40px] px-3 aria-expanded:border-primary`,
+  compacto: `${CAMPO_BASE} h-[32px] max-md:h-[40px] rounded-md! px-2.5 text-[13px] aria-expanded:border-primary`,
+  pildora: `${CAMPO_BASE} h-[40px] pr-2 pl-3 font-medium aria-expanded:border-primary`,
 } as const;
 
 export type OpcionLista = { valor: string; etiqueta: string; /** Se muestra a la derecha, por ejemplo el costo de envío */ detalle?: string; /** Lo que se lee en el botón cerrado cuando esta opción está elegida (por defecto, su etiqueta) */ etiquetaBoton?: string };
@@ -172,9 +174,9 @@ export function ListaDesplegable({
         aria-describedby={error ? `${id}-error` : undefined}
         onClick={() => (abierta ? setAbierta(false) : abrir())}
         onKeyDown={teclado}
-        className={`${ESTILOS[variante]} flex items-center justify-between gap-3 text-left disabled:opacity-50 ${error ? "border-error" : ""} ${className}`}
+        className={`${ESTILOS[variante]} flex items-center justify-between gap-3 text-left ${className}`}
       >
-        <span className={`truncate ${elegida ? "" : "text-texto-2/70"}`}>{elegida ? (elegida.etiquetaBoton ?? elegida.etiqueta) : placeholder}</span>
+        <span className={`truncate ${elegida ? "" : "text-texto-3"}`}>{elegida ? (elegida.etiquetaBoton ?? elegida.etiqueta) : placeholder}</span>
         {elegida?.detalle && <span className="shrink-0 text-sm font-bold text-texto-2">{elegida.detalle}</span>}
         <span
           aria-hidden="true"
@@ -184,18 +186,23 @@ export function ListaDesplegable({
         </span>
       </button>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm font-medium text-error">
+        <p id={`${id}-error`} role="alert" className={`mt-1.5 ${ERROR_CAMPO}`}>
           {error}
         </p>
       )}
 
+      <AnimatePresence>
       {abierta && (
-        <ul
+        <motion.ul
+          initial={{ opacity: 0, y: arriba ? 4 : -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: arriba ? 4 : -4 }}
+          transition={{ duration: 0.14, ease: [0.2, 0.7, 0.2, 1] }}
           ref={lista}
           id={`${id}-lista`}
           role="listbox"
           aria-label={placeholder}
-          className={`absolute inset-x-0 z-20 max-h-[min(16rem,45dvh)] overflow-y-auto rounded-2xl border border-linea bg-superficie p-1.5 text-base shadow-lg md:max-h-64 ${
+          className={`absolute inset-x-0 z-20 max-h-[min(16rem,45dvh)] overflow-y-auto rounded-xl border border-linea bg-superficie p-1 text-base shadow-menu md:max-h-64 ${
             arriba ? "bottom-full mb-1.5" : "top-full mt-1.5"
           }`}
         >
@@ -214,7 +221,7 @@ export function ListaDesplegable({
                   elegir(i);
                 }}
                 onMouseEnter={() => setActiva(i)}
-                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-teal-oscuro ${activa === i ? "bg-primary/10" : ""} ${marcada ? "font-medium" : ""}`}
+                className={`flex min-h-[40px] cursor-pointer items-center gap-3 rounded-lg px-3 text-texto active:bg-superficie-3 ${activa === i ? "bg-superficie-2" : ""} ${marcada ? "font-medium" : ""}`}
               >
                 <span className="min-w-0 flex-1 truncate">{o.etiqueta}</span>
                 {o.detalle && <span className="shrink-0 text-sm text-texto-2">{o.detalle}</span>}
@@ -224,8 +231,9 @@ export function ListaDesplegable({
               </li>
             );
           })}
-        </ul>
+        </motion.ul>
       )}
+      </AnimatePresence>
     </div>
   );
 }

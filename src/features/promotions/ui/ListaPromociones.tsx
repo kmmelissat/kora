@@ -97,7 +97,7 @@ export function ListaPromociones({ promociones }: { promociones: Promocion[] }) 
                       />
                       <span
                         aria-hidden="true"
-                        className="relative h-6 w-10 shrink-0 rounded-full border border-linea bg-gris-100 transition-colors peer-checked:border-teal-oscuro peer-checked:bg-teal-oscuro peer-focus-visible:ring-[3px] peer-focus-visible:ring-teal/30 peer-checked:[&>span]:translate-x-4"
+                        className="relative h-6 w-10 shrink-0 rounded-full border border-linea bg-superficie-3 transition-colors peer-checked:border-teal-oscuro peer-checked:bg-teal-oscuro peer-focus-visible:ring-[3px] peer-focus-visible:ring-teal/30 peer-checked:[&>span]:translate-x-4"
                       >
                         <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-xs transition-transform duration-150" />
                       </span>

@@ -13,6 +13,10 @@ import {
   opcionesDeVariante,
 } from "@/features/products/repositorio";
 import { listarMateriales, recetaDe } from "@/features/products/repositorioMateriales";
+import { valoresDeFichaVenta } from "@/features/products/fichaVenta";
+import { obtenerFichaVenta } from "@/features/products/repositorioFichaVenta";
+import { valoresDeFichaTienda } from "@/features/products/fichaTienda";
+import { obtenerFichaTienda } from "@/features/products/repositorioFichaTienda";
 import { NuevoProductoForm } from "@/features/products/ui/NuevoProductoForm";
 import { nombreBase } from "@/domain";
 import { negocioActual } from "@/lib/negocio";
@@ -46,10 +50,12 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
   if (!p) notFound();
 
   const conVariante = p.grupo !== null && p.variante !== null;
-  const [existentes, extra, [miembros, nombresDeVariante], materiales, receta] = await Promise.all([
+  const [existentes, extra, ficha, { ficha: fichaTienda }, [miembros, nombresDeVariante], materiales, receta] = await Promise.all([
     // Lo que ya usó, para completar categoría y marca mientras escribe
     listarProductos(supabase, negocio.id, false),
     obtenerInfoExtra(supabase, p.id),
+    obtenerFichaVenta(supabase, p.id),
+    obtenerFichaTienda(supabase, p.id),
     // Con variantes se editan todas juntas, en el mismo editor que al crear
     conVariante
       ? listarGrupo(supabase, negocio.id, p.grupo!, true).then(async (m) => [m, m.length ? await opcionesDeVariante(supabase, m[0].id) : []] as const)
@@ -93,11 +99,14 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
     detalles: JSON.stringify(extra.detalles),
     estado_detalle: extra.estadoDetalle ?? "",
     precio_anterior: dolares(extra.precioAnterior ?? undefined),
+    ...valoresDeFichaVenta(ficha),
+    ...valoresDeFichaTienda(fichaTienda),
   };
 
   return (
     <NuevoProductoForm
       negocioId={negocio.id}
+      tienda={{ slug: negocio.slug, nombre: negocio.nombre, activa: negocio.vitrinaActiva }}
       inicial={inicial}
       sugerencias={sugerencias}
       actividad={negocio.actividad}

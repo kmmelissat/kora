@@ -1,5 +1,7 @@
 # Precios (interno, sin confirmar)
 
+> **Aviso (25 dic 2026): propuesta vieja, no vale tal cual.** Los planes se van a rehacer (primero el precio, luego lo que incluye cada uno; ver [VISION.md](VISION.md)). Menciona a Punch, que ya no existe: lo reemplazó Kori.
+
 **Precios NO confirmados.** Son una propuesta y todavía pueden cambiar. Se muestran en la landing (sección Precios) como precios de lanzamiento, pero durante la beta todo es gratis y no se cobra nada.
 
 | Plan | Beta (hoy) | Lanzamiento | Regular futuro | Anual (lanzamiento) |

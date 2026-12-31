@@ -44,12 +44,12 @@ export function SelectorCategoria({
   const marca = `${trabajando ? TRABAJANDO_KORI : ""} ${kori ? MARCA_KORI : ""}`;
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="@container flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium">
         {etiqueta}
         {kori && <ChipKori />}
       </label>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 @md:grid-cols-2">
         <ListaDesplegable
           variante="campo"
           valor={rubro}

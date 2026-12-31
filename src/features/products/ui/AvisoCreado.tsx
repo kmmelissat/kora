@@ -8,11 +8,11 @@ import { textos } from "@/lib/textos";
  * Si vienes de guardar algo (un producto, un lote de fotos o un pedido), lo celebra con un aviso y limpia la dirección
  * para que no se repita. La acción manda la señal en la dirección porque después de un redirect no hay otro lugar.
  */
-export function AvisoCreado() {
+export function AvisoCreado({ omitirCreado = false }: { /** La pantalla ya muestra su propio aviso de «creado» (con acciones): no se repite como mensaje corto */ omitirCreado?: boolean } = {}) {
   const { avisar } = useToast();
   useEffect(() => {
     const url = new URL(window.location.href);
-    const creado = url.searchParams.get("creado");
+    const creado = omitirCreado ? null : url.searchParams.get("creado");
     const guardado = url.searchParams.get("guardado");
     const lote = Number(url.searchParams.get("lote"));
     const registrado = url.searchParams.get("registrado");
@@ -36,6 +36,6 @@ export function AvisoCreado() {
     url.searchParams.delete("registrado");
     url.searchParams.delete("problemas");
     window.history.replaceState(null, "", url.pathname + url.search);
-  }, [avisar]);
+  }, [avisar, omitirCreado]);
   return null;
 }

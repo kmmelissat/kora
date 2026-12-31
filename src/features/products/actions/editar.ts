@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { rastrearAccion } from "@/lib/analiticaServidor";
 import { redirect } from "next/navigation";
 import { leerInfoExtra, tieneInfoExtra } from "../infoExtra";
+import { leerFichaVenta, tieneFichaVenta } from "../fichaVenta";
+import { guardarFichaVenta, productoConCodigo } from "../repositorioFichaVenta";
+import { leerFichaTienda, tieneFichaTienda } from "../fichaTienda";
+import { guardarFichaTienda, obtenerFichaTienda } from "../repositorioFichaTienda";
 import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import {
   actualizarFichaDelGrupo,
@@ -59,6 +63,13 @@ export async function editarProducto(
   const producto = await obtenerProducto(supabase, negocio.id, codigo, false);
   if (!producto) return { errores: { general: te.errorGeneral }, valores };
 
+  // El código propio y el de barras son de un producto suelto; con variantes solo vale el IVA, que es de todas
+  const venta = leerFichaVenta(producto.grupo ? { ...valores, sku: "", codigo_barras: "" } : valores);
+  if (!producto.grupo && venta.codigoBarras) {
+    const usa = await productoConCodigo(supabase, negocio.id, venta.codigoBarras, producto.id);
+    if (usa) return { errores: { codigo_barras: textos.productos.form.barras.repetido(usa) }, valores };
+  }
+
   // No se puede dejar menos unidades que las que ya están prometidas o vendidas.
   const comprometidas = producto.apartadas + producto.vendidas;
   if (cantidad < comprometidas) return { errores: { cantidad: te.errorCantidadMinima(comprometidas) }, valores };
@@ -105,6 +116,13 @@ export async function editarProducto(
   const todas = producto.grupo ? (await listarGrupo(supabase, negocio.id, producto.grupo, false)).map((m) => m.id) : [producto.id];
   const okInfo = await guardarInfoExtra(supabase, { todas, esta: producto.id }, info);
   if (!okInfo && tieneInfoExtra(info)) return general;
+  // Siempre se guarda (así se puede apagar el IVA o borrar un código); si falla, solo se avisa cuando la persona llenó algo
+  const okVenta = await guardarFichaVenta(supabase, { todas, esta: producto.grupo ? null : producto.id }, venta);
+  if (!okVenta && tieneFichaVenta(venta)) return general;
+  // Mostrar u ocultar vale para todas las variantes; el texto de Google, para esta página
+  const tienda = leerFichaTienda(valores);
+  const { activa } = await obtenerFichaTienda(supabase, producto.id);
+  if (!(await guardarFichaTienda(supabase, { todas, seo: [producto.id] }, tienda, activa)) && tieneFichaTienda(tienda)) return general;
 
   // Las fotos que se quitaron ya no se usan (las variantes del mismo producto pueden compartirlas: eso lo comprueba el helper)
   await borrarSiNadieLasUsa(supabase, producto.fotos.filter((f) => !fotos.includes(f)));

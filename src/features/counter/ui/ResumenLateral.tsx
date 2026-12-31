@@ -39,7 +39,7 @@ export function ResumenLateral({
   descartar?: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-5">
+    <div className="flex flex-col gap-4 rounded-tarjeta bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold">
           {t.carrito} <span className="text-sm font-normal text-texto-2">· {t.paso.productos(unidades)}</span>
@@ -75,7 +75,7 @@ export function ResumenLateral({
               type="button"
               onClick={alPulsar}
               disabled={deshabilitado}
-              className="min-h-11 w-full rounded-full bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-50"
+              className="min-h-11 w-full rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-50"
             >
               {textoBoton}
             </button>

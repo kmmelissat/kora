@@ -44,7 +44,7 @@ export function ResumenInventario({
 
   return (
     <section aria-label={t.titulo} className="grid gap-3 md:grid-cols-[1.6fr_1fr] md:gap-4">
-      <div className="relative flex min-h-48 flex-col gap-3 overflow-hidden rounded-tarjeta bg-accent p-5 text-accent-foreground dark:border dark:border-linea dark:bg-superficie dark:text-foreground md:p-6">
+      <div className="relative flex min-h-48 flex-col gap-3 overflow-hidden rounded-tarjeta bg-hero p-5 text-white md:p-6">
         <div className="flex items-center gap-1.5 font-semibold">
           {veCostos ? t.teDejarian : t.valen}
           {veCostos && (
@@ -59,7 +59,7 @@ export function ResumenInventario({
             </InfoKora>
           )}
         </div>
-        <p className={`font-heading text-5xl leading-none tabular-nums tracking-normal md:text-6xl ${veCostos && gananciaPotencial < 0 ? "text-error" : ""}`}>
+        <p className={`font-heading text-5xl leading-none tabular-nums tracking-normal md:text-6xl ${veCostos && gananciaPotencial < 0 ? "text-peligro-6" : ""}`}>
           {veCostos ? conSigno(gananciaPotencial) : formatearDolares(valorVenta)}
         </p>
         <p className="max-w-sm text-sm">
@@ -90,26 +90,26 @@ export function ResumenInventario({
         <PoseKori nombre="thumbsup" className="pointer-events-none absolute -bottom-1 right-3 w-20 rotate-3 md:right-5 md:w-28" />
       </div>
 
-      <div className="flex min-h-48 flex-col gap-2 rounded-tarjeta bg-tinta-12 p-5 text-white dark:border dark:border-linea md:p-6">
-        <p className="text-sm text-tinta-6">{t.porReponer}</p>
+      <div className="flex min-h-48 flex-col gap-2 rounded-tarjeta border border-linea bg-superficie p-5 md:p-6">
+        <p className="text-sm text-texto-2">{t.porReponer}</p>
         {porReponer > 0 ? (
           <>
-            <p className="font-heading text-5xl leading-none tabular-nums tracking-normal text-lima-9">{porReponer}</p>
+            <p className="font-heading text-5xl leading-none tracking-tight">{porReponer}</p>
             <p className="font-medium">
               {acabando > 0 ? t.seAcabando(acabando) : t.seAgotaron(agotados)}
-              {acabando > 0 && agotados > 0 && <span className="block text-sm font-normal text-tinta-6">{t.yAgotados(agotados)}</span>}
+              {acabando > 0 && agotados > 0 && <span className="block text-sm font-normal text-texto-2">{t.yAgotados(agotados)}</span>}
             </p>
             <button
               type="button"
               onClick={acabando > 0 ? verAcabando : verAgotados}
-              className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-5 font-semibold text-tinta-12 transition-opacity hover:opacity-90"
+              className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               {t.verCuales}
               <Icon nombre="adelante" className="size-4" />
             </button>
           </>
         ) : (
-          <p className="mt-auto flex items-center gap-2 text-lg font-semibold text-lima-9">
+          <p className="mt-auto flex items-center gap-2 text-lg font-semibold text-exito">
             <Icon nombre="check" className="size-5" />
             {t.todoBien}
           </p>

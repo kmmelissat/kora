@@ -18,8 +18,8 @@ import { Textarea } from "@/components/ui/Textarea";
 
 const t = textos.resenas;
 
-const chip = { pendiente: "bg-chip-amarillo", publicada: "bg-celeste", oculta: "bg-gris-50" } as const;
-const boton = "inline-flex h-10 max-md:min-h-11 items-center rounded-full border border-linea px-4 text-sm font-bold text-teal-oscuro hover:bg-chip-amarillo disabled:opacity-50";
+const chip = { pendiente: "bg-chip-amarillo", publicada: "bg-celeste", oculta: "bg-superficie-2" } as const;
+const boton = "inline-flex h-10 max-md:min-h-11 items-center rounded-lg border border-linea px-4 text-sm font-bold text-teal-oscuro hover:bg-chip-amarillo disabled:opacity-50";
 
 function FilaResena({ r }: { r: ResenaPanel }) {
   const [pendiente, empezar] = useTransition();
@@ -65,7 +65,7 @@ function FilaResena({ r }: { r: ResenaPanel }) {
             {t.ocultar}
           </button>
         )}
-        <button type="button" disabled={pendiente} onClick={borrar} className="inline-flex h-10 max-md:min-h-11 items-center rounded-full px-4 text-sm font-medium text-error hover:bg-error-fondo disabled:opacity-50">
+        <button type="button" disabled={pendiente} onClick={borrar} className="inline-flex h-10 max-md:min-h-11 items-center rounded-lg px-4 text-sm font-medium text-error hover:bg-error-fondo disabled:opacity-50">
           {t.borrar}
         </button>
       </div>
@@ -79,7 +79,7 @@ function NuevaResena({ productos }: { productos: { codigo: number; nombre: strin
   const formulario = useRef<HTMLFormElement>(null);
   const n = t.nueva;
   return (
-    <section aria-labelledby="nueva-resena" className={`${TARJETA} flex flex-col gap-4 bg-gris-50`}>
+    <section aria-labelledby="nueva-resena" className={`${TARJETA} flex flex-col gap-4 bg-superficie-2`}>
       <div>
         <h2 id="nueva-resena" className="font-bold">
           {n.titulo}
@@ -126,7 +126,7 @@ export function PanelResenas({ resenas, productos }: { resenas: ResenaPanel[]; p
   return (
     <div className="flex flex-col gap-4">
       {resenas.length === 0 ? (
-        <div className="rounded-[24px] border border-dashed border-linea bg-gris-50 p-6">
+        <div className="rounded-tarjeta border border-dashed border-linea bg-superficie-2 p-6">
           <h2 className="font-bold">{t.vacioTitulo}</h2>
           <p className="mt-1 max-w-xl text-texto-2">{t.vacioTexto}</p>
         </div>

@@ -1,9 +1,10 @@
 "use client";
 
 import {
-  Banknote, Compass, ExternalLink, House, MessageCircle, Package, PanelLeftClose, PanelLeftOpen,
+  Banknote, ExternalLink, House, MessageCircle, Package, PanelLeftClose, PanelLeftOpen,
   ReceiptText, Scale, Store, Users, Wallet, type LucideIcon,
 } from "lucide-react";
+import { Highlight } from "@animate-ui/react/primitives/effects/highlight";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Route } from "next";
@@ -15,6 +16,7 @@ import { ModalAcciones } from "./AccionRapida";
 import { escribiendoEnCampo } from "./acciones";
 import type { DatosBarra } from "./datosBarra";
 import { activaEn } from "./menu";
+import { CuentaAbajo } from "./CuentaAbajo";
 import { EnlaceMenu, MenuAlHidratar, MenuLateral, useMenu } from "./MenuLateral";
 
 const t = textos.nav;
@@ -22,7 +24,7 @@ const t = textos.nav;
 type Seccion = { href: Route; etiqueta: string; Icono: LucideIcon; externo?: boolean; contador?: number };
 
 /** Lo que aparece o desaparece al recoger la barra, al mismo ritmo que el ancho. */
-const FUNDIDO = "transition-opacity duration-300 ease-in-out";
+const FUNDIDO = "transition-[opacity,filter] duration-[140ms] ease-out";
 
 /** La barra lateral de Kora. En el celular es el mismo contenido dentro de un cajón. */
 export function BarraKora(datos: DatosBarra) {
@@ -33,7 +35,7 @@ export function BarraKora(datos: DatosBarra) {
   );
 }
 
-function Barra({ porAtender, slug, esDuena }: DatosBarra) {
+function Barra({ usuario, porAtender, slug, esDuena }: DatosBarra) {
   const pathname = usePathname();
   const { abierto, esCelular, setCajonAbierto, alternar } = useMenu();
   const recogida = !abierto && !esCelular;
@@ -83,7 +85,6 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
       secciones: [
         { href: "/asistente", etiqueta: t.barra.asistente, Icono: MessageCircle },
         ...tienda,
-        { href: "/marketplace", etiqueta: t.explorar, Icono: Compass, externo: true },
       ],
     },
   ];
@@ -93,26 +94,31 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
       <MenuLateral>
         {/* Recoger no cambia el orden ni mueve los íconos: el texto solo se desvanece mientras la barra se angosta */}
         <div className="flex flex-col px-[16px] pt-[20px] pb-0 text-tinta-12 dark:text-tinta-2">
-          <div className="pt-[4px] pb-[12px]">
-            {/* Un solo dibujo, centrado: al recoger se desliza a la izquierda y el recorte esconde la palabra, así queda la moneda */}
-            <Link href="/inicio" aria-label={textos.nombre} className="block overflow-hidden rounded-full">
+          <div className={cn("flex items-center pt-[2px] pb-[8px]", !recogida && "justify-between")}>
+            {/* Un solo dibujo: la moneda cae sobre la columna de los íconos y la palabra sobre la de las etiquetas. Al recoger, el recorte esconde la palabra y la moneda no se mueve */}
+            <Link href="/inicio" aria-label={textos.nombre} className={cn("block overflow-hidden rounded-lg transition-[width] duration-[280ms] ease-[cubic-bezier(0.77,0,0.175,1)]", recogida && "w-[38px]")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kora/logo.svg" alt="" className={cn("h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:hidden", recogida ? "ml-[3px]" : "ml-[52px]")} />
+              <img src="/kora/logo.svg" alt="" className="ml-[9px] h-[36px] w-auto max-w-none dark:hidden" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kora/logo-blanco.svg" alt="" className={cn("hidden h-[38px] w-auto max-w-none transition-[margin] duration-300 ease-in-out dark:block", recogida ? "ml-[3px]" : "ml-[52px]")} />
+              <img src="/kora/logo-blanco.svg" alt="" className="ml-[9px] hidden h-[36px] w-auto max-w-none dark:block" />
             </Link>
+            {!esCelular && !recogida && <BotonRecoger recogida={false} alternar={alternar} />}
           </div>
+          {/* Recogida, el botón para abrir queda justo debajo de la moneda, en la columna de los íconos */}
+          {!esCelular && recogida && <BotonRecoger recogida alternar={alternar} />}
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-[4px] overflow-x-hidden overflow-y-auto px-[16px] pt-[4px] [scrollbar-width:none]">
           <nav aria-label="Principal" className="flex w-full flex-col gap-[4px]">
+            {/* Un solo fondo que se desliza entre ítems con un resorte (Animate UI), también entre grupos */}
+            <Highlight hover className="inset-0 rounded-lg bg-white/[0.08]" transition={{ type: "spring", stiffness: 500, damping: 40 }}>
             {grupos.map((g) => (
               <section key={g.titulo} aria-label={g.titulo} className="flex w-full flex-col gap-[4px]">
                 <div className="relative h-[36px] shrink-0">
-                  <h2 className={cn("pt-[16px] pl-[14px] font-sans text-[11px] leading-[16px] font-medium tracking-[0.08em] whitespace-nowrap text-tinta-11 dark:text-tinta-6 uppercase", FUNDIDO, recogida && "opacity-0")}>
+                  <h2 className={cn("pt-[16px] pl-[14px] font-sans text-[11px] leading-[16px] font-medium tracking-[0.08em] whitespace-nowrap text-tinta-11 dark:text-tinta-6 uppercase", FUNDIDO, recogida && "opacity-0 blur-[2px]")}>
                     {g.titulo}
                   </h2>
-                  <span aria-hidden="true" className={cn("absolute top-1/2 left-[8px] h-px w-[28px] bg-tinta-12/15 dark:bg-card", FUNDIDO, !recogida && "opacity-0")} />
+                  <span aria-hidden="true" className={cn("absolute top-1/2 left-[8px] h-px w-[28px] bg-white/[0.14]", FUNDIDO, !recogida && "opacity-0 blur-[2px]")} />
                 </div>
                 <ul className="flex w-full min-w-0 flex-col gap-[4px]">
                   {g.secciones.map((s) => {
@@ -129,9 +135,9 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
                         {...(s.externo ? { target: "_blank", rel: "noreferrer" } : {})}
                       >
                         <s.Icono />
-                        <span className={cn("min-w-0 flex-1 overflow-hidden whitespace-nowrap", FUNDIDO, recogida && "opacity-0")}>{s.etiqueta}</span>
+                        <span className={cn("min-w-0 flex-1 overflow-hidden whitespace-nowrap", FUNDIDO, recogida && "opacity-0 blur-[2px]")}>{s.etiqueta}</span>
                         {!!s.contador && (
-                          <span className={cn("rounded-full bg-accent px-[8px] py-[2px] text-[12px] leading-[16px] font-bold text-accent-foreground", FUNDIDO, recogida && "opacity-0")}>
+                          <span className={cn("rounded-full bg-primary px-[8px] py-[2px] text-[12px] leading-[16px] font-semibold text-primary-foreground", FUNDIDO, recogida && "opacity-0 blur-[2px]")}>
                             <span className="sr-only">{t.porAtender(s.contador)}: </span>
                             {s.contador}
                           </span>
@@ -144,27 +150,36 @@ function Barra({ porAtender, slug, esDuena }: DatosBarra) {
                 </ul>
               </section>
             ))}
+            </Highlight>
           </nav>
         </div>
 
-        {/* Abrir y recoger: en la misma esquina de las dos formas. En el celular el cajón se cierra tocando afuera */}
-        {!esCelular && (
-          <div className="flex flex-col px-[16px] pt-[8px] pb-[8px]">
-            <button
-              type="button"
-              onClick={alternar}
-              aria-label={t.alternarMenu}
-              aria-expanded={!recogida}
-              className={cn("flex size-[38px] items-center justify-center rounded-full text-tinta-11 dark:text-tinta-6 ml-[3px] hover:bg-primary/25 hover:text-tinta-12 dark:hover:text-tinta-2")}
-            >
-              {recogida ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
-            </button>
-          </div>
-        )}
+        {/* Abajo del todo: Ayuda y tu cuenta */}
+        <div className="flex flex-col px-[16px] pt-[8px] pb-[12px]">
+          <CuentaAbajo usuario={usuario} recogida={recogida} fundido={FUNDIDO} />
+        </div>
 
       </MenuLateral>
 
       {rapida && <ModalAcciones cerrar={() => setRapida(false)} />}
     </>
+  );
+}
+
+/** Recoger o abrir el menú. Vive arriba, junto al logo, para que tu cuenta quede sola hasta abajo. */
+function BotonRecoger({ recogida, alternar }: { recogida: boolean; alternar: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={alternar}
+      aria-label={t.alternarMenu}
+      aria-expanded={!recogida}
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-lg text-tinta-11 transition-colors hover:bg-white/[0.08] hover:text-tinta-12 focus-visible:ring-2 focus-visible:ring-ring dark:text-tinta-6 dark:hover:text-tinta-2",
+        recogida ? "mb-[4px] ml-[3px] size-[38px]" : "size-[34px]",
+      )}
+    >
+      {recogida ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
+    </button>
   );
 }

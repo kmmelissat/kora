@@ -60,7 +60,7 @@ export function ProductosDelMostrador({
               onClick={() => setClaveAbierta(null)}
               aria-label={t.volverAProductos}
               title={t.volverAProductos}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-linea bg-superficie text-foreground shadow-xs transition-all hover:-translate-x-0.5 hover:bg-gris-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-linea bg-superficie text-foreground shadow-xs transition-all hover:-translate-x-0.5 hover:bg-superficie-2 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
             >
               <Undo2 aria-hidden="true" className="size-4" strokeWidth={2.25} />
             </button>
@@ -167,7 +167,7 @@ function Tarjeta({
         onClick={tocar}
         aria-label={etiqueta}
         aria-pressed={cantidad > 0}
-        className={`relative flex h-full w-full flex-col gap-2.5 rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-2.5 text-left transition-shadow ${cantidad > 0 ? "ring-2 ring-primary" : ""} hover:shadow-md active:shadow-xs`}
+        className={`relative flex h-full w-full flex-col gap-2.5 rounded-tarjeta bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-2.5 text-left transition-shadow ${cantidad > 0 ? "ring-2 ring-primary" : ""} hover:shadow-md active:shadow-xs`}
       >
         <div className={`relative aspect-[5/4] w-full overflow-hidden rounded-2xl ${fondoDe(nombre)}`}>
           {foto && foto !== fotoRota ? (
@@ -186,7 +186,7 @@ function Tarjeta({
           )}
           {(descuento > 0 || promocion) && (
             <span className="absolute left-2 top-2 flex flex-col items-start gap-1">
-              {descuento > 0 && <span className={`${chip} bg-lima-9 text-lima-12`}>{t.oferta(descuento)}</span>}
+              {descuento > 0 && <span className={`${chip} bg-lima-9 text-estado-aviso-texto`}>{t.oferta(descuento)}</span>}
               {promocion && <span className={`${chip} bg-violeta-9 text-white`}>{promocion.etiqueta}</span>}
             </span>
           )}
@@ -203,7 +203,7 @@ function Tarjeta({
         </div>
         <div className="flex flex-1 flex-col items-start gap-0.5 px-1">
           {!sobreLaFoto && <p className="line-clamp-2 text-sm font-semibold">{nombre}</p>}
-          {promocion?.detalle && <p className="line-clamp-2 text-xs font-medium text-primary dark:text-violeta-5">{promocion.detalle}</p>}
+          {promocion?.detalle && <p className="line-clamp-2 text-xs font-medium text-primary ">{promocion.detalle}</p>}
           <p className="text-xs text-texto-2">
             {opciones !== undefined ? `${t.opciones(opciones)} · ` : ""}
             {pocas ? <span className="font-medium text-chip-texto-rojo">{t.quedan(disponibles)}</span> : t.quedan(disponibles)}

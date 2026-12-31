@@ -148,7 +148,7 @@ export function ListaClientes({
         activa={soloConSaldo ? "saldo" : "todos"}
         pestanas={[
           { valor: "todos", etiqueta: t.todos, href: enlace(texto, false, orden), cantidad: todos.length },
-          { valor: "saldo", etiqueta: t.conSaldo, href: enlace(texto, true, orden), cantidad: r.deudoras, punto: "bg-tinta-9" },
+          { valor: "saldo", etiqueta: t.conSaldo, href: enlace(texto, true, orden), cantidad: r.deudoras },
         ]}
       />
 

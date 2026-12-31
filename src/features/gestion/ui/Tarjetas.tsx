@@ -23,7 +23,7 @@ const t = textos.gestion.tarjetas;
 
 /** Los botones de cada fila van como enlaces de texto, igual que en las cuentas */
 const ENLACE =
-  "-mx-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:bg-teal-fondo";
+  "-mx-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:bg-teal-fondo";
 
 /** Una tarjeta lista para mostrar: lo que se debe y cuándo toca, ya escrito (las fechas las arma el servidor) */
 export type FilaTarjeta = {
@@ -232,7 +232,7 @@ export function FilaDeTarjeta({
     .filter(Boolean)
     .join(" · ");
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-gris-50 p-2 pr-4">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-superficie-2 p-2 pr-4">
       <span
         aria-hidden="true"
         className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ficha-rosa"

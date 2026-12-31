@@ -25,6 +25,7 @@ export default function robots(): MetadataRoute.Robots {
         "/asistente",
         "/vender",
         "/admin",
+        "/diseno.html",
       ],
     },
     sitemap: `${urlSitio}/sitemap.xml`,

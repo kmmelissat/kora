@@ -85,7 +85,7 @@ export function FotoInput({ negocioId, name, onCambio, maximo = MAXIMO_FOTOS, me
         multiple
         disabled={subiendo || rutas.length >= maximo}
         onChange={elegir}
-        className="block w-full text-sm file:mr-3 file:h-11 file:rounded-full file:border-0 file:bg-teal-fondo file:px-5 file:font-medium file:text-teal"
+        className="block w-full text-sm file:mr-3 file:h-11 file:rounded-lg file:border-0 file:bg-teal-fondo file:px-5 file:font-medium file:text-teal"
       />
       <p role="status" className="min-h-5 text-sm text-texto-2">
         {subiendo ? t.subiendo : ""}

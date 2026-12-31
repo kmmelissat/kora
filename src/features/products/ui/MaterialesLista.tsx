@@ -92,7 +92,7 @@ function CompraDeMateriales({ materiales, cuentas, tarjetas }: { materiales: rea
                 type="button"
                 aria-label={c.quitar(i + 1)}
                 onClick={() => setLineas((x) => (x.length > 1 ? x.filter((_, j) => j !== i) : [{ nombre: "", cantidad: "" }]))}
-                className="flex size-9 items-center justify-center rounded-full text-texto-2 transition-colors hover:bg-gris-100 dark:hover:bg-noche-4"
+                className="flex size-9 items-center justify-center rounded-full text-texto-2 transition-colors hover:bg-superficie-2"
               >
                 <Icon nombre="x" className="size-4" />
               </button>

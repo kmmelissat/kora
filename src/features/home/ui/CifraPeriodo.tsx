@@ -29,7 +29,7 @@ function Cifra({ valor }: { valor: string | number }) {
 }
 
 /** "+12 %" → "+12 % vs. semana pasada": contra qué se compara, a la vista. */
-function etiquetaCambio(cambio: Cambio, contra: string): string {
+export function etiquetaCambio(cambio: Cambio, contra: string): string {
   if (cambio.sube === null) return `Igual que ${contra}`;
   return cambio.corto.endsWith("%") ? `${cambio.corto} vs. ${contra.replace(/^(la|el) /, "")}` : cambio.corto;
 }
@@ -72,7 +72,7 @@ export function CifraPeriodo<T extends string>({
   tendencia?: number[];
 }) {
   return (
-    <Link href={href} className="group flex rounded-[24px]">
+    <Link href={href} className="group flex rounded-tarjeta">
       <Panel className={`flex flex-1 flex-col gap-4 p-5 transition-shadow group-hover:shadow-md ${principal ? "bg-primary! text-primary-foreground" : ""}`}>
         <div className="flex items-center gap-2.5">
           <h3 className={`min-w-0 flex-1 font-sans text-sm font-medium ${principal ? "" : "text-muted-foreground"}`}>{etiqueta}</h3>

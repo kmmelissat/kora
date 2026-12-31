@@ -56,7 +56,7 @@ const opcionesDeMetodo = (
       }));
 
 const campo =
-  "h-12 w-full rounded-[14px] border border-linea bg-superficie px-4 text-base focus:border-teal-oscuro";
+  "h-12 w-full rounded-xl border border-linea bg-superficie px-4 text-base focus:border-teal-oscuro";
 
 /** "+ Registrar gasto": un botón que abre el formulario en una ventana, en vez de ocupar media página siempre. */
 export function RegistrarGasto({
@@ -101,7 +101,7 @@ export function RegistrarGasto({
       <dialog
         ref={ventana}
         aria-labelledby="titulo-gasto"
-        className="m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-3xl border border-linea bg-superficie p-0 shadow-xl backdrop:bg-teal-oscuro/40"
+        className="modal-kora m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border border-linea bg-superficie p-0 shadow-modal backdrop:bg-black/40"
         onClick={(e) =>
           e.target === ventana.current && ventana.current?.close()
         }
@@ -121,7 +121,7 @@ export function RegistrarGasto({
               type="button"
               aria-label={t.form.cerrar}
               onClick={() => ventana.current?.close()}
-              className="flex size-10 items-center justify-center rounded-[14px] hover:bg-gris-100"
+              className="flex size-10 items-center justify-center rounded-xl hover:bg-superficie-2"
             >
               <Icon nombre="x" className="size-5" />
             </button>
@@ -147,7 +147,7 @@ export function RegistrarGasto({
                 onChange={(e) => {
                   e.target.value = soloNumero(e.target.value, true);
                 }}
-                className="h-16 w-full rounded-[14px] border border-linea bg-superficie pl-12 pr-4 font-logo text-3xl font-bold tabular-nums focus:border-teal-oscuro"
+                className="h-16 w-full rounded-xl border border-linea bg-superficie pl-12 pr-4 font-logo text-3xl font-bold tabular-nums focus:border-teal-oscuro"
               />
             </span>
           </label>
@@ -183,7 +183,7 @@ export function RegistrarGasto({
                     onChange={() => setCategoria(c)}
                     className="peer sr-only"
                   />
-                  <span className="inline-flex h-10 max-md:min-h-11 items-center gap-2 rounded-[12px] border border-linea px-4 text-sm font-medium transition-colors hover:bg-gris-50 peer-checked:border-teal-oscuro peer-checked:bg-gris-50 peer-checked:font-semibold peer-checked:ring-2 peer-checked:ring-teal-oscuro/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
+                  <span className="inline-flex h-10 max-md:min-h-11 items-center gap-2 rounded-xl border border-linea px-4 text-sm font-medium transition-colors hover:bg-superficie-2 peer-checked:border-teal-oscuro peer-checked:bg-gris-50 peer-checked:font-semibold peer-checked:ring-2 peer-checked:ring-teal-oscuro/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
                     <Icon nombre={ICONOS[c]} className="size-4" />
                     {t.categorias[c]}
                   </span>
@@ -201,7 +201,7 @@ export function RegistrarGasto({
               <div
                 role="radiogroup"
                 aria-label={fijos.cuando}
-                className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-linea bg-linea"
+                className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-linea bg-linea"
               >
                 {([false, true] as const).map((cadaMes) => (
                   <label key={String(cadaMes)} className="cursor-pointer">
@@ -274,7 +274,7 @@ export function RegistrarGasto({
                     defaultChecked={m.valor === ""}
                     className="peer sr-only"
                   />
-                  <span className="inline-flex h-10 max-md:min-h-11 items-center gap-2 rounded-[12px] border border-linea px-4 text-sm font-medium transition-colors hover:bg-gris-50 peer-checked:border-teal-oscuro peer-checked:bg-gris-50 peer-checked:font-semibold peer-checked:ring-2 peer-checked:ring-teal-oscuro/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
+                  <span className="inline-flex h-10 max-md:min-h-11 items-center gap-2 rounded-xl border border-linea px-4 text-sm font-medium transition-colors hover:bg-superficie-2 peer-checked:border-teal-oscuro peer-checked:bg-gris-50 peer-checked:font-semibold peer-checked:ring-2 peer-checked:ring-teal-oscuro/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
                     {m.tipo && (
                       <Icon nombre={ICONOS_METODO[m.tipo]} className="size-4" />
                     )}

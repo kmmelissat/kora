@@ -57,7 +57,7 @@ export function BloqueForm({
       {numero !== undefined && tono && (
         <span
           aria-hidden="true"
-          className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] text-sm font-semibold ${listo ? FICHA.verde : FICHA[tono]}`}
+          className={`flex size-8 shrink-0 items-center justify-center rounded-xl text-sm font-semibold ${listo ? FICHA.verde : FICHA[tono]}`}
         >
           {listo ? <Icon nombre="check" className="size-4" strokeWidth={2.5} /> : numero}
         </span>
@@ -67,7 +67,7 @@ export function BloqueForm({
           {titulo}
           {kori && <ChipKori />}
           {opcional && !kori && (
-            <span className="ml-1 rounded-lg bg-gris-100 px-2 py-0.5 text-xs font-medium text-texto-2">{textos.productos.form.opcional}</span>
+            <span className="ml-1 rounded-lg bg-superficie-3 px-2 py-0.5 text-xs font-medium text-texto-2">{textos.productos.form.opcional}</span>
           )}
         </span>
         <span className="mt-0.5 block text-sm text-texto-2">{ayuda}</span>
@@ -97,7 +97,7 @@ export function BloqueForm({
           aria-expanded={abierto}
           aria-controls={idPanel}
           onClick={onAlternar}
-          className="flex w-full items-center gap-3 rounded-[14px] text-left"
+          className="flex w-full items-center gap-3 rounded-xl text-left"
         >
           {cabeza}
           {resumen && <span className="hidden max-w-[40%] truncate text-sm text-texto-2 sm:block">{resumen}</span>}

@@ -134,7 +134,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
         <Logo />
       </Link>
 
-      <div className="relative z-20 w-full max-w-2xl rounded-[32px] border border-linea bg-superficie p-5 shadow-xs md:p-8">
+      <div className="relative z-20 w-full max-w-2xl rounded-tarjeta border border-linea bg-superficie p-5 shadow-xs md:p-8">
         {/* Progreso: tres tramos. Lo hecho en teal, el actual en celeste, lo que falta en gris. Se puede volver a uno ya hecho. */}
         <div className="mb-6 flex items-center justify-between gap-4">
           <span className="rounded-lg bg-teal-fondo px-2.5 py-0.5 text-sm font-semibold text-teal" aria-live="polite">
@@ -149,7 +149,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
                     type="button"
                     disabled={n >= paso}
                     onClick={() => ir(n)}
-                    className={`block h-2 rounded-full transition-all duration-300 enabled:cursor-pointer motion-reduce:transition-none ${n === paso ? "w-9 bg-teal" : n < paso ? "w-2 bg-teal" : "w-2 bg-gris-100"}`}
+                    className={`block h-2 rounded-full transition-all duration-300 enabled:cursor-pointer motion-reduce:transition-none ${n === paso ? "w-9 bg-teal" : n < paso ? "w-2 bg-teal" : "w-2 bg-superficie-3"}`}
                   >
                     <span className="sr-only">{r.pagina(n)}: {r.hojas[n - 1]}</span>
                   </button>
@@ -269,7 +269,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
 
           {/* Cada casilla marcada pide su dato: nada de campos que no hacen falta */}
           {canales.length > 0 && (
-            <div className="grid gap-3 rounded-2xl border border-linea bg-gris-50 p-3 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-2xl border border-linea bg-superficie-2 p-3 sm:grid-cols-2">
               {usa("instagram") && (
                 <Field etiqueta={r.vende.canales.instagram.dato} name="instagram" autoComplete="off" autoCapitalize="none" placeholder={r.vende.canales.instagram.placeholder} value={instagram} onChange={(e) => setInstagram(e.target.value)} />
               )}
@@ -296,7 +296,7 @@ export function CrearNegocioForm({ correo }: { correo?: string }) {
             <p className="text-sm text-texto-2" aria-live="polite">{conVitrina ? t.vitrina.si.ayuda : t.vitrina.no.ayuda}</p>
             {conVitrina && (
               <div className="flex flex-col gap-2">
-                <p className="flex min-w-0 items-center gap-1 rounded-[14px] border border-linea bg-gris-50 px-3 py-2 text-sm">
+                <p className="flex min-w-0 items-center gap-1 rounded-xl border border-linea bg-superficie-2 px-3 py-2 text-sm">
                   <span className="sr-only">{t.enlace}: </span>
                   <span className="shrink-0 text-texto-2">{dominio}/c/</span>
                   <span className="truncate font-semibold text-teal">{enlace}</span>

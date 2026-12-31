@@ -26,7 +26,7 @@ export default function NotFound() {
           <PoseKori nombre="asoma" className="absolute bottom-0 w-40 motion-safe:animate-asomar" />
         </div>
 
-        <section className="relative motion-safe:animate-entra rounded-[28px] border border-linea bg-white px-6 pb-8 pt-10 text-center shadow-xs">
+        <section className="relative motion-safe:animate-entra rounded-tarjeta border border-linea bg-white px-6 pb-8 pt-10 text-center shadow-xs">
           <span className="absolute -top-4 left-1/2 -translate-x-1/2 -rotate-3 rounded-full border border-linea bg-chip-amarillo px-4 py-1 text-sm font-bold text-teal-oscuro shadow-xs">
             {t.noEncontradaEtiqueta}
           </span>

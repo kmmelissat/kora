@@ -113,7 +113,7 @@ async function Seguimiento({ params, searchParams }: Pick<PageProps<"/p/[pedido]
           {compra ? (
             <TicketPedido a={compra} sinEntrega />
           ) : (
-            <section aria-labelledby="tu-pedido" className="rounded-[24px] border border-borde bg-superficie p-5">
+            <section aria-labelledby="tu-pedido" className="rounded-tarjeta border border-borde bg-superficie p-5">
               <h2 id="tu-pedido" className="mb-4 text-lg font-bold">
                 {t.productos}
               </h2>
@@ -131,7 +131,7 @@ async function Seguimiento({ params, searchParams }: Pick<PageProps<"/p/[pedido]
           <div className="flex min-w-0 flex-col gap-4">
             {compra && !datosPago && <EntregaYPago a={compra} />}
             {datosPago && (
-              <section aria-labelledby="datos-pago" className="rounded-[24px] border border-borde bg-superficie p-5">
+              <section aria-labelledby="datos-pago" className="rounded-tarjeta border border-borde bg-superficie p-5">
                 <h2 id="datos-pago" className="text-lg font-bold">
                   {textos.vitrina.confirmacion.datosPago}
                 </h2>
@@ -162,7 +162,7 @@ async function Seguimiento({ params, searchParams }: Pick<PageProps<"/p/[pedido]
 
         {/* Ya lo recibió: es el momento de contar cómo le fue */}
         {entregado && s.items.some((i) => i.codigo !== undefined) && (
-          <section aria-labelledby="dejar-resena" className="flex flex-col gap-3 rounded-[24px] border border-borde bg-superficie p-5">
+          <section aria-labelledby="dejar-resena" className="flex flex-col gap-3 rounded-tarjeta border border-borde bg-superficie p-5">
             <div>
               <h2 id="dejar-resena" className="text-lg font-bold">
                 {textos.resenas.cliente.titulo}

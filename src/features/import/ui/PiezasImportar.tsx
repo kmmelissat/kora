@@ -27,7 +27,7 @@ export function Pasos({ actual }: { actual: 1 | 2 | 3 }) {
             aria-current={ahora ? "step" : undefined}
             className={`flex items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm font-medium ${ahora ? "border-primary bg-superficie" : "border-linea bg-superficie text-texto-2"}`}
           >
-            <span className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${hecho ? "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6" : ahora ? "bg-primary text-primary-foreground" : "bg-hover-claro dark:bg-noche-4"}`}>
+            <span className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${hecho ? "bg-estado-ok-fondo text-estado-ok-texto  " : ahora ? "bg-primary text-primary-foreground" : "bg-superficie-2"}`}>
               {hecho ? <Icon nombre="check" className="size-3.5" strokeWidth={2.5} /> : n}
             </span>
             {p}
@@ -73,12 +73,12 @@ export function ZonaCarga({
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setEncima(false);
         }}
         onDrop={soltadas}
-        className={`relative flex flex-1 flex-col items-center justify-center gap-5 rounded-tarjeta border border-dashed px-5 py-10 text-center transition-colors duration-150 lg:min-h-96 ${encima ? "border-primary bg-violeta-2 dark:bg-noche-4" : "border-linea bg-superficie"}`}
+        className={`relative flex flex-1 flex-col items-center justify-center gap-5 rounded-tarjeta border border-dashed px-5 py-10 text-center transition-colors duration-150 lg:min-h-96 ${encima ? "border-primary bg-estado-accion-fondo dark:bg-noche-4" : "border-linea bg-superficie"}`}
       >
-        <span className="absolute right-4 top-4 hidden rounded-full bg-hover-claro px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4 sm:block">
+        <span className="absolute right-4 top-4 hidden rounded-full bg-superficie-2 px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4 sm:block">
           {t.hasta(MAXIMO_FILAS)}
         </span>
-        <span className={`flex size-14 items-center justify-center rounded-full bg-celeste-3 text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5 transition-transform duration-150 ${encima ? "scale-110" : ""}`}>
+        <span className={`flex size-14 items-center justify-center rounded-full bg-estado-neutro-fondo text-estado-neutro-texto   transition-transform duration-150 ${encima ? "scale-110" : ""}`}>
           <Icon nombre="subir" className="size-7" />
         </span>
         <div className="flex flex-col gap-1">
@@ -109,7 +109,7 @@ export function Ayuda() {
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {REQUERIDOS.map((c) => (
-          <li key={c} className="rounded-full px-3 py-1 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">
+          <li key={c} className="rounded-full px-3 py-1 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">
             {t.campos[c]}
           </li>
         ))}
@@ -120,12 +120,12 @@ export function Ayuda() {
         ))}
         <li className="px-1 py-1 text-sm font-medium text-texto-2">+{opcionales.length - 5}</li>
       </ul>
-      <div className="rounded-[12px] bg-hover-claro p-3 dark:bg-noche-3">
+      <div className="rounded-xl bg-superficie-2 p-3 dark:bg-noche-3">
         <p className="font-semibold">{g.titulo}</p>
         <p className="mt-1 text-sm text-texto-2">{g.texto}</p>
-        <div className="mt-3 overflow-hidden rounded-[8px] border border-linea bg-superficie">
+        <div className="mt-3 overflow-hidden rounded-md border border-linea bg-superficie">
           <table className="w-full text-left text-sm">
-            <thead className="bg-hover-claro dark:bg-noche-3">
+            <thead className="bg-superficie-2">
               <tr>
                 {g.encabezados.map((h) => (
                   <th key={h} className="px-3 py-1.5 font-medium">
@@ -159,7 +159,7 @@ export function Ayuda() {
           ))}
         </dl>
       </details>
-      <a href="/plantilla-productos.csv" download className={`${estiloBotonKora("secundario")} mt-auto self-start`}>
+      <a href="/plantilla-productos.xlsx" download className={`${estiloBotonKora("secundario")} mt-auto self-start`}>
         {t.plantilla}
       </a>
     </aside>

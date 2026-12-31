@@ -23,7 +23,7 @@ function FilaCuenta({
   editable: boolean;
 }) {
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-gris-50 p-2 pr-4">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-superficie-2 p-2 pr-4">
       <span
         aria-hidden="true"
         className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ficha-verde"
@@ -225,12 +225,12 @@ export function BalanceGeneral({
     <div className="flex flex-col gap-4">
       <section
         aria-label={`${b.activos} menos ${b.pasivos} igual a ${b.patrimonio}`}
-        className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-3xl bg-teal-oscuro p-6 text-white lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:items-end lg:p-7"
+        className="grid grid-cols-2 gap-x-6 gap-y-5 bg-hero rounded-tarjeta p-6 text-white lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:items-end lg:p-7"
       >
         <div className="col-span-2 lg:col-span-1">
           <Cifra etiqueta={b.patrimonio} ayuda={b.ayudas.patrimonio}>
             <p
-              className={`text-5xl font-bold tabular-nums tracking-tight ${balance.patrimonio < 0 ? "text-chip-rojo" : ""}`}
+              className={`text-5xl font-semibold tracking-tight ${balance.patrimonio < 0 ? "text-peligro-6" : ""}`}
             >
               {balance.patrimonio < 0 ? "−" : ""}
               {formatearDolares(Math.abs(balance.patrimonio))}
@@ -238,26 +238,26 @@ export function BalanceGeneral({
           </Cifra>
         </div>
         <Cifra etiqueta={b.activos} ayuda={b.ayudas.activos}>
-          <p className="flex items-center gap-2 text-2xl font-bold tabular-nums">
+          <p className="flex items-center gap-2 text-2xl font-semibold">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-ficha-verde"
+              className="size-2.5 rounded-full bg-lima-9"
             />
             {formatearDolares(balance.activos)}
           </p>
         </Cifra>
         <Cifra etiqueta={b.pasivos} ayuda={b.ayudas.pasivos} derecha>
-          <p className="flex items-center gap-2 text-2xl font-bold tabular-nums">
+          <p className="flex items-center gap-2 text-2xl font-semibold">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-ficha-rosa"
+              className="size-2.5 rounded-full bg-violeta-9"
             />
             {formatearDolares(balance.pasivos)}
           </p>
         </Cifra>
         <Cifra etiqueta={b.utilidad} ayuda={b.ayudas.utilidad} derecha>
           <p
-            className={`text-2xl font-bold tabular-nums ${utilidad < 0 ? "text-chip-rojo" : "text-chip-verde"}`}
+            className={`text-2xl font-semibold ${utilidad < 0 ? "text-peligro-6" : "text-lima-9"}`}
           >
             {utilidad < 0 ? "−" : "+"}
             {formatearDolares(Math.abs(utilidad))}
@@ -266,7 +266,7 @@ export function BalanceGeneral({
       </section>
 
       {cuentas.some((c) => c.saldo === null) && (
-        <section className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-linea/20 bg-gris-50 p-5">
+        <section className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-linea/20 bg-superficie-2 p-5">
           <div className="min-w-0 flex-1 basis-64">
             <h2 className="font-semibold">{b.empieza.titulo}</h2>
             <p className="mt-0.5 text-sm text-texto-2">{b.empieza.texto}</p>

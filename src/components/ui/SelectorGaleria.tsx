@@ -8,6 +8,7 @@ import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
 import { createClient } from "@/lib/supabase/client";
 import { textos } from "@/lib/textos";
 import { BotonKora, estiloBotonKora } from "./BotonesKora";
+import { useConfirmar } from "./Confirmar";
 import { Icon } from "./Icon";
 import { Ventana } from "./Ventana";
 
@@ -69,6 +70,7 @@ export function SelectorGaleria({
 }) {
   const ventana = useRef<HTMLDialogElement>(null);
   const entrada = useRef<HTMLInputElement>(null);
+  const confirmar = useConfirmar();
   const [fotos, setFotos] = useState<Foto[] | null>(() => recuerdo.get(negocioId) ?? null);
   const [visibles, setVisibles] = useState(POR_PAGINA);
   const [elegidas, setElegidas] = useState<string[]>([]);
@@ -142,7 +144,7 @@ export function SelectorGaleria({
   }
 
   async function borrar(ruta: string) {
-    if (!window.confirm(t.confirmarBorrar)) return;
+    if (!(await confirmar({ titulo: t.confirmarBorrar.titulo, texto: t.confirmarBorrar.texto, confirmar: t.confirmarBorrar.si, peligro: true }))) return;
     setError("");
     const ok = await borrarDeGaleria(createClient(), negocioId, ruta).catch(() => false);
     if (!ok) return setError(t.errorBorrar);
@@ -163,7 +165,8 @@ export function SelectorGaleria({
       const protegidas = [...yaPuestas, ...elegidas, ...tambien];
       const sobran = await fotosSinUso(createClient(), negocioId, protegidas);
       if (!sobran.length) return setAviso(t.nadaQueLimpiar);
-      if (!window.confirm(t.confirmarLimpiar(sobran.length))) return;
+      const c = t.confirmarLimpiar(sobran.length);
+      if (!(await confirmar({ titulo: c.titulo, texto: c.texto, confirmar: c.si, peligro: true }))) return;
       const borradas = await borrarFotos(createClient(), negocioId, sobran);
       await cargar();
       setAviso(t.limpiadas(borradas));
@@ -223,7 +226,7 @@ export function SelectorGaleria({
             void subir([...e.dataTransfer.files]);
           }}
           className={`flex min-h-48 flex-col gap-4 rounded-tarjeta transition-colors ${
-            encima ? "border-2 border-dashed border-primary bg-violeta-2 p-3 dark:bg-violeta-12" : ""
+            encima ? "border-2 border-dashed border-primary bg-estado-accion-fondo p-3 " : ""
           }`}
         >
           {encima ? (
@@ -238,7 +241,7 @@ export function SelectorGaleria({
               type="button"
               disabled={subiendo}
               onClick={() => entrada.current?.click()}
-              className="flex min-h-48 w-full flex-col items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-linea bg-gris-50 p-6 text-center transition-colors hover:border-primary hover:bg-turquesa-3 disabled:opacity-60 dark:hover:bg-turquesa-12"
+              className="flex min-h-48 w-full flex-col items-center justify-center gap-2 rounded-tarjeta border-2 border-dashed border-linea bg-superficie-2 p-6 text-center transition-colors hover:border-primary hover:bg-turquesa-3 disabled:opacity-60 dark:hover:bg-turquesa-12"
             >
               <Icon nombre="subir" className="size-7 text-teal-oscuro" />
               <span className="font-medium text-teal-oscuro">{subiendo ? t.subiendo : t.arrastrar}</span>
@@ -252,7 +255,7 @@ export function SelectorGaleria({
                   type="button"
                   disabled={subiendo}
                   onClick={() => entrada.current?.click()}
-                  className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-[18px] border-2 border-dashed border-linea bg-gris-50 p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-primary hover:bg-turquesa-3 dark:hover:bg-turquesa-12 disabled:opacity-60"
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-tarjeta border-2 border-dashed border-linea bg-superficie-2 p-2 text-center text-xs font-medium text-teal-oscuro transition-colors hover:border-primary hover:bg-turquesa-3 dark:hover:bg-turquesa-12 disabled:opacity-60"
                 >
                   <Icon nombre="subir" className="size-6" />
                   {subiendo ? t.subiendo : fotos.length ? t.subir : t.arrastrar}
@@ -271,7 +274,7 @@ export function SelectorGaleria({
                       aria-pressed={onElegir ? marcada : undefined}
                       aria-label={t.foto(i + 1)}
                       onClick={() => alternar(f.ruta)}
-                      className={`relative block aspect-square w-full overflow-hidden rounded-[18px] border bg-superficie transition-[border-color,box-shadow,opacity] ${
+                      className={`relative block aspect-square w-full overflow-hidden rounded-tarjeta border bg-superficie transition-[border-color,box-shadow,opacity] ${
                         marcada ? "border-primary ring-2 ring-primary" : "border-linea"
                       } ${onElegir && !puesta ? "hover:border-primary" : ""} ${puesta ? "opacity-50" : ""}`}
                     >

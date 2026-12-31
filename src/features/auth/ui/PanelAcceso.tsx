@@ -11,7 +11,7 @@ const t = textos.acceso;
 
 const botonBase =
   "inline-flex h-14 items-center justify-center gap-3 rounded-full text-base font-medium transition-colors duration-150 disabled:opacity-60";
-const botonClaro = `${botonBase} border border-linea bg-white text-teal-oscuro hover:bg-gris-50 dark:bg-noche-3 dark:hover:bg-noche-4`;
+const botonClaro = `${botonBase} border border-linea bg-white text-teal-oscuro hover:bg-superficie-2 dark:bg-noche-3 dark:hover:bg-noche-4`;
 
 /**
  * Entrar con Google o con un enlace al correo. Lo usan la página de entrar y la ventana del Marketplace.
@@ -49,7 +49,7 @@ export function PanelAcceso({ destino, errorInicial = "" }: { destino: string | 
   if (estado === "enviado") {
     return (
       <div className="flex flex-col gap-4">
-        <div role="status" className="flex flex-col gap-2 rounded-2xl border border-linea bg-gris-50 p-4">
+        <div role="status" className="flex flex-col gap-2 rounded-2xl border border-linea bg-superficie-2 p-4">
           <h2 className="text-lg font-bold">{t.revisaTitulo}</h2>
           <p>{t.enviadoA(correo.trim())}</p>
           <p className="text-sm text-teal-oscuro/80">{t.mismoNavegador}</p>

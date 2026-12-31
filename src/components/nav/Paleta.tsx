@@ -106,7 +106,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
         aria-label={t.titulo}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={alTeclear}
-        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-[24px] border border-linea bg-superficie shadow-xl"
+        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-tarjeta border border-linea bg-superficie shadow-xl"
       >
         <div className="flex items-center gap-3 border-b border-linea px-4">
           <Icon nombre="buscar" className="size-5 shrink-0 text-texto-2" />
@@ -122,7 +122,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
             aria-label={t.titulo}
             className="h-14 min-w-0 flex-1 bg-transparent text-base text-teal-oscuro outline-none placeholder:text-texto-2"
           />
-          <kbd className="hidden rounded-md border border-linea bg-gris-50 px-1.5 py-0.5 text-xs text-texto-2 sm:block">Esc</kbd>
+          <kbd className="hidden rounded-md border border-linea bg-superficie-2 px-1.5 py-0.5 text-xs text-texto-2 sm:block">Esc</kbd>
         </div>
         <ul className="flex flex-col overflow-y-auto p-2" role="listbox" aria-label={t.titulo}>
           {opciones.map((o, i) => {
@@ -137,7 +137,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
                   aria-selected={i === activa}
                   onMouseEnter={() => setActiva(i)}
                   onClick={() => ir(o)}
-                  className={`flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-left ${i === activa ? "bg-gris-100" : ""}`}
+                  className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left ${i === activa ? "bg-superficie-3" : ""}`}
                 >
                   <Icon nombre={o.icono} className="size-5 shrink-0 text-teal-oscuro" />
                   <span className="min-w-0 flex-1 truncate font-medium">{o.titulo}</span>
@@ -151,7 +151,7 @@ export function Paleta({ cerrar, tieneLocal, esDuena }: { cerrar: () => void; ti
             <li className="flex flex-wrap items-center gap-2 px-3 pb-2 pt-3" role="presentation">
               <span className="text-xs font-semibold uppercase tracking-wide text-texto-2">{t.ejemplos}</span>
               {t.ejemplosLista.map((e) => (
-                <button key={e} type="button" onClick={() => { setConsulta(e); setActiva(0); entrada.current?.focus(); }} className="min-h-8 rounded-lg border border-linea px-3 text-sm font-medium text-teal-oscuro hover:bg-gris-50">
+                <button key={e} type="button" onClick={() => { setConsulta(e); setActiva(0); entrada.current?.focus(); }} className="min-h-8 rounded-lg border border-linea px-3 text-sm font-medium text-teal-oscuro hover:bg-superficie-2">
                   {e}
                 </button>
               ))}

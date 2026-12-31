@@ -188,7 +188,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
       <div className="flex max-w-xl flex-col gap-4">
         <Pasos actual={3} />
         <section className={estiloCard({ className: "flex flex-col gap-2" })}>
-          <span className={`flex size-10 items-center justify-center rounded-full ${deshecha ? "bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5" : "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6"}`}>
+          <span className={`flex size-10 items-center justify-center rounded-full ${deshecha ? "bg-estado-aviso-fondo text-estado-aviso-texto  " : "bg-estado-ok-fondo text-estado-ok-texto  "}`}>
             <Icon nombre="check" className="size-5" strokeWidth={2.5} />
           </span>
           <h2 className="mt-2 text-lg font-semibold">{deshecha ? t.deshechaTitulo : t.listoTitulo}</h2>
@@ -199,7 +199,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
             <p className="max-w-md text-sm text-texto-2">{t.listoFotos}</p>
           )}
           {!deshecha && resultado.sinCategoria.length > 0 && (
-            <p className="max-w-md rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.categoriasFaltanLuego(resultado.sinCategoria)}</p>
+            <p className="max-w-md rounded-xl px-3 py-2 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">{t.categoriasFaltanLuego(resultado.sinCategoria)}</p>
           )}
           <MensajeError>{error}</MensajeError>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -241,7 +241,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
         <span className="flex items-center gap-2 text-sm font-medium">
           {t.campos[campo]}
           {requerido && (
-            <span className="rounded-full bg-hover-claro px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4">{textos.productos.form.requerido}</span>
+            <span className="rounded-full bg-superficie-2 px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4">{textos.productos.form.requerido}</span>
           )}
         </span>
         <ListaDesplegable
@@ -271,7 +271,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
       <Pasos actual={tieneRequeridos ? 3 : 2} />
 
       <div className={estiloCard({ className: "flex flex-wrap items-center gap-3 p-4" })}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-estado-ok-fondo text-estado-ok-texto  ">
           <Icon nombre="check" className="size-4" strokeWidth={2.5} />
         </span>
         <p className="min-w-0 flex-1 font-medium">{t.archivoListo(archivo.nombre, archivo.filas.length)}</p>
@@ -283,7 +283,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
       {tieneRequeridos ? (
         <details className={estiloCard({ className: "p-3 md:px-5" })}>
           <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 font-medium">
-            <Icon nombre="check" className="size-5 text-turquesa-11 dark:text-turquesa-6" />
+            <Icon nombre="check" className="size-5 text-estado-ok-texto " />
             {t.columnasListas(usadas.size)}
             <span className="text-sm text-texto-2 underline">{t.cambiarColumnas}</span>
           </summary>
@@ -312,10 +312,10 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                 {t.resumen(buenas, malas)}
               </p>
               {buenas > 0 && sinCosto > 0 && (
-                <p className="mt-2 max-w-xl rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.sinCosto(sinCosto)}</p>
+                <p className="mt-2 max-w-xl rounded-xl px-3 py-2 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">{t.sinCosto(sinCosto)}</p>
               )}
               {categoriasFaltan.length > 0 && (
-                <p className="mt-2 max-w-xl rounded-[12px] px-3 py-2 text-sm font-medium bg-lima-5 text-lima-12 dark:bg-lima-12 dark:text-lima-5">
+                <p className="mt-2 max-w-xl rounded-xl px-3 py-2 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">
                   {t.categoriasSinReconocer(categoriasFaltan)}
                 </p>
               )}
@@ -340,13 +340,13 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
             )}
           </div>
           {grupos > 0 && (
-            <p role="status" className="rounded-[12px] px-4 py-3 text-sm font-medium bg-celeste-3 text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">
+            <p role="status" className="rounded-xl px-4 py-3 text-sm font-medium bg-estado-neutro-fondo text-estado-neutro-texto  ">
               {t.resumenVariantes(grupos)}
             </p>
           )}
-          <div className="max-h-[34rem] overflow-auto rounded-[12px] border border-linea">
+          <div className="max-h-[34rem] overflow-auto rounded-xl border border-linea">
             <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 z-10 bg-hover-claro text-texto-2 dark:bg-noche-3">
+              <thead className="sticky top-0 z-10 bg-superficie-2 text-texto-2 dark:bg-noche-3">
                 <tr>
                   <th className="px-3 py-2 font-medium">{t.fila}</th>
                   <th className="px-3 py-2 font-medium">{t.foto}</th>
@@ -365,7 +365,7 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                       <span className="flex items-center gap-1.5">
                         {i + 2}
                         {/* En el celular la columna de estado queda fuera de la vista: aquí se ve de un vistazo si la fila sirve */}
-                        <Icon nombre={v.ok ? "check" : "alerta"} className={`size-4 md:hidden ${v.ok ? "text-turquesa-11 dark:text-turquesa-6" : "text-error"}`} />
+                        <Icon nombre={v.ok ? "check" : "alerta"} className={`size-4 md:hidden ${v.ok ? "text-estado-ok-texto " : "text-error"}`} />
                       </span>
                     </td>
                     <td className="px-3 py-2">
@@ -402,10 +402,10 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
                     ))}
                     <td className="px-3 py-2">
                       {v.ok ? (
-                        <span className="inline-flex items-center gap-1 font-medium text-turquesa-11 dark:text-turquesa-6">
+                        <span className="inline-flex items-center gap-1 font-medium text-estado-ok-texto ">
                           <Icon nombre="check" className="size-4" />
                           {v.fila.etiqueta ? t.okVariante(v.fila.etiqueta) : t.ok}
-                          {v.fila.costo === null && <span className="rounded-full bg-lima-5 px-2 py-0.5 text-xs font-semibold text-lima-12 dark:bg-lima-12 dark:text-lima-5">{t.chipSinCosto}</span>}
+                          {v.fila.costo === null && <span className="rounded-full bg-estado-aviso-fondo px-2 py-0.5 text-xs font-semibold text-estado-aviso-texto  ">{t.chipSinCosto}</span>}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 font-medium text-error">

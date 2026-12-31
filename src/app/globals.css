@@ -97,17 +97,42 @@
   --color-peligro-11: #9b2f2a;
   --color-peligro-12: #4a1412;
 
-  --color-noche-1: #0e1f2b;
-  --color-noche-2: #122633;
-  --color-noche-3: #172e3d;
-  --color-noche-4: #1d3748;
-  --color-noche-5: #244456;
-  --color-noche-6: #2d5266;
+  /* El oscuro de Kora (26 dic): neutros azulados y más profundos, el mismo del mockup aprobado */
+  --color-noche-1: #0a1017;
+  --color-noche-2: #111b25;
+  --color-noche-3: #17232f;
+  --color-noche-4: #213140;
+  --color-noche-5: #2a3d50;
+  --color-noche-6: #3b536a;
+}
+
+/* Kit de interfaz (26 dic, ver public/diseno.html): escalones de superficie, línea fuerte, texto 3, estados vivos y sombras. */
+@theme static {
+  --color-superficie-2: #f4f4f7;
+  --color-superficie-3: #ececf1;
+  --color-linea-fuerte: #d6d6dd;
+  --color-texto-3: #8a949d;
+  /* Estados (píldora sin punto): fondo tenue saturado y texto oscuro del mismo color; todos pasan AA */
+  --color-estado-ok-fondo: #d1fadf;
+  --color-estado-ok-texto: #067647;
+  --color-estado-aviso-fondo: #fef0c7;
+  --color-estado-aviso-texto: #b54708;
+  --color-estado-error-fondo: #fee4e2;
+  --color-estado-error-texto: #b42318;
+  --color-estado-accion-fondo: #e9e5ff;
+  --color-estado-accion-texto: #4a2fe0;
+  --color-estado-neutro-fondo: #eceef1;
+  --color-estado-neutro-texto: #475467;
+  --shadow-tarjeta: 0 1px 2px rgb(17 26 34 / 0.08), 0 10px 28px rgb(17 26 34 / 0.06);
+  --shadow-menu: 0 8px 24px rgb(17 26 34 / 0.12), 0 0 0 1px rgb(17 26 34 / 0.04);
+  --shadow-modal: 0 24px 64px rgb(17 26 34 / 0.22), 0 0 0 1px rgb(17 26 34 / 0.04);
+  --ease-kora: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-hoja: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Modo claro */
 :root {
-  --background: var(--color-tinta-1);
+  --background: #f6f6f9;
   --foreground: var(--color-tinta-12);
   --card: #ffffff;
   --card-foreground: var(--color-tinta-12);
@@ -116,6 +141,7 @@
   --primary: var(--color-violeta-9);
   --primary-foreground: #ffffff;
   --primary-hover: var(--color-violeta-10);
+  --primary-active: var(--color-violeta-11);
   --secondary: var(--color-turquesa-3);
   --secondary-foreground: var(--color-turquesa-12);
   --accent: var(--color-lima-9);
@@ -145,6 +171,7 @@
   --primary: var(--color-violeta-9);
   --primary-foreground: #ffffff;
   --primary-hover: var(--color-violeta-8);
+  --primary-active: var(--color-violeta-10);
   --secondary: var(--color-noche-3);
   --secondary-foreground: var(--color-turquesa-4);
   --accent: var(--color-lima-9);
@@ -206,6 +233,23 @@
   --color-rosa-fondo: var(--color-violeta-12);
   --color-rosa-texto: var(--color-violeta-4);
   --color-borde-control: var(--color-noche-6);
+  --color-superficie-2: var(--color-noche-3);
+  --color-superficie-3: var(--color-noche-4);
+  --color-linea-fuerte: #2f4357;
+  --color-texto-3: #6d8394;
+  --color-estado-ok-fondo: #113731;
+  --color-estado-ok-texto: #75e0a7;
+  --color-estado-aviso-fondo: #3a3020;
+  --color-estado-aviso-texto: #fec84b;
+  --color-estado-error-fondo: #392228;
+  --color-estado-error-texto: #fda29b;
+  --color-estado-accion-fondo: #24264b;
+  --color-estado-accion-texto: #c3b5fd;
+  --color-estado-neutro-fondo: #213140;
+  --color-estado-neutro-texto: #c7d3dc;
+  --shadow-tarjeta: 0 0 #0000;
+  --shadow-menu: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 0 1px #2f4357;
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6), 0 0 0 1px #2f4357;
 }
 
 /* Los rellenos oscuros con letra blanca se volverían claros al invertir los tokens: en oscuro van en violeta o rojo */
@@ -226,6 +270,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
@@ -243,8 +288,8 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cal-sans), var(--font-dm-sans), sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Tipografía. text-xs, sm, base y lg de Tailwind ya coinciden con Figma */
@@ -284,13 +329,21 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  /* El navegador pinta el <dialog> con texto negro (CanvasText): en oscuro dejaba títulos y etiquetas ilegibles. Va en base para que un text-* explícito siga ganando. */
+  dialog {
+    color: var(--color-texto);
+  }
+
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading font-normal;
-    /* Cal Sans solo trae un peso: que el navegador no invente negritas */
-    font-synthesis-weight: none;
+    @apply font-heading font-semibold;
+  }
+
+  /* Onest es de peso variable: lo que pide la fuente de títulos sin otro peso explícito sale en semibold (un font-medium o font-bold sigue ganando). */
+  .font-heading {
+    font-weight: 600;
   }
 }
 
@@ -315,7 +368,7 @@
   --color-chip-texto-celeste: var(--color-celeste-12);
   --color-chip-texto-neutro: var(--color-tinta-11);
   /* Kora: neutros y fichas del menú lateral nuevo (ver /design-system) */
-  --color-linea: var(--color-tinta-3);
+  --color-linea: #e8e8e4;
   --color-borde-campo: var(--color-tinta-6);
   --color-gris-50: var(--color-tinta-1);
   --color-gris-100: var(--color-tinta-2);
@@ -331,7 +384,7 @@
   --color-ambar: var(--color-lima-10);
   --color-perla: var(--color-lima-3);
 
-  --color-fondo: var(--color-tinta-1);
+  --color-fondo: #f6f6f9;
   --color-superficie: #ffffff;
   --color-texto: var(--color-tinta-12);
   --color-texto-2: var(--color-tinta-11);
@@ -356,7 +409,7 @@
   --color-rosa-palido: var(--color-violeta-2);
   --color-celeste: var(--color-celeste-9);
   --color-celeste-palido: var(--color-celeste-3);
-  --color-crema: var(--color-tinta-1);
+  --color-crema: #f6f6f9;
   /* Más acentos vivos, a la altura del rosa y el celeste: cada sección del menú tiene el suyo y ninguno se repite. */
   --color-menta: var(--color-turquesa-6);
   --color-lila: var(--color-violeta-5);
@@ -385,10 +438,19 @@
   /* La calle del Marketplace: Kori va y vuelve por la acera (los pasos van dentro de su dibujo) */
   --animate-pasear: pasear 48s linear infinite;
 
-  --font-logo: var(--font-cal-sans), var(--font-dm-sans), sans-serif;
+  --font-logo: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 
-  /* Solo dos formas: píldora (rounded-full) para controles de una línea, botones y chips; tarjeta (24 px) para todo lo demás */
-  --radius-tarjeta: 24px;
+  /* Escala corta de radios (26 dic): 8 px etiquetas, píldoras pequeñas e íconos internos; 12 px botones, campos, ítems de menú y tarjetas internas; 20 px tarjetas; 999 píldoras de filtro y avatares (rounded-full).
+     Lo que va dentro de una tarjeta lleva el radio de afuera menos su relleno. Los nombres de Tailwind se reasignan a la escala: no hay otros valores. */
+  --radius-xs: 8px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 20px;
+  --radius-4xl: 20px;
+  --radius-tarjeta: 20px;
 }
 
 html {
@@ -409,6 +471,66 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   }
 }
 
+/* Ventanas y hojas (kit, "Modales"): el <dialog> nativo entra subiendo 8 px y creciendo de .96 a 1 en 180 ms (la hoja del
+   celular sube desde abajo en 260 ms con la curva de hoja) y el fondo oscuro se desvanece. También sale con animación. */
+.modal-kora,
+.hoja-kora {
+  opacity: 0;
+  transition:
+    opacity 180ms var(--ease-kora),
+    transform 180ms var(--ease-kora),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+.modal-kora {
+  transform: translateY(8px) scale(0.96);
+}
+.hoja-kora {
+  transform: translateY(32px);
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-hoja);
+}
+.modal-kora[open],
+.hoja-kora[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .modal-kora[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  .hoja-kora[open] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+.modal-kora::backdrop,
+.hoja-kora::backdrop {
+  transition:
+    background-color 180ms var(--ease-kora),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+.modal-kora:not([open])::backdrop,
+.hoja-kora:not([open])::backdrop {
+  background-color: transparent;
+}
+@starting-style {
+  .modal-kora[open]::backdrop,
+  .hoja-kora[open]::backdrop {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-kora,
+  .hoja-kora,
+  .modal-kora::backdrop,
+  .hoja-kora::backdrop {
+    transition: none;
+  }
+}
+
 @keyframes entra-aviso {
   from {
     opacity: 0;
@@ -420,9 +542,12 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   animation: entra-aviso 180ms ease-out;
 }
 
-:focus-visible:not(input, textarea):not([role="combobox"]) {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible:not(input, textarea):not([role="combobox"]) {
+    /* Una sola línea violeta fina, sin resplandor; los botones con borde cambian su propio borde (ver Button) */
+    outline: 1.5px solid var(--primary);
+    outline-offset: 1px;
+  }
 }
 
 @keyframes destello {
@@ -698,68 +823,32 @@ body:has(.barra-formulario, .barra-guardar) .burbuja-kori {
   background: var(--color-tinta-12);
 }
 
-/* En oscuro, el marco va con color (turquesa liso) y el panel casi negro, para que el marco resalte */
+/* En oscuro, el marco (detrás del menú lateral) va liso, un punto más hondo que el panel */
 .dark [data-fondo-kora],
 .dark [data-menu-celular] {
-  background: color-mix(in oklab, var(--color-turquesa-11) 45%, var(--color-noche-1));
+  background: #0d141b;
 }
 
-/* Inicio en "vidrio": el marco con brillos violeta y turquesa, y el panel como cristal (oscuro) o un lila muy claro (claro).
-   Las tarjetas y controles de adentro cambian solos porque se redefinen sus tokens aquí. */
-[data-fondo-kora][data-vidrio] {
-  /* El mismo fondo de la portada: noche con brillos violeta arriba a la derecha y abajo a la izquierda, turquesa al pie */
-  background:
-    radial-gradient(60% 45% at 88% 8%, rgb(111 85 241 / 0.32), transparent 70%),
-    radial-gradient(45% 40% at 8% 96%, rgb(111 85 241 / 0.24), transparent 70%),
-    radial-gradient(90% 38% at 50% 102%, rgb(25 181 165 / 0.3), transparent 75%),
-    linear-gradient(#0a0a12, #0a1722 60%, #0b2a30);
-}
+/* El panel de la pantalla: liso, neutro, sin brillos ni vidrio. Las tarjetas y controles de adentro ya traen sus tokens (claro y oscuro). */
 main[data-vidrio] {
-  background: linear-gradient(160deg, #f6f4ff 0%, #f0f8f6 100%);
+  background: var(--color-fondo);
 }
 .dark main[data-vidrio] {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
-  backdrop-filter: blur(24px) saturate(160%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    0 30px 80px -40px rgb(0 0 0 / 0.6);
-  --card: #132636;
-  --color-superficie: #132636;
-  --color-linea: rgb(255 255 255 / 0.1);
-  --color-borde-campo: rgb(255 255 255 / 0.22);
-  /* Chips, íconos y fichas: tintes de la paleta sobre vidrio, con texto brillante, en vez de colores sólidos apagados */
-  --color-gris-50: rgb(255 255 255 / 0.05);
-  --color-gris-100: rgb(255 255 255 / 0.1);
-  --color-gris-fondo: rgb(255 255 255 / 0.1);
-  --color-chip-verde: rgb(25 181 165 / 0.2);
-  --color-teal-fondo: rgb(25 181 165 / 0.2);
-  --color-chip-rojo: rgb(212 82 74 / 0.2);
-  --color-error-fondo: rgb(212 82 74 / 0.2);
-  --color-chip-celeste: rgb(92 200 255 / 0.18);
-  --color-azul-fondo: rgb(92 200 255 / 0.18);
-  --color-chip-rosa: rgb(130 109 238 / 0.24);
-  --color-chip-lila: rgb(130 109 238 / 0.24);
-  --color-rosa-fondo: rgb(130 109 238 / 0.24);
-  --color-chip-amarillo: rgb(200 241 105 / 0.16);
-  --color-ficha-celeste: rgb(92 200 255 / 0.18);
-  --color-ficha-verde: rgb(25 181 165 / 0.2);
-  --color-ficha-teal: rgb(25 181 165 / 0.2);
-  --color-ficha-rosa: rgb(130 109 238 / 0.24);
-  --color-ficha-lila: rgb(130 109 238 / 0.24);
-  --color-ficha-amarillo: rgb(200 241 105 / 0.16);
-  --color-chip-texto-verde: var(--color-turquesa-6);
-  --color-chip-texto-rojo: #ffb3ad;
-  --color-chip-texto-neutro: var(--color-tinta-3);
+  background: var(--color-noche-1);
 }
-/* El vidrio es solo el marco del panel; las tarjetas de adentro son sólidas para que el contenido mande */
-.dark main[data-vidrio] .bg-primary {
-  box-shadow: 0 8px 28px rgb(91 61 245 / 0.45);
+
+/* La tarjeta de la cifra principal: el único degradado de cada pantalla (tinta a índigo). En oscuro, un poco más claro y con borde fino. */
+.bg-hero {
+  background: linear-gradient(141deg, #0e1f2b 0%, #1b1c4d 100%);
 }
-/* La tarjeta protagonista: violeta con un reflejo turquesa, como los brillos del fondo */
-.dark main[data-vidrio] .bg-primary\!:not(.absolute, .fixed) {
-  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%), radial-gradient(90% 120% at 100% 100%, rgb(25 181 165 / 0.45), transparent 65%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 16px 40px -16px rgb(91 61 245 / 0.7);
+.dark .bg-hero {
+  background: linear-gradient(141deg, #12283a 0%, #26206b 100%);
+  box-shadow: inset 0 0 0 1px #2d3f57;
+}
+
+/* Kori en el tema oscuro: sus brazos y piernas son tinta y desaparecen sobre el fondo; un contorno claro fino los devuelve. */
+.dark .kori-contorno {
+  filter: drop-shadow(0 0 0.6px #e6eef4) drop-shadow(0 0 0.6px #e6eef4) drop-shadow(0 0 1.2px #e6eef4);
 }
 
 /* Las preguntas frecuentes se abren con una transición de alto (donde el navegador lo permite; si no, se abren de golpe) */

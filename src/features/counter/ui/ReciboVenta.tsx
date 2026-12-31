@@ -29,16 +29,16 @@ export function ModalDeRecibo({ recibo, alCerrar }: { recibo: Recibo | null; alC
       aria-label={recibo ? r.titulo[recibo.clase] : r.titulo.venta}
       onClose={alCerrar}
       onClick={(e) => e.target === ventana.current && alCerrar()}
-      className="m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-[24px] bg-card shadow-[0_1px_2px_rgb(14_31_43/0.05),0_4px_16px_rgb(14_31_43/0.04)] dark:border dark:border-border p-0 shadow-md backdrop:bg-teal-oscuro/40 dark:backdrop:bg-black/60"
+      className="modal-kora m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-xl border border-linea bg-superficie p-0 shadow-modal backdrop:bg-black/40"
     >
       {recibo && (
         <div className="flex flex-col items-center gap-3 p-6 text-center" role="status">
-          <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-chip-verde text-chip-texto-verde">
+          <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-estado-ok-fondo text-estado-ok-texto">
             <Icon nombre="check" className="size-7" />
           </span>
           <h2 className="text-xl font-semibold">{r.titulo[recibo.clase]}</h2>
           <p className="text-texto-2">{r.mensaje[recibo.clase]}</p>
-          <dl className="w-full rounded-2xl border border-linea bg-gris-50 p-4">
+          <dl className="w-full rounded-2xl border border-linea bg-superficie-2 p-4">
             <div className="flex justify-between">
               <dt className="text-texto-2">{r.pedido(recibo.codigo)}</dt>
             </div>

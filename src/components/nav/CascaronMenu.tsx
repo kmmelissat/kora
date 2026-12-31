@@ -11,7 +11,7 @@ const PIEL: Record<Plataforma, string> = {
 
 /** El botón de tu perfil: un sticker blanco con contorno. */
 export const BOTON_PERFIL =
-  "flex min-h-12 w-full items-center gap-3 rounded-[14px] p-1.5 text-left hover:bg-superficie/70 group-data-[cerrado]:justify-center";
+  "flex min-h-12 w-full items-center gap-3 rounded-xl p-1.5 text-left hover:bg-superficie/70 group-data-[cerrado]:justify-center";
 
 /**
  * El cascarón del menú lateral, igual para la computadora y para el cajón del celular: pone la forma y los colores, y adentro

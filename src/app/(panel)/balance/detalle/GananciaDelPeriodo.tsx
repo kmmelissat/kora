@@ -138,7 +138,7 @@ export function TarjetaUtilidad({
         <p className="mt-2 text-sm text-texto-2">{p.sinVentas}</p>
       )}
       {r.estimada && (
-        <p className="mt-1 rounded-2xl bg-chip-amarillo px-4 py-2 text-sm text-chip-texto-amarillo">
+        <p className="mt-1 rounded-xl bg-estado-aviso-fondo px-4 py-2 text-sm text-estado-aviso-texto">
           {b.resultados.estimada}
         </p>
       )}

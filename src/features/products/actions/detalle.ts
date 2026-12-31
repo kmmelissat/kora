@@ -56,3 +56,12 @@ export async function reponerElegido(anterior: EstadoReponer, formData: FormData
   if (!Number.isInteger(codigo)) return { errores: { general: t.errorGeneral } };
   return reponer(codigo, anterior, formData);
 }
+
+/** «Ya tengo este producto»: en vez de crear otro igual, se suman las unidades al que existe. Sin cambiar su costo. */
+export async function sumarAlQueYaTengo(codigo: number, llegan: number): Promise<{ ok: true } | { error: string }> {
+  const datos = new FormData();
+  datos.set("llegan", String(llegan));
+  const r = await reponer(codigo, {}, datos);
+  const error = r.errores ? Object.values(r.errores).find(Boolean) : undefined;
+  return error ? { error } : { ok: true };
+}

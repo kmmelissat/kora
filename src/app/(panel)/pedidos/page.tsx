@@ -25,15 +25,6 @@ export const metadata: Metadata = { title: t.titulo };
 const ESTADOS = ["pendiente", "pagado", "preparando", "enviado", "entregado"] as const;
 const PESTANAS = ["todos", ...ESTADOS] as const;
 type Pestana = (typeof PESTANAS)[number];
-/** El color de cada estado, como puntito en su pestaña (los mismos tonos de los chips) */
-const PUNTO: Record<Pestana, string | undefined> = {
-  todos: undefined,
-  pendiente: "bg-lima-10",
-  pagado: "bg-turquesa-9",
-  preparando: "bg-violeta-9",
-  enviado: "bg-celeste-9",
-  entregado: "bg-turquesa-11",
-};
 const esPestana = (s: string | undefined): s is Pestana => PESTANAS.includes(s as Pestana);
 
 /** Todas las listas van por páginas: con el tiempo, un solo estado (los entregados) puede pasar de cientos de pedidos. */
@@ -161,7 +152,6 @@ async function Lista({ searchParams }: Pick<PageProps<"/pedidos">, "searchParams
             etiqueta: p === "todos" ? t.lista.todos : textos.estadosPedido[p],
             href: enlace({ estado: p }),
             cantidad: p === "todos" ? total : cuentas[p],
-            punto: PUNTO[p],
           }))}
         />
 

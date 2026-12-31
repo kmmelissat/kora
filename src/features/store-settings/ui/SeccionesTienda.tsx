@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PestanasLinea } from "@/components/nav/PestanasLinea";
 import { textos } from "@/lib/textos";
 
 const t = textos.ajustes.tienda.indice;
@@ -24,26 +24,5 @@ function hrefSeccion(id: IdSeccion) {
 }
 
 export function SeccionesTienda({ activa }: { activa: IdSeccion }) {
-  return (
-    <div
-      role="tablist"
-      aria-label={t.etiqueta}
-      className="-mx-4 flex gap-6 overflow-x-auto border-b border-linea px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {SECCIONES.map((s) => (
-        <Link
-          key={s.id}
-          href={hrefSeccion(s.id)}
-          scroll={false}
-          role="tab"
-          id={`tab-${s.id}`}
-          aria-selected={activa === s.id}
-          aria-controls={`panel-${s.id}`}
-          className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap -mb-px border-b-[3px] border-transparent px-0.5 text-base font-medium text-texto-2 transition-colors hover:text-teal-oscuro aria-selected:border-teal aria-selected:font-bold aria-selected:text-teal-oscuro"
-        >
-          {s.etiqueta}
-        </Link>
-      ))}
-    </div>
-  );
+  return <PestanasLinea etiqueta={t.etiqueta} activa={activa} items={SECCIONES.map((s) => ({ id: s.id, etiqueta: s.etiqueta, href: hrefSeccion(s.id) }))} />;
 }

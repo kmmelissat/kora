@@ -1,7 +1,9 @@
 "use client";
 
+import { SeccionFicha } from "./SeccionFicha";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { BotonKora } from "@/components/ui/BotonesKora";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
@@ -20,6 +22,7 @@ import { dolaresTexto, formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 import { claveDeMaterial, type Receta } from "../receta";
 import type { Material } from "../repositorioMateriales";
+import { Segmentado } from "@/components/ui/Segmentado";
 import { estiloCampo, Campo, CampoDinero } from "./campos";
 import { calcularLineas, INGREDIENTE_VACIO, lineasDeReceta, TablaMateriales, type Ingrediente } from "./TablaMateriales";
 
@@ -59,6 +62,7 @@ export function CostoDeLaFicha({
   onPreparo,
   conVariantes = false,
   onBase,
+  ranuraGanancia = null,
 }: {
   /** Lo que ya traía el producto (al editar o repetir), por rubro y por unidad */
   valores: Record<string, string>;
@@ -81,6 +85,8 @@ export function CostoDeLaFicha({
   conVariantes?: boolean;
   /** Avisa el costo de compra por unidad de la receta y cuántas salen cada vez */
   onBase?: (base: { compra: Centavos; rinde: number }) => void;
+  /** Dónde mostrar el resumen de ganancia para tenerlo a la vista (la columna derecha). Sin esto, queda debajo del costo */
+  ranuraGanancia?: HTMLElement | null;
 }) {
   const [modo, setModo] = useState<Modo>(receta ? "tanda" : (modoInicial ?? "unidad"));
   const preparo = modo === "tanda";
@@ -149,37 +155,31 @@ export function CostoDeLaFicha({
   const etiquetaRubro = (k: RubroCosto) => (k === "compra" ? (preparo ? c.resumen.materiales : t.compra) : t[k]);
 
   const interruptor = (
-    <div role="radiogroup" aria-label={c.titulo} className="grid grid-cols-2 gap-1 rounded-[14px] bg-gris-100 p-1">
-      {([false, true] as const).map((esPreparo) => (
-        <label key={String(esPreparo)} className="cursor-pointer">
-          <input
-            type="radio"
-            name="origen-del-costo"
-            form="sin-formulario"
-            checked={preparo === esPreparo}
-            onChange={() => setModo(esPreparo ? "tanda" : "unidad")}
-            className="peer sr-only"
-          />
-          <span className="flex min-h-11 items-center justify-center rounded-[10px] border border-transparent px-2 text-center text-sm font-medium leading-tight text-texto-2 transition-colors peer-checked:border-linea peer-checked:bg-superficie peer-checked:text-teal-oscuro peer-checked:shadow-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-oscuro">
-            {esPreparo ? c.origen.preparo : c.origen.compre}
-          </span>
-        </label>
-      ))}
-    </div>
+    <Segmentado
+      ancho
+      etiqueta={c.titulo}
+      name="origen-del-costo"
+      valor={preparo ? "preparo" : "compre"}
+      opciones={[
+        { valor: "compre", etiqueta: c.origen.compre },
+        { valor: "preparo", etiqueta: c.origen.preparo },
+      ]}
+      alCambiar={(v) => setModo(v === "preparo" ? "tanda" : "unidad")}
+    />
   );
 
   const comoPague = (
     <div className="flex flex-col gap-4">
-      <div role="radiogroup" aria-label={c.origen.compre} className="flex flex-wrap gap-2">
-        {(["unidad", "total"] as const).map((m) => (
-          <label key={m} className="cursor-pointer">
-            <input type="radio" name="forma-de-pago" form="sin-formulario" checked={modo === m} onChange={() => setModo(m)} className="peer sr-only" />
-            <span className="flex min-h-9 items-center rounded-full border border-linea px-3 text-sm font-medium text-texto-2 transition-colors peer-checked:border-teal-oscuro peer-checked:bg-hover-claro peer-checked:text-teal-oscuro peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-oscuro">
-              {c.modos[m].corto}
-            </span>
-          </label>
-        ))}
-      </div>
+      <Segmentado
+        etiqueta={c.origen.compre}
+        name="forma-de-pago"
+        valor={modo === "total" ? "total" : "unidad"}
+        opciones={[
+          { valor: "unidad", etiqueta: c.modos.unidad.corto },
+          { valor: "total", etiqueta: c.modos.total.corto },
+        ]}
+        alCambiar={setModo}
+      />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {campos.map((k) => (
           <CampoDinero key={k} etiqueta={etiquetaDe(k)} value={mapa[k] ?? ""} onChange={(ev) => cambiar(k, ev.target.value)} />
@@ -222,6 +222,18 @@ export function CostoDeLaFicha({
     </div>
   );
 
+  const enRanura = (nodo: React.ReactElement) => (ranuraGanancia ? createPortal(nodo, ranuraGanancia) : nodo);
+
+  // Con variantes y comprado: lo que costó cada una va en su fila y lo compartido en «Más costos». Aquí solo se elige de dónde viene,
+  // para que nunca se quede "preparándolo" sin poder decir que lo compró.
+  if (conVariantes && !preparo) {
+    return (
+      <SeccionFicha titulo={c.pregunta} abrir>
+        {interruptor}
+      </SeccionFicha>
+    );
+  }
+
   return (
     <>
       {RUBROS_COSTO.map((k) => (
@@ -230,19 +242,21 @@ export function CostoDeLaFicha({
       {recetaAGuardar && <input type="hidden" name="receta" value={recetaAGuardar} />}
 
       {/* Sin `name` y fuera del formulario: solo ayudan a calcular, lo que se guarda son los campos ocultos de arriba */}
-      <Card className="flex flex-col gap-4">
-        <h2 className="text-base font-semibold">{conVariantes ? c.recetaBase : c.pregunta}</h2>
-        {!conVariantes && interruptor}
+      {/* En el celular se pliega y dice en una línea cómo va; abierta si ya cuenta una receta */}
+      <SeccionFicha
+        titulo={conVariantes ? c.recetaBase : c.pregunta}
+        ayuda={costo === null && !conVariantes ? (preparo ? c.tanda.sinCosto : t.resumenSinCosto) : undefined}
+        resumen={costo === null ? textos.productos.form.bloques.resumen.sinCosto : textos.productos.form.bloques.resumen.costoUnidad(formatearDolares(costo))}
+        abrir={preparo}
+      >
+        {interruptor}
         {preparo ? receta_ : comoPague}
-      </Card>
+      </SeccionFicha>
 
-      {!conVariantes && (
-      <Card tono={perdes ? "error" : costo === null ? "neutra" : "aviso"} aria-live="polite" className="flex flex-col gap-4">
-        <h2 className="text-base font-semibold">{c.resumen.titulo}</h2>
-        {costo === null ? (
-          <p className="text-sm text-texto-2">{preparo ? c.tanda.sinCosto : t.resumenSinCosto}</p>
-        ) : (
-          <>
+      {!conVariantes && costo !== null && enRanura(
+      <Card tono={perdes ? "error" : "neutra"} aria-live="polite" className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold">{c.resumen.titulo}</h2>
+        <>
             <dl className="flex flex-col gap-1 text-sm">
               {desglose.map(({ k, monto: m }) => (
                 <div key={k} className="flex justify-between gap-3">
@@ -256,28 +270,27 @@ export function CostoDeLaFicha({
               </div>
             </dl>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-[12px] border border-linea bg-superficie p-2">
+              <div className="rounded-xl border border-linea bg-superficie p-2">
                 <span className="block text-xs text-texto-2">{c.resumen.precio}</span>
                 <strong className="text-base tabular-nums">{precio === null ? "—" : formatearDolares(precio)}</strong>
               </div>
-              <div className="rounded-[12px] border border-linea bg-superficie p-2">
+              <div className="rounded-xl border border-linea bg-superficie p-2">
                 <span className="block text-xs text-texto-2">{perdes ? c.resumen.pierdes : c.resumen.ganas}</span>
-                <strong className="text-base tabular-nums">{ganancia === null ? "—" : formatearDolares(Math.abs(ganancia))}</strong>
+                <strong className={`text-base tabular-nums ${perdes ? "text-estado-error-texto" : "text-estado-ok-texto"}`}>{ganancia === null ? "—" : formatearDolares(Math.abs(ganancia))}</strong>
               </div>
-              <div className="rounded-[12px] border border-linea bg-superficie p-2">
+              <div className="rounded-xl border border-linea bg-superficie p-2">
                 <span className="block text-xs text-texto-2">{t.margenReal}</span>
                 <strong className="text-base tabular-nums">{margenReal === null ? "—" : `${margenReal} %`}</strong>
               </div>
             </div>
-          </>
-        )}
+        </>
         {sugerido !== null && (
-          <div className="flex flex-col gap-3 rounded-[12px] border border-linea bg-superficie p-3 sm:flex-row sm:flex-wrap sm:items-end">
+          <div className="flex flex-col gap-3 rounded-xl border border-linea bg-superficie p-3">
             {/* Sin name: el margen es solo para calcular, no se guarda */}
             <div className="sm:w-40">
               <Campo etiqueta={t.margen} inputMode="decimal" value={margen} onChange={(ev) => setMargen(ev.target.value)} />
             </div>
-            <p className="min-h-12 min-w-0 flex-1 content-center text-sm" aria-live="polite">
+            <p className="min-w-0 text-sm" aria-live="polite">
               {t.precioSugerido}: <strong className="text-base">{formatearDolares(sugerido)}</strong>
             </p>
             <BotonKora type="button" variante="secundario" onClick={() => onUsarPrecio(sugerido)}>
@@ -286,7 +299,7 @@ export function CostoDeLaFicha({
             </BotonKora>
           </div>
         )}
-      </Card>
+      </Card>,
       )}
     </>
   );

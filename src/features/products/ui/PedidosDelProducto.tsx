@@ -14,14 +14,14 @@ export function PedidosDelProducto({ pedidos }: { pedidos: PedidoDeProducto[] })
     <section aria-labelledby="pedidos-producto" className={`${TARJETA_KORA} flex flex-col gap-4`}>
       <EncabezadoTarjeta id="pedidos-producto" icono="pedidos" color="celeste" titulo={t.titulo} ayuda={t.ayuda} />
       {pedidos.length === 0 ? (
-        <p className="rounded-2xl bg-gris-50 px-4 py-3 text-sm text-texto-2">{t.sinPedidos}</p>
+        <p className="rounded-2xl bg-superficie-2 px-4 py-3 text-sm text-texto-2">{t.sinPedidos}</p>
       ) : (
         <ul className="overflow-hidden rounded-2xl border border-linea">
           {pedidos.map((p) => (
             <li key={p.codigo} className="border-t border-linea first:border-t-0">
               <Link
                 href={`/pedidos/${p.codigo}`}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-gris-50"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-superficie-2"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">

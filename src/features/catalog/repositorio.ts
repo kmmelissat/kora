@@ -85,6 +85,9 @@ export type ProductoPublico = {
   precioAnterior: Centavos | null;
   /** Cuándo se creó, para marcar "Nuevo" */
   creadoEn: Date | null;
+  /** El título y la descripción que el negocio eligió para Google; null si deja los de siempre */
+  seoTitulo?: string | null;
+  seoDescripcion?: string | null;
   /** Unidades vendidas (pagadas) */
   vendidas: number;
 };
@@ -120,6 +123,8 @@ const aProductoPublico = (f: FilaProducto): ProductoPublico => ({
   estadoDetalle: f.estado_detalle ?? null,
   precioAnterior: f.precio_anterior ? aCentavos(f.precio_anterior) : null,
   creadoEn: f.creado_en ? new Date(f.creado_en) : null,
+  seoTitulo: f.seo_titulo?.trim() || null,
+  seoDescripcion: f.seo_descripcion?.trim() || null,
   vendidas: f.vendidas ?? 0,
 });
 

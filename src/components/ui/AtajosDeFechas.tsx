@@ -7,7 +7,7 @@ import { textos } from "@/lib/textos";
 const t = textos.promociones;
 
 const pildora =
-  "min-h-11 rounded-full border border-linea bg-superficie px-4 text-sm font-medium text-teal-oscuro transition-colors hover:bg-hover-claro dark:hover:bg-noche-4 focus-visible:outline-none md:min-h-10";
+  "min-h-11 rounded-lg border border-linea bg-superficie px-4 text-sm font-medium text-teal-oscuro transition-colors hover:bg-superficie-2 active:bg-superficie-3 focus-visible:outline-none md:min-h-10";
 
 /**
  * Atajos para elegir las fechas de un tirón: solo hoy, esta semana (hasta el sábado), este mes. Con `sinFecha`,

@@ -14,6 +14,8 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
+import { HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
+import { motion } from "motion/react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
@@ -143,8 +145,8 @@ export function MenuLateral({ children }: { children: ReactNode }) {
   const ancho = abierto ? "w-(--menu-ancho)" : "w-(--menu-ancho-recogido)";
   return (
     <div className="peer hidden md:block" data-state={abierto ? "expanded" : "collapsed"}>
-      <div aria-hidden="true" className={cn("relative bg-transparent transition-[width] duration-300 ease-in-out", ancho)} />
-      <div className={cn("fixed inset-y-0 left-0 z-10 hidden h-svh py-[16px] text-foreground transition-[width] duration-300 ease-in-out md:flex", ancho)}>
+      <div aria-hidden="true" className={cn("relative bg-transparent transition-[width] duration-[280ms] ease-[cubic-bezier(0.77,0,0.175,1)]", ancho)} />
+      <div className={cn("fixed inset-y-0 left-0 z-10 hidden h-svh py-[16px] text-foreground transition-[width] duration-[280ms] ease-[cubic-bezier(0.77,0,0.175,1)] md:flex", ancho)}>
         <div className="flex h-full w-full flex-col">{children}</div>
       </div>
     </div>
@@ -152,8 +154,8 @@ export function MenuLateral({ children }: { children: ReactNode }) {
 }
 
 // La app usa 14 px de base: las medidas del diseño van en px para que no se encojan.
-const PILDORA =
-  "flex h-[38px] w-full items-center gap-[10px] overflow-hidden rounded-full pr-[12px] pl-[13px] text-left text-[13px] leading-[18px] font-medium text-tinta-12 outline-hidden transition-colors hover:bg-primary/25 hover:text-tinta-12 focus-visible:ring-2 focus-visible:ring-ring dark:text-tinta-2 dark:hover:text-tinta-2 data-[active=true]:bg-linear-to-r data-[active=true]:from-primary data-[active=true]:to-violeta-7 data-[active=true]:font-bold data-[active=true]:text-primary-foreground data-[active=true]:shadow-[0_6px_24px_rgb(91_61_245/0.4)] data-[active=true]:hover:text-primary-foreground [&>svg]:size-[18px] [&>svg]:shrink-0";
+export const PILDORA =
+  "flex h-[38px] w-full items-center gap-[10px] overflow-hidden rounded-lg pr-[12px] pl-[13px] text-left text-[13px] leading-[18px] font-medium text-tinta-12 outline-hidden transition-colors hover:text-tinta-12 focus-visible:ring-2 focus-visible:ring-ring dark:text-tinta-5 dark:hover:text-tinta-2 data-[active=true]:bg-white/10 data-[active=true]:font-semibold data-[active=true]:text-white data-[active=true]:hover:text-white [&>svg]:size-[18px] [&>svg]:shrink-0";
 
 /**
  * Una sección del menú. Con el menú recogido, al pasar o enfocar sale su nombre al lado: va fuera de la barra
@@ -174,7 +176,11 @@ export function EnlaceMenu<T extends string>({
     setPos({ x: r.right + 8, y: r.top + r.height / 2 });
   };
   return (
-    <li className="relative">
+    <HighlightItem
+      as="li"
+      value={String(props.href)}
+      className={cn("relative", activa && "before:absolute before:top-[9px] before:bottom-[9px] before:-left-[16px] before:w-[3px] before:rounded-r-[3px] before:bg-lima-9")}
+    >
       <Link
         {...props}
         data-active={activa}
@@ -185,15 +191,22 @@ export function EnlaceMenu<T extends string>({
         onBlur={() => setPos(null)}
       >
         {children}
+        {flotante &&
+          pos &&
+          createPortal(
+            <motion.span
+              role="tooltip"
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              style={{ left: pos.x, top: pos.y, transformOrigin: "left center" }}
+              className="pointer-events-none fixed z-50 -translate-y-1/2 rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-background"
+            >
+              {etiqueta}
+            </motion.span>,
+            document.body,
+          )}
       </Link>
-      {flotante &&
-        pos &&
-        createPortal(
-          <span role="tooltip" style={{ left: pos.x, top: pos.y }} className="pointer-events-none fixed z-50 -translate-y-1/2 rounded-xl bg-foreground px-3 py-1.5 text-xs font-medium text-background">
-            {etiqueta}
-          </span>,
-          document.body,
-        )}
-    </li>
+    </HighlightItem>
   );
 }

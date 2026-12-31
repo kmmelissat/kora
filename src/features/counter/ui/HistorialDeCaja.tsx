@@ -27,7 +27,7 @@ export function HistorialDeCaja({ cierres }: { cierres: CierrePasado[] }) {
                 {c.nota && <p className="text-sm text-texto-2">{c.nota}</p>}
               </div>
               <p
-                className={`rounded-full px-3 py-1 text-xs font-medium ${c.diferencia === 0 ? "bg-turquesa-9 text-tinta-12" : "bg-lima-9 text-lima-12"}`}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${c.diferencia === 0 ? "bg-turquesa-9 text-tinta-12" : "bg-lima-9 text-estado-aviso-texto"}`}
               >
                 {c.diferencia === 0
                   ? t.cuadra

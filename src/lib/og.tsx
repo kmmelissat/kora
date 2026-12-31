@@ -38,18 +38,18 @@ export const COLOR = {
   blanco: "#ffffff",
 };
 
-/** Cal Sans para títulos y DM Sans para el resto, como en la app. */
-export const FUENTE = { titulo: "Cal Sans", texto: "DM Sans" };
+/** Onest en toda la app. Para las imágenes, los títulos usan el peso 700 registrado como "Onest títulos" (sin peso propio, así quienes lo piden no tienen que fijarlo). */
+export const FUENTE = { titulo: "Onest títulos", texto: "Onest" };
 
 const fuente = (archivo: string) => readFile(join(process.cwd(), "assets/fuentes", archivo));
 
 let fuentes: ReturnType<typeof cargarFuentes> | null = null;
 async function cargarFuentes() {
-  const [dm500, dm700, cal] = await Promise.all([fuente("dmsans-500.ttf"), fuente("dmsans-700.ttf"), fuente("calsans-400.ttf")]);
+  const [onest500, onest700] = await Promise.all([fuente("onest-500.ttf"), fuente("onest-700.ttf")]);
   return [
-    { name: FUENTE.texto, data: dm500, weight: 500 as const, style: "normal" as const },
-    { name: FUENTE.texto, data: dm700, weight: 700 as const, style: "normal" as const },
-    { name: FUENTE.titulo, data: cal, weight: 400 as const, style: "normal" as const },
+    { name: FUENTE.texto, data: onest500, weight: 500 as const, style: "normal" as const },
+    { name: FUENTE.texto, data: onest700, weight: 700 as const, style: "normal" as const },
+    { name: FUENTE.titulo, data: onest700, weight: 400 as const, style: "normal" as const },
   ];
 }
 

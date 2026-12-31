@@ -208,7 +208,7 @@ export function OfertaProducto({
         >
           <fieldset className="flex flex-col gap-2 md:self-start">
             <legend className="sr-only">{t.titulo}</legend>
-            <div className="flex gap-1 rounded-[14px] bg-gris-100 p-1">
+            <div className="flex gap-1 rounded-xl bg-superficie-3 p-1">
               {modos.map((m) => (
                 <button
                   key={m}
@@ -218,7 +218,7 @@ export function OfertaProducto({
                     setModo(m);
                     setValor("");
                   }}
-                  className={`min-h-10 flex-1 rounded-[10px] border px-3 text-sm font-medium transition-colors ${modo === m ? "border-linea bg-superficie text-teal-oscuro shadow-xs" : "border-transparent text-texto-2 hover:text-teal-oscuro"}`}
+                  className={`min-h-10 flex-1 rounded-xl border px-3 text-sm font-medium transition-colors ${modo === m ? "border-linea bg-superficie text-teal-oscuro shadow-xs" : "border-transparent text-texto-2 hover:text-teal-oscuro"}`}
                 >
                   {t.modos[m]}
                 </button>
@@ -232,7 +232,7 @@ export function OfertaProducto({
                 onChange={(e) => setValor(soloNumero(e.target.value, true))}
                 aria-invalid={leido === "invalido" || sinRebaja || undefined}
                 placeholder={modo === "porcentaje" ? "20 %" : "$0.00"}
-                className="h-11 w-full rounded-[14px] border border-linea bg-superficie px-4 text-base tabular-nums shadow-xs outline-none transition-shadow focus:border-teal focus:ring-[3px] focus:ring-teal/20 md:h-10 md:text-sm"
+                className="h-11 w-full rounded-xl border border-linea bg-superficie px-4 text-base tabular-nums shadow-xs outline-none transition-shadow focus:border-teal focus:ring-[3px] focus:ring-teal/20 md:h-10 md:text-sm"
               />
             </label>
             <p className="text-sm text-texto-2">

@@ -2,22 +2,22 @@
 
 import { useId, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
 import { limpiarSiNumero, soloNumero } from "@/lib/entrada";
+import { CAMPO, CAMPO_CONTENEDOR, ERROR_CAMPO, ETIQUETA_CAMPO } from "@/components/ui/camposKora";
 import { textos } from "@/lib/textos";
 
 const t = textos.productos.form;
 
 /** Igual que `Field` y `Textarea` de components/ui (y que las listas desplegables): mismo radio, borde fino, sin sombra ni halo; al enfocar, borde violeta. */
-export const estiloCampo =
-  "h-12 w-full rounded-2xl border border-borde-campo bg-superficie px-4 text-base text-teal-oscuro transition-colors placeholder:text-texto-2/80 focus:border-primary focus:outline-none";
+export const estiloCampo = CAMPO;
 
 /** Lo que llenó Kora (resaltado suave) y lo que está escribiendo ahora (pulsa). */
-export const MARCA_KORI = "border-chip-texto-amarillo/40 bg-chip-amarillo/25";
-export const TRABAJANDO_KORI = "animate-pulse bg-chip-amarillo/40";
+export const MARCA_KORI = "border-estado-accion-texto/35 bg-estado-accion-fondo/60";
+export const TRABAJANDO_KORI = "animate-pulse bg-estado-accion-fondo";
 
 /** El chip que marca lo que llenó Kora, para que se note qué revisar. */
 export function ChipKori() {
   return (
-    <span className="ml-2 inline-flex items-center gap-1 rounded-lg border border-chip-texto-amarillo/30 bg-chip-amarillo px-2 py-0.5 align-middle text-xs font-medium text-chip-texto-amarillo">
+    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-estado-accion-fondo px-2 py-0.5 align-middle text-xs font-medium text-estado-accion-texto">
       <span aria-hidden="true">✦</span>
       {t.kori.chip}
     </span>
@@ -37,7 +37,7 @@ export function Etiqueta({
   kori?: boolean;
 }) {
   return (
-    <label htmlFor={htmlFor} className="text-sm font-medium">
+    <label htmlFor={htmlFor} className={ETIQUETA_CAMPO}>
       {children}
       {requerido && (
         <span aria-hidden="true" className="ml-0.5 text-error">
@@ -52,7 +52,7 @@ export function Etiqueta({
 
 export function MensajeCampo({ id, children }: { id: string; children?: string }) {
   return children ? (
-    <p id={id} className="text-sm text-error">
+    <p id={id} className={ERROR_CAMPO}>
       {children}
     </p>
   ) : null;
@@ -154,13 +154,13 @@ export function Cantidad({
   return (
     <div className="flex flex-col gap-1.5">
       <Etiqueta htmlFor={id}>{etiqueta}</Etiqueta>
-      <div className="flex h-12 items-center overflow-hidden rounded-2xl border border-borde-campo bg-superficie transition-colors focus-within:border-primary">
+      <div className={`${CAMPO_CONTENEDOR} h-[40px] overflow-hidden`}>
         <button
           type="button"
           onClick={() => cambiar(-1)}
           disabled={!(n > 1)}
           aria-label={t.cantidadMenos}
-          className="flex h-full w-12 items-center justify-center text-xl text-teal-oscuro hover:bg-hover-claro disabled:opacity-30 dark:hover:bg-noche-4"
+          className="flex h-full w-10 items-center justify-center text-xl text-texto hover:bg-superficie-2 active:bg-superficie-3 disabled:opacity-30"
         >
           −
         </button>
@@ -172,13 +172,13 @@ export function Cantidad({
           onChange={(e) => onCambio(soloNumero(e.target.value, false))}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="h-full min-w-0 flex-1 bg-transparent text-center text-base font-medium tabular-nums text-teal-oscuro outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-center text-base font-medium tabular-nums text-texto outline-none"
         />
         <button
           type="button"
           onClick={() => cambiar(1)}
           aria-label={t.cantidadMas}
-          className="flex h-full w-12 items-center justify-center text-xl text-teal-oscuro hover:bg-hover-claro dark:hover:bg-noche-4"
+          className="flex h-full w-10 items-center justify-center text-xl text-texto hover:bg-superficie-2 active:bg-superficie-3"
         >
           +
         </button>

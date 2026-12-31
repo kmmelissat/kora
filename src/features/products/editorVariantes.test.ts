@@ -13,6 +13,8 @@ import {
   unificarFotosDeGrupos,
   huerfanas,
   nombresDeOpciones,
+  opcionNueva,
+  repartirFotosPorValor,
   restoDe,
   seAgrupaPorPrimera,
   type DatosFila,
@@ -131,5 +133,35 @@ describe("estadoDesdeVariantes", () => {
     const e = estadoDesdeVariantes([{ etiqueta: "Chocolate", ...datos({ id: "a" }) }, { etiqueta: "Vainilla", ...datos({ id: "b" }) }], ["Sabor"], base);
     const sinVainilla = { ...e, opciones: [{ ...e.opciones[0], valores: ["Chocolate"] }] };
     expect(huerfanas(sinVainilla).map((h) => h.etiqueta)).toEqual(["Vainilla"]);
+  });
+});
+
+describe("repartirFotosPorValor", () => {
+  const e = (opciones: [string, string[]][]): EstadoEditor => ({ ...estadoVacio(), opciones: opciones.map(([n, v]) => opcionNueva(n, v)) });
+
+  it("con una sola opción, cada foto va a su versión", () => {
+    const r = repartirFotosPorValor(e([["Color", ["Rosa", "Celeste"]]]), [
+      { ruta: "a.webp", valor: "Rosa" },
+      { ruta: "b.webp", valor: "Celeste" },
+      { ruta: "c.webp", valor: "rosa" },
+      { ruta: "d.webp", valor: null },
+    ]);
+    expect(r.estado.filas["Rosa"].fotos).toEqual(["a.webp", "c.webp"]);
+    expect(r.estado.filas["Celeste"].fotos).toEqual(["b.webp"]);
+    expect(r.tocadas).toEqual(["Rosa", "Celeste"]);
+  });
+
+  it("con un cruce, la foto del color va a todos sus modelos", () => {
+    const r = repartirFotosPorValor(e([["Color", ["Rosa", "Celeste"]], ["Modelo", ["15", "16"]]]), [{ ruta: "a.webp", valor: "Rosa" }]);
+    expect(r.tocadas).toHaveLength(2);
+    for (const k of r.tocadas) expect(r.estado.filas[k].fotos).toEqual(["a.webp"]);
+  });
+
+  it("no pisa las fotos que la persona ya eligió", () => {
+    const base = e([["Color", ["Rosa", "Celeste"]]]);
+    const conFoto = { ...base, filas: { Rosa: { id: null, precio: "", cantidad: "1", compra: "", fotos: ["mia.webp"], comprometidas: 0 } } };
+    const r = repartirFotosPorValor(conFoto, [{ ruta: "a.webp", valor: "Rosa" }, { ruta: "b.webp", valor: "Celeste" }]);
+    expect(r.estado.filas["Rosa"].fotos).toEqual(["mia.webp"]);
+    expect(r.estado.filas["Celeste"].fotos).toEqual(["b.webp"]);
   });
 });

@@ -25,17 +25,9 @@ export function Seccion({
   );
 }
 
-const PUNTO = {
-  limon: "bg-turquesa-11 dark:bg-turquesa-7",
-  mango: "bg-violeta-5",
-  rosa: "bg-violeta-6",
-  celeste: "bg-celeste-9",
-} as const;
-
 export function Bloque({
   titulo,
   texto,
-  tono = "limon",
   className = "",
   accion,
   children,
@@ -43,7 +35,6 @@ export function Bloque({
   accion?: ReactNode;
   titulo: string;
   texto: string;
-  tono?: keyof typeof PUNTO;
   className?: string;
   children: ReactNode;
 }) {
@@ -51,10 +42,7 @@ export function Bloque({
     <div className={`flex flex-col gap-4 ${className}`}>
       <div className="flex items-center justify-between gap-6">
       <div className="flex flex-col gap-1">
-        <h3 className="flex items-center gap-2 font-logo text-[18px] font-semibold leading-tight">
-          <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${PUNTO[tono]}`} />
-          {titulo}
-        </h3>
+        <h3 className="text-[16px] leading-tight font-semibold">{titulo}</h3>
         <p className="max-w-2xl text-sm leading-relaxed text-texto-2">{texto}</p>
       </div>
       {accion}
@@ -67,7 +55,7 @@ export function Bloque({
 export function Replegable({ titulo, abierto, children }: { titulo: string; abierto?: boolean; children: ReactNode }) {
   return (
     <details className="group" open={abierto}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-bold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden">
         {titulo}
         <Icon nombre="flecha" className="size-4 shrink-0 text-texto-2 transition-transform group-open:rotate-180" />
       </summary>
@@ -85,7 +73,7 @@ export function Fila({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: 
     <div className="@container">
       <div className="grid gap-x-8 gap-y-3 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] @2xl:items-start">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-medium">{etiqueta}</p>
+          <p className="text-[13px] font-medium">{etiqueta}</p>
           {ayuda && <p className="text-sm leading-relaxed text-texto-2">{ayuda}</p>}
         </div>
         <div className="flex min-w-0 flex-col gap-2">{children}</div>

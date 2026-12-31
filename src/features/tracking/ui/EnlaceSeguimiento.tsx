@@ -38,7 +38,7 @@ export function EnlaceSeguimiento({ pedidoId }: { pedidoId: string }) {
         {t.titulo}
       </h2>
       <div className="flex items-center gap-2">
-        <p className="flex h-11 min-w-0 md:h-10 flex-1 items-center gap-2 rounded-[14px] bg-gris-50 px-3 text-sm text-texto-2">
+        <p className="flex h-11 min-w-0 md:h-10 flex-1 items-center gap-2 rounded-xl bg-superficie-2 px-3 text-sm text-texto-2">
           <Icon nombre="enlace" className="size-5 shrink-0" />
           <span className="truncate">
             {origen.replace(/^https?:\/\//, "")}

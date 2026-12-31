@@ -558,7 +558,7 @@ export function Mostrador({
                 }
               }}
               placeholder={t.buscar}
-              className="h-11 w-full rounded-full border border-linea bg-superficie pl-11 pr-4 text-sm outline-none focus:border-primary"
+              className="h-11 w-full rounded-lg border border-linea bg-superficie pl-11 pr-4 text-sm outline-none focus:border-primary"
             />
           </label>
           <button
@@ -573,7 +573,7 @@ export function Mostrador({
             aria-pressed={camara}
             aria-label={t.escanear}
             title={t.escanear}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-gris-50 pointer-fine:hidden"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-lg border border-linea bg-superficie px-3.5 text-sm font-medium hover:bg-superficie-2 pointer-fine:hidden"
           >
             <Icon nombre="camara" className="size-5" />
             <span className="max-sm:sr-only">Escanear</span>

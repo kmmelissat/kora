@@ -5,7 +5,7 @@ import { RADIO_DENTRO, TARJETA_BASE, type RellenoDeTarjeta } from "./tarjeta";
 const niveles = {
   plano: "min-w-0 rounded-tarjeta border border-linea",
   tarjeta: TARJETA_BASE,
-  interactivo: `${TARJETA_BASE} transition-colors duration-150 hover:bg-hover-claro dark:hover:bg-noche-4`,
+  interactivo: `${TARJETA_BASE} transition-[border-color,box-shadow,transform] duration-[120ms] ease-kora hover:border-linea-fuerte hover:shadow-menu active:scale-[0.995]`,
 } as const;
 
 /** Blanca de base; aviso y error solo cuando la tarjeta avisa algo. */
@@ -13,8 +13,8 @@ const tonos = {
   neutra: "bg-superficie",
   /** Lo principal de la pantalla o una celebración: una sola por pantalla. */
   marca: "bg-primary text-primary-foreground",
-  aviso: "bg-lima-5 dark:bg-lima-12",
-  error: "bg-error-fondo",
+  aviso: "border-transparent bg-estado-aviso-fondo text-estado-aviso-texto",
+  error: "border-transparent bg-estado-error-fondo text-estado-error-texto",
 } as const;
 
 type Props = {

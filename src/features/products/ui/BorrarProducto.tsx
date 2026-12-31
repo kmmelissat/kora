@@ -66,7 +66,7 @@ export function BorrarProducto({
       className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-linea bg-superficie p-5 shadow-xs"
     >
       <div className="flex min-w-0 items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-error-fondo text-error">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-estado-error-fondo text-estado-error-texto">
           <Icon nombre="x" className="size-6" />
         </span>
         <div className="min-w-0">

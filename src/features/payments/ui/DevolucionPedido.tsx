@@ -51,7 +51,7 @@ export function DevolucionPedido({
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-ficha-amarillo text-teal-oscuro font-semibold"
+          className="grid size-8 shrink-0 place-items-center rounded-xl bg-ficha-amarillo text-teal-oscuro font-semibold"
         >
           $
         </span>
@@ -68,7 +68,7 @@ export function DevolucionPedido({
         (abierto ? (
           <form
             action={accion}
-            className="flex flex-col gap-3 rounded-[14px] bg-gris-50 p-4"
+            className="flex flex-col gap-3 rounded-xl bg-superficie-2 p-4"
           >
             <Field
               etiqueta={t.monto}

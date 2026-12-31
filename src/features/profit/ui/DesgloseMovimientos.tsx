@@ -29,7 +29,7 @@ export function GastosPorCategoria({ movimientos }: { movimientos: Movimiento[] 
               <span className="truncate">{p.etiqueta}</span>
               <span className="tabular-nums text-texto-2">{formatearDolares(p.monto)}</span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-gris-100" aria-hidden="true">
+            <div className="h-2 overflow-hidden rounded-full bg-superficie-3" aria-hidden="true">
               <div className="h-full rounded-full bg-chip-rojo ring-1 ring-inset ring-chip-texto-rojo/30" style={{ width: `${Math.max(4, porcentaje(p.monto, total) ?? 0)}%` }} />
             </div>
           </li>

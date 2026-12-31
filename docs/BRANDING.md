@@ -1,11 +1,13 @@
 # Kora: la marca
 
+> **Aviso (26 dic):** la marca cambia. Dirección sobria tipo iPhone, tipografía **Onest** (reemplaza a Cal Sans y DM Sans) y logo nuevo con la palabra "kora" en Onest. Lo de abajo describe la marca anterior hasta que se aplique el paso 10 del plan 1 (`PLANES.md`).
+
 - **Nombre:** Kora (el logotipo va en minúsculas, `kora`, en Cal Sans).
 - **Qué decimos que es:** "Tu tienda en línea y tus cuentas claras."
 - **Personaje:** Kori, una moneda lima, 2D, con contorno tinta. Poses en `public/kora/` y `src/components/ui/PoseKori.tsx`.
 - **Logo:** `public/kora/logo.svg` y `logo-blanco.svg` (fondos oscuros), con `src/components/ui/Logo.tsx`.
 - **Color:** escalas `lima`, `tinta` y las demás de `src/app/globals.css`; usar los tokens, no hexadecimales. Los colores de marca salen del logo: lima `#C8F169` (`lima-9`, Kori y el fondo de las imágenes al compartir), tinta `#0E1F2B` (`tinta-12`, contorno y texto) y violeta `#5B3DF5` (`violeta-9`, las chispas de Kori y la acción principal del panel). Turquesa es el color de apoyo ("tu enlace", ganancias) y celeste el informativo. Peligro solo para errores. El nombre `mango` es heredado: hoy apunta a turquesa. El toldo de rayas no es de la marca.
-- **Formas:** solo dos radios: píldora (`rounded-full`) y `rounded-tarjeta` (24 px). No usar `rounded-xl/2xl/3xl` ni valores sueltos en `components/ui`; gradientes con grano en publicidad.
+- **Formas (cambiará, aprobado el 26 dic, ver `PLANES.md` plan 1 paso 10): escala de 8, 12, 20 y 999 px en lugar de lo siguiente.** Hasta aplicarlo, esto describe lo actual: solo dos radios: píldora (`rounded-full`) y `rounded-tarjeta` (24 px). No usar `rounded-xl/2xl/3xl` ni valores sueltos en `components/ui`; gradientes con grano en publicidad.
 - **Voz:** de tú (español neutro, sin regionalismos), cercana y sin tecnicismos. "Dinero", nunca "plata".
 
 ## Reglas de unificación (components/ui)

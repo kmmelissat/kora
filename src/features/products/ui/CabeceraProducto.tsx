@@ -24,7 +24,7 @@ export function CabeceraProducto({
 }) {
   return (
     <section className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 md:grid-cols-[140px_minmax(0,1fr)_auto] md:gap-5">
-      <div className="relative aspect-square overflow-hidden rounded-[18px] bg-ficha-celeste">
+      <div className="relative aspect-square overflow-hidden rounded-tarjeta bg-ficha-celeste">
         {foto ? (
           <Image src={urlFoto(foto)} alt="" fill sizes="140px" className="object-cover" />
         ) : (

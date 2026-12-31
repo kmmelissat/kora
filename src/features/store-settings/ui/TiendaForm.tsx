@@ -193,7 +193,7 @@ export function TiendaForm({
 
       <div className="flex min-w-0 flex-col">
           <Seccion id="tienda" className={activa === "tienda" ? "" : "hidden"}>
-            <Bloque titulo={t.secciones.marca} texto={t.secciones.marcaAyuda} tono="limon">
+            <Bloque titulo={t.secciones.marca} texto={t.secciones.marcaAyuda}>
               <div className="flex min-w-0 items-start gap-4">
                 <div className="flex w-[8.9rem] shrink-0 flex-col gap-1.5">
                   <p className="text-sm font-medium">{t.logo}</p>
@@ -252,7 +252,6 @@ export function TiendaForm({
             <Bloque
               titulo={v.opcional.titulo}
               texto={`${v.opcional.texto} ${v.opcional.ayuda}`}
-              tono="mango"
               accion={<Interruptor soloSwitch name="vitrina" titulo={v.opcional.interruptor} activo={vitrina} onCambio={setVitrina} />}
             >
               {!vitrina && <Aviso>{v.opcional.apagada}</Aviso>}
@@ -266,7 +265,7 @@ export function TiendaForm({
                   </button>
                 </div>
                 <div className="flex min-w-0 items-center gap-2">
-                <div className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-[14px] border border-linea bg-superficie focus-within:border-teal">
+                <div className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-xl border border-linea bg-superficie focus-within:border-teal">
                   <span className="shrink-0 bg-fondo px-3 py-3.5 text-base text-texto-2">{urlSitio.replace(/^https?:\/\//, "")}/c/</span>
                   <input
                     id="direccion-vitrina"
@@ -310,7 +309,7 @@ export function TiendaForm({
               </div>
             </Bloque>
 
-            <Bloque titulo={v.grupos.pedidos.titulo} texto={v.grupos.pedidos.texto} tono="rosa" className={vitrina ? "" : "hidden"}>
+            <Bloque titulo={v.grupos.pedidos.titulo} texto={v.grupos.pedidos.texto} className={vitrina ? "" : "hidden"}>
               <Interruptor name="comprar" titulo={v.comprar} ayuda={v.comprarAyuda} activo={comprar} onCambio={setComprar} />
               <div>
                 <Interruptor name="apartar" titulo={v.apartar} ayuda={v.apartarAyuda} activo={apartar} onCambio={setApartar} />
@@ -325,7 +324,7 @@ export function TiendaForm({
 
           <Seccion id="apariencia" className={activa === "apariencia" ? "" : "hidden"}>
             {!vitrina && <Aviso>{v.opcional.apagada}</Aviso>}
-            <Bloque titulo={v.look.titulo} texto={v.look.texto} tono="celeste" className={vitrina ? "" : "hidden"}>
+            <Bloque titulo={v.look.titulo} texto={v.look.texto} className={vitrina ? "" : "hidden"}>
               <div className="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
                 <div className="flex min-w-0 flex-col divide-y divide-linea [&>*]:py-5 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                   <Fila etiqueta={t.banner} ayuda={t.bannerAyuda}>
@@ -336,7 +335,7 @@ export function TiendaForm({
                   ) : (
                     <label
                       htmlFor="archivo-banner"
-                      className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-linea bg-gris-50 text-base font-medium text-texto-2 transition-colors hover:border-teal hover:bg-teal-fondo hover:text-teal-oscuro"
+                      className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-linea bg-superficie-2 text-base font-medium text-texto-2 transition-colors hover:border-teal hover:bg-teal-fondo hover:text-teal-oscuro"
                     >
                       <Icon nombre="subir" className="size-5" />
                       {subiendoBanner ? t.subiendoBanner : t.subirBanner}
@@ -358,7 +357,7 @@ export function TiendaForm({
                   {banner && (
                     <label
                       htmlFor="archivo-banner"
-                      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[14px] border border-linea bg-superficie px-4 text-base font-medium text-teal-oscuro"
+                      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-linea bg-superficie px-4 text-base font-medium text-teal-oscuro"
                     >
                       <Icon nombre="camara" className="size-4" />
                       {subiendoBanner ? t.subiendoBanner : t.cambiarBanner}
@@ -382,13 +381,13 @@ export function TiendaForm({
                         <Muestra key={c.id} hex={c.hex} nombre={c.nombre} elegido={color === c.hex} onElegir={() => setColor(c.hex)} />
                       ))}
                       {COLORES_MARCA.length > 8 && (
-                        <button type="button" onClick={() => setMasColores((v) => !v)} aria-expanded={masColores} className="inline-flex h-9 cursor-pointer items-center rounded-[12px] px-2.5 text-base font-medium text-teal underline-offset-2 hover:underline">
+                        <button type="button" onClick={() => setMasColores((v) => !v)} aria-expanded={masColores} className="inline-flex h-9 cursor-pointer items-center rounded-xl px-2.5 text-base font-medium text-teal underline-offset-2 hover:underline">
                           {masColores ? t.menosColores : t.masColores}
                         </button>
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <label className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-[14px] border border-linea bg-superficie px-3 text-base font-medium ${propio ? "ring-2 ring-texto ring-offset-2" : ""}`}>
+                      <label className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-linea bg-superficie px-3 text-base font-medium ${propio ? "ring-2 ring-texto ring-offset-2" : ""}`}>
                         <span className="relative size-7 overflow-hidden rounded-full border border-linea" style={{ backgroundColor: color }}>
                           <input type="color" value={color} onChange={(e) => setColor(e.target.value.toLowerCase())} aria-label={t.colorPropio} className="absolute inset-0 size-full cursor-pointer opacity-0" />
                         </span>
@@ -421,7 +420,7 @@ export function TiendaForm({
                         <p className="text-xl font-bold leading-tight">{nombre.trim() || identidad.nombre}</p>
                         {frase.trim() ? <p className="mt-1 text-sm leading-relaxed text-texto-2">{frase}</p> : null}
                       </div>
-                      <span className="inline-flex h-10 w-fit max-w-full items-center justify-center rounded-[14px] bg-teal-oscuro px-5 text-base font-medium text-accion-texto">
+                      <span className="inline-flex h-10 w-fit max-w-full items-center justify-center rounded-xl bg-teal-oscuro px-5 text-base font-medium text-accion-texto">
                         {textos.vitrina.pedirWhatsApp}
                       </span>
                     </div>
@@ -430,7 +429,7 @@ export function TiendaForm({
               </div>
             </Bloque>
 
-            <Bloque titulo={v.confianza.titulo} texto={v.confianza.texto} tono="rosa" className={vitrina ? "" : "hidden"}>
+            <Bloque titulo={v.confianza.titulo} texto={v.confianza.texto} className={vitrina ? "" : "hidden"}>
               <div className="max-w-md">
                 <Field etiqueta={v.confianza.tiempo} name="tiempo_entrega" maxLength={80} placeholder={v.confianza.tiempoPlaceholder} defaultValue={ajustes.tiempoEntrega ?? ""} />
               </div>
@@ -444,7 +443,7 @@ export function TiendaForm({
           </Seccion>
 
           <Seccion id="ventas" className={activa === "ventas" ? "" : "hidden"}>
-            <Bloque titulo={v.actividad.titulo} texto={v.actividad.texto} tono="mango">
+            <Bloque titulo={v.actividad.titulo} texto={v.actividad.texto}>
               <fieldset className="flex flex-col gap-2">
                 <legend className="sr-only">{v.actividad.titulo}</legend>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -464,12 +463,12 @@ export function TiendaForm({
               </fieldset>
             </Bloque>
 
-            <Bloque titulo={v.local.titulo} texto={v.local.texto} tono="celeste">
+            <Bloque titulo={v.local.titulo} texto={v.local.texto}>
               <Interruptor name="local" titulo={v.local.interruptor} ayuda={v.local.ayuda} activo={local} onCambio={setLocal} />
               {local && <Aviso>{v.local.prendido}</Aviso>}
             </Bloque>
 
-            <Bloque titulo={v.grupos.stock.titulo} texto={v.grupos.stock.texto} tono="mango">
+            <Bloque titulo={v.grupos.stock.titulo} texto={v.grupos.stock.texto}>
               <Fila etiqueta={v.umbral} ayuda={v.umbralAyuda}>
                 <div className="max-w-40">
                   <Field etiquetaOculta etiqueta={v.umbral} name="umbral" type="number" min={0} max={50} inputMode="numeric" defaultValue={ajustes.umbralPocoStock} />
@@ -477,7 +476,7 @@ export function TiendaForm({
               </Fila>
             </Bloque>
 
-            <Bloque titulo={t.secciones.kori} texto={t.secciones.koriAyuda} tono="limon">
+            <Bloque titulo={t.secciones.kori} texto={t.secciones.koriAyuda}>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={idContexto} className="text-sm font-medium">
                     {t.contexto}
@@ -506,7 +505,7 @@ export function TiendaForm({
                           setContexto(`${base ? `${base}\n` : ""}${idea.inicio}`.slice(0, LIMITE_CONTEXTO));
                           document.getElementById(idContexto)?.focus();
                         }}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-linea bg-superficie px-3.5 text-sm font-medium text-teal-oscuro transition-colors hover:bg-teal-fondo md:min-h-10"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-linea bg-superficie px-3.5 text-sm font-medium text-teal-oscuro transition-colors hover:bg-teal-fondo md:min-h-10"
                       >
                         <Icon nombre="mas" className="size-4" />
                         {idea.titulo}

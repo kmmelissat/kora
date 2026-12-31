@@ -136,7 +136,7 @@ function FormFijo({
       </fieldset>
 
       {!fijo && (
-        <p className="rounded-2xl bg-gris-50 px-4 py-3 text-sm text-texto-2">
+        <p className="rounded-2xl bg-superficie-2 px-4 py-3 text-sm text-texto-2">
           {t.desdeHoy}
         </p>
       )}
@@ -221,7 +221,7 @@ function ListaFijos({
                 disabled={pendiente}
                 title={f.activo ? t.pausarAyuda : undefined}
                 onClick={() => correr(() => pausarFijo(f.id, !f.activo))}
-                className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-texto-2 hover:bg-gris-100 disabled:opacity-50 max-md:min-h-11"
+                className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-medium text-texto-2 hover:bg-superficie-2 disabled:opacity-50 max-md:min-h-11"
               >
                 {f.activo ? t.pausar : t.reanudar}
               </button>
@@ -232,7 +232,7 @@ function ListaFijos({
                   window.confirm(t.quitarConfirmar) &&
                   correr(() => borrarFijo(f.id))
                 }
-                className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-texto-2 hover:bg-chip-rojo/20 hover:text-chip-texto-rojo disabled:opacity-50 max-md:min-h-11"
+                className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-medium text-texto-2 hover:bg-chip-rojo/20 hover:text-chip-texto-rojo disabled:opacity-50 max-md:min-h-11"
               >
                 {t.quitar}
               </button>

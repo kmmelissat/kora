@@ -173,7 +173,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
     try {
       // Se achica y se sube ya: al chat solo viaja la ruta.
       setFoto(null);
-      const [ruta] = await subirFotos([archivo], negocioId);
+      const [ruta] = await subirFotos([archivo], negocioId, { cuadrada: false });
       setFoto(ruta);
     } catch {
       setAviso(t.errorSubirFoto);
@@ -277,7 +277,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
                     />
                   )}
                   {m.texto && (
-                    <p className="whitespace-pre-line rounded-[22px] rounded-br-md bg-[linear-gradient(135deg,var(--color-violeta-10),var(--color-violeta-9))] px-4 py-2.5 text-white shadow-md shadow-teal-oscuro/15">
+                    <p className="whitespace-pre-line rounded-tarjeta rounded-br-md bg-[linear-gradient(135deg,var(--color-violeta-10),var(--color-violeta-9))] px-4 py-2.5 text-white shadow-md shadow-teal-oscuro/15">
                       {m.texto}
                     </p>
                   )}
@@ -385,7 +385,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
                 onSubmit={enviar}
                 className="flex w-full items-center gap-1 rounded-full border border-white bg-white/90 p-1.5 pl-2 shadow-xl shadow-tinta-12/15 ring-1 ring-linea backdrop-blur transition-shadow focus-within:ring-2 focus-within:ring-gris-500/60 md:max-w-2xl"
               >
-                <label className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-2 hover:bg-gris-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal">
+                <label className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-2 hover:bg-superficie-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal">
                   <span className="sr-only">{t.adjuntar}</span>
                   <Icon nombre="camara" className="size-5" />
                   <input

@@ -63,7 +63,7 @@ function AsociarCodigo({
             onChange={(e) => setBusca(e.target.value)}
             aria-label={b.elegir}
             placeholder={b.elegir}
-            className="h-11 rounded-full border border-linea bg-superficie px-3.5 text-sm outline-none focus:border-primary"
+            className="h-11 rounded-lg border border-linea bg-superficie px-3.5 text-sm outline-none focus:border-primary"
           />
           <ul className="flex flex-col gap-1.5">
             {opciones.map((p) => (
@@ -72,7 +72,7 @@ function AsociarCodigo({
                   type="button"
                   aria-pressed={elegido === p.id}
                   onClick={() => setElegido(p.id)}
-                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-full border px-3 text-left text-sm ${elegido === p.id ? "border-primary bg-primary/10 font-semibold" : "border-linea"}`}
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border px-3 text-left text-sm ${elegido === p.id ? "border-primary bg-primary/10 font-semibold" : "border-linea"}`}
                 >
                   <span className="truncate">{nombreCompleto(p)}</span>
                   <span className="tabular-nums">#{p.codigo}</span>

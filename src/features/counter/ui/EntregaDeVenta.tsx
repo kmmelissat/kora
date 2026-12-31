@@ -58,7 +58,7 @@ export function envioCobrado(entrega: Entrega, d: DatosDeEntrega): number {
 /** Un bloque de campos con su emoji, para que el formulario largo no se vea como una sola tira de cajas */
 function Grupo({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl bg-gris-50 p-3.5">
+    <div className="flex flex-col gap-3 rounded-2xl bg-superficie-2 p-3.5">
       <p className="text-sm font-semibold">{titulo}</p>
       {children}
     </div>
@@ -167,7 +167,7 @@ export function EntregaDeVenta({
                   type="button"
                   aria-pressed={datos.paga === q}
                   onClick={() => cambiarDatos({ paga: q })}
-                  className={`min-h-11 rounded-full border px-3 text-sm ${datos.paga === q ? "border-primary bg-primary/10 font-semibold" : "border-linea bg-superficie text-texto-2 hover:border-linea"}`}
+                  className={`min-h-11 rounded-lg border px-3 text-sm ${datos.paga === q ? "border-primary bg-primary/10 font-semibold" : "border-linea bg-superficie text-texto-2 hover:border-linea"}`}
                 >
                   {te.pagas[q]}
                 </button>

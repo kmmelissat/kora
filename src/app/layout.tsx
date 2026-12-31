@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Cal_Sans, DM_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import { AnaliticaProvider } from "@/components/AnaliticaProvider";
 import { IosGuard } from "@/components/IosGuard";
 import { ConfirmarProvider } from "@/components/ui/Confirmar";
 import { ToastProvider } from "@/components/ui/Toast";
+import { ProveedorMovimiento } from "@/components/ui/ProveedorMovimiento";
 import { urlSitio } from "@/lib/sitio";
 import { textos } from "@/lib/textos";
 import "./globals.css";
 
-const calSans = Cal_Sans({ subsets: ["latin"], weight: "400", variable: "--font-cal-sans" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+// Una sola familia, de peso variable: títulos en semibold, texto en regular.
+const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(urlSitio),
@@ -28,13 +29,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" suppressHydrationWarning className={`${calSans.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="es" suppressHydrationWarning className={`${onest.variable} h-full antialiased`}>
       <body className="min-h-full">
         <IosGuard />
         <AnaliticaProvider />
-        <ToastProvider>
-          <ConfirmarProvider>{children}</ConfirmarProvider>
-        </ToastProvider>
+        <ProveedorMovimiento>
+          <ToastProvider>
+            <ConfirmarProvider>{children}</ConfirmarProvider>
+          </ToastProvider>
+        </ProveedorMovimiento>
       </body>
     </html>
   );

@@ -49,7 +49,7 @@ export function CampoTelefono({
         {etiqueta}
       </label>
       <span className="flex">
-        <span className={`flex items-center border border-r-0 text-base font-medium ${variante === "oscura" ? "h-12 rounded-l-2xl border-white/25 bg-white/[0.16] pl-5 pr-3 text-white/70" : "h-12 rounded-l-2xl border-linea bg-gris-50 px-3 text-texto-2"}`}>
+        <span className={`flex items-center border border-r-0 text-base font-medium ${variante === "oscura" ? "h-12 rounded-l-2xl border-white/25 bg-white/[0.16] pl-5 pr-3 text-white/70" : "h-12 rounded-l-2xl border-linea bg-superficie-2 px-3 text-texto-2"}`}>
           +503
         </span>
         <input

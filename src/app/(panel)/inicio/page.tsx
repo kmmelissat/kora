@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { TarjetaStat } from "@/components/ui/TarjetaStat";
-import { CifraPeriodo } from "@/features/home/ui/CifraPeriodo";
 import { SinMovimientos } from "@/features/home/ui/SinMovimientos";
 import { ButtonLink } from "@/components/ui/Button";
 import { PasosVacio } from "@/components/ui/PasosVacio";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { GraficoPeriodo } from "@/features/home/ui/GraficoPeriodo";
 import { PedidosRecientes } from "@/features/home/ui/PedidosRecientes";
+import { AccionesRapidas } from "@/features/home/ui/AccionesRapidas";
+import { HeroGanancia } from "@/features/home/ui/HeroGanancia";
 import { TarjetaAtencion } from "@/features/home/ui/TarjetaAtencion";
 import { contarPendientes } from "@/features/reviews/repositorio";
 import { AvisoResenas } from "@/features/reviews/ui/AvisoResenas";
@@ -121,25 +121,28 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
 
         <AvisoResenas pendientes={pendientesResenas} />
 
-        {actual && sinDatos && (
-          <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <TarjetaStat titulo="Ganancia" valor={formatearDolares(actual.ganancia)} icono="ganancia" />
-            <TarjetaStat titulo="Ingresos" valor={formatearDolares(actual.vendido)} icono="moneda" tono="celeste" />
-            <TarjetaStat titulo="Egresos" valor={formatearDolares(actual.gastos)} icono="billetera" tono="ambar" />
-            <TarjetaStat titulo="Pedidos" valor={actual.pedidos} icono="pedidos" tono="rosa" />
-          </section>
-        )}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.12fr_1fr]">
+          {actual && (
+            <HeroGanancia
+              periodo={titulo}
+              valor={formatearDolares(actual.ganancia)}
+              cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null}
+              contra={contra}
+              nota={actual.estimada ? "Estimada: faltan costos" : undefined}
+              tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)}
+              vacio={sinDatos}
+              ingresos={{ valor: formatearDolares(actual.vendido), cambio: anterior ? compararCifra(actual.vendido, anterior.vendido, contra) : null }}
+              egresos={{ valor: formatearDolares(actual.gastos), cambio: anterior ? compararCifra(actual.gastos, anterior.gastos, contra) : null }}
+              pedidos={{ valor: actual.pedidos, cambio: anterior ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null }}
+            />
+          )}
+          <div className={`grid gap-4 ${actual ? "" : "lg:col-span-2 lg:grid-cols-2"}`}>
+            <AccionesRapidas />
+            <TarjetaAtencion r={r} ahora={ahora} />
+          </div>
+        </div>
 
-        {actual && !sinDatos && (
-          <section aria-label={`${titulo}, ${rango}`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <CifraPeriodo principal etiqueta="Ganancia" contra={contra} nota={actual.estimada ? "Estimada: faltan costos" : undefined} tendencia={cifras?.[1].map((x) => x.gananciaDespuesDeGastos)} valor={formatearDolares(actual.ganancia)} cambio={anterior && !sinDatos ? compararCifra(actual.ganancia, anterior.ganancia, contra) : null} href="/balance/detalle" />
-            <CifraPeriodo etiqueta="Ingresos" contra={contra} valor={formatearDolares(actual.vendido)} cambio={anterior && !sinDatos ? compararCifra(actual.vendido, anterior.vendido, contra) : null} href="/balance" />
-            <CifraPeriodo etiqueta="Egresos" contra={contra} valor={formatearDolares(actual.gastos)} cambio={anterior && !sinDatos ? compararCifra(actual.gastos, anterior.gastos, contra) : null} masEsMalo href="/movimientos" />
-            <CifraPeriodo etiqueta="Pedidos" contra={contra} valor={actual.pedidos} cambio={anterior && !sinDatos ? compararCifra(actual.pedidos, anterior.pedidos, contra, String) : null} href="/pedidos" />
-          </section>
-        )}
-
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
           {cifras && sinDatos && <SinMovimientos />}
           {cifras && !sinDatos && (
             <GraficoPeriodo
@@ -147,12 +150,8 @@ async function Contenido({ bienvenida, modoPedido, desdePedido, hastaPedido }: {
               puntos={cifras[1].map((x, i) => ({ etiqueta: tramos[i].etiqueta, vendido: x.entro / 100, gastos: x.salio / 100, pedidos: x.resumen.pedidos }))}
             />
           )}
-          <div className={`flex flex-col *:flex-1 ${cifras ? "" : "lg:col-span-2"}`}>
-            <TarjetaAtencion r={r} ahora={ahora} />
-          </div>
+          <PedidosRecientes pedidos={recientes} />
         </div>
-
-        <PedidosRecientes pedidos={recientes} />
       </div>
     </>
   );

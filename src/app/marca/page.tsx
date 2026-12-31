@@ -124,7 +124,7 @@ export default function PaginaSistemaDeDiseno() {
           </div>
         </Seccion>
 
-        <Seccion id="logo" titulo="Logo y Kori" texto="El logotipo va en minúsculas, en Cal Sans. Kori es una moneda lima con contorno tinta.">
+        <Seccion id="logo" titulo="Logo y Kori" texto="El logotipo va en minúsculas, dibujado con Onest. Kori es una moneda lima con contorno tinta.">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="flex h-44 items-center justify-center rounded-tarjeta border border-linea bg-superficie">
               <Logo className="h-12" />
@@ -186,7 +186,7 @@ export default function PaginaSistemaDeDiseno() {
           </div>
         </Seccion>
 
-        <Seccion id="tipografia" titulo="Tipografía" texto="Cal Sans para títulos y el logotipo. DM Sans para todo lo demás.">
+        <Seccion id="tipografia" titulo="Tipografía" texto="Onest en toda la app: semibold para títulos y cifras, regular para el resto.">
           <div className="divide-y divide-linea rounded-tarjeta border border-linea bg-superficie">
             {TIPOGRAFIA.map(({ clase, nombre, medida, muestra }) => (
               <div key={nombre} className="flex flex-col gap-1 px-5 py-4 md:flex-row md:items-baseline md:gap-6">
@@ -208,7 +208,7 @@ export default function PaginaSistemaDeDiseno() {
           </div>
         </Seccion>
 
-        <Seccion id="formas" titulo="Formas" texto="Solo dos formas: píldora y tarjeta (24 px). Borde fino y ninguna sombra en tarjetas ni controles. Controles de 48 px (chicos de 44).">
+        <Seccion id="formas" titulo="Formas" texto="Escala de radios de 8, 12, 20 y 999 px (píldora); los botones pasan de píldora a 12 px al aplicar los componentes. Borde fino y ninguna sombra en tarjetas ni controles. Controles de 48 px (chicos de 44).">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-tarjeta border border-linea bg-superficie p-5">
               <div className="h-12 rounded-full border border-primary bg-primary" />
@@ -216,7 +216,7 @@ export default function PaginaSistemaDeDiseno() {
             </div>
             <div className="rounded-tarjeta border border-linea bg-superficie p-5">
               <div className="h-12 rounded-tarjeta border border-linea bg-gris-50" />
-              <p className="mt-3 text-sm text-texto-2">24 px (rounded-tarjeta): tarjetas, ventanas, menús y texto largo.</p>
+              <p className="mt-3 text-sm text-texto-2">20 px (rounded-tarjeta): tarjetas, ventanas, menús y texto largo.</p>
             </div>
           </div>
         </Seccion>

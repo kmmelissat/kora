@@ -94,7 +94,7 @@ export function GraficoEntraSale({
 
   return (
     <figure
-      className="flex min-w-0 flex-col gap-3 rounded-[24px] border border-linea bg-superficie p-5 shadow-xs"
+      className="flex min-w-0 flex-col gap-3 rounded-tarjeta border border-linea bg-superficie p-5 shadow-xs"
       aria-label={titulo}
     >
       <figcaption className="flex flex-col gap-2">

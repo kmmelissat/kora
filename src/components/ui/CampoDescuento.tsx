@@ -30,7 +30,7 @@ export function CampoDescuento({
       {/* Todo en una línea: dólares o porcentaje, el valor y quitar */}
       <div className="flex items-center gap-2">
         <span className="text-sm text-texto-2">{t.titulo}</span>
-        <div role="group" aria-label={t.titulo} className="flex shrink-0 rounded-full bg-gris-100 p-0.5">
+        <div role="group" aria-label={t.titulo} className="flex shrink-0 rounded-full bg-superficie-3 p-0.5">
           {(["monto", "porcentaje"] as const).map((opcion) => (
             <button
               key={opcion}
@@ -52,10 +52,10 @@ export function CampoDescuento({
           aria-label={t.valor}
           aria-invalid={invalido || undefined}
           placeholder={tipo === "monto" ? "0.00" : "10"}
-          className={`h-11 w-0 min-w-0 flex-1 rounded-full border bg-superficie px-3 text-right text-sm font-semibold tabular-nums outline-none focus:border-primary ${invalido ? "border-error" : "border-linea"}`}
+          className={`h-11 w-0 min-w-0 flex-1 rounded-lg border bg-superficie px-3 text-right text-sm font-semibold tabular-nums outline-none focus:border-primary ${invalido ? "border-error" : "border-linea"}`}
         />
         {quitar && (
-          <button type="button" onClick={quitar} aria-label={t.quitar} title={t.quitar} className="grid size-11 shrink-0 place-items-center rounded-full text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4">
+          <button type="button" onClick={quitar} aria-label={t.quitar} title={t.quitar} className="grid size-11 shrink-0 place-items-center rounded-full text-texto-2 hover:bg-superficie-2 active:bg-superficie-3">
             <Icon nombre="x" className="size-5" />
           </button>
         )}
@@ -66,7 +66,7 @@ export function CampoDescuento({
     <button
       type="button"
       onClick={() => activar()}
-      className="flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-primary dark:text-violeta-5"
+      className="flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-primary "
     >
       <Icon nombre="mas" className="size-4" />
       {t.agregar}

@@ -24,17 +24,17 @@ export function BotonPublico<T extends string>({
   className?: string;
 }) {
   const color = enOscuro
-    ? "bg-white text-teal-oscuro hover:bg-gris-50"
+    ? "bg-white text-teal-oscuro hover:bg-superficie-2"
     : variante === "mango"
       ? "bg-teal-oscuro text-white hover:bg-teal"
       : variante === "teal"
         ? "bg-teal text-white hover:bg-teal-oscuro"
-        : "border border-linea bg-superficie text-teal-oscuro hover:bg-gris-50";
+        : "border border-linea bg-superficie text-teal-oscuro hover:bg-superficie-2";
   return (
     <Link
       href={href}
       data-cta=""
-      className={`inline-flex ${chico ? "h-10 px-5 text-sm" : "h-12 px-7 text-base"} items-center justify-center gap-2 rounded-full font-semibold transition-colors ${color} ${className}`}
+      className={`inline-flex ${chico ? "h-10 px-5 text-sm" : "h-12 px-7 text-base"} items-center justify-center gap-2 rounded-lg font-semibold transition-colors ${color} ${className}`}
     >
       {children}
     </Link>

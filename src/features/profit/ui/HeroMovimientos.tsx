@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TARJETA_KORA } from "@/components/ui/BotonesKora";
 import { formatearDolares } from "@/lib/formato";
 import { textos } from "@/lib/textos";
 
@@ -27,11 +26,11 @@ export function HeroMovimientos({
   return (
     <section
       aria-label={titulo}
-      className={`${TARJETA_KORA} flex flex-col gap-1 !border-teal !bg-teal text-white`}
+      className="bg-hero flex flex-col gap-1 rounded-tarjeta p-5 text-white"
     >
       <h2 className="text-sm font-medium text-white/80">{titulo}</h2>
       <p
-        className={`text-5xl font-bold tabular-nums tracking-tight ${neto < 0 ? "text-chip-rojo" : ""}`}
+        className={`text-5xl font-semibold tracking-tight ${neto < 0 ? "text-peligro-6" : ""}`}
       >
         {neto < 0 ? "−" : ""}
         {formatearDolares(Math.abs(neto))}
@@ -44,11 +43,11 @@ export function HeroMovimientos({
           <dt className="flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-chip-verde"
+              className="size-2.5 rounded-full bg-lima-9"
             />
             {t.pie.entradas}
           </dt>
-          <dd className="font-semibold tabular-nums text-chip-verde">
+          <dd className="font-semibold text-lima-9">
             +{formatearDolares(entradas)}
           </dd>
         </div>
@@ -56,11 +55,11 @@ export function HeroMovimientos({
           <dt className="flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-chip-rojo"
+              className="size-2.5 rounded-full bg-peligro-6"
             />
             {t.pie.salidas}
           </dt>
-          <dd className="font-semibold tabular-nums text-chip-rojo">
+          <dd className="font-semibold text-peligro-6">
             −{formatearDolares(salidas)}
           </dd>
         </div>

@@ -9,6 +9,7 @@ import { anotarCompra } from "@/features/gestion/compra";
 import { MAXIMO_LOTE } from "../limites";
 import { categoriaNoExiste } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
+import { guardarFichaTienda } from "../repositorioFichaTienda";
 import { esRutaFoto } from "@/lib/fotos";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
@@ -113,7 +114,14 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
       }),
     ),
   );
-  const creados = resultados.filter((r) => r.status === "fulfilled" && !("error" in r.value)).length;
+  const nuevos = resultados.flatMap((r) => (r.status === "fulfilled" && !("error" in r.value) ? [r.value.id] : []));
+  const creados = nuevos.length;
+
+  // «Mostrar en mi tienda» apagado: los productos se crean ocultos. Si no se puede, se avisa pero no se pierde nada.
+  let avisoTienda = false;
+  if (formData.get("visible_en_tienda") === "0" && nuevos.length) {
+    avisoTienda = !(await guardarFichaTienda(supabase, { todas: nuevos, seo: [] }, { visible: false, seoTitulo: null, seoDescripcion: null }, true));
+  }
 
   // Lo que costaron las piezas que sí se crearon: una sola salida de dinero para toda la compra
   const pagado = resultados.reduce((s, r, i) => s + (r.status === "fulfilled" && !("error" in r.value) ? compartido[i] : 0), 0);
@@ -121,6 +129,7 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
 
   await rastrearAccion("lote_creado", { productos: creados });
   revalidatePath("/", "layout");
-  if (creados === rutas.length) redirect(`/productos?lote=${creados}`);
+  if (creados === rutas.length && !avisoTienda) redirect(`/productos?lote=${creados}`);
+  if (creados === rutas.length) return { error: t.errorTienda };
   return { error: t.errorParcial(creados, rutas.length) };
 }

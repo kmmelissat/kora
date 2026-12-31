@@ -27,7 +27,7 @@ export function TablaVariantes({ variantes, umbral, url }: { variantes: Producto
             <li key={v.id} className="border-t border-linea first:border-t-0">
               <Link
                 href={url(v)}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-gris-50 md:grid-cols-[minmax(0,1fr)_9rem_6rem_7rem]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-superficie-2 md:grid-cols-[minmax(0,1fr)_9rem_6rem_7rem]"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{v.variante}</span>

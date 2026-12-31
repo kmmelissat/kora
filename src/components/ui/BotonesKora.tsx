@@ -2,23 +2,14 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-/** Botones y tarjeta de Kora para Vender y la Caja. Los de `components/ui` siguen con el estilo viejo hasta que se migren. */
-const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors disabled:opacity-50 md:h-10";
-const variantes = {
-  primario: "bg-primary text-primary-foreground hover:bg-primary-hover",
-  secundario:
-    "border border-linea bg-superficie text-teal-oscuro hover:bg-gris-50",
-  peligro: "bg-error text-white hover:bg-error/90",
-} as const;
+import { estiloBoton, type VarianteBoton } from "./Button";
 
-/** Cuadrado de solo ícono: mismo alto que el botón normal, sin el relleno lateral. El ícono va en `size-5 shrink-0`. */
-const soloIcono = "size-11 shrink-0 p-0! md:size-10";
-
-export const estiloBotonKora = (
-  variante: keyof typeof variantes = "primario",
-  cuadrado = false,
-) => `${base} ${variantes[variante]}${cuadrado ? ` ${soloIcono}` : ""}`;
+/**
+ * Los botones de Vender y la Caja. Ya no tienen estilo propio: usan las mismas clases que `Button` (kit de interfaz, 26 dic),
+ * así que alto, peso, hover, pulsado y foco son los mismos en toda la app.
+ */
+export const estiloBotonKora = (variante: VarianteBoton = "primario", cuadrado = false) =>
+  `${estiloBoton(variante)}${cuadrado ? " size-[40px] shrink-0 p-0!" : ""}`;
 
 /** Tarjeta blanca con borde fino y sombra mínima */
 export const TARJETA_KORA =
@@ -30,7 +21,7 @@ export function BotonKora({
   className = "",
   ...props
 }: {
-  variante?: keyof typeof variantes;
+  variante?: VarianteBoton;
   soloIcono?: boolean;
 } & ComponentProps<"button">) {
   return (
@@ -45,7 +36,7 @@ export function EnlaceKora<T extends string>({
   variante = "secundario",
   className = "",
   ...props
-}: { variante?: keyof typeof variantes } & Omit<
+}: { variante?: VarianteBoton } & Omit<
   ComponentProps<typeof Link>,
   "href"
 > & { href: Route<T> }) {

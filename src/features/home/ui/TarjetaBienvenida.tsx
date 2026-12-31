@@ -35,7 +35,7 @@ export function TarjetaBienvenida({ nombre, slug, conVitrina }: { nombre: string
     <section
       role="region"
       aria-labelledby="bienvenida"
-      className="relative overflow-hidden rounded-[24px] bg-accent p-6 text-accent-foreground motion-safe:animate-entra dark:border dark:border-border dark:bg-card dark:text-foreground md:p-8"
+      className="relative overflow-hidden rounded-tarjeta bg-accent p-6 text-accent-foreground motion-safe:animate-entra dark:border dark:border-border dark:bg-card dark:text-foreground md:p-8"
     >
       <div className="absolute right-3 top-3 z-10">
         <BotonIconoLink icono="x" etiqueta={t.cerrar} href="/inicio" />
@@ -51,7 +51,7 @@ export function TarjetaBienvenida({ nombre, slug, conVitrina }: { nombre: string
           <div className="flex max-w-xl flex-col gap-2">
             <span className="self-start text-sm font-semibold">{t.enlace}</span>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <p className="flex h-12 min-w-0 items-center gap-1 rounded-full bg-card px-5 text-sm text-foreground">
+              <p className="flex h-12 min-w-0 items-center gap-1 rounded-lg bg-card px-5 text-sm text-foreground">
                 <span className="sr-only">{t.enlace}: </span>
                 <span className="hidden shrink-0 text-muted-foreground sm:inline">{dominio}/c/</span>
                 <span className="truncate font-semibold">{slug}</span>
@@ -59,7 +59,7 @@ export function TarjetaBienvenida({ nombre, slug, conVitrina }: { nombre: string
               <button
                 type="button"
                 onClick={copiarEnlace}
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-semibold text-background hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-foreground px-6 font-semibold text-background hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <Icon nombre={copiado ? "check" : "copiar"} className="size-4" />
                 {copiado ? t.copiado : t.copiar}

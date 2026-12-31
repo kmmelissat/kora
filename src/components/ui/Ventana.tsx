@@ -29,7 +29,7 @@ export function Ventana({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className={`m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] ${amplia ? "w-[min(46rem,calc(100vw-1.5rem))]" : "w-[min(32rem,calc(100vw-1.5rem))]"} overflow-y-auto rounded-tarjeta border focus:outline-none border-linea bg-superficie p-0 shadow-lg backdrop:bg-teal-oscuro/40`}
+      className={`modal-kora m-auto max-h-[min(90dvh,calc(100dvh-1.5rem))] ${amplia ? "w-[min(46rem,calc(100vw-1.5rem))]" : "w-[min(32rem,calc(100vw-1.5rem))]"} overflow-y-auto rounded-xl border focus:outline-none border-linea bg-superficie p-0 shadow-modal backdrop:bg-black/40`}
       onClick={(e) => e.target === e.currentTarget && cerrar()}
       // Al abrir, el foco va a la ventana y no al botón de cerrar (que se veía con un aro grueso sin que nadie lo tocara)
       tabIndex={-1}
@@ -47,7 +47,7 @@ export function Ventana({
             type="button"
             aria-label={textos.comun.cerrarVentana}
             onClick={cerrar}
-            className="flex size-9 shrink-0 items-center justify-center rounded-tarjeta text-texto-2 transition-colors hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro"
+            className="flex size-9 shrink-0 items-center justify-center rounded-tarjeta text-texto-2 transition-colors hover:bg-superficie-2 active:bg-superficie-3 hover:text-teal-oscuro"
           >
             <Icon nombre="x" className="size-5" />
           </button>

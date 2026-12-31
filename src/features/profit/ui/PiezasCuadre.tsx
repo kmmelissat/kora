@@ -18,7 +18,7 @@ export function TeDeben({ deudas }: { deudas: DeudaDeClienta[] }) {
   if (deudas.length === 0) return null;
   const total = deudas.reduce((s, d) => s + d.saldo, 0);
   return (
-    <section aria-labelledby="te-deben" className="overflow-hidden rounded-[24px] border border-linea bg-superficie">
+    <section aria-labelledby="te-deben" className="overflow-hidden rounded-tarjeta border border-linea bg-superficie">
       <div className="flex items-baseline justify-between gap-3 border-b border-linea px-4 py-3 md:px-5">
         <h2 id="te-deben" className="font-logo text-lg font-bold">
           {t.cobrarTitulo}
@@ -85,8 +85,8 @@ export function DineroParado({
 }) {
   return (
     <details id={id} open={abierto} className="group overflow-hidden rounded-tarjeta border border-linea bg-superficie">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-hover-claro dark:hover:bg-noche-4 md:px-5 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lima-6 text-lima-12 dark:bg-lima-11 dark:text-white">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-superficie-2 active:bg-superficie-3 md:px-5 [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-estado-aviso-fondo text-estado-aviso-texto">
           <Icon nombre="reloj" className="size-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
@@ -95,7 +95,7 @@ export function DineroParado({
         </span>
         <Icon nombre="flecha" className="size-5 shrink-0 text-texto-2 transition-transform group-open:rotate-180" />
       </summary>
-      <p className="border-t border-linea bg-gris-50 px-4 py-2.5 text-sm md:px-5">
+      <p className="border-t border-linea bg-superficie-2 px-4 py-2.5 text-sm md:px-5">
         {t.paradoAyuda(dias)} <span className="font-bold">{t.paradoTotal(formatearDolares(total), pctDelInventario, formatearDolares(inventario))}</span>
       </p>
       {productos.length === 0 ? (
@@ -105,7 +105,7 @@ export function DineroParado({
           {productos.slice(0, 8).map((p) => {
             const foto = fotos[p.id];
             return (
-              <li key={p.id} className="relative flex items-center gap-3 border-t border-linea px-4 py-3 first:border-t-0 hover:bg-hover-claro dark:hover:bg-noche-4 md:px-5">
+              <li key={p.id} className="relative flex items-center gap-3 border-t border-linea px-4 py-3 first:border-t-0 hover:bg-superficie-2 active:bg-superficie-3 md:px-5">
                 {foto ? (
                   <Image src={urlFoto(foto)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-[calc(var(--radius-tarjeta)-0.75rem)] border border-linea object-cover" />
                 ) : (

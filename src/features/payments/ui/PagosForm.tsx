@@ -56,7 +56,7 @@ export function PagosForm({ metodos }: { metodos: MetodoPagoNegocio[] }) {
 
   return (
     <form action={accion} className="flex min-w-0 flex-1 flex-col gap-4">
-      <Bloque titulo={t.titulo} texto={t.descripcion} tono="rosa">
+      <Bloque titulo={t.titulo} texto={t.descripcion}>
         <div role="group" aria-labelledby={`${id}-como`} className="flex flex-col gap-3">
           <p id={`${id}-como`} className="text-sm font-medium">{t.comoTePagan}</p>
           <div className="flex flex-wrap gap-3">

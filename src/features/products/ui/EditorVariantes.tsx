@@ -28,29 +28,28 @@ import {
   type EstadoEditor,
 } from "../editorVariantes";
 import { ChipKori, estiloCampo } from "./campos";
+import { CAMPO, CAMPO_CONTENEDOR } from "@/components/ui/camposKora";
 import { SelectorGaleria } from "@/components/ui/SelectorGaleria";
 
 const t = textos.productos.form.variantes;
 const g = textos.productos.editar.grupo;
 
-const campo = `${estiloCampo} h-11 px-3`;
+const campo = estiloCampo;
 /** La tabla: variante, precio, cantidad, costo y la acción de la fila. En el celular las columnas se angostan, no se apilan. */
 const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.25rem_3rem_4.25rem_2rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
 const campoNumero =
-  "h-11 w-full rounded-full border border-borde-campo bg-superficie px-3 text-right text-sm tabular-nums placeholder:text-texto-2/80 focus:border-primary disabled:border-transparent disabled:bg-transparent";
+  `${CAMPO} text-right tabular-nums disabled:border-transparent disabled:bg-transparent`;
 
-/** El título de cada paso del editor: un número y qué se hace ahí */
+/** El título de cada paso del editor: «Paso 1» pequeño arriba y debajo qué se hace ahí, como un título de verdad */
 function PasoTitulo({ n, texto, hecho = false }: { n: number; texto: string; hecho?: boolean }) {
   return (
-    <p className="flex items-center gap-2 text-sm font-semibold">
-      <span
-        aria-hidden="true"
-        className={`flex size-6 items-center justify-center rounded-full text-xs ${hecho ? "bg-turquesa-3 text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6" : "bg-primary text-primary-foreground"}`}
-      >
-        {hecho ? <Icon nombre="check" className="size-3.5" strokeWidth={2.5} /> : n}
-      </span>
-      {texto}
-    </p>
+    <div className="flex flex-col gap-0.5">
+      <p className={`flex items-center gap-1 text-xs font-medium uppercase tracking-wide ${hecho ? "text-estado-ok-texto" : "text-texto-2"}`}>
+        {hecho && <Icon nombre="check" className="size-3.5" strokeWidth={2.5} />}
+        {t.paso(n)}
+      </p>
+      <h4 className="text-base font-semibold leading-tight">{texto}</h4>
+    </div>
   );
 }
 
@@ -89,9 +88,9 @@ function Fichas({ etiqueta, valores, onCambio }: { etiqueta: string; valores: st
   };
 
   return (
-    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-2xl border border-borde-campo bg-superficie px-3 py-2 focus-within:border-primary">
+    <div className={`${CAMPO_CONTENEDOR} min-h-[40px] flex-wrap px-3 py-1.5`}>
       {valores.map((v) => (
-        <span key={v} className="inline-flex items-center gap-1 rounded-full bg-turquesa-3 px-3 py-0.5 text-sm font-medium text-turquesa-11 dark:bg-turquesa-12 dark:text-turquesa-6">
+        <span key={v} className="inline-flex items-center gap-1 rounded-full bg-estado-ok-fondo px-3 py-0.5 text-sm font-medium text-estado-ok-texto  ">
           {v}
           <button
             type="button"
@@ -206,7 +205,7 @@ export function EditorVariantes({
         }}
         aria-label={g.verFotos(nombre)}
         title={g.verFotos(nombre)}
-        className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors md:size-11 hover:border-primary ${
+        className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border transition-colors md:size-11 hover:border-primary ${
           foto ? "border-linea" : "border-dashed border-linea bg-superficie"
         }`}
       >
@@ -220,13 +219,13 @@ export function EditorVariantes({
     const f = filaDe(e, etiqueta);
     const nombre = agrupado ? restoDe(etiqueta) : etiqueta;
     return (
-      <li key={etiqueta} className={hijo ? "bg-hover-claro dark:bg-noche-3" : ""}>
+      <li key={etiqueta} className={hijo ? "bg-superficie-2" : ""}>
         <div className={`${COLUMNAS} border-t border-linea px-3 py-2 ${hijo ? "pl-6 md:pl-10" : ""}`}>
           <div className="flex min-w-0 items-center gap-2">
             {miniatura([etiqueta], f.fotos, nombre)}
             <p className="min-w-0 font-bold">
               <span className="block truncate">{nombre}</span>
-              {!f.id && hayExistentes && <span className="rounded-full bg-celeste-3 px-2 text-xs font-medium text-celeste-11 dark:bg-celeste-12 dark:text-celeste-5">{g.nueva}</span>}
+              {!f.id && hayExistentes && <span className="rounded-full bg-estado-neutro-fondo px-2 text-xs font-medium text-estado-neutro-texto  ">{g.nueva}</span>}
             </p>
           </div>
           {(["precio", "cantidad", "compra"] as const).map((k) => (
@@ -246,7 +245,7 @@ export function EditorVariantes({
             disabled={f.comprometidas > 0}
             aria-label={t.quitarCombinacion(etiqueta)}
             title={f.comprometidas > 0 ? g.noSePuedeQuitar(f.comprometidas) : t.quitarCombinacion(etiqueta)}
-            className="flex size-9 items-center justify-center justify-self-end rounded-full text-texto-2 hover:bg-error-fondo hover:text-error disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-texto-2"
+            className="flex size-9 items-center justify-center justify-self-end rounded-lg text-texto-2 hover:bg-estado-error-fondo hover:text-estado-error-texto disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-texto-2"
           >
             <Icon nombre="x" className="size-4" />
           </button>
@@ -330,7 +329,7 @@ export function EditorVariantes({
               </b>
               <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                 {o.valores.map((v) => (
-                  <span key={v} className="rounded-full bg-hover-claro px-3 py-0.5 text-sm font-medium dark:bg-noche-4">
+                  <span key={v} className="rounded-full bg-superficie-2 px-3 py-0.5 text-sm font-medium dark:bg-noche-4">
                     {v}
                   </span>
                 ))}
@@ -351,8 +350,8 @@ export function EditorVariantes({
         <div className="flex flex-col gap-2" aria-live="polite">
           <PasoTitulo n={2} texto={t.paso2} />
           {agrupado && <p className="text-sm text-texto-2">{t.ayudaGrupo}</p>}
-          <div className="overflow-hidden rounded-tarjeta border border-borde-campo">
-            <div aria-hidden="true" className={`${COLUMNAS} bg-hover-claro px-3 py-2 text-xs font-medium uppercase dark:bg-noche-3 tracking-wide text-texto-2`}>
+          <div className="overflow-hidden rounded-xl border border-linea-fuerte">
+            <div aria-hidden="true" className={`${COLUMNAS} bg-superficie-2 px-3 py-2 text-xs font-medium uppercase dark:bg-noche-3 tracking-wide text-texto-2`}>
               <span>{t.columnaVariante}</span>
               <span className="text-right">{g.precio}</span>
               <span className="text-right"><span className="md:hidden">Cant.</span><span className="max-md:hidden">{g.cantidad}</span></span>
@@ -360,7 +359,7 @@ export function EditorVariantes({
               <span />
             </div>
             {filas.length > 1 && (
-              <div className={`${COLUMNAS} border-b border-linea bg-turquesa-2 px-3 py-2 dark:bg-turquesa-12`} title={t.paraTodasAyuda}>
+              <div className={`${COLUMNAS} border-b border-linea bg-estado-ok-fondo px-3 py-2 `} title={t.paraTodasAyuda}>
                 <span className="text-sm font-bold">{t.paraTodas}</span>
                 <input
                   value={compartido(filas, "precio")}
@@ -425,7 +424,7 @@ export function EditorVariantes({
                             aria-expanded={abierto}
                             aria-label={abierto ? t.cerrarGrupo(grupo.clave) : t.abrirGrupo(grupo.clave)}
                             onClick={() => setAbiertos((a) => ({ ...a, [grupo.clave]: !abierto }))}
-                            className="flex size-9 items-center justify-center justify-self-end rounded-full text-texto-2 hover:bg-hover-claro dark:hover:bg-noche-4"
+                            className="flex size-9 items-center justify-center justify-self-end rounded-full text-texto-2 hover:bg-superficie-2 active:bg-superficie-3"
                           >
                             <Icon nombre="flecha" className={`size-5 transition-transform ${abierto ? "rotate-180" : ""}`} />
                           </button>

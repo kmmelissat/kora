@@ -18,7 +18,7 @@ const tt = textos.gestion.tarjetas;
 const BOTON = `${estiloBotonKora("secundario")} !h-9 shrink-0 px-3`;
 const CHIP = {
   rojo: "bg-chip-rojo text-chip-texto-rojo",
-  amarillo: "bg-chip-amarillo text-chip-texto-amarillo",
+  amarillo: "bg-estado-aviso-fondo text-estado-aviso-texto",
 } as const;
 
 function detalle(i: ItemAgenda): string {

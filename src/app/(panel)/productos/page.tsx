@@ -83,6 +83,8 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
                 <MenuAcciones
                   etiqueta={textos.productos.buscar.masAcciones}
                   acciones={[
+                    { etiqueta: textos.productos.form.varios.fotos, icono: "camara", href: "/productos/lote" },
+                    { etiqueta: textos.productos.form.varios.importar, icono: "hoja", href: "/productos/importar" },
                     { etiqueta: textos.promociones.entrada, icono: "etiqueta", href: "/productos/promociones" },
                     ...(negocio.actividad === "compro_vendo" ? [] : [{ etiqueta: textos.productos.materiales.entrada, icono: "caja" as const, href: "/productos/materiales" as const }]),
                   ]}
@@ -99,6 +101,14 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
                     {textos.productos.materiales.entrada}
                   </EnlaceKora>
                 )}
+                <MenuAcciones
+                  conTexto
+                  etiqueta={textos.productos.form.entrada.mas}
+                  acciones={[
+                    { etiqueta: textos.productos.form.varios.fotos, icono: "camara", href: "/productos/lote" },
+                    { etiqueta: textos.productos.form.varios.importar, icono: "hoja", href: "/productos/importar" },
+                  ]}
+                />
                 <MenuNuevoProducto />
               </div>
             </>
@@ -124,7 +134,7 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
         </div>
       )}
       {!negocio.vitrinaActiva && (
-        <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-tarjeta border border-lima-7 bg-lima-3 px-4 py-3 text-sm dark:border-lima-11 dark:bg-lima-12">
+        <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-tarjeta border border-transparent bg-estado-aviso-fondo text-estado-aviso-texto px-4 py-3 text-sm ">
           {textos.productos.inventario.tiendaApagada}
           <Link href="/ajustes/tienda" className="font-medium text-primary underline-offset-2 hover:underline">
             {textos.productos.inventario.activarTienda}

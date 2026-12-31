@@ -69,7 +69,7 @@ export function ProgresoPedido({
           );
           if (enCurso)
             return (
-              <li key={p} aria-current="step" className="my-1 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] border border-teal p-4 ring-4 ring-teal/12">
+              <li key={p} aria-current="step" className="my-1 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-tarjeta border border-teal p-4 ring-4 ring-teal/12">
                 {marca}
                 <div className="min-w-0 flex-1 basis-40">
                   <p className="text-base font-semibold">{titulo}</p>

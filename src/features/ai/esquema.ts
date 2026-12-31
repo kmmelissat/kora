@@ -125,6 +125,12 @@ export const SalidaFoto = z.object({
   condicion: z.enum(["nuevo", "usado"]).nullable(),
   /** Datos concretos que se ven o se leen (material, compatibilidad, capacidad): nombre corto y valor corto. */
   detalles: z.array(z.object({ nombre: z.string(), valor: z.string() })),
+  /** Título para Google, sin el nombre de la tienda (lo agrega el código si cabe) */
+  seoTitulo: z.string().nullable(),
+  /** Descripción corta para Google, pensada para quien busca el producto */
+  seoDescripcion: z.string().nullable(),
+  /** Solo si es usado: lo que se ve de su estado (rayones, desgaste, caja original). Null si no es usado o no se ve. */
+  estadoDetalle: z.string().nullable(),
   precio: z.number().nullable(),
   costo: z.number().nullable(),
   cantidad: z.number().int().nullable(),
@@ -149,3 +155,17 @@ export const SalidaComprobante = z.object({
 });
 
 export type SalidaComprobante = z.infer<typeof SalidaComprobante>;
+
+// Qué versión muestra cada foto de un mismo producto (por ejemplo, qué color). Solo mira; el código decide qué hacer.
+export const SalidaFotosPorVersion = z.object({
+  fotos: z.array(
+    z.object({
+      /** Número de la foto, empezando en 1, como se le enviaron */
+      foto: z.number().int(),
+      /** La versión que muestra, copiada tal cual de la lista; null si muestra varias o no se sabe */
+      version: z.string().nullable(),
+    }),
+  ),
+});
+
+export type SalidaFotosPorVersion = z.infer<typeof SalidaFotosPorVersion>;

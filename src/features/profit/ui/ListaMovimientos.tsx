@@ -15,9 +15,9 @@ const aparte = textos.gestion.libro;
 
 /** Colores de ficha y de chip (fondo + texto) según el sentido del movimiento */
 const FICHA = {
-  entra: "bg-chip-verde text-chip-texto-verde",
+  entra: "bg-estado-ok-fondo text-estado-ok-texto",
   sale: "bg-chip-rojo text-chip-texto-rojo",
-  otros: "bg-chip-celeste text-chip-texto-celeste",
+  otros: "bg-estado-neutro-fondo text-estado-neutro-texto",
 } as const;
 
 /** El ícono dice qué fue el movimiento (no con qué se pagó: eso ya lo dice la cuenta de al lado). */
@@ -46,7 +46,7 @@ function ChipCuenta({ m, nombres }: { m: Movimiento; nombres: Record<string, str
     m.tipo === "traslado"
       ? aparte.trasladoChip
       : ((m.cuenta ? nombres[m.cuenta] : undefined) ?? (m.metodo ? t.metodos[m.metodo] : t.sinMetodo));
-  return <span className="inline-flex items-center gap-1 rounded-lg bg-gris-100 px-2.5 py-1 text-xs font-medium text-chip-texto-neutro">{texto}</span>;
+  return <span className="inline-flex items-center gap-1 rounded-lg bg-superficie-3 px-2.5 py-1 text-xs font-medium text-chip-texto-neutro">{texto}</span>;
 }
 
 /** Si el dinero entró (un pago, un préstamo o un ajuste a favor) o salió. */
@@ -116,7 +116,7 @@ function EtiquetasDeVenta({ m }: { m: Entrada }) {
   const venta = m.clase === "venta";
   return (
     <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-medium">
-      <span className={`rounded-lg px-2 py-0.5 ${venta ? FICHA.entra : "bg-chip-amarillo text-chip-texto-amarillo"}`}>
+      <span className={`rounded-lg px-2 py-0.5 ${venta ? FICHA.entra : "bg-estado-aviso-fondo text-estado-aviso-texto"}`}>
         {venta ? t.concepto.ventaCompleta : t.concepto.abonoChip}
       </span>
       {!venta && <span className="text-texto-2">{t.concepto.queda(formatearDolares(m.saldoDespues))}</span>}
@@ -213,7 +213,7 @@ export function ListaMovimientos({
       <div className="hidden overflow-hidden rounded-3xl border border-linea bg-superficie shadow-xs @2xl:block">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-linea bg-gris-50 text-xs font-medium text-texto-2">
+            <tr className="border-b border-linea bg-superficie-2 text-xs font-medium text-texto-2">
               <th scope="col" className="px-4 py-3 font-medium">
                 {t.columnas.concepto}
               </th>
@@ -232,7 +232,7 @@ export function ListaMovimientos({
           </thead>
           {dias.map((d) => (
             <tbody key={d.fecha}>
-              <tr className="border-t border-linea bg-gris-50">
+              <tr className="border-t border-linea bg-superficie-2">
                 <th scope="colgroup" colSpan={2} className="px-4 py-2 text-left text-xs font-semibold text-texto-2">
                   {etiquetaDelDia(d.fecha, hoy)}
                 </th>
@@ -246,7 +246,7 @@ export function ListaMovimientos({
                 )}
               </tr>
               {d.movimientos.map((m) => (
-                <tr key={`${m.tipo}-${m.id}`} className="border-t border-linea transition-colors hover:bg-gris-50">
+                <tr key={`${m.tipo}-${m.id}`} className="border-t border-linea transition-colors hover:bg-superficie-2">
                   <td className="max-w-96 px-4 py-3">
                     <Concepto m={m} conFecha={conFecha} />
                   </td>
@@ -272,7 +272,7 @@ export function ListaMovimientos({
         <ul>
           {dias.map((d) => (
             <Fragment key={d.fecha}>
-              <li className="flex items-center justify-between gap-3 bg-gris-50 px-4 py-2 text-xs">
+              <li className="flex items-center justify-between gap-3 bg-superficie-2 px-4 py-2 text-xs">
                 <span className="font-semibold text-texto-2">{etiquetaDelDia(d.fecha, hoy)}</span>
                 <NetoDelDia neto={d.neto} />
               </li>

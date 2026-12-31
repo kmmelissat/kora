@@ -8,6 +8,10 @@ import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
 import { leerFilas, validarFilas, type ErrorGrupo } from "../edicionGrupo";
 import { leerInfoExtra, tieneInfoExtra } from "../infoExtra";
+import { leerFichaVenta, tieneFichaVenta } from "../fichaVenta";
+import { guardarFichaVenta } from "../repositorioFichaVenta";
+import { leerFichaTienda, tieneFichaTienda } from "../fichaTienda";
+import { guardarFichaTienda, obtenerFichaTienda } from "../repositorioFichaTienda";
 import { categoriaNoExiste, fotosValidas, leerCostos, valoresDe } from "../leerFormulario";
 import {
   actualizarProducto,
@@ -137,6 +141,13 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
   const todas = (await listarGrupo(supabase, negocio.id, grupo, false)).map((m) => m.id);
   if (opciones.length) await guardarOpcionesVariante(supabase, todas, opciones);
   if (!(await guardarInfoExtra(supabase, { todas, esta: null }, info)) && tieneInfoExtra(info)) return general;
+  // El IVA es de todas las variantes; el código propio y el de barras no se piden aquí
+  const venta = leerFichaVenta({ incluye_iva: valores.incluye_iva ?? "" });
+  if (!(await guardarFichaVenta(supabase, { todas, esta: null }, venta)) && tieneFichaVenta(venta)) return general;
+  // Lo de la tienda es de todas: mostrar u ocultar y el texto de Google
+  const tienda = leerFichaTienda(valores);
+  const { activa } = await obtenerFichaTienda(supabase, producto.id);
+  if (!(await guardarFichaTienda(supabase, { todas, seo: todas }, tienda, activa)) && tieneFichaTienda(tienda)) return general;
 
   revalidatePath("/", "layout");
   // Si la variante que se estaba mirando se quitó, se vuelve a la lista

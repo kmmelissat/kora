@@ -111,7 +111,7 @@ export function BotonSaldo({
           <button
             type="button"
             onClick={abrir}
-            className="-mx-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:bg-teal-fondo"
+            className="-mx-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:bg-teal-fondo"
           >
             <Icon nombre="filtros" className="size-4" />
             {etiqueta}

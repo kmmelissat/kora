@@ -9,6 +9,7 @@ Es un producto en beta, en construcción y en pruebas. Nació en el curso Diseñ
 - [FEATURES.md](docs/FEATURES.md): qué hace la app hoy y el mapa del repo (cada sección, sus rutas y su código). **Empezar por acá para retomar.**
 - [ARQUITECTURA.md](docs/ARQUITECTURA.md): cómo está armado por dentro: frontend, servidor, base de datos, APIs y SEO.
 - [app.md](docs/app.md): especificación del producto. Es la fuente de verdad.
+- [VISION.md](docs/VISION.md): qué es Kora, para quién y qué entra al lanzamiento. [PLANES.md](docs/PLANES.md): el orden de trabajo.
 - [PROGRESO.md](docs/PROGRESO.md): bitácora de la construcción. Histórico, está desactualizado.
 - [BRANDING.md](docs/BRANDING.md): la marca Kora (nombre, Kori, color, formas y voz). Leer antes de tocar una pantalla.
 - [GESTION.md](docs/GESTION.md): el balance general (dinero, deudas e inventario).

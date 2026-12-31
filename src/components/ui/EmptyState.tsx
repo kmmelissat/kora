@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { PoseKori, type NombrePose } from "./PoseKori";
 
-/** Cuando no hay nada que mostrar: Kora, el de la landing, se asoma, dice qué pasa y, si se puede, ofrece una acción. */
+/** Cuando no hay nada que mostrar: Kori dice qué pasa, qué va a aparecer aquí y, si se puede, ofrece una acción. Tarjeta compacta, no una pantalla vacía. */
 export function EmptyState({
   titulo,
   texto,
@@ -23,10 +23,10 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col items-center gap-3 rounded-tarjeta bg-card px-6 py-10 text-center dark:border dark:border-border ${pantalla ? "justify-center md:min-h-[60dvh]" : ""} ${className}`}>
-      {kori && <PoseKori nombre={kori} className="w-24" />}
-      {titulo && <h2 className="text-lg font-bold">{titulo}</h2>}
-      <p className="max-w-sm text-texto-2">{texto}</p>
+    <div className={`flex flex-col items-center gap-2 rounded-tarjeta border border-linea bg-superficie px-6 py-10 text-center ${pantalla ? "justify-center md:py-14" : ""} ${className}`}>
+      {kori && <PoseKori nombre={kori} className="mb-2 w-28" />}
+      {titulo && <h2 className="text-xl font-semibold tracking-tight">{titulo}</h2>}
+      <p className="max-w-md text-texto-2">{texto}</p>
       {children}
       {accion}
     </div>

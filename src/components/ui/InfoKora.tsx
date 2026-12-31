@@ -8,7 +8,7 @@ export function InfoKora({ etiqueta, children, className = "" }: { etiqueta: str
       <button
         type="button"
         aria-label={etiqueta}
-        className="flex size-6 items-center justify-center rounded-tarjeta text-texto-2 transition-colors hover:bg-hover-claro dark:hover:bg-noche-4 hover:text-teal-oscuro focus-visible:bg-gris-100 focus-visible:text-teal-oscuro"
+        className="flex size-6 items-center justify-center rounded-tarjeta text-texto-2 transition-colors hover:bg-superficie-2 active:bg-superficie-3 hover:text-teal-oscuro focus-visible:bg-gris-100 focus-visible:text-teal-oscuro"
       >
         <Icon nombre="ayuda" className="size-4" />
       </button>

@@ -72,7 +72,7 @@ export function PagoForm({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-[14px] bg-gris-50 p-4">
+    <div className="flex flex-col gap-3 rounded-xl bg-superficie-2 p-4">
       <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium">{c.etiqueta}</span>
         <input
@@ -80,7 +80,7 @@ export function PagoForm({
           accept="image/*"
           disabled={leyendo}
           onChange={leer}
-          className="block w-full text-sm file:mr-3 file:h-10 file:rounded-[14px] file:border-0 file:bg-ficha-celeste file:px-4 file:font-medium file:text-teal-oscuro"
+          className="block w-full text-sm file:mr-3 file:h-10 file:rounded-xl file:border-0 file:bg-ficha-celeste file:px-4 file:font-medium file:text-teal-oscuro"
         />
       </label>
       <p className="text-sm text-texto-2">{c.ayuda}</p>

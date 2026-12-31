@@ -41,8 +41,8 @@ export function Foto({
     <label className="group flex cursor-pointer">
       <input type="radio" name={nombre} value={valor} checked={marcada} onChange={alElegir} className="peer sr-only" />
       <span
-        className={`relative flex w-full rounded-[20px] border ${compacta ? "flex-col items-start gap-2 p-3" : "items-center gap-3 px-3.5 py-3 pr-12"} shadow-xs transition-[background-color,border-color,box-shadow,translate] duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal motion-reduce:transition-none ${
-          marcada ? "border-teal bg-teal-fondo ring-[3px] ring-teal/15" : "border-linea bg-superficie hover:-translate-y-0.5 hover:bg-gris-50 motion-reduce:hover:translate-y-0"
+        className={`relative flex w-full rounded-tarjeta border ${compacta ? "flex-col items-start gap-2 p-3" : "items-center gap-3 px-3.5 py-3 pr-12"} shadow-xs transition-[background-color,border-color,box-shadow,translate] duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal motion-reduce:transition-none ${
+          marcada ? "border-teal bg-teal-fondo ring-[3px] ring-teal/15" : "border-linea bg-superficie hover:-translate-y-0.5 hover:bg-superficie-2 motion-reduce:hover:translate-y-0"
         }`}
       >
         <span aria-hidden="true" className={`absolute flex size-6 ${compacta ? "right-2.5 top-2.5" : "right-3.5 top-1/2 -translate-y-1/2"} items-center justify-center rounded-full border transition-colors ${marcada ? "border-teal bg-teal" : "border-linea bg-white"}`}>
@@ -80,8 +80,8 @@ export function Casilla({
     <label className="flex cursor-pointer">
       <input type="checkbox" name={nombre} value={valor} checked={marcada} onChange={alMarcar} className="peer sr-only" />
       <span
-        className={`flex min-h-14 w-full items-center gap-3 rounded-[14px] border px-3 py-2 shadow-xs transition-[background-color,border-color,box-shadow,translate] duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal motion-reduce:transition-none ${
-          marcada ? "border-teal bg-teal-fondo ring-[3px] ring-teal/15" : "border-linea bg-superficie hover:-translate-y-0.5 hover:bg-gris-50 motion-reduce:hover:translate-y-0"
+        className={`flex min-h-14 w-full items-center gap-3 rounded-xl border px-3 py-2 shadow-xs transition-[background-color,border-color,box-shadow,translate] duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal motion-reduce:transition-none ${
+          marcada ? "border-teal bg-teal-fondo ring-[3px] ring-teal/15" : "border-linea bg-superficie hover:-translate-y-0.5 hover:bg-superficie-2 motion-reduce:hover:translate-y-0"
         }`}
       >
         <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-md border ${marcada ? "border-teal bg-teal" : "border-linea bg-white"}`}>

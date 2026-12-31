@@ -18,30 +18,14 @@ type Aviso = OpcionesAviso & { id: number; mensaje: string; tipo: Tipo };
 
 const MAXIMO_VISIBLES = 3;
 
-// Es lo único que flota sobre la pantalla y confirma lo que pasó: va con color sólido, borde y sombra de la marca.
-// Éxito en violeta, error en rojo e info en celeste; el texto cumple contraste (blanco sobre violeta y rojo, oscuro sobre celeste).
+// Es lo único que flota sobre la pantalla y confirma lo que pasó (kit, "Avisos flotantes"): una barra invertida (oscura en claro,
+// clara en oscuro) con una chapa de ícono del tono (verde, rojo, gris) y la acción como texto.
+const BARRA = "bg-texto text-superficie";
+const BOTON = "text-superficie hover:bg-superficie/15 active:bg-superficie/25";
 const estilos: Record<Tipo, { icono: NombreIcono; caja: string; chapa: string; accion: string; cerrar: string }> = {
-  exito: {
-    icono: "exito",
-    caja: "bg-primary text-primary-foreground",
-    chapa: "bg-white text-primary",
-    accion: "bg-white text-primary hover:bg-violeta-3",
-    cerrar: "text-white hover:bg-white/20",
-  },
-  error: {
-    icono: "alerta",
-    caja: "bg-error text-white",
-    chapa: "bg-white text-error",
-    accion: "bg-white text-error hover:bg-error-fondo",
-    cerrar: "text-white hover:bg-white/20",
-  },
-  info: {
-    icono: "info",
-    caja: "bg-celeste-9 text-teal-oscuro",
-    chapa: "bg-white text-teal-oscuro",
-    accion: "bg-white text-teal-oscuro hover:bg-celeste-4 dark:hover:bg-celeste-12",
-    cerrar: "text-teal-oscuro hover:bg-white/50",
-  },
+  exito: { icono: "exito", caja: BARRA, chapa: "bg-estado-ok-fondo text-estado-ok-texto", accion: BOTON, cerrar: BOTON },
+  error: { icono: "alerta", caja: BARRA, chapa: "bg-estado-error-fondo text-estado-error-texto", accion: BOTON, cerrar: BOTON },
+  info: { icono: "info", caja: BARRA, chapa: "bg-estado-neutro-fondo text-estado-neutro-texto", accion: BOTON, cerrar: BOTON },
 };
 
 type Contexto = {
@@ -112,12 +96,12 @@ function AvisoVista({ aviso, cerrar }: { aviso: Aviso; cerrar: () => void }) {
       onMouseLeave={() => setPausado(false)}
       onFocus={() => setPausado(true)}
       onBlur={() => setPausado(false)}
-      className={`animate-aviso pointer-events-auto flex items-center gap-3 rounded-tarjeta border border-linea py-2 pl-3 pr-2 shadow-xs ${caja}`}
+      className={`animate-aviso pointer-events-auto flex items-center gap-3 rounded-xl py-2 pl-3 pr-2 shadow-menu ${caja}`}
     >
       <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-full ${chapa}`}>
         <Icon nombre={icono} className="size-5" />
       </span>
-      <p className="min-w-0 flex-1 py-1 text-sm font-bold">{aviso.mensaje}</p>
+      <p className="min-w-0 flex-1 py-1 text-base font-medium">{aviso.mensaje}</p>
       {aviso.accion && (
         <button
           type="button"
@@ -125,7 +109,7 @@ function AvisoVista({ aviso, cerrar }: { aviso: Aviso; cerrar: () => void }) {
             aviso.accion?.alTocar();
             cerrar();
           }}
-          className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-bold ${accion}`}
+          className={`min-h-[40px] shrink-0 rounded-lg px-3 text-base font-semibold transition-colors duration-[120ms] ${accion}`}
         >
           {aviso.accion.etiqueta}
         </button>
@@ -134,7 +118,7 @@ function AvisoVista({ aviso, cerrar }: { aviso: Aviso; cerrar: () => void }) {
         type="button"
         onClick={cerrar}
         aria-label={textos.comun.cerrarAviso}
-        className={`flex size-11 shrink-0 items-center justify-center rounded-full ${botonCerrar}`}
+        className={`flex size-[40px] shrink-0 items-center justify-center rounded-lg transition-colors duration-[120ms] ${botonCerrar}`}
       >
         <Icon nombre="x" className="size-4" />
       </button>

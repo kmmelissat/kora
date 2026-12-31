@@ -4,10 +4,10 @@ import { Icon, type NombreIcono } from "./Icon";
 
 /** El color de la esquina identifica la métrica y es siempre el mismo: es el único toque de color de la tarjeta. */
 const TONOS = {
-  teal: "bg-turquesa-3 dark:bg-turquesa-12 text-turquesa-11 dark:text-turquesa-7",
-  celeste: "bg-celeste-4 dark:bg-celeste-12 text-celeste-11 dark:text-celeste-5",
-  ambar: "bg-lima-3 dark:bg-lima-12 text-lima-11 dark:text-lima-7",
-  rosa: "bg-violeta-3 dark:bg-violeta-12 text-violeta-11 dark:text-violeta-4",
+  teal: "bg-estado-ok-fondo text-estado-ok-texto",
+  celeste: "bg-estado-neutro-fondo text-estado-neutro-texto",
+  ambar: "bg-estado-aviso-fondo text-estado-aviso-texto",
+  rosa: "bg-estado-accion-fondo text-estado-accion-texto",
 } as const;
 
 export type TonoStat = keyof typeof TONOS;
@@ -53,25 +53,25 @@ export function TarjetaStat<T extends string>({
   /** Para listas que filtran sin recargar: se hace esto en vez de navegar (el enlace queda para abrirlo en otra pestaña) */
   alTocar?: () => void;
 }) {
-  const clase = `flex min-w-0 flex-col gap-4 rounded-tarjeta border border-linea bg-superficie p-5 ${href ? "transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] hover:bg-turquesa-3/50 dark:hover:bg-turquesa-12/50" : ""}`;
+  const clase = `flex min-w-0 flex-col gap-4 rounded-tarjeta border border-linea bg-superficie p-5 ${href ? "transition-[border-color,box-shadow,transform] duration-[120ms] ease-kora hover:border-linea-fuerte hover:shadow-menu active:scale-[0.995]" : ""}`;
   const cuerpo = (
     <>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <p className="text-texto-2">{titulo}</p>
+          <p className="text-[13px] font-medium text-texto-2">{titulo}</p>
           {chip && (
-            <span className="rounded-full border border-linea bg-lima-10 px-2 py-0.5 text-xs font-bold text-teal-oscuro">{chip.texto}</span>
+            <span className="rounded-full bg-estado-aviso-fondo px-2 py-0.5 text-xs font-semibold text-estado-aviso-texto">{chip.texto}</span>
           )}
         </div>
-        <span aria-hidden="true" className={`flex size-12 shrink-0 items-center justify-center rounded-tarjeta ${TONOS[tono]}`}>
-          <Icon nombre={icono} className="size-6" />
+        <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${TONOS[tono]}`}>
+          <Icon nombre={icono} className="size-5" />
         </span>
       </div>
       <div className="flex flex-col gap-1">
         <p className="text-3xl font-bold tabular-nums">{valor}</p>
         {cambio ? (
           <p className="flex flex-wrap items-center gap-x-1.5 text-sm">
-            <span className={`inline-flex items-center gap-1 font-bold ${cambio.bien ? "text-turquesa-11 dark:text-turquesa-7" : "text-error"}`}>
+            <span className={`inline-flex items-center gap-1 font-semibold ${cambio.bien ? "text-estado-ok-texto" : "text-estado-error-texto"}`}>
               <Icon nombre="diagonal" className={`size-4 ${cambio.sube ? "" : "rotate-180"}`} />
               {cambio.texto}
             </span>

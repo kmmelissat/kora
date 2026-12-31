@@ -20,7 +20,7 @@ const ALTO_PX = 400;
 const FILAS = 6;
 
 const flecha =
-  "grid size-11 place-items-center rounded-tarjeta border border-linea bg-superficie text-teal-oscuro hover:bg-hover-claro dark:hover:bg-noche-4 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-superficie";
+  "grid size-11 place-items-center rounded-tarjeta border border-linea bg-superficie text-teal-oscuro hover:bg-superficie-2 active:bg-superficie-3 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-superficie";
 
 /**
  * El selector de fecha de la app: un calendario propio en vez del del navegador (que en cada teléfono se ve distinto).
@@ -245,7 +245,7 @@ export function SelectorFecha({
                         className={`mx-auto grid size-10 place-items-center rounded-tarjeta text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-texto-2/40 ${
                           dia === elegida
                             ? "bg-teal-oscuro font-medium text-white"
-                            : `${dia === hoy ? "border border-linea font-medium" : ""} enabled:hover:bg-hover-claro enabled:dark:hover:bg-noche-4`
+                            : `${dia === hoy ? "border border-linea font-medium" : ""} enabled:hover:bg-superficie-2 active:bg-superficie-3 enabled:dark:hover:bg-noche-4`
                         }`}
                       >
                         {leerIso(dia)!.dia}

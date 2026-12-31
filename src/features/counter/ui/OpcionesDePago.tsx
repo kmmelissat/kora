@@ -60,7 +60,7 @@ export function OpcionesDePago({
         {disponibles.map((o) => {
           const activa = pago === o.clave;
           return (
-            <label key={o.clave} className={`flex min-h-12 cursor-pointer items-center gap-3 px-4 text-sm ${activa ? "bg-primary/10 font-semibold" : "bg-superficie text-texto-2 hover:bg-gris-50"}`}>
+            <label key={o.clave} className={`flex min-h-12 cursor-pointer items-center gap-3 px-4 text-sm ${activa ? "bg-primary/10 font-semibold" : "bg-superficie text-texto-2 hover:bg-superficie-2"}`}>
               <input type="radio" name="forma-de-pago" checked={activa} onChange={() => cambiarPago(o.clave)} className="size-4 shrink-0 accent-primary" />
               <Icon nombre={o.icono} className="size-5 shrink-0" />
               {o.etiqueta}
@@ -71,7 +71,7 @@ export function OpcionesDePago({
 
       {pago === "efectivo" && (
         <div className="flex flex-col gap-3">
-          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-primary">
+          <label className="flex items-center gap-3 rounded-xl border border-linea px-4 focus-within:border-primary">
             <span className="shrink-0 text-sm font-medium text-texto-2">{t.recibido}</span>
             <input aria-label={t.recibido} inputMode="decimal" autoComplete="off" value={recibido} onChange={(e) => cambiarRecibido(soloNumero(e.target.value, true))} placeholder={formatearDolares(total)} className="h-11 min-w-0 flex-1 bg-transparent text-right text-base font-semibold tabular-nums outline-none" />
           </label>
@@ -86,12 +86,12 @@ export function OpcionesDePago({
         </div>
       )}
 
-      {pago === "transferencia" && <p className="rounded-2xl bg-gris-50 p-4 text-sm text-texto-2">{p.transferenciaNota}</p>}
+      {pago === "transferencia" && <p className="rounded-2xl bg-superficie-2 p-4 text-sm text-texto-2">{p.transferenciaNota}</p>}
 
       {pago === "despues" && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-texto-2">{p.despuesAyuda}</p>
-          <label className="flex items-center gap-3 rounded-[14px] border border-linea px-4 focus-within:border-primary">
+          <label className="flex items-center gap-3 rounded-xl border border-linea px-4 focus-within:border-primary">
             <span className="shrink-0 text-sm font-medium text-texto-2">
               {t.anticipo.titulo} <span className="font-normal">· {t.anticipo.opcional}</span>
             </span>
@@ -114,7 +114,7 @@ export function OpcionesDePago({
       )}
 
       {pago === "contra_entrega" && (
-        <p className="rounded-2xl bg-gris-50 p-4 text-sm text-texto-2">
+        <p className="rounded-2xl bg-superficie-2 p-4 text-sm text-texto-2">
           <span className="font-semibold text-texto">{p.contraEntregaAyuda}</span> {p.contraEntregaNota}
         </p>
       )}

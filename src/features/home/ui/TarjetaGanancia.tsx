@@ -39,13 +39,13 @@ export function TarjetaGanancia({
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {vs && <span className="rounded-lg border border-linea/10 bg-ficha-verde px-2.5 py-1 font-semibold">{t.contraSemana(vs)}</span>}
-        {estimada && <span className="rounded-lg border border-linea bg-gris-50 px-2.5 py-1 font-medium">{t.gananciaEstimada}</span>}
+        {estimada && <span className="rounded-lg border border-linea bg-superficie-2 px-2.5 py-1 font-medium">{t.gananciaEstimada}</span>}
         {!vs && !estimada && <span className="text-texto-2">{t.quePasa.ganancia}</span>}
       </div>
       <Link
         href="/balance/detalle"
         aria-label={t.verGanancia}
-        className="flex size-8 max-md:size-11 shrink-0 items-center justify-center rounded-[12px] border border-linea bg-superficie text-teal-oscuro hover:bg-gris-50"
+        className="flex size-8 max-md:size-11 shrink-0 items-center justify-center rounded-xl border border-linea bg-superficie text-teal-oscuro hover:bg-superficie-2"
       >
         <Icon nombre="diagonal" className="size-4" />
       </Link>

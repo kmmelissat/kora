@@ -21,9 +21,9 @@ export function ProductosDelPedido({ pedido: p, ganancia }: { pedido: Pedido; ga
         {p.items.map((i) => (
           <li key={i.codigo} className="flex items-center gap-3 border-t border-linea py-3 first:border-t-0 first:pt-0">
             {i.foto ? (
-              <Image src={urlFoto(i.foto)} alt={i.nombre} width={56} height={56} className="size-14 shrink-0 rounded-[14px] border border-linea object-cover" />
+              <Image src={urlFoto(i.foto)} alt={i.nombre} width={56} height={56} className="size-14 shrink-0 rounded-xl border border-linea object-cover" />
             ) : (
-              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-[14px] bg-ficha-celeste text-teal-oscuro">
+              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-ficha-celeste text-teal-oscuro">
                 <Icon nombre="caja" className="size-5" />
               </span>
             )}
@@ -63,7 +63,7 @@ export function ProductosDelPedido({ pedido: p, ganancia }: { pedido: Pedido; ga
         <span className="tabular-nums">{formatearDolares(p.total)}</span>
       </p>
       {ganancia && (
-        <p className="flex justify-between rounded-[14px] bg-chip-verde px-3.5 py-2.5 font-semibold text-chip-texto-verde">
+        <p className="flex justify-between rounded-xl bg-chip-verde px-3.5 py-2.5 font-semibold text-chip-texto-verde">
           <span>{ganancia.estimada ? `${t.detalle.ganancia} *` : t.detalle.ganancia}</span>
           <span className="tabular-nums">{formatearDolares(ganancia.monto)}</span>
         </p>
