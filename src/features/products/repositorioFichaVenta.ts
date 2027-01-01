@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { FICHA_VENTA_VACIA, tieneFichaVenta, type FichaVenta } from "./fichaVenta";
+import { unidadGuardable } from "@/domain";
 
 type Cliente = SupabaseClient<Database>;
 
@@ -10,8 +11,15 @@ type Cliente = SupabaseClient<Database>;
  */
 export async function obtenerFichaVenta(supabase: Cliente, productoId: string): Promise<FichaVenta> {
   try {
+    const { data, error } = await supabase.from("producto").select("sku, incluye_iva, codigo_barras, unidad").eq("id", productoId).maybeSingle();
+    if (!error && data) return { sku: data.sku ?? null, incluyeIva: data.incluye_iva === true, codigoBarras: data.codigo_barras ?? null, unidad: unidadGuardable(data.unidad) };
+  } catch {
+    // sigue con lo que sí existe
+  }
+  try {
+    // Sin el SQL de la unidad de venta
     const { data, error } = await supabase.from("producto").select("sku, incluye_iva, codigo_barras").eq("id", productoId).maybeSingle();
-    if (!error && data) return { sku: data.sku ?? null, incluyeIva: data.incluye_iva === true, codigoBarras: data.codigo_barras ?? null };
+    if (!error && data) return { sku: data.sku ?? null, incluyeIva: data.incluye_iva === true, codigoBarras: data.codigo_barras ?? null, unidad: null };
   } catch {
     // sigue con lo que sí existe
   }
@@ -33,10 +41,28 @@ export async function productoConCodigo(supabase: Cliente, negocioId: string, co
  */
 export async function guardarFichaVenta(supabase: Cliente, ids: { todas: string[]; esta: string | null }, f: FichaVenta): Promise<boolean> {
   const iva = await supabase.from("producto").update({ incluye_iva: f.incluyeIva }).in("id", ids.todas);
-  if (ids.esta === null) return !iva.error;
+  // La unidad también vale para todas las variantes. Sin su SQL falla, y solo importa si la persona eligió una
+  const unidad = await supabase.from("producto").update({ unidad: f.unidad }).in("id", ids.todas);
+  if (ids.esta === null) return !iva.error && (f.unidad === null || !unidad.error);
   const sku = await supabase.from("producto").update({ sku: f.sku }).eq("id", ids.esta);
   const barras = await supabase.rpc("asignar_codigo_barras", { p_producto: ids.esta, p_codigo: f.codigoBarras });
-  return !iva.error && !sku.error && !barras.error;
+  return !iva.error && (f.unidad === null || !unidad.error) && !sku.error && !barras.error;
+}
+
+/**
+ * El código propio y el de barras de una variante. Solo toca esos dos campos (el IVA y la unidad son de todas). Si no se
+ * llenó ninguno y la variante es nueva, no hace nada: así crear no depende de que el SQL del SKU ya esté corrido.
+ */
+export async function guardarCodigosDeVariante(
+  supabase: Cliente,
+  id: string,
+  codigos: { sku: string | null; barras: string | null },
+  esNueva: boolean,
+): Promise<boolean> {
+  if (esNueva && codigos.sku === null && codigos.barras === null) return true;
+  const sku = await supabase.from("producto").update({ sku: codigos.sku }).eq("id", id);
+  const barras = await supabase.rpc("asignar_codigo_barras", { p_producto: id, p_codigo: codigos.barras });
+  return !sku.error && !barras.error;
 }
 
 /** Al crear: solo se guarda si la persona llenó algo, así crear un producto no depende de que el SQL ya esté corrido. */

@@ -64,6 +64,23 @@ export async function borrarDeGaleria(supabase: SupabaseClient, negocioId: strin
 }
 
 /**
+ * Cambia una foto por otra (la misma ya recortada): los productos que usaban `vieja` pasan a usar `nueva` y `vieja` se borra de
+ * la galería y del bucket. Si algún producto no se puede actualizar, no se borra nada y devuelve falso.
+ */
+export async function reemplazarFoto(supabase: SupabaseClient, negocioId: string, vieja: string, nueva: string): Promise<boolean> {
+  const { data, error } = await supabase.from("producto").select("id, fotos").eq("negocio_id", negocioId).contains("fotos", [vieja]);
+  if (error) return false;
+  for (const p of (data ?? []) as { id: string; fotos: string[] }[]) {
+    const fotos = p.fotos.map((r) => (r === vieja ? nueva : r));
+    const { error: e } = await supabase.from("producto").update({ fotos }).eq("id", p.id);
+    if (e) return false;
+  }
+  await supabase.from("galeria").delete().eq("negocio_id", negocioId).eq("ruta", vieja);
+  await supabase.storage.from("productos").remove([vieja]);
+  return true;
+}
+
+/**
  * Las fotos de la galería que ningún producto usa y se pueden borrar sin riesgo: sin uso, no protegidas (las que están en la
  * pantalla ahora) y con más de un día. Se calcula contra la base, no contra lo que se ve.
  */

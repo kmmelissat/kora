@@ -16,7 +16,7 @@ import { listarMateriales, recetaDe } from "@/features/products/repositorioMater
 import { valoresDeFichaVenta } from "@/features/products/fichaVenta";
 import { obtenerFichaVenta } from "@/features/products/repositorioFichaVenta";
 import { valoresDeFichaTienda } from "@/features/products/fichaTienda";
-import { obtenerFichaTienda } from "@/features/products/repositorioFichaTienda";
+import { obtenerFichaTienda, sugerenciasDeOrganizacion } from "@/features/products/repositorioFichaTienda";
 import { NuevoProductoForm } from "@/features/products/ui/NuevoProductoForm";
 import { nombreBase } from "@/domain";
 import { negocioActual } from "@/lib/negocio";
@@ -64,10 +64,16 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
     conVariante ? null : recetaDe(supabase, p.id),
   ]);
   const unicos = (valores: (string | null)[]) => [...new Set(valores.filter((x): x is string => !!x?.trim()))].sort();
-  const sugerencias = { marcas: unicos(existentes.map((x) => x.marca)) };
+  const sugerencias = { marcas: unicos(existentes.map((x) => x.marca)), ...(await sugerenciasDeOrganizacion(supabase, negocio.id)) };
   const dolares = (c: number | undefined) => (c === undefined ? "" : String(aDolares(c)));
   // Arriba va la galería: todas las fotos de todas las variantes; cada variante conserva las que tiene
   const fotosProducto = conVariante ? fotosDelGrupo(miembros).fotos : p.fotos;
+  // El código propio y el de barras de cada variante (se leen aparte: sin el SQL del SKU quedan vacíos)
+  const codigosDe = new Map<string, { sku: string; barras: string }>();
+  if (conVariante && miembros.length) {
+    const { data } = await supabase.from("producto").select("id, sku, codigo_barras").in("id", miembros.map((m) => m.id));
+    for (const x of data ?? []) codigosDe.set(x.id, { sku: x.sku ?? "", barras: x.codigo_barras ?? "" });
+  }
   const variantes = conVariante
     ? {
         nombres: [...nombresDeVariante],
@@ -79,6 +85,8 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
           compra: dolares(m.desglose?.compra),
           fotos: m.fotos,
           comprometidas: m.apartadas + m.vendidas,
+          sku: codigosDe.get(m.id)?.sku ?? "",
+          barras: codigosDe.get(m.id)?.barras ?? "",
         })),
       }
     : null;

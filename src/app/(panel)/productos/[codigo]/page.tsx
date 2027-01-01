@@ -24,6 +24,10 @@ import { GaleriaProducto } from "@/features/products/ui/GaleriaProducto";
 import { TarjetaResumen } from "@/features/products/ui/TarjetaResumen";
 import { TarjetaStock } from "@/features/products/ui/TarjetaStock";
 import { estadoVisible } from "@/features/products/estadoVisible";
+import { obtenerFichaTienda } from "@/features/products/repositorioFichaTienda";
+import { obtenerFichaVenta } from "@/features/products/repositorioFichaVenta";
+import { sufijoDePrecio } from "@/domain";
+import { formatearDiaYHora } from "@/lib/formato";
 import { LoQueTeDeja } from "@/features/products/ui/LoQueTeDeja";
 import { PedidosDelProducto } from "@/features/products/ui/PedidosDelProducto";
 import { StickerVendido } from "@/features/products/ui/StickerVendido";
@@ -94,6 +98,11 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
   const sumaVariantes = variantes.map((v) => ({ codigo: v.codigo, etiqueta: v.variante ?? v.nombre }));
   const d = t.detalle;
   const d2 = t.form.estados.creado;
+  // Lo que dice el aviso de «creado»: si la tienda lo muestra, lo tiene oculto o lo publicará después
+  const fichaDeTienda = (await obtenerFichaTienda(supabase, p.id)).ficha;
+  const enLaTienda = fichaDeTienda.visible && !fichaDeTienda.publicarEn ? "visible" : "no";
+  // En qué se vende (libra, kilo, par…): va junto al precio
+  const sufijoUnidad = sufijoDePrecio((await obtenerFichaVenta(supabase, p.id)).unidad, t.form.unidadDeVenta);
 
   const estado = estadoVisible(p, negocio.umbralPocoStock);
   const chipEstado =
@@ -168,7 +177,16 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
       {typeof creado === "string" && creado && negocio.puedeGestionar && (
         <BannerCreado
           nombre={creado}
-          enlace={negocio.slug && negocio.vitrinaActiva ? `/c/${negocio.slug}/${p.codigo}` : null}
+          enlace={negocio.slug && negocio.vitrinaActiva && enLaTienda === "visible" ? `/c/${negocio.slug}/${p.codigo}` : null}
+          tiendaDice={
+            !negocio.vitrinaActiva
+              ? null
+              : enLaTienda === "visible"
+                ? d2.tienda
+                : fichaDeTienda.publicarEn
+                  ? d2.tiendaProgramado(formatearDiaYHora(new Date(fichaDeTienda.publicarEn)))
+                  : d2.tiendaOculto
+          }
           editarHref={ruta(`/productos/${p.codigo}/editar`)}
           faltaCosto={(general ? variantes : [p]).some((x) => x.costoUnitario === null)}
           faltan={[...(fotos.length === 0 ? [d2.foto] : []), ...(p.categoria ? [] : [d2.categoria])]}
@@ -177,7 +195,7 @@ async function Detalle({ params, searchParams }: Pick<PageProps<"/productos/[cod
       <CabeceraProducto
         foto={fotos[0] ?? null}
         nombre={nombreFoto}
-        precio={r.precioTexto}
+        precio={`${r.precioTexto}${sufijoUnidad}`}
         nota={general ? d.resumenVariantes(variantes.length) : p.variante ? d.soloVariante(p.variante, p.codigo) : `#${p.codigo}`}
         descripcion={p.descripcion}
         chips={chips}

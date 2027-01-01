@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparParaVitrina } from "./agruparVitrina";
+import { agruparParaVitrina, ponerPrimeroLosDestacados, ponerUnidades } from "./agruparVitrina";
 import type { ProductoPublico } from "./repositorio";
 
 const pub = (codigo: number, extra: Partial<ProductoPublico>): ProductoPublico => ({
@@ -123,3 +123,39 @@ describe("agruparParaVitrina: lo que muestra la tarjeta", () => {
   });
 });
 
+
+describe("ponerPrimeroLosDestacados", () => {
+  const tarjetas = agruparParaVitrina([pub(1, { nombre: "Uno" }), pub(2, { nombre: "Dos" }), pub(3, { nombre: "Tres" })]);
+
+  it("sin destacados, no cambia nada", () => {
+    expect(ponerPrimeroLosDestacados(tarjetas, new Set()).map((t) => t.codigo)).toEqual([1, 2, 3]);
+  });
+
+  it("los destacados van primero y el resto conserva su orden", () => {
+    expect(ponerPrimeroLosDestacados(tarjetas, new Set([3])).map((t) => t.codigo)).toEqual([3, 1, 2]);
+    expect(ponerPrimeroLosDestacados(tarjetas, new Set([2, 3])).map((t) => t.codigo)).toEqual([2, 3, 1]);
+  });
+});
+
+describe("ponerUnidades", () => {
+  const tarjetas = agruparParaVitrina([
+    pub(1, { nombre: "Uno" }),
+    pub(2, { nombre: "Dos", grupo: "g", variante: "Chico" }),
+    pub(3, { nombre: "Dos", grupo: "g", variante: "Grande" }),
+  ]);
+
+  it("sin unidades, no cambia nada", () => {
+    expect(ponerUnidades(tarjetas, new Map())).toBe(tarjetas);
+  });
+
+  it("marca la tarjeta con la unidad de su código o de alguna variante", () => {
+    const r = ponerUnidades(tarjetas, new Map([[1, "libra" as const], [3, "docena" as const]]));
+    expect(r[0].unidad).toBe("libra");
+    expect(r[1].unidad).toBe("docena");
+  });
+
+  it("los demás quedan sin unidad", () => {
+    const r = ponerUnidades(tarjetas, new Map([[1, "libra" as const]]));
+    expect(r[1].unidad).toBeUndefined();
+  });
+});

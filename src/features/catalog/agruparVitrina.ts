@@ -1,4 +1,4 @@
-import { nombreBase } from "@/domain";
+import { nombreBase, type UnidadDeVenta } from "@/domain";
 import { modeloDe, type OpcionVariante } from "./opciones";
 import type { ProductoPublico } from "./repositorio";
 
@@ -27,6 +27,8 @@ export type TarjetaVitrina = {
   variantes: OpcionVariante[];
   /** Cómo se llama cada opción de la variante ("Talla", "Color"); vacío si no se guardó */
   nombresOpciones: string[];
+  /** En qué se vende («libra», «docena»…); ausente si es por unidad, que es lo normal */
+  unidad?: UnidadDeVenta;
 };
 
 /** Un producto se marca "Nuevo" durante estos días desde que se creó */
@@ -88,4 +90,23 @@ export function agruparParaVitrina(
     if (modelo && !existente.modelos.some((m) => m.toLowerCase() === modelo.toLowerCase())) existente.modelos.push(modelo);
   }
   return tarjetas;
+}
+
+/** Le pone a cada tarjeta la unidad en que se vende, si no es por unidad. La unidad de una tarjeta es la de su primer código con unidad. */
+export function ponerUnidades(tarjetas: TarjetaVitrina[], unidades: ReadonlyMap<number, UnidadDeVenta>): TarjetaVitrina[] {
+  if (unidades.size === 0) return tarjetas;
+  return tarjetas.map((t) => {
+    const u = unidades.get(t.codigo) ?? t.variantes.map((v) => unidades.get(v.codigo)).find(Boolean);
+    return u ? { ...t, unidad: u } : t;
+  });
+}
+
+/**
+ * Pone primero los productos que la persona destacó, sin cambiar el orden de los demás ni el de los destacados entre sí.
+ * Una tarjeta es destacada si alguno de sus códigos (el suyo o el de una variante) está en la lista.
+ */
+export function ponerPrimeroLosDestacados(tarjetas: TarjetaVitrina[], destacados: ReadonlySet<number>): TarjetaVitrina[] {
+  if (destacados.size === 0) return tarjetas;
+  const es = (t: TarjetaVitrina) => destacados.has(t.codigo) || t.variantes.some((v) => destacados.has(v.codigo));
+  return [...tarjetas.filter(es), ...tarjetas.filter((t) => !es(t))];
 }

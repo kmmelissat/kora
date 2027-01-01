@@ -112,6 +112,21 @@ Un subplan por pantalla. Cada uno: revisar usabilidad y escenarios, rediseñar c
 - **Para 2f y 2g:** primero un mockup en HTML con dos o tres versiones y casos concretos (negocio que vende ropa, negocio que prepara comida, un día sin ventas, una deuda grande). Una decisión de fondo para las dos: **un solo número principal para "¿cómo voy?"**, que se llame igual en Inicio, Movimientos y Balance, y que los demás se expliquen a partir de ese.
 - **Base de datos:** por lo general no. Si alguna pantalla necesita un campo, te lo describo y lo corres tú.
 
+#### Referencia del Inventario: lo que debe cubrir un sistema completo (31 dic)
+
+Lista que Melissa pasó como referencia para el módulo. Aún no está decidido qué entra al lanzamiento; la pregunta abierta es si las sucursales entran o van después.
+
+1. **Catálogo con variantes.** Un mismo producto con varias combinaciones (ej. modelo de teléfono × color × material); cada combinación es su propio SKU con código de barras. *Existe:* cada variante es una fila propia con su código propio (SKU) y su código de barras (agregado el 31 dic; antes solo se pedían en productos sin variantes). Si esto está mal, todo lo demás falla.
+2. **Stock por sucursal y bodega**, en tiempo real; cada venta resta de donde se hizo. *No existe* (hoy hay una sola cantidad por producto). Cambio grande en la base: afecta venta, tienda en línea y pedidos.
+3. **Traslados entre sucursales**, con estado «en tránsito» hasta que la reciben y confirman. *No existe.* Depende del punto 2.
+4. **Quiebres de stock.** Mínimo por producto (punto de reorden) y alerta al bajar de ahí. Mostrar **cuántos días de venta quedan** (vendes 3 al día, hay 9 → 3 días) y qué productos llevan semanas sin moverse (capital atorado). *No existe.* Es el candidato a primero porque no necesita sucursales.
+5. **Compras a proveedores.** Órdenes de compra, recepción de mercadería (a veces llega incompleta) y costo por unidad por pedido, porque el costo cambia y de ahí sale el margen real. *No existe como orden de compra* (hoy el costo se anota en la ficha y en Mis materiales).
+6. **Conteo físico y ajustes.** Conteos periódicos contra el sistema; ajustes con motivo (merma, robo, daño, garantía). Devoluciones y cambios que reingresan o se descartan a propósito. *Hay devolución de pedidos (dinero); falta revisar si reingresa al stock y los ajustes con motivo.*
+7. **Ventas y caja.** Punto de venta rápido con lector de código de barras, ventas por sucursal y por vendedor, cierre de caja. *Vender existe; por sucursal y por vendedor, y el cierre de caja, por revisar.*
+8. **Reportes.** Lo más vendido, margen por producto, stock valorizado, comparación entre sucursales.
+9. **Extras para electrónicos:** número de serie o IMEI por unidad (garantías) y control de productos de alto valor y de rápida obsolescencia (un modelo viejo pierde precio rápido). *No existe.*
+10. **Un solo stock para tienda en línea y local**, para no vender por Instagram lo que ya se vendió en el local. *Ya existe* mientras haya una sola ubicación; con sucursales habría que decidir de cuál sale lo que se vende en línea.
+
 ### Plan 3. Kori en cada módulo (M)
 **Hallazgo 76:** hoy las sugerencias de la página de Kori son generales y el titular se lee poco.
 **Para qué:** molestia 41. Hoy hay una burbuja flotante y una página de chat (`/asistente`).

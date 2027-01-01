@@ -21,7 +21,7 @@ import {
   type EstadoEditor,
 } from "./editorVariantes";
 
-const datos = (cambios: Partial<DatosFila> = {}): DatosFila => ({ id: null, precio: "12", cantidad: "2", compra: "", fotos: [], comprometidas: 0, ...cambios });
+const datos = (cambios: Partial<DatosFila> = {}): DatosFila => ({ id: null, precio: "12", cantidad: "2", compra: "", fotos: [], comprometidas: 0, sku: "", barras: "", ...cambios });
 const base = { precio: "10", cantidad: "1", compra: "" };
 
 const conValores = (e: EstadoEditor, ...valores: string[][]): EstadoEditor => ({ ...e, opciones: e.opciones.map((o, i) => ({ ...o, valores: valores[i] ?? [] })) });
@@ -73,8 +73,8 @@ describe("fotos del mismo diseño", () => {
     const conFoto = aplicarFotosAlGrupo(e, ["Hearts · 17 Pro", "Hearts · 18"], ["case.webp"]);
     expect(fotosDelGrupoFilas(conFoto, ["Hearts · 17 Pro", "Hearts · 18"])).toEqual(["case.webp"]);
     expect(filasParaGuardar(conFoto)).toEqual([
-      { id: null, etiqueta: "Hearts · 17 Pro", precio: "10", cantidad: "1", compra: "", fotos: ["case.webp"] },
-      { id: null, etiqueta: "Hearts · 18", precio: "28", cantidad: "2", compra: "", fotos: ["case.webp"] },
+      { id: null, etiqueta: "Hearts · 17 Pro", precio: "10", cantidad: "1", compra: "", fotos: ["case.webp"], sku: "", barras: "" },
+      { id: null, etiqueta: "Hearts · 18", precio: "28", cantidad: "2", compra: "", fotos: ["case.webp"], sku: "", barras: "" },
     ]);
   });
 
@@ -93,8 +93,8 @@ describe("filasParaGuardar", () => {
   it("las combinaciones nuevas arrancan con la base; las que tienen datos los conservan", () => {
     const e = { ...conValores(aplicarCruce(estadoVacio(base), ["Sabor"]), ["Chocolate", "Vainilla"]), filas: { Vainilla: datos({ precio: "3.5" }) } };
     expect(filasParaGuardar(e)).toEqual([
-      { id: null, etiqueta: "Chocolate", precio: "10", cantidad: "1", compra: "", fotos: [] },
-      { id: null, etiqueta: "Vainilla", precio: "3.5", cantidad: "2", compra: "", fotos: [] },
+      { id: null, etiqueta: "Chocolate", precio: "10", cantidad: "1", compra: "", fotos: [], sku: "", barras: "" },
+      { id: null, etiqueta: "Vainilla", precio: "3.5", cantidad: "2", compra: "", fotos: [], sku: "", barras: "" },
     ]);
   });
 
@@ -159,7 +159,7 @@ describe("repartirFotosPorValor", () => {
 
   it("no pisa las fotos que la persona ya eligió", () => {
     const base = e([["Color", ["Rosa", "Celeste"]]]);
-    const conFoto = { ...base, filas: { Rosa: { id: null, precio: "", cantidad: "1", compra: "", fotos: ["mia.webp"], comprometidas: 0 } } };
+    const conFoto = { ...base, filas: { Rosa: { id: null, precio: "", cantidad: "1", compra: "", fotos: ["mia.webp"], comprometidas: 0, sku: "", barras: "" } } };
     const r = repartirFotosPorValor(conFoto, [{ ruta: "a.webp", valor: "Rosa" }, { ruta: "b.webp", valor: "Celeste" }]);
     expect(r.estado.filas["Rosa"].fotos).toEqual(["mia.webp"]);
     expect(r.estado.filas["Celeste"].fotos).toEqual(["b.webp"]);

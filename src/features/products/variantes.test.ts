@@ -3,7 +3,7 @@ import { combinarOpciones, agruparProductos } from "./variantes";
 
 describe("agruparProductos", () => {
   const base = {
-    descripcion: null, categoria: null, marca: null, condicion: "nuevo", fotos: [], precio: 1000,
+    descripcion: null, categoria: null, marca: null, condicion: "nuevo", fotos: [], sku: null, precio: 1000,
     cantidad: 1, apartadas: 0, vendidas: 0, disponibles: 1, estado: "disponible" as const,
     desglose: undefined, costoUnitario: undefined,
   };

@@ -10,6 +10,7 @@ const producto = (codigo: number, precio: number, u: { cantidad: number; apartad
   descripcion: null,
   categoria: null,
   marca: null,
+  sku: null,
   condicion: "nuevo",
   fotos: [],
   grupo: "g",

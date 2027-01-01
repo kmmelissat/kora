@@ -61,10 +61,10 @@ export function BarraArriba({ usuario, porAtender, tieneLocal, esDuena, puedeGes
             <Link href="/productos" aria-label={textos.productos.volver} title={textos.productos.volver} className="flex size-9 shrink-0 items-center justify-center rounded-xl text-texto-2 transition-colors hover:bg-superficie-2 hover:text-teal-oscuro max-md:size-11">
               <ChevronLeft className="size-5" />
             </Link>
-            <p className="min-w-0 truncate font-heading text-[22px] leading-[28px]">{TITULO_DE_SUBPANTALLA[pathname]}</p>
+            <p className="min-w-0 truncate font-heading text-[19px] leading-[26px] md:text-[22px] md:leading-[28px]">{TITULO_DE_SUBPANTALLA[pathname]}</p>
           </div>
         ) : (
-          <p className="min-w-0 flex-1 truncate font-heading text-[22px] leading-[28px]">{titulo}</p>
+          <p className="min-w-0 flex-1 truncate font-heading text-[19px] leading-[26px] md:text-[22px] md:leading-[28px]">{titulo}</p>
         )}
       {(pathname === "/inicio" || pathname === "/balance/detalle") && puedeGestionar && (
           <div className="max-md:order-last max-md:basis-full">

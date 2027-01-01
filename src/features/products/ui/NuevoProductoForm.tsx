@@ -3,6 +3,7 @@
 import { useToast } from "@/components/ui/Toast";
 import { useRouter } from "next/navigation";
 import { useActionState, useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { useEnLinea } from "@/lib/useEnLinea";
 import { ruta } from "@/lib/ruta";
 import { sumarAlQueYaTengo } from "../actions/detalle";
@@ -11,6 +12,12 @@ import {
   type Cuenta,
   type Tarjeta,
   leerDolares,
+  porcentajeDescuento,
+  resumenGananciaPorOpcion,
+  sufijoDePrecio,
+  UNIDAD_POR_DEFECTO,
+  UNIDADES_DE_VENTA,
+  unidadGuardable,
 } from "@/domain/index";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { dolaresTexto } from "@/lib/formato";
@@ -32,6 +39,11 @@ import {
 } from "./campos";
 import { CostoDeLaFicha } from "./CostoDeLaFicha";
 import { LugarDeCompra } from "./LugarDeCompra";
+import { GananciaPorOpcion } from "./GananciaPorOpcion";
+import { CampoEtiquetas } from "./CampoEtiquetas";
+import { ListaDesplegable } from "@/components/ui/ListaDesplegable";
+import { DondeSeVende, type PublicarCuando } from "./DondeSeVende";
+import { leerEtiquetas, MAX_PROVEEDOR } from "../fichaTienda";
 import { SelectorCategoria } from "./SelectorCategoria";
 import { EditorVariantes } from "./EditorVariantes";
 import { ExtrasPorOpcion, type ExtrasEscritos } from "./ExtrasPorOpcion";
@@ -115,8 +127,8 @@ export function NuevoProductoForm({
   costoInicial?: "tanda";
   /** Valores con los que arranca el formulario: repetir un producto, o el producto que se edita */
   inicial?: Record<string, string>;
-  /** Marcas que ya usó, para completar mientras escribe */
-  sugerencias: { marcas: string[] };
+  /** Marcas, proveedores y etiquetas que ya usó, para completar mientras escribe */
+  sugerencias: { marcas: string[]; proveedores: string[]; etiquetas: string[] };
   modo?: Modo;
   /** Qué hace el negocio: cambia cómo se llaman y cuáles son los costos */
   actividad?: Actividad;
@@ -150,6 +162,15 @@ export function NuevoProductoForm({
   const [visible, setVisible] = useState(v.visible_en_tienda !== "0");
   const [seoTitulo, setSeoTitulo] = useState(v.seo_titulo ?? "");
   const [seoDescripcion, setSeoDescripcion] = useState(v.seo_descripcion ?? "");
+  // Dónde se vende y cómo se ordena: la caja, el destacado, cuándo se publica, las etiquetas y el proveedor
+  const [venderEnCaja, setVenderEnCaja] = useState(v.vender_en_caja !== "0");
+  const [destacado, setDestacado] = useState(v.destacado_en_tienda === "1");
+  const [publicar, setPublicar] = useState<PublicarCuando>(v.publicar === "programar" ? "programar" : "ahora");
+  const [fechaPublicar, setFechaPublicar] = useState(v.publicar_en ?? "");
+  const [etiquetas, setEtiquetas] = useState<string[]>(() => leerEtiquetas(v.etiquetas));
+  const [proveedor, setProveedor] = useState(v.proveedor ?? "");
+  const [precioAntes, setPrecioAntes] = useState(v.precio_anterior ?? "");
+  const [unidad, setUnidad] = useState<string>(unidadGuardable(v.unidad) ?? UNIDAD_POR_DEFECTO);
   // Simple o con variantes: dos pestañas. Un producto que ya tiene variantes se queda en la de variantes.
   const [tipo, setTipo] = useState<"simple" | "variantes">(variantesIniciales || v.tipo === "variantes" ? "variantes" : "simple");
   const conVariantes = tipo === "variantes";
@@ -201,11 +222,13 @@ export function NuevoProductoForm({
     hayKori,
     brillo,
     cambiarFotos,
+    leerAhora,
     editar,
     deshacerKori,
     aceptarKori,
     cerrarCartel,
     noVisto,
+    modelosSupuestos,
     estaAbierto,
     alternar,
   } = useFichaKori({
@@ -240,6 +263,40 @@ export function NuevoProductoForm({
   }, []);
   const setHayCostoDe = useCallback((costo: number | null) => setHayCosto(costo !== null), []);
   const precioCentavos = leerDolares(precio);
+  // Con variantes: lo que comparten todas (envío, importación…) y cuánto deja cada opción, para tener a la vista el resumen
+  const [compartidos, setCompartidos] = useState<Record<string, string>>({});
+  const valorCompartido = (k: string) => compartidos[k] ?? extrasPrevios[k] ?? v[k] ?? "";
+  // A quién se lo compra: va en el costo, junto a lo que pagó
+  const campoProveedor = (
+    <>
+      <Campo
+        etiqueta={t.proveedor.etiqueta}
+        name="proveedor"
+        list={`${id}-proveedores`}
+        maxLength={MAX_PROVEEDOR}
+        placeholder={t.proveedor.placeholder}
+        value={proveedor}
+        onChange={(ev) => setProveedor(ev.target.value)}
+      />
+      <datalist id={`${id}-proveedores`}>
+        {sugerencias.proveedores.map((p) => (
+          <option key={p} value={p} />
+        ))}
+      </datalist>
+    </>
+  );
+  // El precio de antes: con un precio más alto que el de venta, es un descuento; si no, no es una oferta
+  const antesCentavos = leerDolares(precioAntes);
+  const descuento: "mal" | number | null =
+    precioAntes.trim() === ""
+      ? null
+      : antesCentavos === null
+        ? "mal"
+        : precioCentavos === null
+          ? null
+          : antesCentavos <= precioCentavos
+            ? "mal"
+            : porcentajeDescuento(antesCentavos, precioCentavos);
   const unidades = Number.isInteger(Number(cantidad)) && Number(cantidad) > 0 ? Number(cantidad) : 1;
   const e2 = textos.productos.editar;
   const b = t.bloques;
@@ -266,6 +323,12 @@ export function NuevoProductoForm({
     : undefined;
 
   // El costo vive en la columna de la derecha; con variantes, cada opción lleva el suyo
+  const resumenOpciones = conVariantes
+    ? resumenGananciaPorOpcion(
+        combinaciones(editor).map((etiqueta) => ({ precio: leerDolares(filaDe(editor, etiqueta).precio), costo: leerDolares(filaDe(editor, etiqueta).compra) })),
+        costosExtra.flatMap((k) => leerDolares(valorCompartido(k)) ?? []),
+      )
+    : null;
   const propiedadCosto = { valores: v, extras: costosExtra, unidades, precio: precioCentavos, materiales, receta, modoInicial: costoInicial, onUsarPrecio: (centavos: number) => setPrecio(dolaresTexto(centavos)), onCosto: setHayCostoDe, onPreparo: setPreparo, onBase: setBase };
   const guardarTexto = pendiente ? (editando ? e2.guardando : t.guardando) : editando ? e2.guardar : t.guardar;
 
@@ -341,12 +404,6 @@ export function NuevoProductoForm({
               negocioId={negocioId}
               rutas={rutas}
               onCambio={cambiarFotosYVariantes}
-              onReemplazar={(de, a) =>
-                setEditor((ed) => ({
-                  ...ed,
-                  filas: Object.fromEntries(Object.entries(ed.filas).map(([k, f]) => [k, { ...f, fotos: f.fotos.map((x) => (x === de ? a : x)) }])),
-                }))
-              }
               conKori
               variantesDe={variantesDeFotos}
               dentroDe="p-4"
@@ -354,14 +411,15 @@ export function NuevoProductoForm({
             <input type="hidden" name="fotos" value={JSON.stringify(rutas)} />
             <CartelKori
               estado={estadoKori}
-              dentroDe="p-4"
               onOtraFoto={() => document.querySelector<HTMLElement>("[data-otra-foto]:not([disabled])")?.click()}
               onCerrar={cerrarCartel}
+              onLeer={leerAhora}
               propuesta={
                 hayKori
                   ? {
                       campos: deKori.size + Number(extrasKori.detalles) + Number(extrasKori.condicion) + Number(extrasKori.variantes) + Number(extrasKori.estado) + Number(extrasKori.seo),
                       noVisto: noVisto.length ? noVisto.map((c) => ({ marca: l.noViMarca, categoria: l.noViCategoria, detalles: l.noViDetalles })[c]).join(" ni ") : null,
+                      porRevisar: modelosSupuestos ? l.modelosSupuestos : null,
                       onAceptar: aceptarKori,
                       onQuitar: deshacerKori,
                     }
@@ -453,6 +511,7 @@ export function NuevoProductoForm({
             kori={deKori.has("categoria")}
             trabajando={brillo("categoria")}
             />
+            <CampoEtiquetas valor={etiquetas} onCambio={setEtiquetas} sugerencias={sugerencias.etiquetas} />
           </SeccionFicha>
 
           {verParecido && parecido && (
@@ -507,10 +566,14 @@ export function NuevoProductoForm({
             )}
           </SeccionFicha>
 
-          <SeccionFicha titulo={b.precio.titulo} ayuda={conVariantes ? t.tarjetas.precioVariantes : undefined}>
-            {conVariantes ? null : (
-              <>
-                <div className="sm:max-w-60">
+          {/* Precio, costo y cuenta de pago: una sola tarjeta con tres partes, porque se llenan juntas y se leen juntas */}
+          <Card className="flex min-w-0 flex-col gap-5">
+            <h2 className="text-lg font-semibold leading-tight">{b.precioYCosto.titulo}</h2>
+          <SeccionFicha plana titulo={b.precio.titulo} ayuda={conVariantes ? t.tarjetas.precioVariantes : undefined}>
+            {/* Los tres campos del precio en una fila: cada uno con su etiqueta arriba y la explicación una sola vez, debajo */}
+            <div className={`grid grid-cols-1 gap-4 sm:items-start ${conVariantes ? "sm:max-w-60" : "sm:grid-cols-3"}`}>
+              {!conVariantes && (
+                <>
                   <CampoDinero
                     etiqueta={t.precio}
                     name="precio"
@@ -520,15 +583,48 @@ export function NuevoProductoForm({
                     onChange={(ev) => setPrecio(ev.target.value)}
                     error={e.precio}
                   />
-                </div>
-                {/* Ya no se edita aquí (las ofertas van por Ofertas), pero un producto que lo traía no lo pierde al guardar */}
-                {v.precio_anterior ? <input type="hidden" name="precio_anterior" defaultValue={v.precio_anterior} /> : null}
-              </>
+                  <CampoDinero
+                    etiqueta={t.precioAntes.etiqueta}
+                    name="precio_anterior"
+                    placeholder={t.precioAntes.placeholder}
+                    value={precioAntes}
+                    onChange={(ev) => setPrecioAntes(ev.target.value)}
+                    error={e.precio_anterior}
+                  />
+                </>
+              )}
+              <div className="flex flex-col gap-1.5">
+                <Etiqueta htmlFor="unidad-de-venta">{t.unidadDeVenta.etiqueta}</Etiqueta>
+                <ListaDesplegable
+                  id="unidad-de-venta"
+                  variante="campo"
+                  name="unidad"
+                  valor={unidad}
+                  alCambiar={setUnidad}
+                  placeholder={t.unidadDeVenta.etiqueta}
+                  opciones={UNIDADES_DE_VENTA.map((u) => ({ valor: u, etiqueta: t.unidadDeVenta[u].nombre }))}
+                />
+              </div>
+            </div>
+            {!conVariantes && (
+              <p className={`-mt-1 text-sm ${descuento === "mal" ? "text-error" : "text-texto-2"}`} aria-live="polite">
+                {descuento === "mal" ? t.precioAntes.error : typeof descuento === "number" ? t.precioAntes.descuento(descuento) : t.precioAntes.ayuda}
+                {unidad !== UNIDAD_POR_DEFECTO && ` ${t.unidadDeVenta.ayuda}`}
+              </p>
             )}
+            {conVariantes && unidad !== UNIDAD_POR_DEFECTO && <p className="-mt-1 text-sm text-texto-2">{t.unidadDeVenta.ayuda}</p>}
             <Interruptor name="incluye_iva" titulo={t.iva.titulo} ayuda={t.iva.ayuda} activo={incluyeIva} onCambio={setIncluyeIva} />
           </SeccionFicha>
 
-          <CostoDeLaFicha {...propiedadCosto} conVariantes={conVariantes} ranuraGanancia={pantallaChica ? null : ranura} />
+          <CostoDeLaFicha {...propiedadCosto} conVariantes={conVariantes} ranuraGanancia={pantallaChica ? null : ranura} proveedor={campoProveedor} plana className="border-t border-linea pt-5" />
+
+          {/* Si lo prepara, el dinero de los materiales sale cuando se anota su compra (Mis materiales): pedirlo aquí también lo contaría dos veces */}
+          {!editando && !preparo && (hayCosto || conVariantes) && (
+            <SeccionFicha plana className="border-t border-linea pt-5" titulo={textos.gestion.compra.titulo}>
+              <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} conTitulo={false} />
+            </SeccionFicha>
+          )}
+          </Card>
 
           {/* Con variantes, los costos compartidos de todas van aquí */}
           {conVariantes && (
@@ -544,30 +640,23 @@ export function NuevoProductoForm({
               <p className="text-sm text-texto-2">{e2.grupo.compartidos}</p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {costosExtra.map((k) => (
-                  <CampoDinero key={k} etiqueta={t[k]} name={k} defaultValue={extrasPrevios[k] ?? v[k]} error={e[k]} />
+                  <CampoDinero key={k} etiqueta={t[k]} name={k} value={valorCompartido(k)} onChange={(ev) => setCompartidos((c) => ({ ...c, [k]: ev.target.value }))} error={e[k]} />
                 ))}
               </div>
             </BloqueForm>
           )}
+          {conVariantes && (ranura && !pantallaChica ? createPortal(<GananciaPorOpcion resumen={resumenOpciones} />, ranura) : resumenOpciones && <GananciaPorOpcion resumen={resumenOpciones} />)}
           {conVariantes && preparo && combinaciones(editor).length > 0 && (
             <Card>
               <ExtrasPorOpcion etiquetas={combinaciones(editor)} materiales={materiales} extras={extras} base={base} onExtras={setExtras} onCompras={ponerCompras} />
             </Card>
           )}
 
-          {/* Si lo prepara, el dinero de los materiales sale cuando se anota su compra (Mis materiales): pedirlo aquí también lo contaría dos veces */}
-          {!editando && !preparo && (hayCosto || conVariantes) && (
-            <SeccionFicha titulo={textos.gestion.compra.titulo}>
-              <LugarDeCompra cuentas={cuentas} tarjetas={tarjetas} conTitulo={false} />
-            </SeccionFicha>
-          )}
-
           {!conVariantes && (
-            <SeccionFicha titulo={b.cantidad.titulo} ayuda={b.cantidad.ayuda} resumen={b.resumen.unidades(unidades)} abrir={Boolean(e.cantidad || e.codigo_barras)}>
-              <div className="sm:max-w-60">
-                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={preparo ? t.cantidadPreparo : undefined} />
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <SeccionFicha titulo={b.cantidad.titulo} resumen={b.resumen.unidades(unidades)} abrir={Boolean(e.cantidad || e.codigo_barras)}>
+              {/* Una sola fila: cuántas hay y sus dos códigos. La cantidad no repite su etiqueta (ya la dice el título), salvo si lo prepara */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)] sm:items-end">
+                <Cantidad valor={cantidad} onCambio={setCantidad} error={e.cantidad} etiqueta={preparo ? t.cantidadPreparo : undefined} etiquetaOculta={!preparo} />
                 <Campo etiqueta={t.sku.etiqueta} name="sku" maxLength={40} placeholder={t.sku.placeholder} defaultValue={v.sku} />
                 <CampoCodigoBarras inicial={v.codigo_barras} error={e.codigo_barras} />
               </div>
@@ -586,6 +675,21 @@ export function NuevoProductoForm({
             <DetallesProducto filas={detalles} onCambio={setDetalles} />
           </SeccionFicha>
 
+          <DondeSeVende
+            tienda={tiendaConCodigo}
+            conVariantes={conVariantes}
+            visible={visible}
+            onVisible={setVisible}
+            venderEnCaja={venderEnCaja}
+            onCaja={setVenderEnCaja}
+            destacado={destacado}
+            onDestacado={setDestacado}
+            publicar={publicar}
+            onPublicar={setPublicar}
+            fecha={fechaPublicar}
+            onFecha={setFechaPublicar}
+          />
+
           <TarjetaGoogle
             tienda={tiendaConCodigo}
             nombre={nombre}
@@ -602,19 +706,17 @@ export function NuevoProductoForm({
           <MensajeError>{e.general}</MensajeError>
         </div>
 
+        {/* Solo lo que conviene tener siempre a la vista mientras escribes: cómo se ve y cuánto ganas. Sin desplazamiento propio */}
         <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0">
           <TarjetaAsiSeVera
-            visible={visible}
-            onVisible={setVisible}
-            conVariantes={conVariantes}
             tienda={tiendaConCodigo}
             foto={rutas[0] ?? null}
             categoria={categoria}
             nombre={nombre}
-            precio={conVariantes ? textos.productos.form.asi.variasOpciones : precioCentavos === null ? null : formatearDolares(precioCentavos)}
+            precio={conVariantes ? textos.productos.form.asi.variasOpciones : precioCentavos === null ? null : `${formatearDolares(precioCentavos)}${sufijoDePrecio(unidad, t.unidadDeVenta)}`}
             oculto={!visible}
           />
-          {/* Aquí sube el resumen de ganancia en pantallas grandes: se ve mientras escribes el precio y el costo */}
+          {/* Aquí sube el resumen de ganancia en pantallas grandes */}
           <div ref={setRanura} className="empty:hidden" />
         </div>
       </div>

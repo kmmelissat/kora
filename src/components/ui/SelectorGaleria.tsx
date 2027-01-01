@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useImperativeHandle, useRef, useState, type ChangeEvent, type RefObject } from "react";
-import { borrarDeGaleria, borrarFotos, fotosSinUso, listarGaleria, MAXIMO_GALERIA, SIN_TABLA, usosDeFotos } from "@/lib/galeria";
-import { urlFoto } from "@/lib/fotos";
+import { borrarDeGaleria, borrarFotos, fotosSinUso, listarGaleria, MAXIMO_GALERIA, reemplazarFoto, SIN_TABLA, usosDeFotos } from "@/lib/galeria";
+import { archivosSoltados, esArchivoDeFoto, urlFoto } from "@/lib/fotos";
 import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
 import { createClient } from "@/lib/supabase/client";
 import { textos } from "@/lib/textos";
 import { BotonKora, estiloBotonKora } from "./BotonesKora";
 import { useConfirmar } from "./Confirmar";
+import { Crop } from "lucide-react";
 import { Icon } from "./Icon";
+import { RecortarFoto } from "./RecortarFoto";
 import { Ventana } from "./Ventana";
 
 const t = textos.galeria;
@@ -51,6 +53,7 @@ export function SelectorGaleria({
   controlRef,
   reemplazar = false,
   tambien = [],
+  recortar = true,
 }: {
   negocioId: string;
   /** Con esto la ventana deja elegir fotos y las devuelve; sin esto solo administra */
@@ -67,6 +70,8 @@ export function SelectorGaleria({
   reemplazar?: boolean;
   /** Fotos que se ven aunque todavía no estén en la galería guardada */
   tambien?: readonly string[];
+  /** Al subir una foto se abre el recortador cuadrado: se encuadra y se guarda. Falso donde llegan muchas de una vez */
+  recortar?: boolean;
 }) {
   const ventana = useRef<HTMLDialogElement>(null);
   const entrada = useRef<HTMLInputElement>(null);
@@ -79,6 +84,8 @@ export function SelectorGaleria({
   const [error, setError] = useState("");
   const [limpiando, setLimpiando] = useState(false);
   const [aviso, setAviso] = useState("");
+  // La foto que se está recortando; quien la pidió espera a que la persona termine (o cancele)
+  const [recorte, setRecorte] = useState<{ archivo: File; numero: number; total: number; resolver: (f: File | null) => void } | null>(null);
 
   // La lista sale apenas llega; cuántos productos usa cada foto llega después y no frena nada
   const cargar = async () => setFotos(await traer(negocioId, setFotos));
@@ -111,11 +118,25 @@ export function SelectorGaleria({
     void subir(archivos);
   }
 
+  function pedirRecorte(archivo: File, numero: number, total: number) {
+    return new Promise<File | null>((resolver) => setRecorte({ archivo, numero, total, resolver }));
+  }
+
   async function subir(todos: File[]) {
     if (!todos.length || subiendo) return;
-    const archivos = todos.filter((a) => a.type.startsWith("image/"));
-    if (!archivos.length) return setError(t.errorSoloImagenes);
-    setError(archivos.length < todos.length ? t.errorSoloImagenes : "");
+    const elegibles = todos.filter(esArchivoDeFoto);
+    if (!elegibles.length) return setError(t.errorSoloImagenes);
+    setError(elegibles.length < todos.length ? t.errorSoloImagenes : "");
+    // Cada foto se encuadra antes de guardarse: al cancelar una, esa no se sube
+    let archivos = elegibles;
+    if (recortar) {
+      archivos = [];
+      for (const [i, a] of elegibles.entries()) {
+        const recortada = await pedirRecorte(a, i + 1, elegibles.length);
+        if (recortada) archivos.push(recortada);
+      }
+      if (!archivos.length) return;
+    }
     setSubiendo(true);
     // Una por una, para avisar cuáles fallaron sin perder las que sí subieron
     const nuevas: string[] = [];
@@ -141,6 +162,36 @@ export function SelectorGaleria({
       setError(e instanceof Error && e.message === SIN_TABLA ? t.errorSinTabla : t.errorCargar);
     }
     setSubiendo(false);
+  }
+
+  /** Vuelve a encuadrar una foto de la galería: la recortada ocupa el lugar de la original, también en los productos que la usan */
+  async function recortarDeGaleria(ruta: string) {
+    if (subiendo) return;
+    setError("");
+    let archivo: File;
+    try {
+      const respuesta = await fetch(urlFoto(ruta));
+      if (!respuesta.ok) throw new Error("sin foto");
+      const blob = await respuesta.blob();
+      archivo = new File([blob], "foto.webp", { type: blob.type || "image/webp" });
+    } catch {
+      return setError(t.errorRecortarLeer);
+    }
+    const recortada = await pedirRecorte(archivo, 1, 1);
+    if (!recortada) return;
+    setSubiendo(true);
+    try {
+      const [nueva] = await subirFotos([recortada], negocioId);
+      const ok = await reemplazarFoto(createClient(), negocioId, ruta, nueva).catch(() => false);
+      // Si no se pudo cambiar en los productos, queda la nueva junto a la original y nada se pierde
+      if (!ok) setError(t.errorReemplazar);
+      else setElegidas((e) => e.map((r) => (r === ruta ? nueva : r)));
+      await cargar();
+    } catch (e) {
+      setError(e instanceof ErrorDeFoto ? e.message : t.errorSubirAlgunas(1, 1));
+    } finally {
+      setSubiendo(false);
+    }
   }
 
   async function borrar(ruta: string) {
@@ -223,7 +274,7 @@ export function SelectorGaleria({
           onDrop={(e) => {
             e.preventDefault();
             setEncima(false);
-            void subir([...e.dataTransfer.files]);
+            void archivosSoltados(e.dataTransfer).then(({ archivos, noSePudo }) => (noSePudo ? setError(t.noSePudoBajar) : subir(archivos)));
           }}
           className={`flex min-h-48 flex-col gap-4 rounded-tarjeta transition-colors ${
             encima ? "border-2 border-dashed border-primary bg-estado-accion-fondo p-3 " : ""
@@ -291,6 +342,18 @@ export function SelectorGaleria({
                         <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">{t.enUso(f.usos)}</span>
                       )}
                     </button>
+                    {!puesta && (
+                      <button
+                        type="button"
+                        aria-label={t.recortar(i + 1)}
+                        title={t.recortar(i + 1)}
+                        disabled={subiendo}
+                        onClick={() => void recortarDeGaleria(f.ruta)}
+                        className="absolute bottom-2 right-2 flex size-7 items-center justify-center rounded-full border border-linea bg-superficie/95 text-texto shadow-xs hover:bg-superficie-2 disabled:opacity-50 md:opacity-0 md:transition-opacity md:focus:opacity-100 md:group-hover:opacity-100"
+                      >
+                        <Crop className="size-4" strokeWidth={2} />
+                      </button>
+                    )}
                     {f.usos === 0 && !puesta && (
                       <button
                         type="button"
@@ -345,6 +408,22 @@ export function SelectorGaleria({
           )}
         </div>
       </Ventana>
+      {recorte && (
+        <RecortarFoto
+          key={`${recorte.numero}-${recorte.archivo.name}-${recorte.archivo.size}`}
+          archivo={recorte.archivo}
+          numero={recorte.numero}
+          total={recorte.total}
+          onListo={(f) => {
+            recorte.resolver(f);
+            setRecorte(null);
+          }}
+          onCancelar={() => {
+            recorte.resolver(null);
+            setRecorte(null);
+          }}
+        />
+      )}
     </>
   );
 }

@@ -456,12 +456,10 @@ export const gestion = {
     errorCuenta: "Elige de qué cuenta sale el pago.",
   },
   compra: {
-    titulo: "¿Con qué cuenta pagaste esta mercadería?",
+    titulo: "Cuenta de pago",
     noAnoto: "No anotar el pago",
-    ayuda:
-      "Elige la cuenta con la que pagaste lo que costó esta mercadería y Kora se lo resta al saldo. Si no eliges ninguna, el saldo no cambia y lo puedes ajustar después.",
-    ayudaConTarjeta:
-      "Elige la cuenta con la que pagaste y Kora se lo resta al saldo. Si la pagaste con una tarjeta, no baja ninguna cuenta: sube lo que debes en la tarjeta. Si no eliges ninguna, nada cambia.",
+    ayuda: "Kora se lo resta al saldo de esa cuenta. Si no eliges ninguna, el saldo no cambia.",
+    ayudaConTarjeta: "Kora se lo resta al saldo de la cuenta; con una tarjeta, sube lo que debes. Si no eliges ninguna, nada cambia.",
     anotada: (nota: string) => `Compra de ${nota}`,
   },
   libro: {

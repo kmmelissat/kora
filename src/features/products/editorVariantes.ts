@@ -9,7 +9,17 @@ import { combinarOpciones } from "./variantes";
 export type Opcion = { id: string; nombre: string; valores: string[] };
 
 /** Lo de una combinación. Con `id` es una variante que ya existe; `comprometidas` son sus apartadas y vendidas. */
-export type DatosFila = { id: string | null; precio: string; cantidad: string; compra: string; fotos: string[]; comprometidas: number };
+export type DatosFila = {
+  id: string | null;
+  precio: string;
+  cantidad: string;
+  compra: string;
+  fotos: string[];
+  comprometidas: number;
+  /** El código propio de la variante (SKU) y su código de barras; vacío si no usa */
+  sku: string;
+  barras: string;
+};
 
 export type EstadoEditor = {
   opciones: Opcion[];
@@ -119,7 +129,7 @@ export function unificarFotosDeGrupos(e: EstadoEditor): EstadoEditor {
 }
 
 export function filaDe(e: EstadoEditor, etiqueta: string): DatosFila {
-  return e.filas[etiqueta] ?? { id: null, precio: e.base.precio, cantidad: e.base.cantidad, compra: e.base.compra, fotos: [], comprometidas: 0 };
+  return e.filas[etiqueta] ?? { id: null, precio: e.base.precio, cantidad: e.base.cantidad, compra: e.base.compra, fotos: [], comprometidas: 0, sku: "", barras: "" };
 }
 
 /** Las variantes que ya existen y ya no salen en el cruce: al guardar se quitan (si no tienen apartados ni ventas). */
@@ -140,7 +150,7 @@ export function filasParaGuardar(e: EstadoEditor, idLibre: string | null = null)
     const f = filaDe(e, etiqueta);
     const id = f.id ?? libre;
     if (!f.id) libre = null;
-    return { id, etiqueta, precio: f.precio, cantidad: f.cantidad, compra: f.compra, fotos: f.fotos };
+    return { id, etiqueta, precio: f.precio, cantidad: f.cantidad, compra: f.compra, fotos: f.fotos, sku: f.sku, barras: f.barras };
   });
 }
 

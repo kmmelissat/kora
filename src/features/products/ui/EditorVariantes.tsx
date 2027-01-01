@@ -11,6 +11,7 @@ import { soloNumero } from "@/lib/entrada";
 import { urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
 import { MAXIMO_VARIANTES_GRUPO } from "../edicionGrupo";
+import { MAX_BARRAS, MAX_SKU } from "../fichaVenta";
 import {
   aplicarFotosAlGrupo,
   combinaciones,
@@ -36,7 +37,7 @@ const g = textos.productos.editar.grupo;
 
 const campo = estiloCampo;
 /** La tabla: variante, precio, cantidad, costo y la acción de la fila. En el celular las columnas se angostan, no se apilan. */
-const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.25rem_3rem_4.25rem_2rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
+const COLUMNAS = "grid grid-cols-[minmax(0,1fr)_4.25rem_3.5rem_4.25rem_2rem] items-center gap-2 md:grid-cols-[minmax(0,1fr)_6rem_5rem_6rem_2.5rem] md:gap-3";
 const campoNumero =
   `${CAMPO} text-right tabular-nums disabled:border-transparent disabled:bg-transparent`;
 
@@ -144,6 +145,8 @@ export function EditorVariantes({
 }) {
   const [editando, setEditando] = useState<string | null>(null);
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({});
+  // Los códigos por variante son opcionales: plegados, salvo que ya haya alguno (al editar) o un error de códigos
+  const [codigosAbiertos, setCodigosAbiertos] = useState(() => Object.values(e.filas).some((f) => f.sku || f.barras));
   // Mi galería es un solo modal: se abre desde la miniatura de la variante (o del grupo) que se toque
   const galeriaRef = useRef<{ abrir: (elegidas?: string[]) => void } | null>(null);
   const [destino, setDestino] = useState<string[]>([]);
@@ -186,11 +189,11 @@ export function EditorVariantes({
   }
 
   // Lo que vale para todo un grupo: si todas sus variantes tienen lo mismo se ve; si no, queda vacío ("Varios").
-  const compartido = (etiquetas: string[], k: "precio" | "compra") => {
+  const compartido = (etiquetas: string[], k: "precio" | "cantidad" | "compra") => {
     const valores = new Set(etiquetas.map((et) => filaDe(e, et)[k]));
     return valores.size === 1 ? ([...valores][0] ?? "") : "";
   };
-  const hayVarios = (etiquetas: string[], k: "precio" | "compra") => new Set(etiquetas.map((et) => filaDe(e, et)[k])).size > 1;
+  const hayVarios = (etiquetas: string[], k: "precio" | "cantidad" | "compra") => new Set(etiquetas.map((et) => filaDe(e, et)[k])).size > 1;
 
   const miniatura = (etiquetas: string[], propias: string[], nombre: string) => {
     // Sin fotos elegidas la variante usa las del producto (arriba): se ven y se abren marcadas, la primera es la principal
@@ -369,7 +372,15 @@ export function EditorVariantes({
                   onChange={(ev) => poner(filas, { precio: soloNumero(ev.target.value, true) })}
                   className={campoNumero}
                 />
-                <span />
+                <input
+                  value={compartido(filas, "cantidad")}
+                  inputMode="numeric"
+                  placeholder={hayVarios(filas, "cantidad") ? "…" : "0"}
+                  title={hayVarios(filas, "cantidad") ? t.varios : undefined}
+                  aria-label={`${g.cantidad}: ${t.paraTodas}`}
+                  onChange={(ev) => poner(filas, { cantidad: soloNumero(ev.target.value, false) })}
+                  className={campoNumero}
+                />
                 <input
                   value={compartido(filas, "compra")}
                   inputMode="decimal"
@@ -399,7 +410,7 @@ export function EditorVariantes({
                               className="min-w-0 flex-1 text-left"
                             >
                               <span className="block truncate font-bold">{grupo.clave}</span>
-                              <span className="block text-xs text-texto-2">{t.variantesDelGrupo(grupo.filas.length)}</span>
+                              <span className="block text-xs text-texto-2">{t.variantesDelGrupo(grupo.filas.length, total)}</span>
                             </button>
                           </div>
                           <input
@@ -410,7 +421,15 @@ export function EditorVariantes({
                             onChange={(ev) => poner(grupo.filas, { precio: soloNumero(ev.target.value, true) })}
                             className={campoNumero}
                           />
-                          <span className="px-2 text-right text-sm font-bold tabular-nums">{total}</span>
+                          <input
+                            value={compartido(grupo.filas, "cantidad")}
+                            inputMode="numeric"
+                            placeholder={hayVarios(grupo.filas, "cantidad") ? "…" : "0"}
+                            title={hayVarios(grupo.filas, "cantidad") ? t.varios : undefined}
+                            aria-label={`${g.cantidad}: ${grupo.clave}`}
+                            onChange={(ev) => poner(grupo.filas, { cantidad: soloNumero(ev.target.value, false) })}
+                            className={campoNumero}
+                          />
                           <input
                             value={compartido(grupo.filas, "compra")}
                             inputMode="decimal"
@@ -437,6 +456,55 @@ export function EditorVariantes({
             </ul>
             <p className="border-t border-linea px-4 py-3 text-sm text-texto-2">{t.total(filas.length, unidades)}</p>
           </div>
+        </div>
+      )}
+
+      {filas.length > 0 && editando === null && (
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            aria-expanded={codigosAbiertos}
+            onClick={() => setCodigosAbiertos(!codigosAbiertos)}
+            className="flex items-center justify-between gap-3 rounded-xl border border-linea-fuerte px-4 py-3 text-left hover:bg-superficie-2 active:bg-superficie-3"
+          >
+            <span className="min-w-0">
+              <span className="block font-bold">{t.codigos.titulo}</span>
+              <span className="block truncate text-sm text-texto-2">{t.codigos.resumen(filas.filter((et) => filaDe(e, et).sku || filaDe(e, et).barras).length, filas.length)}</span>
+            </span>
+            <Icon nombre="flecha" className={`size-5 shrink-0 text-texto-2 transition-transform duration-150 ${codigosAbiertos ? "rotate-180" : ""}`} />
+          </button>
+          {codigosAbiertos && (
+            <div className="flex flex-col gap-3 rounded-xl border border-linea-fuerte p-4">
+              <p className="text-sm text-texto-2">{t.codigos.ayuda}</p>
+              <ul className="flex flex-col gap-3">
+                {filas.map((et) => {
+                  const f = filaDe(e, et);
+                  return (
+                    <li key={et} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+                      <span className="min-w-0 truncate font-bold">{et}</span>
+                      <input
+                        value={f.sku}
+                        maxLength={MAX_SKU}
+                        placeholder={t.codigos.skuEjemplo}
+                        aria-label={`${t.codigos.sku}: ${et}`}
+                        onChange={(ev) => poner([et], { sku: ev.target.value })}
+                        className={CAMPO}
+                      />
+                      <input
+                        value={f.barras}
+                        maxLength={MAX_BARRAS}
+                        inputMode="numeric"
+                        placeholder={t.codigos.barrasEjemplo}
+                        aria-label={`${t.codigos.barras}: ${et}`}
+                        onChange={(ev) => poner([et], { barras: ev.target.value })}
+                        className={CAMPO}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
       )}
 

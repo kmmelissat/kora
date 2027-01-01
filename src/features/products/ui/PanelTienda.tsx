@@ -2,9 +2,6 @@
 
 import { useState } from "react";
 import { BotonKora } from "@/components/ui/BotonesKora";
-import { Interruptor } from "@/components/ui/Interruptor";
-import { Icon } from "@/components/ui/Icon";
-import { useToast } from "@/components/ui/Toast";
 import { Textarea } from "@/components/ui/Textarea";
 import { Card } from "@/components/ui/Card";
 import { urlFoto } from "@/lib/fotos";
@@ -121,9 +118,6 @@ export function TarjetaAsiSeVera({
   nombre,
   precio,
   oculto,
-  visible,
-  onVisible,
-  conVariantes,
 }: {
   tienda: DatosTienda;
   foto: string | null;
@@ -132,25 +126,9 @@ export function TarjetaAsiSeVera({
   /** Ya con formato, o null si todavía no hay precio; con variantes, el texto «Varias opciones» */
   precio: string | null;
   oculto: boolean;
-  visible: boolean;
-  onVisible: (v: boolean) => void;
-  conVariantes: boolean;
 }) {
   const l = t.asi;
-  const d = t.tienda;
-  const { avisar } = useToast();
   const hayEnlace = Boolean(tienda.slug) && tienda.activa;
-  const ruta = tienda.codigo ? `/c/${tienda.slug}/${tienda.codigo}` : null;
-
-  async function copiar() {
-    if (!ruta) return;
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}${ruta}`);
-      avisar(d.copiado, { tipo: "exito" });
-    } catch {
-      avisar(textos.productos.lista.noSeCopio, { tipo: "error" });
-    }
-  }
 
   return (
     <Card className="flex min-w-0 flex-col gap-4">
@@ -177,27 +155,6 @@ export function TarjetaAsiSeVera({
           <span className="truncate text-sm font-semibold">{nombre.trim() || t.google.sinNombre}</span>
           <span className="text-base font-bold tabular-nums">{precio ?? l.sinPrecio}</span>
         </div>
-      </div>
-
-      {/* El valor viaja siempre (1 o 0): sin el campo, el producto se muestra */}
-      <input type="hidden" name="visible_en_tienda" value={visible ? "1" : "0"} />
-      <div className="flex flex-col gap-3 border-t border-linea pt-4">
-        <Interruptor titulo={d.mostrar} ayuda={visible ? d.mostrarAyuda : d.ocultoAyuda} activo={visible} onCambio={onVisible} />
-        {conVariantes && <p className="text-sm text-texto-2">{d.variantes}</p>}
-        {!hayEnlace && <p className="text-sm text-texto-2">{d.sinTienda}</p>}
-        {ruta && hayEnlace && (
-          <div className="flex flex-wrap items-center gap-3">
-            <BotonKora type="button" variante="secundario" onClick={copiar}>
-              <Icon nombre="copiar" className="size-4" />
-              {d.copiarEnlace}
-            </BotonKora>
-            {visible && (
-              <a href={ruta} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
-                {d.verEnTienda}
-              </a>
-            )}
-          </div>
-        )}
       </div>
     </Card>
   );

@@ -109,16 +109,25 @@ export const salidaVacia = (intencion: SalidaEntender["intencion"]): SalidaEnten
 // Lo que la IA saca de una foto de producto y de la línea que la acompaña.
 // El precio, el costo y la cantidad solo pueden salir de la línea escrita: de la foto nunca.
 export const SalidaFoto = z.object({
+  // OJO con el orden: la IA escribe los campos en este orden. Las versiones van primero para que se decidan mirando solo la foto,
+  // antes de que el nombre (que toma el estilo del contexto de la tienda) las empuje a inventar modelos o tallas.
+  /**
+   * Versiones del mismo producto que se VEN en la foto (por ejemplo varios colores de una misma funda).
+   * Vacío si es un solo producto. Nunca tallas ni modelos que no se vean.
+   */
+  opciones: z.array(
+    z.object({
+      nombre: z.string(),
+      valores: z.array(z.string()),
+      /** true solo si los valores están ESCRITOS en la foto (etiqueta, texto impreso) o en la línea; false si se ven (un color, un estampado) o se suponen */
+      seLee: z.boolean(),
+    }),
+  ),
   nombre: z.string(),
   descripcion: z.string(),
   categoria: z.string().nullable(),
   /** Marca, solo si se lee en la foto (logo o etiqueta) o la dijo la línea */
   marca: z.string().nullable(),
-  /**
-   * Versiones del mismo producto que se VEN en la foto (por ejemplo varios colores de una misma funda).
-   * Vacío si es un solo producto. Nunca tallas ni modelos que no se vean.
-   */
-  opciones: z.array(z.object({ nombre: z.string(), valores: z.array(z.string()) })),
   /** Talla o tono, si se ve o se dijo ("M", "rosa") */
   detalle: z.string().nullable(),
   /** Nuevo o usado, solo si se nota en la foto o lo dice la línea. Null si no se puede saber. */

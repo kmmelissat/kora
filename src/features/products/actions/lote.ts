@@ -10,6 +10,7 @@ import { MAXIMO_LOTE } from "../limites";
 import { categoriaNoExiste } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
 import { guardarFichaTienda } from "../repositorioFichaTienda";
+import { FICHA_TIENDA_INICIAL } from "../fichaTienda";
 import { esRutaFoto } from "@/lib/fotos";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
@@ -120,7 +121,7 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
   // «Mostrar en mi tienda» apagado: los productos se crean ocultos. Si no se puede, se avisa pero no se pierde nada.
   let avisoTienda = false;
   if (formData.get("visible_en_tienda") === "0" && nuevos.length) {
-    avisoTienda = !(await guardarFichaTienda(supabase, { todas: nuevos, seo: [] }, { visible: false, seoTitulo: null, seoDescripcion: null }, true));
+    avisoTienda = !(await guardarFichaTienda(supabase, { todas: nuevos, seo: [] }, { ...FICHA_TIENDA_INICIAL, visible: false }, true));
   }
 
   // Lo que costaron las piezas que sí se crearon: una sola salida de dinero para toda la compra

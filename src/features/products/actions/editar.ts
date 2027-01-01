@@ -27,6 +27,7 @@ import { nombreConVariante } from "@/domain";
 import { borrarSiNadieLasUsa } from "@/lib/fotosSueltas";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
+import { MAX_ETIQUETA_VARIANTE } from "../limites";
 
 const t = textos.productos.form;
 const te = textos.productos.editar;
@@ -43,7 +44,8 @@ export async function editarProducto(
   const errores: NonNullable<EstadoNuevo["errores"]> = { ...erroresBasicos };
   // En un producto con variantes el nombre es el base y cada variante tiene su etiqueta.
   const etiqueta = texto("variante");
-  if ("variante" in valores && (!etiqueta || etiqueta.length > 40)) errores.variante = t.errorVariantes.etiqueta;
+  if ("variante" in valores && !etiqueta) errores.variante = t.errorVariantes.etiqueta;
+  else if ("variante" in valores && etiqueta.length > MAX_ETIQUETA_VARIANTE) errores.variante = t.errorVariantes.larga(etiqueta, MAX_ETIQUETA_VARIANTE);
 
   if (categoriaNoExiste(texto("categoria"))) errores.categoria = t.categorias.errorNoExiste;
 

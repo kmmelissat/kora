@@ -32,6 +32,8 @@ export type Producto = {
   /** Las variantes de un mismo producto comparten grupo */
   grupo: string | null;
   variante: string | null;
+  /** El código que el negocio le puso (SKU); null si no usa */
+  sku: string | null;
   precio: Centavos;
   /** Unidades totales; disponibles = cantidad − apartadas − vendidas */
   cantidad: number;
@@ -47,7 +49,7 @@ export type Producto = {
 // Los costos son la parte pesada de la consulta y solo los ve quien gestiona: sin permiso (o sin
 // necesitarlos, como en Inicio) no se piden.
 const columnasBase =
-  "id, codigo, nombre, descripcion, categoria, marca, condicion, fotos, grupo, variante, precio, existencia(cantidad), pedido_item(cantidad, pedido(estado, vence_en))";
+  "id, codigo, nombre, descripcion, categoria, marca, condicion, fotos, grupo, variante, sku, precio, existencia(cantidad), pedido_item(cantidad, pedido(estado, vence_en))";
 const columnasConCostos = `${columnasBase}, costo_producto(tipo, monto, por_unidad)`;
 const columnas = (puedeVerCostos: boolean) => (puedeVerCostos ? columnasConCostos : columnasBase);
 
@@ -62,6 +64,7 @@ type Fila = {
   fotos: string[];
   grupo: string | null;
   variante: string | null;
+  sku: string | null;
   precio: number;
   existencia: { cantidad: number }[];
   pedido_item: { cantidad: number; pedido: { estado: string; vence_en: string | null } }[];
@@ -100,6 +103,7 @@ function aProducto(f: Fila, puedeVerCostos: boolean, ahora: Date): Producto {
     fotos: f.fotos,
     grupo: f.grupo,
     variante: f.variante,
+    sku: f.sku ?? null,
     precio: aCentavos(f.precio),
     cantidad,
     apartadas,

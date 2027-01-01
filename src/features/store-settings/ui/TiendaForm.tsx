@@ -24,6 +24,7 @@ import { type Actividad, ACTIVIDADES, digitosLocales, telefonoElSalvador } from 
 import { COLORES_MARCA, colorDeMarca, estiloDeMarca, LIMITE_CONTEXTO, textoSobre } from "@/features/catalog/marca";
 import type { AjustesVitrina, IdentidadTienda } from "../repositorio";
 import { Textarea } from "@/components/ui/Textarea";
+import { GuiaSobreTuTienda } from "./GuiaSobreTuTienda";
 import type { IdSeccion } from "./SeccionesTienda";
 import { coloresDeArchivo, coloresDeUrl } from "../coloresDeImagen";
 
@@ -477,14 +478,15 @@ export function TiendaForm({
             </Bloque>
 
             <Bloque titulo={t.secciones.kori} texto={t.secciones.koriAyuda}>
+              <GuiaSobreTuTienda texto={contexto} max={LIMITE_CONTEXTO} onTexto={setContexto} />
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={idContexto} className="text-sm font-medium">
-                    {t.contexto}
+                  {t.contextoLee}
                 </label>
                 <Textarea
                   id={idContexto}
                   name="contexto"
-                  rows={5}
+                  rows={6}
                   maxLength={LIMITE_CONTEXTO}
                   value={contexto}
                   onChange={(e) => setContexto(e.target.value)}
@@ -493,27 +495,6 @@ export function TiendaForm({
                 <p className="text-right text-xs tabular-nums text-texto-2" aria-live="polite">
                   {t.contextoContador(contexto.length, LIMITE_CONTEXTO)}
                 </p>
-                <div className="mt-4 flex flex-col gap-2">
-                <p className="text-sm font-medium">{t.ideasTitulo}</p>
-                <ul className="flex flex-wrap gap-2">
-                  {t.ideas.map((idea) => (
-                    <li key={idea.titulo}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const base = contexto.trim();
-                          setContexto(`${base ? `${base}\n` : ""}${idea.inicio}`.slice(0, LIMITE_CONTEXTO));
-                          document.getElementById(idContexto)?.focus();
-                        }}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-linea bg-superficie px-3.5 text-sm font-medium text-teal-oscuro transition-colors hover:bg-teal-fondo md:min-h-10"
-                      >
-                        <Icon nombre="mas" className="size-4" />
-                        {idea.titulo}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
               </div>
               <p className="text-sm text-texto-2">{t.koriNota}</p>
             </Bloque>

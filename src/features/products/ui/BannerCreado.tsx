@@ -18,6 +18,7 @@ const l = textos.productos.form.estados.creado;
 export function BannerCreado({
   nombre,
   enlace,
+  tiendaDice,
   editarHref,
   faltaCosto,
   faltan,
@@ -25,6 +26,8 @@ export function BannerCreado({
   nombre: string;
   /** El enlace público del producto, si la tienda está activa */
   enlace: string | null;
+  /** Lo que pasa con la tienda: se ve, está oculto o se publica después. Null si la tienda está apagada */
+  tiendaDice: string | null;
   editarHref: Route;
   faltaCosto: boolean;
   /** Lo demás que le falta: «una foto», «la categoría» */
@@ -56,7 +59,7 @@ export function BannerCreado({
         <Icon nombre="check" className="mt-0.5 size-5 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-semibold leading-tight">{l.titulo(nombre)}</h2>
-          {enlace && <p className="mt-0.5 text-sm">{l.tienda}</p>}
+          {tiendaDice && <p className="mt-0.5 text-sm">{tiendaDice}</p>}
         </div>
         <BotonIcono icono="x" etiqueta={l.cerrar} variante="suave" tamano="chico" onClick={() => setVisible(false)} />
       </div>

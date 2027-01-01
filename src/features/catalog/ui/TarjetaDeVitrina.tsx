@@ -16,7 +16,7 @@ import type { TarjetaVitrina } from "../agruparVitrina";
 import { agregarAlCarrito } from "../carrito";
 import { lanzarConfeti } from "./confeti";
 import { etiquetaDeOpcion, fichasParaTarjeta, type OpcionVariante } from "../opciones";
-import { porcentajeDescuento } from "@/domain";
+import { porcentajeDescuento, sufijoDePrecio } from "@/domain";
 
 const t = textos.vitrina;
 
@@ -141,6 +141,7 @@ export function TarjetaDeVitrina({
         <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 tabular-nums">
           <span className={`font-logo font-bold leading-none ${mercado ? "text-base md:text-lg" : "text-2xl"}`}>
             {p.precioMinimo === p.precioMaximo ? formatearDolares(p.precioMinimo) : t.desde(formatearDolares(p.precioMinimo))}
+            {p.unidad && <span className="ml-1 text-sm font-medium text-texto-2">{sufijoDePrecio(p.unidad, textos.productos.form.unidadDeVenta).trim()}</span>}
           </span>
           {descuento > 0 && p.precioAnterior && (
             <span className="text-sm text-texto-2 line-through">

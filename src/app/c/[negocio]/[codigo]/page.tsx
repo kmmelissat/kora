@@ -16,8 +16,8 @@ import { Plegable } from "@/features/catalog/ui/Plegable";
 import { Resenas } from "@/features/catalog/ui/Resenas";
 import { mensajePedirProducto } from "@/features/catalog/enlaces";
 import { negocioPublico, productoPublico, productosPublicos } from "@/features/catalog/publico";
-import { obtenerOpcionesDeCompra, obtenerResenas } from "@/features/catalog/repositorio";
-import { nombreBase } from "@/domain";
+import { obtenerOpcionesDeCompra, obtenerResenas, unidadesPublicas } from "@/features/catalog/repositorio";
+import { nombreBase, sufijoDePrecio } from "@/domain";
 import { armarFichaPublica } from "@/features/catalog/fichaPublica";
 import { formatearDolares, formatearPromedio } from "@/lib/formato";
 import { JsonLdProducto } from "@/features/catalog/ui/JsonLdProducto";
@@ -100,12 +100,14 @@ async function Producto({
   if (!negocio || !p) notFound();
 
   // Todo lo que la tienda tiene a la vista: de ahí salen las variantes de este producto y los que se le parecen.
-  const [todos, promociones, opcionesDeCompra, resenas] = await Promise.all([
+  const [todos, promociones, opcionesDeCompra, resenas, unidades] = await Promise.all([
     productosPublicos(slug),
     promocionesDeVitrina(supabase, slug),
     obtenerOpcionesDeCompra(supabase, slug),
     obtenerResenas(supabase, slug, p.codigo),
+    unidadesPublicas(supabase, slug),
   ]);
+  const sufijoPrecio = sufijoDePrecio(unidades.get(p.codigo), textos.productos.form.unidadDeVenta);
   const f = armarFichaPublica(p, todos, new Date());
   // Las promociones que tocan a este producto (o a cualquiera de sus variantes), con el nombre de lo que cubren
   const codigosDeEstaPagina = new Set(f.variantes.map((v) => v.codigo));
@@ -172,6 +174,7 @@ async function Producto({
                 permiteComprar={negocio.permiteComprar}
                 permiteApartar={negocio.permiteApartar}
                 umbralPocoStock={negocio.umbralPocoStock}
+                sufijoPrecio={sufijoPrecio}
                 contacto={{ tienda: negocio.nombre, producto: base, whatsapp: negocio.whatsapp, instagram: negocio.usuarioInstagram, facebook: negocio.usuarioFacebook, tiktok: negocio.usuarioTiktok }}
               />
               {(() => {
@@ -194,7 +197,7 @@ async function Producto({
                   negocio.nombre,
                   p.nombre,
                   p.codigo,
-                  formatearDolares(p.precio),
+                  `${formatearDolares(p.precio)}${sufijoPrecio}`,
                 )}
               />
               </div>

@@ -452,7 +452,7 @@ export function ListaProductos({
                           <Icon nombre="flecha" className={`size-4 transition-transform duration-150 ${abierto ? "rotate-180" : ""}`} />
                         </button>
                       ) : (
-                        <p className="text-sm text-texto-2">#{p.codigo}</p>
+                        <p className="truncate text-sm text-texto-2">#{p.codigo}{p.sku ? ` · ${p.sku}` : ""}</p>
                       )}
                       {(p.categoria || p.marca) && (
                         <p className="truncate text-xs text-texto-2">{[p.categoria, p.marca].filter(Boolean).join(" · ")}</p>
@@ -483,7 +483,7 @@ export function ListaProductos({
                               <Link href={`/productos/${p.codigo}?variante=${m.codigo}`} className="block truncate text-sm font-medium after:absolute after:inset-0">
                                 {m.variante}
                               </Link>
-                              <p className="text-xs text-texto-2">#{m.codigo}</p>
+                              <p className="truncate text-xs text-texto-2">#{m.codigo}{m.sku ? ` · ${m.sku}` : ""}</p>
                             </div>
                             <p className="hidden text-right text-sm tabular-nums xl:order-4 xl:block">{m.vendidas}</p>
                             <p className="text-sm font-semibold tabular-nums md:order-5 md:text-right">{formatearDolares(m.precio)}</p>

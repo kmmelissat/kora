@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { aCentavos, type Centavos, type EstadoPedido } from "@/domain";
+import { aCentavos, type Centavos, type EstadoPedido, type UnidadDeVenta, unidadGuardable } from "@/domain";
 import { leerZonas, type ZonasEntrega } from "@/lib/departamentos";
 import type { Database } from "@/lib/supabase/database.types";
 import type { TipoMetodo } from "@/features/payments/mensajeCobro";
@@ -132,6 +132,33 @@ export async function listarProductosPublicos(supabase: Cliente, slug: string): 
   const { data, error } = await supabase.rpc("vitrina_productos", { p_slug: slug });
   if (error) throw error;
   return data.map(aProductoPublico);
+}
+
+/** Los códigos de los productos que la tienda destacó. Sin el SQL de «destacar», ninguno: la tienda se ve igual que siempre. */
+export async function codigosDestacados(supabase: Cliente, slug: string): Promise<Set<number>> {
+  try {
+    const { data, error } = await supabase.rpc("vitrina_destacados", { p_slug: slug });
+    if (error || !data) return new Set();
+    return new Set(data.map((f) => f.codigo));
+  } catch {
+    return new Set();
+  }
+}
+
+/** La unidad en que se vende cada producto que no se vende «por unidad». Sin el SQL de unidades, ninguno: los precios se ven igual que siempre. */
+export async function unidadesPublicas(supabase: Cliente, slug: string): Promise<Map<number, UnidadDeVenta>> {
+  const mapa = new Map<number, UnidadDeVenta>();
+  try {
+    const { data, error } = await supabase.rpc("vitrina_unidades", { p_slug: slug });
+    if (error || !data) return mapa;
+    for (const f of data) {
+      const u = unidadGuardable(f.unidad);
+      if (u) mapa.set(f.codigo, u);
+    }
+  } catch {
+    // sin la función, nada cambia
+  }
+  return mapa;
 }
 
 export async function obtenerProductoPublico(

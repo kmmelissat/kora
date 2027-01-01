@@ -9,7 +9,7 @@ import { textos } from "@/lib/textos";
 import { leerFilas, validarFilas, type ErrorGrupo } from "../edicionGrupo";
 import { leerInfoExtra, tieneInfoExtra } from "../infoExtra";
 import { leerFichaVenta, tieneFichaVenta } from "../fichaVenta";
-import { guardarFichaVenta } from "../repositorioFichaVenta";
+import { guardarCodigosDeVariante, guardarFichaVenta, productoConCodigo } from "../repositorioFichaVenta";
 import { leerFichaTienda, tieneFichaTienda } from "../fichaTienda";
 import { guardarFichaTienda, obtenerFichaTienda } from "../repositorioFichaTienda";
 import { categoriaNoExiste, fotosValidas, leerCostos, valoresDe } from "../leerFormulario";
@@ -29,6 +29,7 @@ import {
 import { nombresDeOpciones } from "../variantes";
 import { fotosDeVariante, fotosSueltas } from "../fotosVariantes";
 import type { EstadoNuevo } from "./nuevo";
+import { MAX_ETIQUETA_VARIANTE } from "../limites";
 
 const t = textos.productos.form;
 const te = textos.productos.editar;
@@ -37,6 +38,8 @@ function textoDeError(e: ErrorGrupo): string {
   if (e.tipo === "comprometidas") return te.grupo.errorComprometidas(e.etiqueta, e.minimo);
   if (e.tipo === "precio") return te.grupo.errorPrecio;
   if (e.tipo === "pocas") return te.grupo.errorPocas;
+  if (e.tipo === "larga") return t.errorVariantes.larga(e.etiqueta, MAX_ETIQUETA_VARIANTE);
+  if (e.tipo === "barrasRepetidas") return t.errorVariantes.barrasRepetidas(e.etiqueta);
   if (e.tipo === "cantidad") return te.grupo.errorCantidad;
   return t.errorVariantes[e.tipo];
 }
@@ -74,6 +77,13 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
   // Solo se editan variantes de este grupo
   if (filas.some((f) => f.id && !miembros.some((m) => m.id === f.id))) return general;
 
+  // El código de barras de cada variante no puede estar en otro producto del negocio (sí en ella misma)
+  for (const f of filas) {
+    if (!f.barras) continue;
+    const usa = await productoConCodigo(supabase, negocio.id, f.barras, f.id ?? undefined);
+    if (usa) return { errores: { variantes: t.barras.repetido(usa) }, valores };
+  }
+
   // Las que se sacaron de la tabla se borran, salvo que ya tengan apartados o ventas
   const quitadas = miembros.filter((m) => !filas.some((f) => f.id === m.id));
   const conPedidos = quitadas.find((m) => m.apartadas + m.vendidas > 0);
@@ -103,7 +113,8 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
       (await guardarVariante(supabase, id, { grupo, variante: f.etiqueta, nombre: nombreCompleto })) &&
       (await guardarFotos(supabase, id, fotosDe(f.fotos))) &&
       (f.cantidad === antes.cantidad || (await ajustarExistencia(supabase, id, f.cantidad)) === "ok") &&
-      (await reemplazarCostos(supabase, negocio.id, id, costosDe(f.compra)));
+      (await reemplazarCostos(supabase, negocio.id, id, costosDe(f.compra))) &&
+      (await guardarCodigosDeVariante(supabase, id, { sku: f.sku, barras: f.barras }, false));
     if (!ok) return general;
   }
 
@@ -126,6 +137,7 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
         info,
       });
       if ("error" in creado) return general;
+      await guardarCodigosDeVariante(supabase, creado.id, { sku: f.sku, barras: f.barras }, true);
     }
   }
 
@@ -141,8 +153,8 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
   const todas = (await listarGrupo(supabase, negocio.id, grupo, false)).map((m) => m.id);
   if (opciones.length) await guardarOpcionesVariante(supabase, todas, opciones);
   if (!(await guardarInfoExtra(supabase, { todas, esta: null }, info)) && tieneInfoExtra(info)) return general;
-  // El IVA es de todas las variantes; el código propio y el de barras no se piden aquí
-  const venta = leerFichaVenta({ incluye_iva: valores.incluye_iva ?? "" });
+  // El IVA y la unidad de venta son de todas las variantes; el código propio y el de barras van en cada fila de la tabla
+  const venta = leerFichaVenta({ incluye_iva: valores.incluye_iva ?? "", unidad: valores.unidad ?? "" });
   if (!(await guardarFichaVenta(supabase, { todas, esta: null }, venta)) && tieneFichaVenta(venta)) return general;
   // Lo de la tienda es de todas: mostrar u ocultar y el texto de Google
   const tienda = leerFichaTienda(valores);

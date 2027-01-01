@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { escalaEntera, escalaQueLlena, limitarDesplazo, recortarArchivo } from "@/lib/recorteFoto";
 import { textos } from "@/lib/textos";
 import { BotonKora } from "./BotonesKora";
+import { Segmentado } from "./Segmentado";
 
 const t = textos.productos.fotos.recorte;
 const ZOOM_MAXIMO = 4;
@@ -61,6 +62,9 @@ export function RecortarFoto({
   const base = listo ? escalaQueLlena(medidas.w, medidas.h, L) : 1;
   const zMin = listo ? escalaEntera(medidas.w, medidas.h, L) / base : 1;
   const s = base * vista.z;
+  // Qué forma de encuadre está puesta (ninguna si se movió o se acercó a mano): así «Llenar» se ve marcado desde el principio
+  const centrada = Math.abs(vista.nx) < 0.005 && Math.abs(vista.ny) < 0.005;
+  const encuadre: "llenar" | "entera" = centrada && Math.abs(vista.z - 1) < 0.005 ? "llenar" : centrada && Math.abs(vista.z - zMin) < 0.005 ? "entera" : ("" as "llenar");
 
   /** Aplica un encuadre sin dejar huecos (salvo que la foto sea más chica que el cuadrado, que entonces va centrada). */
   function aplicar(z: number, nx: number, ny: number) {
@@ -201,12 +205,18 @@ export function RecortarFoto({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <BotonKora type="button" variante="secundario" onClick={() => aplicar(1, 0, 0)} disabled={!listo}>
-            {t.llenar}
-          </BotonKora>
-          <BotonKora type="button" variante="secundario" onClick={() => aplicar(zMin, 0, 0)} disabled={!listo}>
-            {t.entera}
-          </BotonKora>
+          {/* Con una foto cuadrada las dos formas son la misma: no se muestra nada que no cambie nada */}
+          {listo && zMin < 0.995 && (
+            <Segmentado
+              etiqueta={t.encuadre}
+              valor={encuadre}
+              opciones={[
+                { valor: "llenar", etiqueta: t.llenar },
+                { valor: "entera", etiqueta: t.entera },
+              ]}
+              alCambiar={(v) => (v === "llenar" ? aplicar(1, 0, 0) : aplicar(zMin, 0, 0))}
+            />
+          )}
           <label className="flex min-w-40 flex-1 items-center gap-2 text-sm text-texto-2">
             <span className="sr-only">{t.zoom}</span>
             <input

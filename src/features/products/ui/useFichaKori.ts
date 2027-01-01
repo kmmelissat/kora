@@ -72,12 +72,16 @@ export function useFichaKori({
   const [estadoKori, setEstadoKori] = useState<EstadoKori>("quieto");
   // Lo que Kora no pudo ver en la foto (la marca, la categoría, talla o material), para decirlo en vez de inventarlo
   const [noVisto, setNoVisto] = useState<("marca" | "categoria" | "detalles")[]>([]);
+  // Kora supuso los modelos (por la forma del aparato): se dice para que se revisen
+  const [modelosSupuestos, setModelosSupuestos] = useState(false);
   const [escribiendo, setEscribiendo] = useState<Set<CampoKori>>(new Set());
   const [, empezarLectura] = useTransition();
   // Al editar, la foto que ya tiene no se vuelve a leer: Kora solo mira las que se agregan
   const leida = useRef<string | null>(fotoInicial);
   // Las fotos que Kora puso en cada versión, para quitarlas si se deshace su propuesta
   const fotosPuestas = useRef<string[]>([]);
+  // La foto que Kori ofrece leer (todavía no se leyó)
+  const porLeer = useRef<{ ruta: string; todas: readonly string[] } | null>(null);
   const temporizadores = useRef<number[]>([]);
   useEffect(() => () => temporizadores.current.forEach(clearTimeout), []);
 
@@ -159,6 +163,7 @@ export function useFichaKori({
       extras.seo = true;
     }
     setExtrasKori(extras);
+    setModelosSupuestos(extras.variantes && visto.opciones.some((o) => o.sugerida));
 
     // Todo lo que Kora llenó se abre: así se ve de una vez qué hay que revisar
     const llenoMasInfo = Boolean(f.marca && (!marca.trim() || deKori.has("marca"))) || extras.detalles || extras.condicion || extras.estado;
@@ -167,9 +172,10 @@ export function useFichaKori({
     return extras.variantes && visto.opciones[0] ? { versiones: visto.opciones[0].valores } : null;
   }
 
-  // Apenas hay una foto nueva arranca solo: un solo gesto, sin botón de "analizar".
+  // La lectura no arranca sola: con una foto nueva, Kori ofrece llenar la ficha y la persona decide («Llenar con Kori»).
   function leerFoto(ruta: string, todas: readonly string[] = [ruta]) {
     leida.current = ruta;
+    porLeer.current = null;
     // Sin internet no hay a quién preguntarle: se dice, en vez de dejar a Kori "leyendo" para siempre
     if (!navigator.onLine) {
       setEstadoKori("sin_red");
@@ -200,8 +206,31 @@ export function useFichaKori({
   /** Solo lee la foto principal si es una foto nueva: reordenar o quitar fotos que ya estaban no vuelve a llenar la ficha. */
   function cambiarFotos(nuevas: string[], anteriores: readonly string[] = []) {
     setRutas(nuevas);
-    if (nuevas[0] && nuevas[0] !== leida.current && !anteriores.includes(nuevas[0])) leerFoto(nuevas[0], nuevas);
+    // Si se quitó la foto que Kori ya había visto u ofrecido, vuelve a ser "nueva": al ponerla otra vez, se ofrece otra vez
+    if (leida.current && !nuevas.includes(leida.current)) {
+      leida.current = null;
+      porLeer.current = null;
+      setEstadoKori((e) => (e === "ofrece" ? "quieto" : e));
+    }
+    // Mientras Kori espera el permiso, lleva siempre las fotos de ahora
+    if (porLeer.current && nuevas.length) porLeer.current = { ruta: nuevas[0], todas: nuevas };
+    if (nuevas[0] && nuevas[0] !== leida.current && !anteriores.includes(nuevas[0])) {
+      leida.current = nuevas[0];
+      porLeer.current = { ruta: nuevas[0], todas: nuevas };
+      // Si Kori está leyendo o ya propuso algo, no se le pisa ese aviso
+      setEstadoKori((e) => (e === "leyendo" || e === "listo" ? e : "ofrece"));
+    } else if (!nuevas.length) {
+      porLeer.current = null;
+      setEstadoKori((e) => (e === "ofrece" ? "quieto" : e));
+    }
   }
+
+  /** «Llenar con Kori»: lee la foto que está esperando, con todas las fotos de ahora para repartirlas entre versiones. */
+  function leerAhora() {
+    const p = porLeer.current;
+    if (p) leerFoto(p.ruta, p.todas);
+  }
+
 
   const editar = (campo: CampoKori) => (valor: string) => {
     setters[campo](valor);
@@ -234,6 +263,7 @@ export function useFichaKori({
       setEditor((ed) => ({ ...ed, opciones: estadoVacio().opciones }));
     }
     setExtrasKori(SIN_EXTRAS);
+    setModelosSupuestos(false);
     setEscribiendo(new Set());
     setNoVisto([]);
     setEstadoKori("quieto");
@@ -243,6 +273,7 @@ export function useFichaKori({
   function aceptarKori() {
     setDeKori(new Set());
     setExtrasKori(SIN_EXTRAS);
+    setModelosSupuestos(false);
     setNoVisto([]);
     setEstadoKori("quieto");
   }
@@ -268,11 +299,13 @@ export function useFichaKori({
     hayKori,
     brillo,
     cambiarFotos,
+    leerAhora,
     editar,
     deshacerKori,
     aceptarKori,
     cerrarCartel,
     noVisto,
+    modelosSupuestos,
     estaAbierto,
     alternar,
   };

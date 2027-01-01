@@ -8,6 +8,7 @@ import { MensajeError } from "@/components/ui/MensajeError";
 import { aDolares } from "@/domain/index";
 import { textos } from "@/lib/textos";
 import { agregarVariante, type EstadoVariante } from "../actions/variante";
+import { MAX_ETIQUETA_VARIANTE } from "../limites";
 
 const t = textos.productos.variantes;
 
@@ -19,9 +20,9 @@ export function AgregarVarianteForm({ codigo, precio, convierte }: { codigo: num
 
   return (
     <form action={accion} className="flex flex-col gap-4">
-      {convierte && <Field etiqueta={t.etiquetaActual} name="etiquetaActual" maxLength={40} required error={e.etiquetaActual} />}
+      {convierte && <Field etiqueta={t.etiquetaActual} name="etiquetaActual" maxLength={MAX_ETIQUETA_VARIANTE} required error={e.etiquetaActual} />}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field etiqueta={t.etiquetaNueva} name="etiqueta" maxLength={40} required error={e.etiqueta} />
+        <Field etiqueta={t.etiquetaNueva} name="etiqueta" maxLength={MAX_ETIQUETA_VARIANTE} required error={e.etiqueta} />
         <Field etiqueta={t.cantidadNueva} name="cantidad" inputMode="numeric" defaultValue="1" required error={e.cantidad} />
         <Field etiqueta={t.precioNueva} name="precio" inputMode="decimal" defaultValue={aDolares(precio)} required error={e.precio} />
         <Field etiqueta={t.costoNueva} name="costo" inputMode="decimal" error={e.costo} />

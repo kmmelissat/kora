@@ -38,6 +38,8 @@ export type ProductoMostrador = {
   /** La primera foto que es solo de esta variante (no la comparten sus hermanas); undefined si usa las del producto */
   fotoPropia: string | undefined;
   codigoBarras: string | null;
+  /** El código propio que el negocio le puso (SKU); null si no usa */
+  sku: string | null;
 };
 
 const anteriorSiRebaja = (anterior: number | null | undefined, precio: Centavos): Centavos | null => {
@@ -45,12 +47,26 @@ const anteriorSiRebaja = (anterior: number | null | undefined, precio: Centavos)
   return centavos !== null && centavos > precio ? centavos : null;
 };
 
+/**
+ * Los que la persona sacó de la caja («Vender en caja» apagado). Sin el SQL de esa columna, ninguno: la consulta falla y se ignora,
+ * así Vender sigue igual que siempre.
+ */
+async function idsFueraDeLaCaja(supabase: Cliente, negocioId: string): Promise<Set<string>> {
+  try {
+    const { data, error } = await supabase.from("producto").select("id").eq("negocio_id", negocioId).eq("vender_en_caja", false);
+    if (error || !data) return new Set();
+    return new Set(data.map((p) => p.id));
+  } catch {
+    return new Set();
+  }
+}
+
 /** Los productos que se pueden vender ahora, con su código de barras, su oferta y su promoción. */
 export async function productosDeMostrador(
   supabase: Cliente,
   negocioId: string,
 ): Promise<ProductoMostrador[]> {
-  const [productos, extra, promociones] = await Promise.all([
+  const [productos, extra, promociones, fueraDeLaCaja] = await Promise.all([
     listarProductos(supabase, negocioId, false, {
       desde: 0,
       cantidad: MAXIMO_PRODUCTOS,
@@ -61,6 +77,7 @@ export async function productosDeMostrador(
       .eq("negocio_id", negocioId)
       .or("codigo_barras.not.is.null,precio_anterior.not.is.null"),
     listarPromociones(supabase, negocioId),
+    idsFueraDeLaCaja(supabase, negocioId),
   ]);
   if (extra.error) throw extra.error;
   const porId = new Map(extra.data.map((b) => [b.id, b]));
@@ -68,7 +85,7 @@ export async function productosDeMostrador(
   const fotoPropiaDe = fotosPropias(productos);
 
   return productos
-    .filter((p) => p.disponibles > 0)
+    .filter((p) => p.disponibles > 0 && !fueraDeLaCaja.has(p.id))
     .map((p) => ({
       id: p.id,
       codigo: p.codigo,
@@ -82,6 +99,7 @@ export async function productosDeMostrador(
       foto: p.fotos[0],
       fotoPropia: fotoPropiaDe.get(p.id),
       codigoBarras: porId.get(p.id)?.codigo_barras ?? null,
+      sku: p.sku,
     }));
 }
 
@@ -117,6 +135,8 @@ export async function productoPorBarras(
 
   const p = await obtenerProducto(supabase, negocioId, data.codigo, false);
   if (!p) return null;
+  // Si lo sacó de la caja, escanearlo no lo vende
+  if ((await idsFueraDeLaCaja(supabase, negocioId)).has(p.id)) return null;
   return {
     id: p.id,
     codigo: p.codigo,
@@ -132,6 +152,7 @@ export async function productoPorBarras(
     // Va directo a la venta: no se muestra en la grilla
     fotoPropia: undefined,
     codigoBarras,
+    sku: p.sku,
   };
 }
 

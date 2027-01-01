@@ -10,7 +10,8 @@ import { leerInfoExtra } from "../infoExtra";
 import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
 import { leerFichaVenta } from "../fichaVenta";
-import { guardarFichaVentaAlCrear, productoConCodigo } from "../repositorioFichaVenta";
+import { guardarCodigosDeVariante, guardarFichaVentaAlCrear, productoConCodigo } from "../repositorioFichaVenta";
+import { opcionesCiertas } from "../opcionesDeFoto";
 import { MAX_SEO_DESCRIPCION, conMayuscula, leerFichaTienda, recortarEnPalabra, tieneFichaTienda, tituloDeGoogle } from "../fichaTienda";
 import { guardarFichaTienda } from "../repositorioFichaTienda";
 import { leerReceta, recetaDeOpcion } from "../receta";
@@ -25,17 +26,20 @@ import { negocioActual } from "@/lib/negocio";
 import { rastrearServidor } from "@/lib/analiticaServidor";
 import { conBusqueda, ruta } from "@/lib/ruta";
 import { textos } from "@/lib/textos";
+import { MAX_ETIQUETA_VARIANTE } from "../limites";
 
 const t = textos.productos.form;
 
 export type EstadoNuevo = {
-  errores?: Partial<Record<"nombre" | "precio" | "cantidad" | "variantes" | "variante" | "categoria" | "compra" | "envio" | "importacion" | "mano_obra" | "otro" | "codigo_barras" | "general", string>>;
+  errores?: Partial<Record<"nombre" | "precio" | "cantidad" | "variantes" | "variante" | "categoria" | "precio_anterior" | "compra" | "envio" | "importacion" | "mano_obra" | "otro" | "codigo_barras" | "general", string>>;
   valores?: Record<string, string>;
 };
 
 function textoErrorFilas(e: ErrorGrupo): string {
   if (e.tipo === "precio") return textos.productos.editar.grupo.errorPrecio;
   if (e.tipo === "cantidad" || e.tipo === "comprometidas") return t.errorVariantes.cantidad;
+  if (e.tipo === "larga") return t.errorVariantes.larga(e.etiqueta, MAX_ETIQUETA_VARIANTE);
+  if (e.tipo === "barrasRepetidas") return t.errorVariantes.barrasRepetidas(e.etiqueta);
   return t.errorVariantes[e.tipo];
 }
 
@@ -68,7 +72,8 @@ export async function nuevoProducto(
   else if (validadas?.ok && validadas.filas.length < 2) errores.variantes = t.errorVariantes.pocas;
 
   // El precio de antes es de un producto simple; con variantes no se pide
-  const { info } = leerInfoExtra(conVariantes ? { ...valores, precio_anterior: "" } : valores, precio);
+  const { info, errorPrecioAnterior } = leerInfoExtra(conVariantes ? { ...valores, precio_anterior: "" } : valores, precio);
+  if (errorPrecioAnterior) errores.precio_anterior = t.precioAntes.error;
 
   const cantidad = Number((valores.cantidad ?? "1").trim() || "1");
   if (!conVariantes && (!Number.isInteger(cantidad) || cantidad < 1)) errores.cantidad = t.errorCantidad;
@@ -82,6 +87,18 @@ export async function nuevoProducto(
   if (ficha.codigoBarras) {
     const usa = await productoConCodigo(supabase, negocio.id, ficha.codigoBarras);
     if (usa) errores.codigo_barras = t.barras.repetido(usa);
+  }
+
+  // Cada variante puede traer su código de barras: ninguno debe estar ya en uso en el negocio
+  if (validadas?.ok) {
+    for (const f of validadas.filas) {
+      if (!f.barras) continue;
+      const usa = await productoConCodigo(supabase, negocio.id, f.barras);
+      if (usa) {
+        errores.variantes = t.barras.repetido(usa);
+        break;
+      }
+    }
   }
 
   if (Object.keys(errores).length) return { errores, valores };
@@ -128,6 +145,7 @@ export async function nuevoProducto(
       if ("error" in r) break;
       creados.push(r.codigo);
       await guardarFichaVentaAlCrear(supabase, r.id, ficha);
+      await guardarCodigosDeVariante(supabase, r.id, { sku: f.sku, barras: f.barras }, true);
       await guardarFichaTienda(supabase, { todas: [r.id], seo: [r.id] }, tienda, false);
       const recetaOpcion = recetaBase ? recetaDeOpcion(recetaBase, valores.recetasExtras, f.etiqueta) : null;
       if (recetaOpcion) await guardarReceta(supabase, negocio.id, r.id, recetaOpcion);
@@ -174,7 +192,7 @@ export type FichaSugerida = {
   categoria: string | null;
   marca: string | null;
   /** Versiones que Kora ve en la foto, por ejemplo los colores de una misma funda */
-  opciones: { nombre: string; valores: string[] }[];
+  opciones: { nombre: string; valores: string[]; /** Lo supuso Kori (por ejemplo el modelo del celular): se avisa para revisarlo */ sugerida: boolean }[];
   /** Nuevo o usado, si se nota; null si no se sabe */
   condicion: "nuevo" | "usado" | null;
   /** Datos concretos que se ven o se leen (material, compatibilidad…) */
@@ -227,7 +245,8 @@ export async function sugerirFicha(
   const ia = proveedorIA();
   if (!ia) return { error: "sin_ia" };
   try {
-    const f = await ia.entenderFoto(urlFoto(ruta), "", await contextoDeLaTienda(supabase, negocio.id).catch(() => ""));
+    const contexto = await contextoDeLaTienda(supabase, negocio.id).catch(() => "");
+    const f = await ia.entenderFoto(urlFoto(ruta), "", contexto);
     // La talla o el tono que se ve va a los detalles, si no está ya ahí
     const detalles = f.detalles
       .map((d) => ({ nombre: d.nombre.trim().slice(0, 40), valor: d.valor.trim().slice(0, 80) }))
@@ -239,7 +258,7 @@ export async function sugerirFicha(
         descripcion: f.descripcion,
         categoria: f.categoria,
         marca: f.marca,
-        opciones: f.opciones.filter((o) => o.valores.length > 1).slice(0, 3),
+        opciones: opcionesCiertas(f.opciones, contexto),
         condicion: f.condicion,
         detalles: detalles.slice(0, 6),
         seoTitulo: tituloDeGoogle(f.seoTitulo, negocio.nombre),

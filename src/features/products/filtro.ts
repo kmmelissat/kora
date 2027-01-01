@@ -19,7 +19,7 @@ export type Orden = (typeof ORDENES)[number];
 export const esOrden = (s: string | undefined): s is Orden => ORDENES.includes(s as Orden);
 
 /**
- * Filtra por estado (o por poco stock), por texto (nombre, código, categoría o marca), por categoría y por lo que le
+ * Filtra por estado (o por poco stock), por texto (nombre, código, código propio, categoría o marca), por categoría y por lo que le
  * falta a la ficha. Un texto vacío, una categoría vacía o ninguna falta no filtran. "Sin costo" solo aplica a quien ve
  * los costos: para el resto no hay costo que faltar.
  */
@@ -42,7 +42,7 @@ export function filtrarProductos(
       if (!pocoStock(p, umbral)) return false;
     } else if (estado !== "todos" && p.estado !== estado) return false;
     if (!buscado) return true;
-    return [p.nombre, String(p.codigo), p.categoria ?? "", p.marca ?? ""].some((campo) =>
+    return [p.nombre, String(p.codigo), p.sku ?? "", p.categoria ?? "", p.marca ?? ""].some((campo) =>
       normalizarTexto(campo).includes(buscado),
     );
   });

@@ -1,14 +1,14 @@
 "use client";
 
-import { Check, Crop } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { estiloBotonKora } from "@/components/ui/BotonesKora";
+import { estiloBoton } from "@/components/ui/Button";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { RecortarFoto } from "@/components/ui/RecortarFoto";
 import { SelectorGaleria } from "@/components/ui/SelectorGaleria";
-import { urlFoto } from "@/lib/fotos";
+import { archivosSoltados, esArchivoDeFoto, urlFoto } from "@/lib/fotos";
 import { textos } from "@/lib/textos";
 import { MAXIMO_FOTOS } from "../limites";
 import { ErrorDeFoto, subirFotos } from "@/lib/subirFotos";
@@ -17,7 +17,6 @@ import { AbanicoFotos } from "./AbanicoFotos";
 import { RADIO_DENTRO, type RellenoDeTarjeta } from "@/components/ui/tarjeta";
 const t = textos.productos.fotos;
 const l = textos.productos.form.kori;
-const rc = textos.productos.fotos.recorte;
 
 /**
  * La zona para subir fotos: arrastrar y soltar, elegir de la galería o, en el celular, sacar la foto al momento.
@@ -35,7 +34,6 @@ export function ZonaFotos({
   dentroDe = "p-4 md:p-5",
   titulo,
   recortar = true,
-  onReemplazar,
 }: {
   negocioId: string;
   /** El título de la zona cuando todavía no hay fotos (por ejemplo, en Varias fotos) */
@@ -56,8 +54,6 @@ export function ZonaFotos({
   dentroDe?: RellenoDeTarjeta;
   /** Abre el recortador cuadrado con cada foto que se sube. Falso cuando son muchas de una vez (cada una se encuadra entera) */
   recortar?: boolean;
-  /** Se llama cuando una foto ya puesta se recorta y cambia de ruta, para que quien la usa (las variantes) la siga */
-  onReemplazar?: (de: string, a: string) => void;
 }) {
   const id = useId();
   const camara = useRef<HTMLInputElement>(null);
@@ -92,8 +88,11 @@ export function ZonaFotos({
   );
 
   async function subir(archivos: File[]) {
-    const imagenes = archivos.filter((a) => a.type.startsWith("image/")).slice(0, maximo - rutas.length);
-    if (!imagenes.length) return setError(t.maximo);
+    // Cada cosa que falla dice su propia razón: antes todo salía como «Máximo 8 fotos»
+    const libres = maximo - rutas.length;
+    if (libres <= 0) return setError(t.maximo);
+    const imagenes = archivos.filter(esArchivoDeFoto).slice(0, libres);
+    if (!imagenes.length) return setError(archivos.length ? t.noEsFoto : t.sinArchivo);
     setError("");
     let listas = imagenes;
     if (recortar) {
@@ -114,42 +113,19 @@ export function ZonaFotos({
     }
   }
 
-  /** Vuelve a encuadrar una foto que ya está puesta: la nueva ocupa su lugar y las variantes que la usaban la siguen */
-  async function recortarPuesta(ruta: string) {
-    setError("");
-    let archivo: File;
-    try {
-      const respuesta = await fetch(urlFoto(ruta));
-      if (!respuesta.ok) throw new Error("sin foto");
-      const blob = await respuesta.blob();
-      archivo = new File([blob], "foto.webp", { type: blob.type || "image/webp" });
-    } catch {
-      return setError(rc.errorLeer);
-    }
-    const recortada = await pedirRecorte(archivo, 1, 1);
-    if (!recortada) return;
-    setSubiendo(true);
-    try {
-      const [nueva] = await subirFotos([recortada], negocioId);
-      onReemplazar?.(ruta, nueva);
-      onCambio(rutas.map((x) => (x === ruta ? nueva : x)));
-    } catch (e) {
-      setError(e instanceof ErrorDeFoto ? e.message : t.errorSubir);
-    } finally {
-      setSubiendo(false);
-    }
-  }
-
   function elegidas(e: ChangeEvent<HTMLInputElement>) {
     const archivos = [...(e.target.files ?? [])];
     e.target.value = "";
     void subir(archivos);
   }
 
-  function soltadas(e: DragEvent) {
+  async function soltadas(e: DragEvent) {
     e.preventDefault();
     setEncima(false);
-    if (!subiendo && rutas.length < maximo) void subir([...e.dataTransfer.files]);
+    if (subiendo || rutas.length >= maximo) return;
+    const { archivos, noSePudo } = await archivosSoltados(e.dataTransfer);
+    if (noSePudo) return setError(t.noSePudoBajar);
+    void subir(archivos);
   }
 
   function mover(de: number, a: number) {
@@ -169,7 +145,7 @@ export function ZonaFotos({
   const huecoUtil = (hueco: number | null) => arrastrando !== null && hueco !== null && hueco !== arrastrando && hueco !== arrastrando + 1;
 
   const lleno = rutas.length >= maximo;
-  const boton = estiloBotonKora("secundario");
+  const boton = estiloBoton("secundario", "chico");
   // Vacía y a lo grande: el abanico de fotos con «Elegir fotos» como acción principal
   const abanico = !compacto && rutas.length === 0;
 
@@ -191,7 +167,7 @@ export function ZonaFotos({
             setEncima(false);
             setSobre(null);
           }}
-          onDrop={(e) => (arrastrando === null ? soltadas(e) : (e.preventDefault(), insertar(arrastrando, sobre ?? rutas.length)))}
+          onDrop={(e) => (arrastrando === null ? void soltadas(e) : (e.preventDefault(), insertar(arrastrando, sobre ?? rutas.length)))}
           className={`-m-2 rounded-tarjeta p-2 transition-colors ${encima ? "bg-primary/5 ring-2 ring-primary/30" : ""}`}
         >
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
@@ -230,7 +206,7 @@ export function ZonaFotos({
                       width={480}
                       height={480}
                       draggable={false}
-                      className="aspect-square w-full cursor-grab rounded-xl border border-linea object-cover active:cursor-grabbing"
+                      className="aspect-square w-full cursor-grab rounded-xl border border-linea bg-superficie-2 object-cover active:cursor-grabbing"
                     />
                     {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2.5 py-0.5 text-xs font-medium text-white">{l.principal}</span>}
                     {variante && (
@@ -247,18 +223,6 @@ export function ZonaFotos({
                       >
                         <Icon nombre="x" className="size-4" strokeWidth={2.5} />
                       </button>
-                      {recortar && (
-                        <button
-                          type="button"
-                          aria-label={rc.recortar(i + 1)}
-                          title={rc.recortar(i + 1)}
-                          disabled={subiendo}
-                          onClick={() => void recortarPuesta(ruta)}
-                          className="flex size-7 items-center justify-center rounded-lg border border-linea bg-superficie/95 text-texto shadow-xs hover:bg-superficie-2 disabled:opacity-50"
-                        >
-                          <Crop className="size-4" strokeWidth={2} />
-                        </button>
-                      )}
                     </div>
                     {rutas.length > 1 && (
                       <div className="absolute bottom-2 right-2 flex gap-0.5 transition-opacity md:opacity-0 md:focus-within:opacity-100 md:group-hover:opacity-100">
@@ -310,6 +274,7 @@ export function ZonaFotos({
           controlRef={galeria}
           yaPuestas={rutas}
           maximo={maximo - rutas.length}
+          recortar={recortar}
           onElegir={(elegidas) => onCambio([...rutas, ...elegidas])}
         />
         <input ref={camara} type="file" accept="image/*" capture="environment" hidden onChange={elegidas} aria-label={l.sacar} />
@@ -333,7 +298,7 @@ export function ZonaFotos({
           setEncima(true);
         }}
         onDragLeave={() => setEncima(false)}
-        onDrop={soltadas}
+        onDrop={(e) => void soltadas(e)}
         className={`group/zona relative flex flex-col items-center text-center transition-colors duration-150 ${
           abanico
             ? `rounded-xl gap-3 px-5 py-5 md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-x-7 md:gap-y-2 md:px-7 md:text-left ${encima ? "bg-primary/5 ring-2 ring-primary/40" : "bg-superficie-2"}`
@@ -378,9 +343,10 @@ export function ZonaFotos({
                 controlRef={galeria}
                 yaPuestas={rutas}
                 maximo={maximo - rutas.length}
+                recortar={recortar}
                 onElegir={(elegidas) => onCambio([...rutas, ...elegidas])}
               />
-              <button type="button" disabled={subiendo || lleno} onClick={() => galeria.current?.abrir()} className={estiloBotonKora("primario")}>
+              <button type="button" disabled={subiendo || lleno} onClick={() => galeria.current?.abrir()} className={estiloBoton("primario", "chico")}>
                 {l.elegir}
               </button>
             </>
@@ -390,6 +356,7 @@ export function ZonaFotos({
               etiqueta={l.elegir}
               yaPuestas={rutas}
               maximo={maximo - rutas.length}
+              recortar={recortar}
               onElegir={(elegidas) => onCambio([...rutas, ...elegidas])}
             />
           )}

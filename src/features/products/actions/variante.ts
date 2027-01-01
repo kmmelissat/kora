@@ -9,6 +9,7 @@ import { MAXIMO_VARIANTES } from "../variantes";
 import { nombreBase, nombreConVariante } from "@/domain";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
+import { MAX_ETIQUETA_VARIANTE } from "../limites";
 
 const t = textos.productos.variantes;
 const tf = textos.productos.form;
@@ -17,7 +18,7 @@ export type EstadoVariante = {
   errores?: Partial<Record<"etiquetaActual" | "etiqueta" | "cantidad" | "precio" | "costo" | "general", string>>;
 };
 
-const etiquetaValida = (e: string) => e.length >= 1 && e.length <= 40;
+const etiquetaValida = (e: string) => e.length >= 1 && e.length <= MAX_ETIQUETA_VARIANTE;
 
 /**
  * Suma una variante a un producto. Si el producto todavía no tiene variantes, lo convierte: queda como la

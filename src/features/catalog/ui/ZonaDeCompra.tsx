@@ -44,6 +44,7 @@ export function ZonaDeCompra({
   permiteApartar,
   umbralPocoStock,
   contacto,
+  sufijoPrecio = "",
 }: {
   slug: string;
   nombresOpciones: string[];
@@ -56,6 +57,8 @@ export function ZonaDeCompra({
   umbralPocoStock: number;
   /** Para el modo catálogo: a quién se le escribe y qué producto se nombra en el mensaje */
   contacto: { tienda: string; producto: string; whatsapp: string | null; instagram: string | null; facebook?: string | null; tiktok?: string | null };
+  /** Lo que va junto al precio cuando no se vende por unidad: « / libra» */
+  sufijoPrecio?: string;
 }) {
   const { avisar } = useToast();
   const router = useRouter();
@@ -120,7 +123,7 @@ export function ZonaDeCompra({
     contacto.tienda,
     [contacto.producto, ...(seleccionada?.partes ?? [])].join(" · "),
     elegida?.codigo ?? 0,
-    formatearDolares(precio),
+    `${formatearDolares(precio)}${sufijoPrecio}`,
   );
   const meInteresa = enlaceWhatsApp(contacto.whatsapp, mensaje) ?? enlaceInstagram(contacto.instagram) ?? enlaceFacebook(contacto.facebook ?? null) ?? enlaceTiktok(contacto.tiktok ?? null);
   // Tocar comprar sin haber elegido lleva a las opciones y marca las que faltan
@@ -148,7 +151,7 @@ export function ZonaDeCompra({
         {/* Lo primero que se mira: el precio grande, el de antes tachado, cuánto se ahorra y cuántos quedan */}
         <div className="flex flex-col items-start gap-2">
           <p className="font-logo text-4xl font-bold tabular-nums leading-none tracking-tight text-(--store-accent) md:text-[2.6rem]">
-            {!seleccionada && dims > 0 && Math.max(...precios) !== desde ? textos.vitrina.desde(formatearDolares(desde)) : formatearDolares(precio)}
+            {!seleccionada && dims > 0 && Math.max(...precios) !== desde ? textos.vitrina.desde(formatearDolares(desde)) : formatearDolares(precio)}{sufijoPrecio && <span className="ml-1.5 text-base font-medium text-texto-2">{sufijoPrecio.trim()}</span>}
           </p>
           {oferta && (
             <p className="flex flex-wrap items-center gap-2 text-sm">
@@ -302,7 +305,7 @@ export function ZonaDeCompra({
           <div className="pointer-events-auto flex items-center gap-2 rounded-[28px] border border-teal-oscuro/30 bg-crema p-2">
             <div className="ml-3 mr-auto hidden min-w-0 flex-col leading-tight sm:flex">
               <span className="truncate text-xs text-texto-2">{contacto.tienda}</span>
-              <span className="text-xl font-bold tabular-nums">{formatearDolares(precio)}</span>
+              <span className="text-xl font-bold tabular-nums">{formatearDolares(precio)}{sufijoPrecio}</span>
             </div>
             <a
               href={meInteresa}
@@ -330,7 +333,7 @@ export function ZonaDeCompra({
               <div className="ml-3 mr-auto flex min-w-0 flex-col leading-tight">
                 <span className="hidden truncate text-xs text-texto-2 sm:block">{seleccionada && seleccionada.disponibles <= umbralPocoStock ? textos.productos.quedan(seleccionada.disponibles) : ""}</span>
                 {oferta && <span className="text-xs tabular-nums text-texto-2 line-through sm:hidden">{formatearDolares(oferta.antes * (seleccionada ? unidades : 1))}</span>}
-                <span className="text-xl font-bold tabular-nums">{!seleccionada && dims > 0 && Math.max(...precios) !== desde ? textos.vitrina.desde(formatearDolares(desde)) : formatearDolares(precio * (seleccionada ? unidades : 1))}</span>
+                <span className="text-xl font-bold tabular-nums">{!seleccionada && dims > 0 && Math.max(...precios) !== desde ? textos.vitrina.desde(formatearDolares(desde)) : formatearDolares(precio * (seleccionada ? unidades : 1))}{sufijoPrecio}</span>
               </div>
               {permiteComprar && (
               <button

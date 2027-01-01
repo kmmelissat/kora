@@ -31,7 +31,7 @@ export const nombreCompleto = (p: ProductoMostrador) => nombreVisible(p.nombre, 
 
 /** ¿El producto coincide con lo escrito en la búsqueda (ya normalizado)? */
 export const coincide = (p: ProductoMostrador, q: string) =>
-  normalizar(`${p.nombre} ${p.variante ?? ""} ${p.codigo}`).includes(q);
+  normalizar(`${p.nombre} ${p.variante ?? ""} ${p.codigo} ${p.sku ?? ""}`).includes(q);
 
 /** La promoción vigente de un producto: la etiqueta corta ("2x1", "Pack") y con qué otros productos va, si va con otros. */
 export type PromocionMostrador = { etiqueta: string; detalle: string | null };

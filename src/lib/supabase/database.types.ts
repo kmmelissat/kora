@@ -1870,6 +1870,12 @@ export type Database = {
           visible_en_tienda?: boolean
           seo_titulo?: string | null
           seo_descripcion?: string | null
+          vender_en_caja?: boolean
+          destacado_en_tienda?: boolean
+          publicar_en?: string | null
+          etiquetas?: string[]
+          proveedor?: string | null
+          unidad?: string | null
         }
         Insert: {
           categoria?: string | null
@@ -1898,6 +1904,12 @@ export type Database = {
           visible_en_tienda?: boolean
           seo_titulo?: string | null
           seo_descripcion?: string | null
+          vender_en_caja?: boolean
+          destacado_en_tienda?: boolean
+          publicar_en?: string | null
+          etiquetas?: string[]
+          proveedor?: string | null
+          unidad?: string | null
         }
         Update: {
           categoria?: string | null
@@ -1926,6 +1938,12 @@ export type Database = {
           visible_en_tienda?: boolean
           seo_titulo?: string | null
           seo_descripcion?: string | null
+          vender_en_caja?: boolean
+          destacado_en_tienda?: boolean
+          publicar_en?: string | null
+          etiquetas?: string[]
+          proveedor?: string | null
+          unidad?: string | null
         }
         Relationships: [
           {
@@ -2045,6 +2063,9 @@ export type Database = {
       cambiar_promocion: { Args: { p_activa: boolean; p_negocio: string; p_promocion: string }; Returns: undefined }
       eliminar_promocion: { Args: { p_negocio: string; p_promocion: string }; Returns: undefined }
       sincronizar_ofertas: { Args: { p_negocio?: string }; Returns: number }
+      vitrina_unidades: { Args: { p_slug: string }; Returns: { codigo: number; unidad: string }[] }
+      publicar_programados: { Args: Record<PropertyKey, never>; Returns: number }
+      vitrina_destacados: { Args: { p_slug: string }; Returns: { codigo: number; grupo: string | null }[] }
       actualizar_ofertas: { Args: { p_negocio: string }; Returns: number }
       cancelar_oferta: { Args: { p_lote: string; p_negocio: string }; Returns: undefined }
       crear_oferta: {

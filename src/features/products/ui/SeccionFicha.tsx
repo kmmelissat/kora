@@ -36,6 +36,7 @@ export function SeccionFicha({
   abrir = false,
   children,
   className = "",
+  plana = false,
 }: {
   titulo: string;
   ayuda?: string;
@@ -48,6 +49,8 @@ export function SeccionFicha({
   abrir?: boolean;
   children: ReactNode;
   className?: string;
+  /** Sin tarjeta propia: es una parte de otra tarjeta (por ejemplo Precio y costo). El título baja a un nivel menor */
+  plana?: boolean;
 }) {
   const chica = useEnPantallaChica();
   const [manual, setManual] = useState<boolean | null>(null);
@@ -56,10 +59,17 @@ export function SeccionFicha({
 
   const encabezado = (
     <>
-      <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold leading-tight">
-        {titulo}
-        {kori && <ChipKori />}
-      </h2>
+      {plana ? (
+        <h3 className="flex flex-wrap items-center gap-2 text-base font-semibold leading-tight">
+          {titulo}
+          {kori && <ChipKori />}
+        </h3>
+      ) : (
+        <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold leading-tight">
+          {titulo}
+          {kori && <ChipKori />}
+        </h2>
+      )}
       {plegable && !abierta ? (
         <p className="mt-0.5 truncate text-sm text-texto-2">{resumen}</p>
       ) : (
@@ -68,8 +78,9 @@ export function SeccionFicha({
     </>
   );
 
+  const Contenedor = plana ? "div" : Card;
   return (
-    <Card className={`flex min-w-0 flex-col gap-4 ${className}`}>
+    <Contenedor className={`flex min-w-0 flex-col gap-4 ${className}`}>
       <div className="flex min-h-7 items-start justify-between gap-3">
         {plegable ? (
           <button
@@ -91,6 +102,6 @@ export function SeccionFicha({
       <div className={`min-w-0 flex-col gap-4 ${abierta ? "flex" : "hidden"}`}>
         {children}
       </div>
-    </Card>
+    </Contenedor>
   );
 }

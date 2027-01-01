@@ -20,10 +20,12 @@ import { negocioPublico, productosPublicos } from "@/features/catalog/publico";
 import {
   obtenerEstrellas,
   obtenerOpcionesDeCompra,
+  codigosDestacados,
+  unidadesPublicas,
   obtenerPerfil,
   obtenerResenas,
 } from "@/features/catalog/repositorio";
-import { agruparParaVitrina } from "@/features/catalog/agruparVitrina";
+import { agruparParaVitrina, ponerPrimeroLosDestacados, ponerUnidades } from "@/features/catalog/agruparVitrina";
 import { PromocionesDelProducto } from "@/features/catalog/ui/PromocionesDelProducto";
 import { anunciosDePromociones } from "@/features/promotions/descripcion";
 import { promocionesDeVitrina } from "@/features/promotions/repositorio";
@@ -81,7 +83,7 @@ async function Vitrina({ params }: Pick<PageProps<"/c/[negocio]">, "params">) {
   const negocio = await negocioPublico(slug);
   if (!negocio) notFound();
   // Las variantes de un mismo producto (talla, tono) se muestran en una sola tarjeta.
-  const [lista, opciones, estrellas, perfil, resenas, promociones] =
+  const [lista, opciones, estrellas, perfil, resenas, promociones, destacados, unidades] =
     await Promise.all([
       productosPublicos(slug),
       obtenerOpcionesDeCompra(supabase, slug),
@@ -90,8 +92,10 @@ async function Vitrina({ params }: Pick<PageProps<"/c/[negocio]">, "params">) {
       // Sin código son las reseñas de toda la tienda
       obtenerResenas(supabase, slug),
       promocionesDeVitrina(supabase, slug),
+      codigosDestacados(supabase, slug),
+      unidadesPublicas(supabase, slug),
     ]);
-  const productos = agruparParaVitrina(lista, estrellas);
+  const productos = ponerUnidades(ponerPrimeroLosDestacados(agruparParaVitrina(lista, estrellas), destacados), unidades);
   // Las promociones vigentes se anuncian arriba del catálogo y marcan las tarjetas de los productos que cubren
   const anuncios = anunciosDePromociones(promociones, lista);
   const enPromocion = [

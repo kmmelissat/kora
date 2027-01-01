@@ -141,19 +141,28 @@ export function Cantidad({
   error,
   name = "cantidad",
   etiqueta = t.cantidad,
+  etiquetaOculta = false,
 }: {
   valor: string;
   onCambio: (v: string) => void;
   error?: string;
   name?: string;
   etiqueta?: string;
+  /** La etiqueta solo la leen los lectores de pantalla: cuando el título de la sección ya dice lo mismo */
+  etiquetaOculta?: boolean;
 }) {
   const id = useId();
   const n = Number(valor);
   const cambiar = (delta: number) => onCambio(String(Math.max(1, (Number.isInteger(n) ? n : 1) + delta)));
   return (
     <div className="flex flex-col gap-1.5">
-      <Etiqueta htmlFor={id}>{etiqueta}</Etiqueta>
+      {etiquetaOculta ? (
+        <label htmlFor={id} className="sr-only">
+          {etiqueta}
+        </label>
+      ) : (
+        <Etiqueta htmlFor={id}>{etiqueta}</Etiqueta>
+      )}
       <div className={`${CAMPO_CONTENEDOR} h-[40px] overflow-hidden`}>
         <button
           type="button"

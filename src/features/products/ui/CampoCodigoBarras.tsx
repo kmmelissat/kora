@@ -24,14 +24,18 @@ export function CampoCodigoBarras({ inicial, error }: { inicial?: string; error?
           onChange={(e) => setCodigo(e.target.value)}
           placeholder={t.placeholder}
           aria-invalid={error ? true : undefined}
-          aria-describedby={`${id}-ayuda`}
+          aria-describedby={error ? `${id}-ayuda` : undefined}
+          title={t.ayuda}
           className={`${estiloCampo} min-w-0 flex-1`}
         />
         <EscanerCodigo onLeido={setCodigo} />
       </div>
-      <p id={`${id}-ayuda`} className={error ? "text-sm font-medium text-estado-error-texto" : "text-sm text-texto-2"}>
-        {error ?? t.ayuda}
-      </p>
+      {/* Sin texto de ayuda a la vista: el campo ya dice «Escríbelo o escanéalo», y la nota del lector va en el título del campo */}
+      {error && (
+        <p id={`${id}-ayuda`} className="text-sm font-medium text-estado-error-texto">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

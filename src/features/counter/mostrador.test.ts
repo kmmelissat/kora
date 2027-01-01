@@ -13,6 +13,7 @@ const producto = (p: Partial<ProductoMostrador> & Pick<ProductoMostrador, "id" |
   foto: undefined,
   fotoPropia: undefined,
   codigoBarras: null,
+  sku: null,
   ...p,
 });
 
