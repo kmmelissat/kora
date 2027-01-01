@@ -2,7 +2,7 @@
 
 import { mismaCategoria } from "@/features/categories/nombres";
 import Image from "next/image";
-import { useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
+import { useActionState, useId, useState, useTransition } from "react";
 import { costoUnitario, gananciaDeLote, leerDolares, lecturaDeGanancia, repartirCostosDeLote, type Cuenta, type MontosPorRubro, type Tarjeta } from "@/domain/index";
 import { BarraFormulario } from "@/components/ui/BarraFormulario";
 import { BotonKora, EnlaceKora } from "@/components/ui/BotonesKora";
@@ -94,7 +94,8 @@ export function LoteForm({
   const [categorias, setCategorias] = useState<Record<string, string>>({});
   const [visibleEnTienda, setVisibleEnTienda] = useState(true);
   const [leyendo, empezarLectura] = useTransition();
-  const intentadas = useRef(new Set<string>());
+  // Las fotos que Kori ya leyó o que la persona decidió llenar ella: a esas ya no se les ofrece leerlas
+  const [vistas, setVistas] = useState<Set<string>>(new Set());
 
   const precioComun = precio.trim() ? leerDolares(precio) : null;
   const unidadesDe = (texto: string | undefined) => Math.max(Math.floor(Number(texto || cantidadComun || 1)) || 1, 1);
@@ -157,11 +158,12 @@ export function LoteForm({
     });
   }
 
-  // Kori lee cada foto apenas se sube, de una en una para no pedirle diez fotos a la IA al mismo tiempo. Solo llena lo vacío.
-  useEffect(() => {
-    const pendientes = rutas.filter((r) => !intentadas.current.has(r) && !nombres[r]?.trim());
+  // Kori no lee sola: con fotos nuevas pregunta, y si la persona dice que sí lee una por una para no pedirle diez fotos a la IA al mismo tiempo. Solo llena lo vacío.
+  const pendientes = rutas.filter((r) => !vistas.has(r) && !nombres[r]?.trim());
+  const ofreciendo = pendientes.length > 0 && !leyendo;
+  function leerAhora() {
     if (!pendientes.length) return;
-    pendientes.forEach((r) => intentadas.current.add(r));
+    setVistas((v) => new Set([...v, ...pendientes]));
     empezarLectura(async () => {
       setCartelCerrado(false);
       setResultado({ tipo: "", campos: 0, productos: 0 });
@@ -199,7 +201,7 @@ export function LoteForm({
           if (armadas) {
             campos += armadas.filas.length;
             setVariantes((v) => (v[ruta] ? v : { ...v, [ruta]: armadas }));
-            if (ficha.opciones.some((o) => o.sugerida)) setSupuestas((s) => new Set(s).add(ruta));
+            if (ficha.opciones.some((o) => o.sugerida && armadas.nombres.includes(o.nombre.trim().slice(0, 30)))) setSupuestas((s) => new Set(s).add(ruta));
           }
           setPorKori((k) => ({ ...k, [ruta]: puso }));
         } else if (r.error === "sin_ia") {
@@ -211,11 +213,16 @@ export function LoteForm({
       setAviso(sinIA ? "" : fallaron && leidas ? t.algunasFallaron(fallaron) : "");
       setResultado({ tipo: sinIA ? "sin_ia" : leidas ? "listo" : "borrosa", campos, productos: leidas });
     });
-    // Solo cuando cambian las fotos: los nombres que se escriben después no deben volver a lanzar la lectura
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rutas]);
+  }
+  /** «Llenarlo yo»: esas fotos ya no se ofrecen */
+  const llenarYo = () => setVistas((v) => new Set([...v, ...pendientes]));
+  /** Si se quita una foto y se vuelve a poner, es nueva otra vez: se ofrece otra vez */
+  function cambiarFotos(nuevas: string[]) {
+    setRutas(nuevas);
+    setVistas((v) => new Set([...v].filter((r) => nuevas.includes(r))));
+  }
 
-  const quitar = (ruta: string) => setRutas((rs) => rs.filter((r) => r !== ruta));
+  const quitar = (ruta: string) => cambiarFotos(rutas.filter((r) => r !== ruta));
   // «Todo bien»: queda lo que puso Kori, sin marcas. «Quitar propuestas»: se vacía lo que puso y la persona no tocó.
   function darPorBuenas() {
     setSugeridos(new Set());
@@ -295,7 +302,7 @@ export function LoteForm({
       {rutas.length === 0 && (
         <>
           <Card className="flex flex-col gap-4">
-            <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={setRutas} maximo={MAXIMO_LOTE} conMiniaturas={false} titulo={t.zonaTitulo} recortar={false} />
+            <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotos} maximo={MAXIMO_LOTE} conMiniaturas={false} titulo={t.zonaTitulo} recortar={false} />
             <p className="text-center text-sm text-texto-2">{t.ayudaVacio(MAXIMO_LOTE)}</p>
           </Card>
           <GuiaDeLote />
@@ -306,16 +313,18 @@ export function LoteForm({
       {rutas.length > 0 && (
         <>
           {/* Kori trabajando: se ve qué foto va y, al terminar, cuánto llenó y cómo deshacerlo */}
-          {!cartelCerrado && (leyendo || resultado.tipo !== "") && (
+          {(ofreciendo || (!cartelCerrado && (leyendo || resultado.tipo !== ""))) && (
             <CartelKori
-              estado={leyendo ? "leyendo" : resultado.tipo === "listo" ? "listo" : resultado.tipo === "sin_ia" ? "sin_ia" : "borrosa"}
+              estado={ofreciendo ? "ofrece" : leyendo ? "leyendo" : resultado.tipo === "listo" ? "listo" : resultado.tipo === "sin_ia" ? "sin_ia" : "borrosa"}
               frases={[t.kori.mirando(lectura.hechas, lectura.total), t.kori.buscando]}
+              textoOferta={t.kori.ofrece(pendientes.length)}
+              onLeer={ofreciendo ? leerAhora : undefined}
               propuesta={
-                resultado.tipo === "listo"
+                !ofreciendo && resultado.tipo === "listo"
                   ? { campos: resultado.campos, resumen: t.kori.resumen(resultado.campos, resultado.productos), noVisto: null, onAceptar: darPorBuenas, onQuitar: quitarPropuestas }
                   : undefined
               }
-              onCerrar={resultado.tipo === "borrosa" ? () => setCartelCerrado(true) : undefined}
+              onCerrar={ofreciendo ? llenarYo : resultado.tipo === "borrosa" ? () => setCartelCerrado(true) : undefined}
             />
           )}
 
@@ -521,7 +530,7 @@ export function LoteForm({
             })}
             {rutas.length < MAXIMO_LOTE && (
               <li>
-                <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={setRutas} maximo={MAXIMO_LOTE} conMiniaturas={false} recortar={false} mosaico />
+                <ZonaFotos negocioId={negocioId} rutas={rutas} onCambio={cambiarFotos} maximo={MAXIMO_LOTE} conMiniaturas={false} recortar={false} mosaico />
               </li>
             )}
           </ul>

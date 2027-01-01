@@ -480,7 +480,7 @@ export const productos = {
       ayuda: "Son cuatro pasos y puedes dejarlos a medias: nada se crea hasta que tú lo confirmes.",
       pasos: [
         { titulo: "Sube las fotos", texto: "Una foto por producto. Si compraste tres cosas distintas, sube tres fotos." },
-        { titulo: "Kori les pone nombre", texto: "Lee cada foto y propone el nombre, la categoría y la descripción. Tú los revisas y los corriges." },
+        { titulo: "Kori les pone nombre", texto: "Si quieres, lee cada foto y propone el nombre, la categoría y la descripción. Tú los revisas y los corriges." },
         { titulo: "Pon el precio y las unidades", texto: "Una tarjeta por producto: su precio y sus unidades. Si quieres, también la descripción, la marca o tu código." },
         { titulo: "Cuéntanos cuánto pagaste", texto: "Es opcional. Kora reparte el costo entre los productos y te dice cuánto ganas si vendes todo." },
       ],
@@ -522,6 +522,7 @@ export const productos = {
       listo: "Todo listo para crear.",
     },
     kori: {
+      ofrece: (n: number) => (n === 1 ? "¿Quieres que Kori llene el producto con tu foto?" : `¿Quieres que Kori llene los ${n} productos con tus fotos?`),
       mirando: (hecha: number, total: number) => (total <= 1 ? "Mirando tu foto…" : `Mirando la foto ${Math.min(hecha + 1, total)} de ${total}…`),
       buscando: "Buscando nombre, categoría y descripción…",
       resumen: (campos: number, productos: number) =>

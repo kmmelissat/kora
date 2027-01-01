@@ -2,6 +2,24 @@ import { describe, expect, it } from "vitest";
 import { etiquetaLarga, leerVariantesDeLote, variantesDeOpciones } from "./variantesDeLote";
 
 describe("variantesDeOpciones", () => {
+  it("si el cruce se pasa del tope por una opción supuesta, arma solo con la que se ve", () => {
+    const v = variantesDeOpciones([
+      { nombre: "Diseño", valores: ["A", "B", "C", "D", "E", "F"] },
+      { nombre: "Modelo", valores: ["1", "2", "3", "4", "5", "6"], sugerida: true },
+    ]);
+    expect(v?.nombres).toEqual(["Diseño"]);
+    expect(v?.filas).toHaveLength(6);
+  });
+
+  it("si la opción que se pasa del tope no es supuesta, no arma la tabla", () => {
+    expect(
+      variantesDeOpciones([
+        { nombre: "Diseño", valores: ["A", "B", "C", "D", "E", "F"] },
+        { nombre: "Modelo", valores: ["1", "2", "3", "4", "5", "6"] },
+      ]),
+    ).toBeNull();
+  });
+
   it("cruza las opciones y deja cada fila vacía", () => {
     const v = variantesDeOpciones([
       { nombre: "Modelo", valores: ["iPhone 13"] },

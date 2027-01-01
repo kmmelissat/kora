@@ -11,10 +11,14 @@ export type FilaDeLote = { etiqueta: string; precio: string; cantidad: string; c
 /** Las opciones del cruce («Modelo», «Lunares») y las combinaciones que salen de ellas. */
 export type VariantesDeLote = { nombres: string[]; filas: FilaDeLote[] };
 
-/** Las filas que salen de cruzar las opciones que Kori vio; null si no llegan a dos variantes o son demasiadas para una tabla. */
-export function variantesDeOpciones(opciones: readonly { nombre: string; valores: string[] }[]): VariantesDeLote | null {
+/**
+ * Las filas que salen de cruzar las opciones que Kori vio; null si no llegan a dos variantes o son demasiadas para una tabla.
+ * Si el cruce se pasa del tope por una opción que Kori solo supuso (el modelo del teléfono), se arma sin ella: lo que se ve en la foto va primero.
+ */
+export function variantesDeOpciones(opciones: readonly { nombre: string; valores: string[]; sugerida?: boolean }[]): VariantesDeLote | null {
   const conValores = opciones.filter((o) => o.valores.some((v) => v.trim()));
   const etiquetas = combinarOpciones(conValores.map((o) => o.valores));
+  if (etiquetas.length > MAXIMO_VARIANTES && conValores.some((o) => o.sugerida)) return variantesDeOpciones(conValores.filter((o) => !o.sugerida));
   if (etiquetas.length < 2 || etiquetas.length > MAXIMO_VARIANTES) return null;
   return {
     nombres: conValores.map((o) => o.nombre.trim().slice(0, 30)),

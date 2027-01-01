@@ -32,10 +32,13 @@ export function CartelKori({
   onCerrar,
   onLeer,
   frases,
+  textoOferta,
 }: {
   estado: EstadoKori;
   /** Las dos frases que se alternan mientras lee, si la pantalla quiere decir otra cosa (por ejemplo, cuál foto va) */
   frases?: readonly [string, string];
+  /** Lo que Kori pregunta antes de leer, si la pantalla quiere decir otra cosa (por ejemplo, cuántas fotos son) */
+  textoOferta?: string;
   propuesta?: PropuestaKori;
   /** Con una foto que Kori no pudo leer: volver a intentar con otra */
   onOtraFoto?: () => void;
@@ -53,7 +56,7 @@ export function CartelKori({
   if (estado === "quieto") return null;
   const hizo = estado === "listo" && propuesta && propuesta.campos > 0;
   const contenido = {
-    ofrece: { pose: "saludo", texto: l.ofrece },
+    ofrece: { pose: "saludo", texto: textoOferta ?? l.ofrece },
     leyendo: { pose: "corriendo", texto: frase === 0 ? (frases?.[0] ?? l.mirando) : (frases?.[1] ?? l.buscando) },
     listo: { pose: "saludo", texto: hizo ? l.veo : l.listo },
     borrosa: { pose: "senala", texto: l.borrosa },

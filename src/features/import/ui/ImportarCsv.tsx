@@ -261,7 +261,10 @@ export function ImportarCsv({ negocioId }: { negocioId: string }) {
     return (
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <ZonaCarga pendiente={pendiente} error={error} alElegir={elegidas} alLeer={leerArchivo} />
-        <Ayuda />
+        {/* En el celular la plantilla va primero (dice «si ya tienes tu lista, sáltate esto»); en escritorio queda a la derecha */}
+        <div className="max-lg:order-first">
+          <Ayuda />
+        </div>
       </div>
     );
   }
