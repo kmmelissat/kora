@@ -128,7 +128,7 @@ export function NuevoProductoForm({
   /** Valores con los que arranca el formulario: repetir un producto, o el producto que se edita */
   inicial?: Record<string, string>;
   /** Marcas, proveedores y etiquetas que ya usó, para completar mientras escribe */
-  sugerencias: { marcas: string[]; proveedores: string[]; etiquetas: string[] };
+  sugerencias: { marcas: string[]; categorias: string[]; proveedores: string[]; etiquetas: string[] };
   modo?: Modo;
   /** Qué hace el negocio: cambia cómo se llaman y cuáles son los costos */
   actividad?: Actividad;
@@ -506,6 +506,7 @@ export function NuevoProductoForm({
             <SelectorCategoria
             etiqueta={t.categoria}
             valor={categoria}
+            categorias={sugerencias.categorias}
             onCambio={editar("categoria")}
             error={e.categoria}
             kori={deKori.has("categoria")}

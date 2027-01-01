@@ -7,6 +7,8 @@ export type TarjetaVitrina = {
   codigo: number;
   nombre: string;
   categoria: string | null;
+  /** El lugar de su categoría en la tienda; ausente si no se sabe */
+  categoriaOrden?: number;
   fotos: string[];
   precioMinimo: number;
   precioMaximo: number;
@@ -56,6 +58,7 @@ export function agruparParaVitrina(
         codigo: p.codigo,
         nombre: nombreBase(p.nombre, p.variante),
         categoria: p.categoria,
+        categoriaOrden: p.categoriaOrden,
         fotos: p.fotos,
         precioMinimo: p.precio,
         precioMaximo: p.precio,

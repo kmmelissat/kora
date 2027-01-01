@@ -1,3 +1,4 @@
+import { resolverCategorias } from "@/features/categories/repositorio";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { listarPagos } from "@/features/orders/repositorio";
 import {
@@ -70,12 +71,13 @@ export function crearPuertoSupabase(supabase: SupabaseClient<Database>, negocio:
     },
 
     async crearProducto(p) {
+      const [categoriaId] = await resolverCategorias(supabase, negocio.id, [p.categoria]);
       const r = await crearProducto(supabase, negocio.id, {
         nombre: p.nombre,
         precio: p.precio,
         cantidad: p.cantidad,
         descripcion: p.descripcion ?? undefined,
-        categoria: p.categoria ?? undefined,
+        categoriaId,
         condicion: "nuevo",
         fotos: p.fotoRuta ? [p.fotoRuta] : [],
         costos: p.costo === null ? [] : [{ tipo: "compra", monto: p.costo }],
@@ -85,6 +87,7 @@ export function crearPuertoSupabase(supabase: SupabaseClient<Database>, negocio:
 
     async crearProductoConVariantes(p) {
       const grupo = crypto.randomUUID();
+      const [categoriaId] = await resolverCategorias(supabase, negocio.id, [p.categoria]);
       const productos: { id: string; codigo: number; etiqueta: string }[] = [];
       // Una por una, para que los códigos queden en el orden en que se dijeron
       for (const v of p.variantes) {
@@ -93,7 +96,7 @@ export function crearPuertoSupabase(supabase: SupabaseClient<Database>, negocio:
           precio: v.precio,
           cantidad: v.cantidad,
           descripcion: p.descripcion ?? undefined,
-          categoria: p.categoria ?? undefined,
+          categoriaId,
           condicion: "nuevo",
           fotos: p.fotoRuta ? [p.fotoRuta] : [],
           costos: p.costo === null ? [] : [{ tipo: "compra", monto: p.costo }],

@@ -1,5 +1,6 @@
 import { leerDolares, nombreConVariante, normalizarTexto, SEPARADOR_VARIANTE, type Centavos } from "@/domain";
 import { MAX_ESTADO, MAX_NOMBRE_DETALLE, MAX_VALOR_DETALLE, type Detalle } from "@/features/products/infoExtra";
+import { MAX_BARRAS, MAX_SKU } from "@/features/products/fichaVenta";
 import { MAXIMO_VARIANTES } from "@/features/products/variantes";
 
 export const CAMPOS = [
@@ -17,6 +18,8 @@ export const CAMPOS = [
   "material",
   "estado",
   "precioAnterior",
+  "sku",
+  "codigoBarras",
 ] as const;
 export type Campo = (typeof CAMPOS)[number];
 
@@ -30,7 +33,7 @@ const MAX_DESCRIPCION = 2000;
 const SINONIMOS: Record<Campo, string[]> = {
   nombre: ["nombre", "producto", "articulo", "item", "title", "name"],
   precio: ["precio", "precio de venta", "precio venta", "precio unitario", "pvp", "venta", "price"],
-  cantidad: ["cantidad", "stock", "existencia", "unidades", "inventario", "qty", "quantity"],
+  cantidad: ["cantidad", "stock", "stock actual", "stock disponible", "existencia", "existencias", "existencia actual", "disponible", "unidades", "inventario", "qty", "quantity"],
   costo: ["costo", "costo unitario", "costo de compra", "precio de compra", "compra", "cost"],
   descripcion: ["descripcion", "desc", "description", "nota", "notas"],
   condicion: ["condicion", "condition", "nuevo o usado"],
@@ -42,9 +45,14 @@ const SINONIMOS: Record<Campo, string[]> = {
   material: ["material", "tela", "fabric"],
   estado: ["como esta", "estado de conservacion", "desgaste"],
   precioAnterior: ["precio anterior", "precio de antes", "precio regular", "precio original", "antes"],
+  sku: ["sku", "codigo propio", "codigo", "codigo interno", "referencia", "ref"],
+  codigoBarras: ["codigo de barras", "codigo barras", "barras", "ean", "upc", "gtin", "barcode"],
 };
 
 const normalizar = (s: string) => normalizarTexto(s).trim();
+
+/** Columnas que se parecen a un campo pero no son: «Stock mínimo» no es la cantidad que hay. Solo cuentan si el encabezado no dice exactamente el campo. */
+const NO_ES: Partial<Record<Campo, RegExp>> = { cantidad: /minim|maxim|alerta|vendid/ };
 
 /** Propone a qué campo corresponde cada columna, por el nombre del encabezado. Nunca repite columna. */
 export function proponerMapeo(encabezados: string[]): Mapeo {
@@ -62,7 +70,7 @@ export function proponerMapeo(encabezados: string[]): Mapeo {
   }
   for (const campo of CAMPOS) {
     if (mapeo[campo] !== undefined) continue;
-    const indice = normales.findIndex((h, i) => libre(h, i) && SINONIMOS[campo].some((s) => h.includes(s)));
+    const indice = normales.findIndex((h, i) => libre(h, i) && !NO_ES[campo]?.test(h) && SINONIMOS[campo].some((s) => h.includes(s)));
     if (indice !== -1) {
       mapeo[campo] = indice;
       usadas.add(indice);
@@ -102,11 +110,26 @@ export type FilaImportable = {
   detalles: Detalle[];
   estadoDetalle: string | null;
   precioAnterior: Centavos | null;
+  /** El código propio del negocio y el de barras del empaque; sirven para encontrar el producto si ya existe */
+  sku?: string;
+  codigoBarras?: string;
   /** Rutas de fotos ya subidas al bucket; se agregan en la vista previa, no vienen del archivo. */
   fotos?: string[];
 };
 
-type ErrorFila = "nombre" | "precio" | "cantidad" | "costo" | "condicion" | "precioAnterior" | "variante" | "variantes" | "faltaVariante";
+export type ErrorFila =
+  | "nombre"
+  | "precio"
+  | "cantidad"
+  | "costo"
+  | "condicion"
+  | "precioAnterior"
+  | "variante"
+  | "variantes"
+  | "faltaVariante"
+  | "sku"
+  | "codigoBarras"
+  | "codigoRepetido";
 export type ResultadoFila =
   | { ok: true; fila: FilaImportable }
   | { ok: false; errores: ErrorFila[] };
@@ -144,6 +167,12 @@ export function validarFila(celdas: string[], mapeo: Mapeo): ResultadoFila {
     errores.push("precioAnterior");
   }
 
+  // Los códigos se limpian de espacios; si pasan del largo, no se recortan (un código cortado ya no es el mismo)
+  const sku = leer("sku");
+  if (sku.length > MAX_SKU) errores.push("sku");
+  const codigoBarras = leer("codigoBarras").replace(/\s+/g, "");
+  if (codigoBarras.length > MAX_BARRAS) errores.push("codigoBarras");
+
   if (errores.length) return { ok: false, errores };
 
   const usado = condicion === "usado";
@@ -174,6 +203,8 @@ export function validarFila(celdas: string[], mapeo: Mapeo): ResultadoFila {
       detalles,
       estadoDetalle: usado ? leer("estado").slice(0, MAX_ESTADO) || null : null,
       precioAnterior,
+      sku: sku || undefined,
+      codigoBarras: codigoBarras || undefined,
     },
   };
 }
@@ -185,6 +216,25 @@ export function etiquetaDe(fila: FilaImportable): string | null {
   const partes = [fila.talla, fila.color].filter((p): p is string => !!p);
   if (!partes.length) return null;
   return partes.join(SEPARADOR_VARIANTE).slice(0, MAX_ETIQUETA);
+}
+
+/**
+ * Las filas del final que no son productos: una nota, un total, «Todos los datos son de ejemplo». Tienen una sola
+ * celda con texto, así que nunca podrían traer nombre y precio a la vez. Solo se quitan las del final para que el número
+ * de cada fila siga siendo el de la hoja.
+ */
+export function quitarNotasFinales(filas: string[][], columnas: number): { filas: string[][]; notas: string[] } {
+  // En una lista de una o dos columnas, una fila con una sola celda sí puede ser un producto
+  if (columnas < 3) return { filas, notas: [] };
+  const llenas = (f: string[]) => f.filter((c) => c.trim()).length;
+  let fin = filas.length;
+  const notas: string[] = [];
+  while (fin > 1 && llenas(filas[fin - 1]) <= 1) {
+    const texto = filas[fin - 1].find((c) => c.trim())?.trim();
+    if (texto) notas.unshift(texto);
+    fin--;
+  }
+  return { filas: filas.slice(0, fin), notas };
 }
 
 /**
@@ -243,7 +293,22 @@ export function resolverVariantes(validadas: ResultadoFila[]): ResultadoFila[] {
       }
     }
   }
-  return out;
+  return marcarCodigosRepetidos(out);
+}
+
+/** Dos filas del archivo con el mismo código propio o el mismo código de barras: la primera vale, las demás son error. */
+export function marcarCodigosRepetidos(filas: ResultadoFila[]): ResultadoFila[] {
+  const vistos = new Set<string>();
+  return filas.map((r) => {
+    if (!r.ok) return r;
+    const claves = [
+      r.fila.sku ? `sku:${normalizar(r.fila.sku)}` : null,
+      r.fila.codigoBarras ? `barras:${r.fila.codigoBarras}` : null,
+    ].filter((c): c is string => c !== null);
+    if (claves.some((c) => vistos.has(c))) return { ok: false as const, errores: ["codigoRepetido" as const] };
+    claves.forEach((c) => vistos.add(c));
+    return r;
+  });
 }
 
 function opcionesDe(miembros: FilaImportable[]): string[] {
@@ -261,4 +326,36 @@ export function nombreParaGuardar(fila: FilaImportable): string {
   if (full.length <= MAX_NOMBRE) return full;
   const maxBase = MAX_NOMBRE - SEPARADOR_VARIANTE.length - fila.etiqueta.length;
   return nombreConVariante(fila.nombre.slice(0, Math.max(1, maxBase)), fila.etiqueta);
+}
+
+/** Un producto que el negocio ya tiene con código propio o de barras; el importador lo compara con las filas del archivo. */
+export type ProductoConCodigo = { id: string; sku: string | null; barras: string | null };
+export type Existentes = { porSku: Map<string, ProductoConCodigo>; porBarras: Map<string, ProductoConCodigo> };
+
+export function crearExistentes(productos: readonly ProductoConCodigo[]): Existentes {
+  const e: Existentes = { porSku: new Map(), porBarras: new Map() };
+  for (const p of productos) {
+    if (p.sku) e.porSku.set(normalizar(p.sku), p);
+    if (p.barras) e.porBarras.set(p.barras, p);
+  }
+  return e;
+}
+
+/** Qué pasa con una fila buena: se crea, actualiza el producto que ya existe (mismo código propio) o se deja fuera. */
+export type Destino =
+  | { tipo: "crear" }
+  | { tipo: "actualizar"; id: string }
+  | { tipo: "omitir"; motivo: "skuEnUso" | "barrasEnUso" };
+
+export function destinoDeFila(fila: FilaImportable, existentes: Existentes, actualizar: boolean): Destino {
+  const igualSku = fila.sku ? existentes.porSku.get(normalizar(fila.sku)) : undefined;
+  const dueñoDeBarras = fila.codigoBarras ? existentes.porBarras.get(fila.codigoBarras) : undefined;
+  if (igualSku) {
+    if (!actualizar) return { tipo: "omitir", motivo: "skuEnUso" };
+    // Su código de barras no puede ser el de otro producto
+    if (dueñoDeBarras && dueñoDeBarras.id !== igualSku.id) return { tipo: "omitir", motivo: "barrasEnUso" };
+    return { tipo: "actualizar", id: igualSku.id };
+  }
+  if (dueñoDeBarras) return { tipo: "omitir", motivo: "barrasEnUso" };
+  return { tipo: "crear" };
 }

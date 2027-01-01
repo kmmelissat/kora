@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type Dispatch, type SetStateAction } from "react";
-import { categoriaPorTexto } from "@/features/catalog/rubros";
+import { limpiarNombre } from "@/features/categories/nombres";
 import { asignarFotosAVersiones, sugerirFicha, type FichaSugerida } from "../actions/nuevo";
 import { estadoVacio, opcionNueva, repartirFotosPorValor, type EstadoEditor } from "../editorVariantes";
 import { leerDetalles, type Detalle } from "../infoExtra";
@@ -100,8 +100,8 @@ export function useFichaKori({
 
   // Kora no pisa lo que escribió la persona: solo llena campos vacíos o los que él mismo había llenado.
   function aplicar(visto: FichaSugerida) {
-    // Lo que Kora vio se pasa a la categoría del catálogo que más se parece; si no dice nada, queda vacío
-    const f = { ...visto, categoria: categoriaPorTexto(visto.categoria)?.nombre ?? null };
+    // Kora propone una de las categorías de la tienda o un nombre nuevo corto; si no dice nada, queda vacío
+    const f = { ...visto, categoria: limpiarNombre(visto.categoria) || null };
     setNoVisto([
       ...(f.marca ? [] : (["marca"] as const)),
       ...(f.categoria ? [] : (["categoria"] as const)),

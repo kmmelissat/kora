@@ -1,3 +1,4 @@
+import { listarCategorias } from "@/features/categories/repositorio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MenuNuevoProducto } from "@/features/products/ui/MenuNuevoProducto";
@@ -41,8 +42,9 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
   // La actividad (para los parados) no depende de la lista: se pide a la vez. Si falla, se reintenta al usarla.
   const actividad = negocio.puedeGestionar ? actividadDeProductos(supabase, negocio.id).catch(() => null) : undefined;
   const todos = await listarProductos(supabase, negocio.id, negocio.puedeGestionar);
-  // Las categorías salen de la misma lista: no hace falta otra consulta a la tabla de productos
-  const categorias = [...new Set(todos.flatMap((p) => (p.categoria ? [p.categoria] : [])))].sort((a, b) => a.localeCompare(b, "es"));
+  // Las del filtro son las del negocio que tienen productos, en el orden que la persona les dio
+  const enUso = new Set(todos.flatMap((p) => (p.categoria ? [p.categoria] : [])));
+  const categorias = (await listarCategorias(supabase, negocio.id)).map((c) => c.nombre).filter((n) => enUso.has(n));
   if (!todos.length) {
     return (
       <>
@@ -85,12 +87,17 @@ async function ListaProductos({ searchParams }: Pick<PageProps<"/productos">, "s
                   acciones={[
                     { etiqueta: textos.productos.form.varios.fotos, icono: "camara", href: "/productos/lote" },
                     { etiqueta: textos.productos.form.varios.importar, icono: "hoja", href: "/productos/importar" },
+                    { etiqueta: textos.categorias.entrada, icono: "categorias", href: "/productos/categorias" },
                     { etiqueta: textos.promociones.entrada, icono: "etiqueta", href: "/productos/promociones" },
                     ...(negocio.actividad === "compro_vendo" ? [] : [{ etiqueta: textos.productos.materiales.entrada, icono: "caja" as const, href: "/productos/materiales" as const }]),
                   ]}
                 />
               </div>
               <div className="hidden flex-wrap items-center gap-2 md:flex">
+                <EnlaceKora href="/productos/categorias">
+                  <Icon nombre="categorias" className="size-4" />
+                  {textos.categorias.entrada}
+                </EnlaceKora>
                 <EnlaceKora href="/productos/promociones">
                   <Icon nombre="etiqueta" className="size-4" />
                   {textos.promociones.entrada}

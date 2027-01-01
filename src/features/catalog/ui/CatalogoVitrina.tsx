@@ -47,17 +47,15 @@ export function CatalogoVitrina({
   const [modelo, setModelo] = useState<string | null>(null);
   const [rango, setRango] = useState<string | null>(null);
   const [orden, setOrden] = useState<Orden>("recientes");
-  const categorias = useMemo(
-    () =>
-      [
-        ...new Set(
-          productos
-            .map((p) => p.categoria?.trim())
-            .filter((c): c is string => !!c),
-        ),
-      ].sort(),
-    [productos],
-  );
+  // Las categorías salen en el orden que les dio la tienda; las que no traen orden, alfabéticas al final
+  const categorias = useMemo(() => {
+    const lugar = new Map<string, number>();
+    for (const p of productos) {
+      const c = p.categoria?.trim();
+      if (c) lugar.set(c, Math.min(lugar.get(c) ?? Infinity, p.categoriaOrden ?? Infinity));
+    }
+    return [...lugar.keys()].sort((a, b) => lugar.get(a)! - lugar.get(b)! || a.localeCompare(b, "es"));
+  }, [productos]);
   // Los modelos de celular que hay en la tienda, de los más nuevos a los más viejos: es lo primero que busca quien compra una funda
   const modelos = useMemo(() => {
     const vistos = new Map<string, string>();

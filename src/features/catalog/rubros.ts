@@ -224,15 +224,29 @@ const palabrasDe = (texto: string) => sinTildes(texto).split(/[^a-z0-9]+/).filte
  * nombre exacto, después por las palabras clave (gana la categoría con más puntos y, a igualdad, la primera de la lista).
  * Null si no dice nada: quien llama decide si deja el producto sin categoría o en "Otros".
  */
-export function categoriaPorTexto(texto: string | null | undefined): CategoriaDeCatalogo | null {
+export function categoriaPorTexto(
+  texto: string | null | undefined,
+  /** El rubro del negocio: se busca primero entre sus categorías (un «Accesorios» de tecnología no es de ropa) */
+  rubro?: RubroId | null,
+  /** Con rubro, no buscar en los demás si ahí no hay ninguna */
+  soloRubro = false,
+): CategoriaDeCatalogo | null {
   if (!texto?.trim()) return null;
   const exacta = categoriaDeNombre(texto);
   if (exacta) return exacta;
+  if (rubro) {
+    const delRubro = mejorPorClaves(texto, CATEGORIAS.filter((c) => c.rubro === rubro));
+    if (delRubro || soloRubro) return delRubro;
+  }
+  return mejorPorClaves(texto, CATEGORIAS);
+}
+
+function mejorPorClaves(texto: string, categorias: readonly CategoriaDeCatalogo[]): CategoriaDeCatalogo | null {
   const palabras = palabrasDe(texto);
   if (palabras.length === 0) return null;
   const completo = ` ${palabras.join(" ")} `;
   let mejor: { categoria: CategoriaDeCatalogo; puntos: number } | null = null;
-  for (const categoria of CATEGORIAS) {
+  for (const categoria of categorias) {
     let puntos = 0;
     for (const cruda of categoria.claves) {
       const fuerte = cruda.startsWith("!");

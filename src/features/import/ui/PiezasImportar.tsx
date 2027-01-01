@@ -1,42 +1,19 @@
 "use client";
 
+import { Table2 } from "lucide-react";
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { BotonKora, estiloBotonKora } from "@/components/ui/BotonesKora";
-import { estiloCard } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { MensajeError } from "@/components/ui/MensajeError";
+import { SeccionTarjeta } from "@/components/ui/SeccionTarjeta";
 import { textos } from "@/lib/textos";
-import { CAMPOS, MAXIMO_FILAS, type Campo } from "../mapeo";
+import { CAMPOS, type Campo } from "../mapeo";
+import { AbanicoHojas } from "./AbanicoHojas";
 
 const t = textos.productos.importar;
 const ACEPTA =
   ".csv,.tsv,.xlsx,.xlsm,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 export const REQUERIDOS: Campo[] = ["nombre", "precio"];
-
-export function Pasos({ actual }: { actual: 1 | 2 | 3 }) {
-  const pasos = [t.pasos.traer, t.pasos.columnas, t.pasos.revisar] as const;
-  return (
-    <ol className="flex flex-wrap gap-2">
-      {pasos.map((p, i) => {
-        const n = (i + 1) as 1 | 2 | 3;
-        const hecho = n < actual;
-        const ahora = n === actual;
-        return (
-          <li
-            key={p}
-            aria-current={ahora ? "step" : undefined}
-            className={`flex items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm font-medium ${ahora ? "border-primary bg-superficie" : "border-linea bg-superficie text-texto-2"}`}
-          >
-            <span className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${hecho ? "bg-estado-ok-fondo text-estado-ok-texto  " : ahora ? "bg-primary text-primary-foreground" : "bg-superficie-2"}`}>
-              {hecho ? <Icon nombre="check" className="size-3.5" strokeWidth={2.5} /> : n}
-            </span>
-            {p}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 export function ZonaCarga({
   pendiente,
@@ -61,7 +38,7 @@ export function ZonaCarga({
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <SeccionTarjeta titulo={t.paso2.titulo} ayuda={t.paso2.ayuda}>
       <div
         role="region"
         aria-labelledby={`${id}-t`}
@@ -73,16 +50,13 @@ export function ZonaCarga({
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setEncima(false);
         }}
         onDrop={soltadas}
-        className={`relative flex flex-1 flex-col items-center justify-center gap-5 rounded-tarjeta border border-dashed px-5 py-10 text-center transition-colors duration-150 lg:min-h-96 ${encima ? "border-primary bg-estado-accion-fondo dark:bg-noche-4" : "border-linea bg-superficie"}`}
+        className={`group/zona flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-5 py-10 text-center transition-colors duration-150 ${encima ? "border-primary bg-estado-accion-fondo" : "border-linea bg-superficie-2 dark:bg-noche-3"}`}
       >
-        <span className="absolute right-4 top-4 hidden rounded-full bg-superficie-2 px-2.5 py-0.5 text-xs font-medium text-texto-2 dark:bg-noche-4 sm:block">
-          {t.hasta(MAXIMO_FILAS)}
-        </span>
-        <span className={`flex size-14 items-center justify-center rounded-full bg-estado-neutro-fondo text-estado-neutro-texto   transition-transform duration-150 ${encima ? "scale-110" : ""}`}>
-          <Icon nombre="subir" className="size-7" />
-        </span>
+        <div className={`transition-transform duration-150 ${encima ? "scale-105" : ""}`}>
+          <AbanicoHojas />
+        </div>
         <div className="flex flex-col gap-1">
-          <p id={`${id}-t`} className="text-lg font-semibold leading-snug">
+          <p id={`${id}-t`} className="text-base font-semibold leading-snug">
             {t.zonaTitulo}
           </p>
           <p className="max-w-sm text-sm text-texto-2">{t.zonaTexto}</p>
@@ -92,37 +66,53 @@ export function ZonaCarga({
         </BotonKora>
         <input ref={input} type="file" accept={ACEPTA} hidden onChange={alElegir} aria-labelledby={`${id}-t`} />
       </div>
-
       <MensajeError>{error}</MensajeError>
-    </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium">{t.reconoceComo}</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {CAMPOS.map((c) => (
+            <li
+              key={c}
+              className={`rounded-full px-2.5 py-1 text-xs font-medium ${REQUERIDOS.includes(c) ? "bg-estado-accion-fondo text-estado-accion-texto" : "bg-superficie-2 text-texto-2 dark:bg-noche-3"}`}
+            >
+              {t.campos[c]}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SeccionTarjeta>
   );
 }
 
+/** La plantilla: quien ya tiene su lista la sube directo en «Sube tu archivo». */
 export function Ayuda() {
   const g = t.guiaVariantes;
-  const opcionales = CAMPOS.filter((c) => !REQUERIDOS.includes(c));
   return (
-    <aside className={estiloCard({ className: "flex flex-col gap-4" })}>
-      <div>
-        <h2 className="text-base font-semibold">{t.columnasTitulo}</h2>
-        <p className="mt-1 text-texto-2">{t.columnasAyuda}</p>
+    <SeccionTarjeta titulo={t.paso1.titulo} ayuda={t.paso1.ayuda}>
+      <div className="flex items-center gap-3 rounded-xl border border-linea p-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-estado-ok-fondo text-estado-ok-texto">
+          <Table2 className="size-5" strokeWidth={1.6} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium leading-tight">{t.paso1.archivo}</p>
+          <p className="text-xs text-texto-2">{t.paso1.detalle(CAMPOS.length)}</p>
+        </div>
+        <a href="/plantilla-productos.xlsx" download aria-label={t.plantilla} className={estiloBotonKora("primario")}>
+          <Icon nombre="descargar" className="size-4" />
+          {t.paso1.descargar}
+        </a>
       </div>
-      <ul className="flex flex-wrap gap-1.5">
-        {REQUERIDOS.map((c) => (
-          <li key={c} className="rounded-full px-3 py-1 text-sm font-medium bg-estado-aviso-fondo text-estado-aviso-texto  ">
-            {t.campos[c]}
+      <ol className="flex flex-col gap-2.5">
+        {t.paso1.pasos.map((p, i) => (
+          <li key={p} className="flex items-start gap-3 text-sm">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-superficie-2 text-xs font-semibold text-texto-2 dark:bg-noche-4">{i + 1}</span>
+            <span className="pt-0.5">{p}</span>
           </li>
         ))}
-        {opcionales.slice(0, 5).map((c) => (
-          <li key={c} className="rounded-full border border-linea bg-superficie px-3 py-1 text-sm font-medium">
-            {t.campos[c]}
-          </li>
-        ))}
-        <li className="px-1 py-1 text-sm font-medium text-texto-2">+{opcionales.length - 5}</li>
-      </ul>
-      <div className="rounded-xl bg-superficie-2 p-3 dark:bg-noche-3">
-        <p className="font-semibold">{g.titulo}</p>
-        <p className="mt-1 text-sm text-texto-2">{g.texto}</p>
+      </ol>
+      <details className="rounded-xl bg-superficie-2 p-3 dark:bg-noche-3">
+        <summary className="cursor-pointer font-semibold">{g.titulo}</summary>
+        <p className="mt-2 text-sm text-texto-2">{g.texto}</p>
         <div className="mt-3 overflow-hidden rounded-md border border-linea bg-superficie">
           <table className="w-full text-left text-sm">
             <thead className="bg-superficie-2">
@@ -147,7 +137,7 @@ export function Ayuda() {
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
       <details>
         <summary className="cursor-pointer text-sm font-medium">{t.ayudaTitulo}</summary>
         <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
@@ -159,9 +149,6 @@ export function Ayuda() {
           ))}
         </dl>
       </details>
-      <a href="/plantilla-productos.xlsx" download className={`${estiloBotonKora("secundario")} mt-auto self-start`}>
-        {t.plantilla}
-      </a>
-    </aside>
+    </SeccionTarjeta>
   );
 }

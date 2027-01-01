@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/nav/PageHeader";
 import { textos } from "@/lib/textos";
 import { ImportarCsv } from "@/features/import/ui/ImportarCsv";
 import { negocioActual } from "@/lib/negocio";
@@ -12,11 +11,7 @@ export default async function ImportarPage() {
   if (!negocio.puedeGestionar) notFound();
   return (
     <>
-      <PageHeader
-        titulo={textos.productos.importar.titulo}
-        descripcion={textos.productos.importar.descripcion}
-        volver={{ href: "/productos", etiqueta: textos.productos.volver }}
-      />
+      <h1 className="sr-only">{textos.productos.importar.titulo}</h1>
       <ImportarCsv negocioId={negocio.id} />
     </>
   );

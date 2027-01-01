@@ -1,5 +1,6 @@
 "use server";
 
+import { resolverCategorias } from "@/features/categories/repositorio";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { nombreConVariante } from "@/domain";
@@ -12,7 +13,7 @@ import { leerFichaVenta, tieneFichaVenta } from "../fichaVenta";
 import { guardarCodigosDeVariante, guardarFichaVenta, productoConCodigo } from "../repositorioFichaVenta";
 import { leerFichaTienda, tieneFichaTienda } from "../fichaTienda";
 import { guardarFichaTienda, obtenerFichaTienda } from "../repositorioFichaTienda";
-import { categoriaNoExiste, fotosValidas, leerCostos, valoresDe } from "../leerFormulario";
+import { fotosValidas, leerCostos, valoresDe } from "../leerFormulario";
 import {
   actualizarProducto,
   ajustarExistencia,
@@ -56,7 +57,6 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
 
   const nombre = texto("nombre");
   if (!nombre) errores.nombre = t.errorNombre;
-  if (categoriaNoExiste(texto("categoria"))) errores.categoria = t.categorias.errorNoExiste;
   // El precio de antes es de cada variante: en la edición de todas juntas no se toca
   const { info } = leerInfoExtra({ ...valores, precio_anterior: "" }, null);
   const { costos, errores: erroresCostos } = leerCostos({ ...valores, compra: "" });
@@ -89,9 +89,10 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
   const conPedidos = quitadas.find((m) => m.apartadas + m.vendidas > 0);
   if (conPedidos) return { errores: { variantes: te.grupo.errorQuitar(conPedidos.variante ?? conPedidos.nombre) }, valores };
 
+  const [categoriaId] = await resolverCategorias(supabase, negocio.id, [texto("categoria")]);
   const ficha = {
     descripcion: texto("descripcion") || null,
-    categoria: texto("categoria") || null,
+    categoria_id: categoriaId,
     marca: texto("marca") || null,
     condicion: texto("condicion") === "usado" ? ("usado" as const) : ("nuevo" as const),
   };
@@ -126,7 +127,7 @@ export async function editarGrupo(codigo: number, _anterior: EstadoNuevo, formDa
         precio: f.precio,
         cantidad: f.cantidad,
         descripcion: ficha.descripcion ?? undefined,
-        categoria: ficha.categoria ?? undefined,
+        categoriaId: ficha.categoria_id,
         marca: ficha.marca ?? undefined,
         condicion: ficha.condicion,
         fotos: fotosDe(f.fotos),

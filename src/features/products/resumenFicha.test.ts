@@ -9,6 +9,7 @@ const producto = (codigo: number, precio: number, u: { cantidad: number; apartad
   nombre: "Blusa",
   descripcion: null,
   categoria: null,
+  categoriaId: null,
   marca: null,
   sku: null,
   condicion: "nuevo",

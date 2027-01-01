@@ -64,7 +64,10 @@ export type ProductoPublico = {
   codigo: number;
   nombre: string;
   descripcion: string | null;
+  /** La categoría propia de la tienda; si no se sabe, la de Explorar */
   categoria: string | null;
+  /** El lugar de su categoría en la tienda, en el orden que le dio la persona; ausente si no se sabe */
+  categoriaOrden?: number;
   marca: string | null;
   condicion: string;
   fotos: string[];
@@ -128,10 +131,31 @@ const aProductoPublico = (f: FilaProducto): ProductoPublico => ({
   vendidas: f.vendidas ?? 0,
 });
 
+/**
+ * La categoría propia de cada producto de la tienda y su lugar en el orden. Sin el SQL de categorías propias, ninguna:
+ * la tienda sigue mostrando la categoría de Explorar como siempre.
+ */
+async function categoriasPublicas(supabase: Cliente, slug: string): Promise<Map<number, { nombre: string; orden: number }>> {
+  const mapa = new Map<number, { nombre: string; orden: number }>();
+  try {
+    const { data, error } = await supabase.rpc("vitrina_categorias", { p_slug: slug });
+    if (error || !data) return mapa;
+    for (const f of data) mapa.set(f.codigo, { nombre: f.categoria, orden: f.orden });
+  } catch {
+    // sin la función, nada cambia
+  }
+  return mapa;
+}
+
+const conSuCategoria = (p: ProductoPublico, propias: Map<number, { nombre: string; orden: number }>): ProductoPublico => {
+  const propia = propias.get(p.codigo);
+  return propia ? { ...p, categoria: propia.nombre, categoriaOrden: propia.orden } : p;
+};
+
 export async function listarProductosPublicos(supabase: Cliente, slug: string): Promise<ProductoPublico[]> {
-  const { data, error } = await supabase.rpc("vitrina_productos", { p_slug: slug });
+  const [{ data, error }, propias] = await Promise.all([supabase.rpc("vitrina_productos", { p_slug: slug }), categoriasPublicas(supabase, slug)]);
   if (error) throw error;
-  return data.map(aProductoPublico);
+  return data.map((f) => conSuCategoria(aProductoPublico(f), propias));
 }
 
 /** Los códigos de los productos que la tienda destacó. Sin el SQL de «destacar», ninguno: la tienda se ve igual que siempre. */
@@ -166,9 +190,9 @@ export async function obtenerProductoPublico(
   slug: string,
   codigo: number,
 ): Promise<ProductoPublico | null> {
-  const { data, error } = await supabase.rpc("vitrina_productos", { p_slug: slug, p_codigo: codigo });
+  const [{ data, error }, propias] = await Promise.all([supabase.rpc("vitrina_productos", { p_slug: slug, p_codigo: codigo }), categoriasPublicas(supabase, slug)]);
   if (error) throw error;
-  return data[0] ? aProductoPublico(data[0]) : null;
+  return data[0] ? conSuCategoria(aProductoPublico(data[0]), propias) : null;
 }
 
 /** Los productos a la vista de todas las tiendas, para el mapa del sitio: una sola llamada en vez de una por tienda. */

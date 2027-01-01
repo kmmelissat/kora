@@ -203,6 +203,44 @@ export type Database = {
           },
         ]
       }
+      categoria: {
+        Row: {
+          creado_en: string
+          explorar: string | null
+          id: string
+          negocio_id: string
+          nombre: string
+          orden: number
+          revisada: boolean
+        }
+        Insert: {
+          creado_en?: string
+          explorar?: string | null
+          id?: string
+          negocio_id: string
+          nombre: string
+          orden?: number
+          revisada?: boolean
+        }
+        Update: {
+          creado_en?: string
+          explorar?: string | null
+          id?: string
+          negocio_id?: string
+          nombre?: string
+          orden?: number
+          revisada?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categoria_negocio_id_fkey"
+            columns: ["negocio_id"]
+            isOneToOne: false
+            referencedRelation: "negocio"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categoria_lote: {
         Row: {
           nombre: string
@@ -742,6 +780,7 @@ export type Database = {
           actividad: string
           tiene_local: boolean
           vitrina_activa: boolean
+          rubro?: string | null
           tiempo_entrega?: string | null
           politica_cambios?: string | null
           permite_comprar: boolean
@@ -775,6 +814,7 @@ export type Database = {
           actividad?: string
           tiene_local?: boolean
           vitrina_activa?: boolean
+          rubro?: string | null
           tiempo_entrega?: string | null
           politica_cambios?: string | null
           permite_comprar?: boolean
@@ -808,6 +848,7 @@ export type Database = {
           actividad?: string
           tiene_local?: boolean
           vitrina_activa?: boolean
+          rubro?: string | null
           tiempo_entrega?: string | null
           politica_cambios?: string | null
           permite_comprar?: boolean
@@ -1845,6 +1886,7 @@ export type Database = {
       producto: {
         Row: {
           categoria: string | null
+          categoria_id?: string | null
           codigo: number
           codigo_barras: string | null
           condicion: string
@@ -1879,6 +1921,7 @@ export type Database = {
         }
         Insert: {
           categoria?: string | null
+          categoria_id?: string | null
           codigo: number
           codigo_barras?: string | null
           condicion?: string
@@ -1913,6 +1956,7 @@ export type Database = {
         }
         Update: {
           categoria?: string | null
+          categoria_id?: string | null
           codigo?: number
           codigo_barras?: string | null
           condicion?: string
@@ -1946,6 +1990,13 @@ export type Database = {
           unidad?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "producto_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categoria"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "producto_importacion_id_fkey"
             columns: ["importacion_id"]
@@ -2064,6 +2115,7 @@ export type Database = {
       eliminar_promocion: { Args: { p_negocio: string; p_promocion: string }; Returns: undefined }
       sincronizar_ofertas: { Args: { p_negocio?: string }; Returns: number }
       vitrina_unidades: { Args: { p_slug: string }; Returns: { codigo: number; unidad: string }[] }
+      vitrina_categorias: { Args: { p_slug: string }; Returns: { codigo: number; categoria: string; orden: number }[] }
       publicar_programados: { Args: Record<PropertyKey, never>; Returns: number }
       vitrina_destacados: { Args: { p_slug: string }; Returns: { codigo: number; grupo: string | null }[] }
       actualizar_ofertas: { Args: { p_negocio: string }; Returns: number }

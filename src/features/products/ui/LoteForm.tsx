@@ -1,5 +1,6 @@
 "use client";
 
+import { mismaCategoria } from "@/features/categories/nombres";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { costoUnitario, gananciaDeLote, leerDolares, repartirCostosDeLote, type Cuenta, type MontosPorRubro, type Tarjeta } from "@/domain/index";
@@ -11,7 +12,6 @@ import { Interruptor } from "@/components/ui/Interruptor";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { MensajeError } from "@/components/ui/MensajeError";
 import { ListaDesplegable } from "@/components/ui/ListaDesplegable";
-import { RUBROS } from "@/features/catalog/rubros";
 import { OpcionRadio } from "@/components/ui/OpcionRadio";
 import { urlFoto } from "@/lib/fotos";
 import { formatearDolares } from "@/lib/formato";
@@ -28,16 +28,24 @@ const t = textos.productos.lote;
 const f = textos.productos.form;
 
 /** Todas las categorías del catálogo en una sola lista («Rubro · Categoría»), para elegir la de cada pieza sin dos pasos */
-const OPCIONES_CATEGORIA = RUBROS.flatMap((r) => r.categorias.map(([nombre]) => ({ valor: nombre, etiqueta: `${r.nombre} · ${nombre}` })));
 
 /** Varias fotos, varios productos: Kori pone los nombres, cada pieza lleva su precio y sus unidades, y lo que costó la compra se reparte entre todas. */
+/** Las categorías del negocio como opciones; la que propuso Kori y aún no existe también aparece, para poder verla y quitarla */
+function opcionesDeCategoria(propias: readonly string[], elegida: string | undefined) {
+  const nombres = elegida && !propias.some((c) => mismaCategoria(c, elegida)) ? [...propias, elegida] : propias;
+  return nombres.map((nombre) => ({ valor: nombre, etiqueta: nombre }));
+}
+
 export function LoteForm({
   negocioId,
   cuentas,
   tarjetas = [],
   fotosIniciales = [],
+  categoriasDelNegocio = [],
 }: {
   negocioId: string;
+  /** Los nombres de las categorías del negocio, en su orden */
+  categoriasDelNegocio?: readonly string[];
   cuentas: readonly Cuenta[];
   tarjetas?: readonly Tarjeta[];
   /** Fotos que ya se subieron en Nuevo producto y se traen aquí */
@@ -164,7 +172,7 @@ export function LoteForm({
               <EncabezadoTarjeta icono="productos" color="celeste" titulo={t.piezasTitulo} ayuda={t.piezasAyuda} />
               <div className="mt-3 grid grid-cols-1 gap-4 border-b border-linea pb-5 md:grid-cols-2">
                 <CampoDinero etiqueta={t.compra.precioTodas} name="precio" placeholder={t.precioPlaceholder} value={precio} onChange={(ev) => setPrecio(ev.target.value)} />
-                <SelectorCategoria etiqueta={t.categoriaTodas} valor={categoria} onCambio={setCategoria} />
+                <SelectorCategoria etiqueta={t.categoriaTodas} valor={categoria} categorias={categoriasDelNegocio} onCambio={setCategoria} />
                 <fieldset className="flex flex-col">
                   <legend className="mb-1.5 text-sm font-medium">{f.condicion}</legend>
                   <div className="flex flex-wrap gap-2">
@@ -231,7 +239,10 @@ export function LoteForm({
                               variante="compacto"
                               valor={categorias[ruta] ?? ""}
                               alCambiar={(v) => setCategorias((c) => ({ ...c, [ruta]: v }))}
-                              opciones={[{ valor: "", etiqueta: categoria ? t.categoriaDeTodas(categoria) : f.categorias.sinCategoria }, ...OPCIONES_CATEGORIA]}
+                              opciones={[
+                                { valor: "", etiqueta: categoria ? t.categoriaDeTodas(categoria) : f.categorias.sinCategoria },
+                                ...opcionesDeCategoria(categoriasDelNegocio, categorias[ruta]),
+                              ]}
                               placeholder={t.categoriaPieza}
                             />
                           </div>

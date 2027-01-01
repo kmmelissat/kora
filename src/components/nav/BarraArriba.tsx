@@ -21,7 +21,9 @@ const t = textos.nav;
 const TITULO_DE_SUBPANTALLA: Record<string, string> = {
   "/productos/nuevo": textos.productos.form.titulo,
   "/productos/lote": textos.productos.lote.titulo,
+  "/productos/importar": textos.productos.importar.boton,
   "/productos/materiales": textos.productos.materiales.titulo,
+  "/productos/categorias": textos.categorias.titulo,
 };
 
 const BUSCADOR = `${estiloBoton("secundario", "barra")} md:w-[260px] md:justify-start md:gap-2 md:pr-2 md:pl-4`;

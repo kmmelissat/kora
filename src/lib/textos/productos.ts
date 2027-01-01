@@ -102,25 +102,38 @@ export const productos = {
     descripcion: "Sube tu Excel o tu CSV. Kora arma los productos y tú revisas.",
     etiqueta: "De tu lista a la tienda en línea",
     plantilla: "Descargar plantilla de Excel",
+    paso1: {
+      titulo: "Empieza con la plantilla",
+      ayuda: "Si ya tienes tu propia lista, súbela como está y sáltate esto.",
+      archivo: "Plantilla de Excel",
+      detalle: (n: number) => `${n} columnas`,
+      descargar: "Descargar",
+      pasos: [
+        "Ábrela en Excel o en Google Sheets.",
+        "Una fila por producto. Si tiene tallas o colores, una fila por cada opción.",
+        "Guárdala y súbela en «Sube tu archivo».",
+      ],
+    },
+    paso2: { titulo: "Sube tu archivo", ayuda: "Kora reconoce las columnas y tú revisas antes de importar." },
     archivo: "Archivo de productos",
     zonaTitulo: "Arrastra tu Excel o tu CSV",
     zonaTexto: "Excel o CSV, hasta 500 productos. También puedes pegar las filas aquí.",
     elegir: "Elegir archivo",
-    hasta: (n: number) => `Hasta ${n} productos`,
+    reconoceComo: "Kora reconoce estas columnas",
     pegado: "Lo que pegaste",
     archivoListo: (nombre: string, n: number) =>
       n === 1 ? `${nombre} · 1 producto` : `${nombre} · ${n} productos`,
     cambiar: "Cambiar archivo",
-    pasos: {
-      traer: "Trae tu lista",
-      columnas: "¿Qué es cada columna?",
-      revisar: "Revisa e importa",
-    },
+    notasIgnoradas: (notas: string[]) =>
+      notas.length === 1
+        ? `Dejé fuera la última fila porque parece una nota: «${notas[0].replace(/[.\s]+$/, "").slice(0, 60)}».`
+        : `Dejé fuera las últimas ${notas.length} filas porque parecen notas.`,
     pasoColumnas: "¿Qué es cada columna?",
     pasoColumnasAyuda: "Kora propuso una opción para cada una. Corrige lo que no calce. Nombre y precio van sí o sí.",
     noIncluir: "No incluir",
     columnasListas: (n: number) => (n === 1 ? "Kora reconoció 1 columna." : `Kora reconoció tus ${n} columnas.`),
     cambiarColumnas: "Cambiar",
+    reconoci: { titulo: "Reconocí estas columnas", conteo: (listas: number, total: number) => `${listas} de ${total} listas`, omitida: "No se importa", lista: "Listo", ejemplos: "Ejemplos" },
     masColumnas: "Agregar más datos (cantidad, costo, talla, color…)",
     ayudaTitulo: "Qué va en cada columna",
     campos: {
@@ -138,6 +151,8 @@ export const productos = {
       material: "Material",
       estado: "Cómo está",
       precioAnterior: "Precio de antes",
+      sku: "Código propio",
+      codigoBarras: "Código de barras",
     },
     guiaVariantes: {
       titulo: "¿El mismo producto en M y en L?",
@@ -168,6 +183,8 @@ export const productos = {
       material: "Algodón, acrílico… Va en la ficha",
       estado: "Solo si es usado: una marquita, poco uso…",
       precioAnterior: "Si es más alto que el de venta, se muestra tachado",
+      sku: "El que tú le pones (CHA-M-NEG). Si ya existe, puedes actualizar ese producto",
+      codigoBarras: "El del empaque. No puede repetirse entre tus productos",
     },
     despues: {
       titulo: "Y después",
@@ -208,6 +225,11 @@ export const productos = {
       costo: "costo no válido",
       condicion: "pon nuevo o usado",
       precioAnterior: "el precio de antes tiene que ser más alto que el de venta",
+      sku: "el código propio es muy largo",
+      codigoBarras: "el código de barras es muy largo",
+      codigoRepetido: "ese código ya está en otra fila del archivo",
+      barrasEnUso: "otro producto tuyo ya usa ese código de barras",
+      skuEnUso: "ya tienes un producto con ese código propio",
       variante: "esa variante ya está en otra fila",
       variantes: "este producto ya tiene el máximo de variantes",
       faltaVariante: "a esta fila le falta la talla, el color o la variante",
@@ -215,22 +237,41 @@ export const productos = {
     importar: (n: number) => (n === 1 ? "Importar 1 producto" : `Importar ${n} productos`),
     importando: "Importando…",
     listoTitulo: "Importación lista",
-    listoTexto: (n: number, saltadas: number) =>
-      saltadas
-        ? `Se crearon ${n} productos. Se saltaron ${saltadas} filas con errores.`
-        : `Se crearon ${n} productos.`,
+    listoTexto: (n: number, actualizados: number, saltadas: number) =>
+      [
+        n > 0 ? (n === 1 ? "Se creó 1 producto." : `Se crearon ${n} productos.`) : null,
+        actualizados > 0 ? (actualizados === 1 ? "Se actualizó 1 producto." : `Se actualizaron ${actualizados} productos.`) : null,
+        saltadas > 0 ? (saltadas === 1 ? "Se saltó 1 fila." : `Se saltaron ${saltadas} filas.`) : null,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    deshacerNota: "Deshacer quita lo que se creó. Lo que se actualizó no vuelve atrás.",
+    resumenTitulo: "Resumen",
+    resumenProductos: (n: number) => (n === 1 ? "1 producto nuevo" : `${n} productos nuevos`),
+    resumenDe: (filas: number) => `De ${filas} filas del archivo`,
+    resumenVariantesN: (n: number) => (n === 1 ? "1 con variantes" : `${n} con variantes`),
+    resumenVariantesDesc: "Agrupadas por nombre",
+    resumenRevisar: (n: number) => (n === 1 ? "1 por revisar" : `${n} por revisar`),
+    resumenRevisarDesc: "No se importan hasta corregirlas",
+    resumenActualizar: (n: number) => (n === 1 ? "1 se actualiza" : `${n} se actualizan`),
+    resumenActualizarDesc: "Mismo código propio",
+    actualizarExistentes: (n: number) =>
+      n === 1 ? "Actualizar el que ya existe (mismo código propio)" : `Actualizar los ${n} que ya existen (mismo código propio)`,
+    actualizarAyuda: "Se pone al día el precio, la descripción, la categoría, la marca y el código de barras. La cantidad y el costo no se tocan.",
+    estadoFila: { actualiza: "Se actualiza", skuEnUso: "Ya existe", barrasEnUso: "Código en uso" },
+    tambien: (campos: string) => `También se importa: ${campos}.`,
+    importarYActualizar: (crear: number, actualizar: number) =>
+      [crear > 0 ? (crear === 1 ? "Importar 1 producto" : `Importar ${crear} productos`) : null, actualizar > 0 ? (actualizar === 1 ? "actualizar 1" : `actualizar ${actualizar}`) : null]
+        .filter(Boolean)
+        .join(" y "),
     listoFotos: "A los que quedaron sin foto se la pones desde cada producto.",
     sinCosto: (n: number) =>
       n === 1
         ? "1 producto no trae costo. Se crea igual, pero no sabrás cuánto ganas con él hasta que se lo pongas."
         : `${n} productos no traen costo. Se crean igual, pero no sabrás cuánto ganas con ellos hasta que se lo pongas.`,
     chipSinCosto: "Sin costo",
-    categoriasSinReconocer: (nombres: string[]) =>
-      nombres.length === 1
-        ? `No reconocimos la categoría "${nombres[0]}": esos productos se crean sin categoría y la eliges desde cada uno.`
-        : `No reconocimos estas categorías: ${nombres.map((n) => `"${n}"`).join(", ")}. Esos productos se crean sin categoría y la eliges desde cada uno.`,
     categoriasFaltanLuego: (nombres: string[]) =>
-      `Quedaron sin categoría los productos de: ${nombres.map((n) => `"${n}"`).join(", ")}. Elige su categoría desde cada producto.`,
+      `Quedaron sin categoría los productos de: ${nombres.map((n) => `"${n}"`).join(", ")}. Elige su categoría desde cada producto o créala en Categorías.`,
     deshacer: "Deshacer importación",
     deshacerTitulo: "¿Deshaces esta importación?",
     deshacerTexto: "Se quitan de tu inventario los productos que se acaban de crear.",
@@ -258,6 +299,7 @@ export const productos = {
     errorVacio: "El archivo no tiene filas para importar.",
     errorLimite: (n: number) => `El archivo tiene demasiadas filas. El máximo es ${n}.`,
     errorPermiso: "Tu rol no puede importar productos.",
+    errorCodigos: "Se crearon los productos, pero no pudimos guardar sus códigos. Ábrelos y ponlos a mano, o deshaz la importación y prueba de nuevo.",
     errorGeneral: "No pudimos importar los productos. No se creó nada. Prueba de nuevo.",
   },
   oferta: {
@@ -741,12 +783,11 @@ export const productos = {
     },
     categorias: {
       sinCategoria: "Sin categoría",
-      rubro: "Rubro",
-      elegirRubro: "Elige un rubro",
-      elegirCategoria: "Elige una categoría",
-      primeroRubro: "Elige primero el rubro",
-      ayuda: "Es la categoría en la que te encuentran en Explorar. Está en la lista de Kora para que todos los productos se ordenen igual.",
-      errorNoExiste: "Elige una categoría de la lista.",
+      administrar: "Administrar categorías",
+      nueva: "Nueva",
+      nuevaPlaceholder: "Nombre de la categoría",
+      buscar: "Escribe o elige una categoría",
+      seCrea: (nombre: string) => `Se crea «${nombre}» al guardar.`,
     },
     marcaPlaceholder: "Nike, Zara…",
     costosSeccion: "Costos, para ver tu ganancia",

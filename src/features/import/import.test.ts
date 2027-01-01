@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { textos } from "@/lib/textos";
 import { parseCsv } from "./csv";
-import { CAMPOS, nombreParaGuardar, proponerMapeo, resolverVariantes, validarFila } from "./mapeo";
+import { CAMPOS, crearExistentes, destinoDeFila, marcarCodigosRepetidos, nombreParaGuardar, proponerMapeo, quitarNotasFinales, resolverVariantes, validarFila } from "./mapeo";
 
 describe("parseCsv", () => {
   it("lee comas, punto y coma y tabulador", () => {
@@ -190,5 +190,124 @@ describe("resolverVariantes", () => {
       expect(textos.productos.importar.campos[c]).toBeTruthy();
       expect(textos.productos.importar.columnas[c]).toBeTruthy();
     }
+  });
+});
+
+describe("código propio y código de barras", () => {
+  it("reconoce las columnas por su nombre, y el código de barras no se confunde con el código propio", () => {
+    const m = proponerMapeo(["Producto", "Precio", "Código", "Código de barras"]);
+    expect(m).toEqual({ nombre: 0, precio: 1, sku: 2, codigoBarras: 3 });
+    expect(proponerMapeo(["Nombre", "Precio", "EAN", "Referencia"])).toEqual({ nombre: 0, precio: 1, codigoBarras: 2, sku: 3 });
+  });
+
+  it("los lee de la fila, sin espacios en el de barras", () => {
+    const m = { nombre: 0, precio: 1, sku: 2, codigoBarras: 3 };
+    const r = validarFila(["Taza", "5", " TAZ-01 ", "750 105 530"], m);
+    expect(r.ok && r.fila.sku).toBe("TAZ-01");
+    expect(r.ok && r.fila.codigoBarras).toBe("750105530");
+  });
+
+  it("un código vacío no es error", () => {
+    const r = validarFila(["Taza", "5", "", ""], { nombre: 0, precio: 1, sku: 2, codigoBarras: 3 });
+    expect(r.ok && r.fila.sku).toBeUndefined();
+  });
+
+  it("un código más largo que el permitido es error: no se recorta", () => {
+    expect(validarFila(["Taza", "5", "x".repeat(41)], { nombre: 0, precio: 1, sku: 2 })).toEqual({ ok: false, errores: ["sku"] });
+    expect(validarFila(["Taza", "5", "", "9".repeat(65)], { nombre: 0, precio: 1, sku: 2, codigoBarras: 3 })).toEqual({ ok: false, errores: ["codigoBarras"] });
+  });
+
+  it("dos filas con el mismo código: la primera vale, la otra es error", () => {
+    const m = { nombre: 0, precio: 1, sku: 2, codigoBarras: 3 };
+    const r = resolverVariantes([
+      validarFila(["Taza", "5", "TAZ-01", ""], m),
+      validarFila(["Vaso", "4", "taz-01", ""], m),
+      validarFila(["Plato", "6", "PLA-01", "123"], m),
+      validarFila(["Bol", "6", "BOL-01", "123"], m),
+    ]);
+    expect(r.map((x) => x.ok)).toEqual([true, false, true, false]);
+    expect(r[1]).toEqual({ ok: false, errores: ["codigoRepetido"] });
+  });
+
+  it("las variantes del mismo producto llevan cada una su código", () => {
+    const m = { nombre: 0, precio: 1, talla: 2, sku: 3 };
+    const r = resolverVariantes([validarFila(["Chaqueta", "25", "M", "CHA-M"], m), validarFila(["Chaqueta", "25", "L", "CHA-L"], m)]);
+    expect(r.every((x) => x.ok)).toBe(true);
+    expect(r.map((x) => x.ok && x.fila.sku)).toEqual(["CHA-M", "CHA-L"]);
+  });
+
+  it("marcarCodigosRepetidos deja pasar filas sin código", () => {
+    const m = { nombre: 0, precio: 1, sku: 2 };
+    const r = marcarCodigosRepetidos([validarFila(["A", "1", ""], m), validarFila(["B", "1", ""], m)]);
+    expect(r.every((x) => x.ok)).toBe(true);
+  });
+});
+
+describe("destinoDeFila", () => {
+  const existentes = crearExistentes([
+    { id: "a", sku: "TAZ-01", barras: "111" },
+    { id: "b", sku: null, barras: "222" },
+  ]);
+  const fila = (sku?: string, barras?: string) => {
+    const r = validarFila(["Taza", "5", sku ?? "", barras ?? ""], { nombre: 0, precio: 1, sku: 2, codigoBarras: 3 });
+    if (!r.ok) throw new Error("fila mala");
+    return r.fila;
+  };
+
+  it("sin códigos o con códigos nuevos, se crea", () => {
+    expect(destinoDeFila(fila(), existentes, true)).toEqual({ tipo: "crear" });
+    expect(destinoDeFila(fila("NUEVO", "999"), existentes, false)).toEqual({ tipo: "crear" });
+  });
+
+  it("con el código propio de uno que ya existe: se actualiza si se pidió, si no se deja fuera", () => {
+    expect(destinoDeFila(fila("taz-01"), existentes, true)).toEqual({ tipo: "actualizar", id: "a" });
+    expect(destinoDeFila(fila("TAZ-01"), existentes, false)).toEqual({ tipo: "omitir", motivo: "skuEnUso" });
+  });
+
+  it("el código de barras de otro producto no se repite", () => {
+    expect(destinoDeFila(fila("NUEVO", "222"), existentes, true)).toEqual({ tipo: "omitir", motivo: "barrasEnUso" });
+    expect(destinoDeFila(fila("TAZ-01", "222"), existentes, true)).toEqual({ tipo: "omitir", motivo: "barrasEnUso" });
+  });
+
+  it("actualizar un producto con su propio código de barras no choca", () => {
+    expect(destinoDeFila(fila("TAZ-01", "111"), existentes, true)).toEqual({ tipo: "actualizar", id: "a" });
+  });
+});
+
+describe("un archivo de inventario con varias columnas de stock", () => {
+  const enc = ["SKU", "Producto", "Categoría", "Modelo compatible", "Color", "ID proveedor", "Costo", "Precio venta", "Margen %", "Stock inicial", "Vendidos", "Stock actual", "Stock mínimo", "Estado"];
+
+  it("la cantidad es el stock actual, no el inicial, ni el mínimo, ni lo vendido", () => {
+    const m = proponerMapeo(enc);
+    expect(enc[m.cantidad!]).toBe("Stock actual");
+    expect(enc[m.sku!]).toBe("SKU");
+    expect(enc[m.variante!]).toBe("Modelo compatible");
+  });
+
+  it("sin «Stock actual», «Stock mínimo» no se toma por la cantidad", () => {
+    const m = proponerMapeo(["Producto", "Precio", "Stock mínimo", "Stock inicial"]);
+    expect(m.cantidad).toBe(3);
+  });
+});
+
+describe("quitarNotasFinales", () => {
+  const tabla = [
+    ["SKU-001", "Case", "12", "10"],
+    ["SKU-002", "Vidrio", "7", "13"],
+    ["Nota: todos los datos son de ejemplo.", "", "", ""],
+  ];
+
+  it("quita la nota del final y la devuelve", () => {
+    expect(quitarNotasFinales(tabla, 4)).toEqual({ filas: tabla.slice(0, 2), notas: ["Nota: todos los datos son de ejemplo."] });
+  });
+
+  it("no toca una nota en medio: su número de fila no cambia", () => {
+    const medio = [tabla[0], tabla[2], tabla[1]];
+    expect(quitarNotasFinales(medio, 4).filas).toEqual(medio);
+  });
+
+  it("en una lista de una o dos columnas, una celda sola sí es un producto", () => {
+    const corta = [["Llavero"], ["Gorra"]];
+    expect(quitarNotasFinales(corta, 1)).toEqual({ filas: corta, notas: [] });
   });
 });

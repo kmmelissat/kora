@@ -1,3 +1,4 @@
+import { listarCategorias } from "@/features/categories/repositorio";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cuentasDelNegocio, tarjetasDelNegocio } from "@/features/gestion/repositorio";
@@ -40,6 +41,7 @@ async function Formulario({ searchParams }: Pick<PageProps<"/productos/lote">, "
       cuentas={await cuentasDelNegocio(supabase, negocio.id)}
       tarjetas={await tarjetasDelNegocio(supabase, negocio.id)}
       fotosIniciales={fotosIniciales}
+      categoriasDelNegocio={(await listarCategorias(supabase, negocio.id)).map((c) => c.nombre)}
     />
   );
 }

@@ -12,10 +12,9 @@ import {
   type EstadoProducto,
 } from "@/domain";
 import { detallesDe } from "@/features/catalog/repositorio";
-import { nombreParaGuardar, type FilaImportable } from "@/features/import/mapeo";
+import { nombreParaGuardar, type FilaImportable, type Mapeo, type ProductoConCodigo } from "@/features/import/mapeo";
 import { aPedidosDeProducto, type FilaPedidoDeProducto, type PedidoDeProducto } from "./pedidosDeProducto";
 import { type InfoExtra, tieneInfoExtra } from "./infoExtra";
-import { categoriaPorTexto } from "@/features/catalog/rubros";
 import type { Database } from "@/lib/supabase/database.types";
 
 type Cliente = SupabaseClient<Database>;
@@ -25,7 +24,9 @@ export type Producto = {
   codigo: number;
   nombre: string;
   descripcion: string | null;
+  /** El nombre de su categoría propia; null si no tiene */
   categoria: string | null;
+  categoriaId: string | null;
   marca: string | null;
   condicion: string;
   fotos: string[];
@@ -49,7 +50,7 @@ export type Producto = {
 // Los costos son la parte pesada de la consulta y solo los ve quien gestiona: sin permiso (o sin
 // necesitarlos, como en Inicio) no se piden.
 const columnasBase =
-  "id, codigo, nombre, descripcion, categoria, marca, condicion, fotos, grupo, variante, sku, precio, existencia(cantidad), pedido_item(cantidad, pedido(estado, vence_en))";
+  "id, codigo, nombre, descripcion, categoria_id, categoria_propia:categoria!categoria_id(nombre), marca, condicion, fotos, grupo, variante, sku, precio, existencia(cantidad), pedido_item(cantidad, pedido(estado, vence_en))";
 const columnasConCostos = `${columnasBase}, costo_producto(tipo, monto, por_unidad)`;
 const columnas = (puedeVerCostos: boolean) => (puedeVerCostos ? columnasConCostos : columnasBase);
 
@@ -58,7 +59,8 @@ type Fila = {
   codigo: number;
   nombre: string;
   descripcion: string | null;
-  categoria: string | null;
+  categoria_id: string | null;
+  categoria_propia: { nombre: string } | null;
   marca: string | null;
   condicion: string;
   fotos: string[];
@@ -97,7 +99,8 @@ function aProducto(f: Fila, puedeVerCostos: boolean, ahora: Date): Producto {
     codigo: f.codigo,
     nombre: f.nombre,
     descripcion: f.descripcion,
-    categoria: f.categoria,
+    categoria: f.categoria_propia?.nombre ?? null,
+    categoriaId: f.categoria_id,
     marca: f.marca,
     condicion: f.condicion,
     fotos: f.fotos,
@@ -251,17 +254,10 @@ export async function reemplazarCostos(
   return !errorNuevo;
 }
 
-/** Las categorías del catálogo que usan los productos del negocio, en orden alfabético (para filtrar la lista). */
-export async function categoriasEnUso(supabase: Cliente, negocioId: string): Promise<string[]> {
-  const { data, error } = await supabase.from("producto").select("categoria").eq("negocio_id", negocioId).not("categoria", "is", null);
-  if (error) throw error;
-  return [...new Set(data.map((p) => p.categoria!))].sort((a, b) => a.localeCompare(b, "es"));
-}
-
-/** Le pone la categoría del catálogo a esos productos. Solo gestiona (RLS: sin permiso no toca ninguna fila). */
-export async function asignarCategoria(supabase: Cliente, productoIds: string[], categoria: string): Promise<boolean> {
+/** Le pone la categoría (ya resuelta a su id; null la quita) a esos productos. Solo gestiona (RLS: sin permiso no toca ninguna fila). */
+export async function asignarCategoria(supabase: Cliente, productoIds: string[], categoriaId: string | null): Promise<boolean> {
   if (!productoIds.length) return true;
-  const { error } = await supabase.from("producto").update({ categoria }).in("id", productoIds);
+  const { error } = await supabase.from("producto").update({ categoria_id: categoriaId }).in("id", productoIds);
   return !error;
 }
 
@@ -270,7 +266,8 @@ export type NuevoProducto = {
   precio: Centavos;
   cantidad: number;
   descripcion?: string;
-  categoria?: string;
+  /** El id de una categoría del negocio (ver resolverCategorias) */
+  categoriaId?: string | null;
   marca?: string;
   condicion: "nuevo" | "usado";
   fotos: string[];
@@ -290,15 +287,12 @@ export async function crearProducto(
   negocioId: string,
   p: NuevoProducto,
 ): Promise<{ id: string; codigo: number } | { error: "sin_permiso" | "desconocido" }> {
-  // Una categoría que no está en el catálogo no se guarda: el producto queda sin categoría.
-  const categoria = categoriaPorTexto(p.categoria)?.nombre ?? null;
   const { data: id, error } = await supabase.rpc("crear_producto", {
     p_negocio: negocioId,
     p_nombre: p.nombre,
     p_precio: p.precio / 100,
     p_cantidad: p.cantidad,
     p_descripcion: p.descripcion,
-    p_categoria: categoria ?? undefined,
     p_marca: p.marca,
     p_condicion: p.condicion,
     p_costos: p.costos.map((c) => ({ tipo: c.tipo, monto: c.monto / 100, por_unidad: true })),
@@ -307,6 +301,7 @@ export async function crearProducto(
 
   // Las fotos y la variante no las recibe crear_producto: se guardan en la ficha ya creada.
   const extras = {
+    ...(p.categoriaId ? { categoria_id: p.categoriaId } : {}),
     ...(p.fotos.length ? { fotos: p.fotos } : {}),
     ...(p.grupo && p.variante ? { grupo: p.grupo, variante: p.variante } : {}),
     ...(p.grupo && p.opcionesVariante?.length ? { opciones_variante: p.opcionesVariante } : {}),
@@ -343,7 +338,8 @@ export async function importarProductos(
       costo: f.costo === null ? null : f.costo / 100,
       descripcion: f.descripcion ?? null,
       condicion: f.condicion,
-      categoria: f.categoria ?? null,
+      // La categoría propia se pone después (guardarExtrasImportados): la función de la base solo conoce el catálogo de Explorar
+      categoria: null,
       marca: f.marca ?? null,
       estado: f.estadoDetalle,
       precio_anterior: f.precioAnterior === null ? null : f.precioAnterior / 100,
@@ -355,6 +351,79 @@ export async function importarProductos(
     })),
   });
   return error ? falla(error.code) : { ok: true, valor: data };
+}
+
+/** Los productos del negocio con código propio o de barras: con ellos se ve qué filas de un archivo ya existen. */
+export async function productosConCodigo(supabase: Cliente, negocioId: string): Promise<ProductoConCodigo[]> {
+  const { data } = await supabase
+    .from("producto")
+    .select("id, sku, codigo_barras")
+    .eq("negocio_id", negocioId)
+    .or("sku.not.is.null,codigo_barras.not.is.null")
+    .limit(5000);
+  return (data ?? []).map((p) => ({ id: p.id, sku: p.sku ?? null, barras: p.codigo_barras ?? null }));
+}
+
+/**
+ * Guarda la categoría propia, el código propio y el de barras de lo recién importado: la función de la base no los recibe,
+ * así que se ponen después. Los productos se crean en el orden de las filas y `codigo` sube de uno en uno, así que se
+ * emparejan por orden. `categoriaIds` va en el mismo orden que las filas.
+ * Devuelve false si no se pudo emparejar o guardar (los productos ya quedaron creados, sin esos datos).
+ */
+export async function guardarExtrasImportados(
+  supabase: Cliente,
+  importacionId: string,
+  filas: FilaImportable[],
+  categoriaIds: readonly (string | null)[],
+): Promise<boolean> {
+  if (!filas.some((f, i) => f.sku || f.codigoBarras || categoriaIds[i])) return true;
+  const { data } = await supabase.from("producto").select("id").eq("importacion_id", importacionId).order("codigo", { ascending: true });
+  if (!data || data.length !== filas.length) return false;
+  const resultados = await Promise.all(
+    filas.flatMap((f, i) =>
+      f.sku || f.codigoBarras || categoriaIds[i]
+        ? [
+            supabase
+              .from("producto")
+              .update({ sku: f.sku ?? null, codigo_barras: f.codigoBarras ?? null, ...(categoriaIds[i] ? { categoria_id: categoriaIds[i] } : {}) })
+              .eq("id", data[i].id),
+          ]
+        : [],
+    ),
+  );
+  return resultados.every((r) => !r.error);
+}
+
+/**
+ * Pone al día los productos que ya existían (mismo código propio) con lo que trae el archivo: precio, precio de antes,
+ * descripción, categoría, marca, condición y código de barras. Solo toca lo que el archivo trae; la cantidad y el costo
+ * no se tocan (se reponen). Devuelve cuántos se actualizaron.
+ */
+export async function actualizarImportados(
+  supabase: Cliente,
+  negocioId: string,
+  cambios: { id: string; fila: FilaImportable; categoriaId: string | null }[],
+  mapeo: Mapeo,
+): Promise<number> {
+  const resultados = await Promise.all(
+    cambios.map(({ id, fila: f, categoriaId }) => {
+      return supabase
+        .from("producto")
+        .update({
+          precio: f.precio / 100,
+          ...(f.precioAnterior !== null ? { precio_anterior: f.precioAnterior / 100 } : {}),
+          ...(f.descripcion ? { descripcion: f.descripcion } : {}),
+          ...(categoriaId ? { categoria_id: categoriaId } : {}),
+          ...(f.marca ? { marca: f.marca } : {}),
+          ...(mapeo.condicion !== undefined ? { condicion: f.condicion } : {}),
+          ...(f.codigoBarras ? { codigo_barras: f.codigoBarras } : {}),
+        })
+        .eq("id", id)
+        .eq("negocio_id", negocioId)
+        .select("id");
+    }),
+  );
+  return resultados.filter((r) => !r.error && r.data.length > 0).length;
 }
 
 export async function deshacerImportacion(
@@ -378,7 +447,8 @@ export type CambiosProducto = {
   nombre: string;
   precio: Centavos;
   descripcion: string | null;
-  categoria: string | null;
+  /** El id de una categoría del negocio; null = sin categoría */
+  categoria_id: string | null;
   marca: string | null;
   condicion: "nuevo" | "usado";
 };
@@ -415,7 +485,7 @@ export async function guardarVariante(
 /** Lo que comparten todas las variantes de un producto: su ficha. El nombre de cada una lo arma su variante. */
 export type FichaCompartida = {
   descripcion: string | null;
-  categoria: string | null;
+  categoria_id: string | null;
   marca: string | null;
   condicion: "nuevo" | "usado";
 };

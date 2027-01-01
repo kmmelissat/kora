@@ -38,6 +38,7 @@ import { errores } from "./errores";
 import { admin } from "./admin";
 import { joinlist } from "./joinlist";
 import { promociones } from "./promociones";
+import { categorias } from "./categorias";
 
 export const textos = {
   nombre: "Kora",
@@ -83,4 +84,5 @@ export const textos = {
   admin,
   joinlist,
   promociones,
+  categorias,
 } as const;

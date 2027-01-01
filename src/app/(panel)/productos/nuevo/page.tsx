@@ -1,3 +1,4 @@
+import { listarCategorias } from "@/features/categories/repositorio";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { valoresParaCopiar } from "@/features/products/copiarProducto";
@@ -36,7 +37,7 @@ async function Formulario({ searchParams }: Pick<PageProps<"/productos/nuevo">, 
   // Lo que ya usó, para completar categoría y marca mientras escribe
   const existentes = await listarProductos(supabase, negocio.id, false);
   const unicos = (valores: (string | null)[]) => [...new Set(valores.filter((x): x is string => !!x?.trim()))].sort();
-  const sugerencias = { marcas: unicos(existentes.map((p) => p.marca)), ...(await sugerenciasDeOrganizacion(supabase, negocio.id)) };
+  const sugerencias = { marcas: unicos(existentes.map((p) => p.marca)), categorias: (await listarCategorias(supabase, negocio.id)).map((c) => c.nombre), ...(await sugerenciasDeOrganizacion(supabase, negocio.id)) };
 
   return (
     <>

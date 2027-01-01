@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { rastrearAccion } from "@/lib/analiticaServidor";
+import { resolverCategorias } from "@/features/categories/repositorio";
 import { categoriaPorTexto } from "@/features/catalog/rubros";
 import { negocioActual } from "@/lib/negocio";
 import { textos } from "@/lib/textos";
@@ -13,7 +14,8 @@ const t = textos.productos.acomodar;
 const nombreBase = (nombre: string) => nombre.split(" · ")[0] ?? nombre;
 
 /**
- * Le pone categoría a los productos que no tienen: la del catálogo que más se parece a su nombre (y, si el nombre no dice
+ * Le pone categoría a los productos que no tienen: la que más se parece a su nombre (si el negocio ya tiene una así se
+ * usa; si no, se crea con el nombre del catálogo) (y, si el nombre no dice
  * nada, a su descripción). Lo que no se reconoce se deja como está. Todas las variantes de un producto quedan en la misma.
  */
 export async function acomodarCategorias(): Promise<{ error: string } | { acomodados: number; quedan: number }> {
@@ -35,8 +37,11 @@ export async function acomodarCategorias(): Promise<{ error: string } | { acomod
     porCategoria.set(categoria.nombre, [...(porCategoria.get(categoria.nombre) ?? []), p.id]);
   }
 
-  for (const [categoria, ids] of porCategoria) {
-    if (!(await asignarCategoria(supabase, ids, categoria))) return { error: t.errorGeneral };
+  const nombres = [...porCategoria.keys()];
+  const idsDeCategoria = await resolverCategorias(supabase, negocio.id, nombres);
+  for (const [i, nombre] of nombres.entries()) {
+    const id = idsDeCategoria[i];
+    if (!id || !(await asignarCategoria(supabase, porCategoria.get(nombre)!, id))) return { error: t.errorGeneral };
   }
   await rastrearAccion("categorias_acomodadas");
   revalidatePath("/", "layout");

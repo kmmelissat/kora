@@ -1,3 +1,4 @@
+import { listarCategorias } from "@/features/categories/repositorio";
 import { ruta } from "@/lib/ruta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -64,7 +65,7 @@ async function Formulario({ params }: Pick<PageProps<"/productos/[codigo]/editar
     conVariante ? null : recetaDe(supabase, p.id),
   ]);
   const unicos = (valores: (string | null)[]) => [...new Set(valores.filter((x): x is string => !!x?.trim()))].sort();
-  const sugerencias = { marcas: unicos(existentes.map((x) => x.marca)), ...(await sugerenciasDeOrganizacion(supabase, negocio.id)) };
+  const sugerencias = { marcas: unicos(existentes.map((x) => x.marca)), categorias: (await listarCategorias(supabase, negocio.id)).map((c) => c.nombre), ...(await sugerenciasDeOrganizacion(supabase, negocio.id)) };
   const dolares = (c: number | undefined) => (c === undefined ? "" : String(aDolares(c)));
   // Arriba va la galería: todas las fotos de todas las variantes; cada variante conserva las que tiene
   const fotosProducto = conVariante ? fotosDelGrupo(miembros).fotos : p.fotos;

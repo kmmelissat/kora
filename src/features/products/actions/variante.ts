@@ -81,7 +81,7 @@ export async function agregarVariante(
     precio: precio!,
     cantidad,
     descripcion: producto.descripcion ?? undefined,
-    categoria: producto.categoria ?? undefined,
+    categoriaId: producto.categoriaId,
     marca: producto.marca ?? undefined,
     condicion: producto.condicion === "usado" ? "usado" : "nuevo",
     fotos: producto.fotos,

@@ -1,5 +1,6 @@
 "use server";
 
+import { listarCategorias, resolverCategorias } from "@/features/categories/repositorio";
 import { CAMPO_PAGO_COMPRA } from "@/features/gestion/campos";
 import { anotarCompra, plataDeCompra } from "@/features/gestion/compra";
 import type { Route } from "next";
@@ -7,7 +8,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { proveedorIA } from "@/features/ai/index";
 import { leerInfoExtra } from "../infoExtra";
-import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
+import { fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import { crearProducto } from "../repositorio";
 import { leerFichaVenta } from "../fichaVenta";
 import { guardarCodigosDeVariante, guardarFichaVentaAlCrear, productoConCodigo } from "../repositorioFichaVenta";
@@ -64,9 +65,6 @@ export async function nuevoProducto(
   const errores: NonNullable<EstadoNuevo["errores"]> = { ...erroresBasicos };
   if (conVariantes) delete errores.precio;
 
-  const categoria = (valores.categoria ?? "").trim();
-  if (categoriaNoExiste(categoria)) errores.categoria = t.categorias.errorNoExiste;
-
   const validadas = conVariantes ? validarFilas(leerFilas(valores.variantesFilas), new Map()) : null;
   if (validadas && !validadas.ok) errores.variantes = textoErrorFilas(validadas.error);
   else if (validadas?.ok && validadas.filas.length < 2) errores.variantes = t.errorVariantes.pocas;
@@ -105,12 +103,14 @@ export async function nuevoProducto(
 
   const tienda = leerFichaTienda(valores);
   const fotos = fotosValidas(valores.fotos, negocio.id);
+  // La categoría se escribe o se elige por su nombre: si no existe en el negocio, se crea
+  const [categoriaId] = await resolverCategorias(supabase, negocio.id, [valores.categoria]);
   const comun = {
     nombre,
     precio: precio ?? 0,
     cantidad,
     descripcion: valores.descripcion?.trim() || undefined,
-    categoria: valores.categoria?.trim() || undefined,
+    categoriaId,
     marca: valores.marca?.trim() || undefined,
     condicion: valores.condicion === "usado" ? ("usado" as const) : ("nuevo" as const),
     fotos,
@@ -245,7 +245,11 @@ export async function sugerirFicha(
   const ia = proveedorIA();
   if (!ia) return { error: "sin_ia" };
   try {
-    const contexto = await contextoDeLaTienda(supabase, negocio.id).catch(() => "");
+    // Lo que la tienda cuenta de sí misma, más las categorías que ya armó: así Kori propone una de ellas en vez de inventar otra
+    const propias = (await listarCategorias(supabase, negocio.id).catch(() => [])).map((c) => c.nombre);
+    const contexto = [(await contextoDeLaTienda(supabase, negocio.id).catch(() => "")).trim(), propias.length ? `Categorías de esta tienda: ${propias.join(" | ")}` : ""]
+      .filter(Boolean)
+      .join("\n");
     const f = await ia.entenderFoto(urlFoto(ruta), "", contexto);
     // La talla o el tono que se ve va a los detalles, si no está ya ahí
     const detalles = f.detalles

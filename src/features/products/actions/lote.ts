@@ -7,7 +7,7 @@ import { leerDolares, repartirCostosDeLote, type DesgloseCosto, type MontosPorRu
 import { CAMPO_PAGO_COMPRA } from "@/features/gestion/campos";
 import { anotarCompra } from "@/features/gestion/compra";
 import { MAXIMO_LOTE } from "../limites";
-import { categoriaNoExiste } from "../leerFormulario";
+import { resolverCategorias } from "@/features/categories/repositorio";
 import { crearProducto } from "../repositorio";
 import { guardarFichaTienda } from "../repositorioFichaTienda";
 import { FICHA_TIENDA_INICIAL } from "../fichaTienda";
@@ -97,8 +97,11 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
   const propias = lista(formData.get("categorias"));
   if (propias.length !== fotos.length) return { error: t.errorGeneral };
   const categoriaComun = String(formData.get("categoria") ?? "").trim();
-  const categorias = propias.map((c) => (typeof c === "string" && c.trim() ? c.trim() : categoriaComun) || undefined);
-  if (categorias.some((c) => categoriaNoExiste(c ?? ""))) return { error: textos.productos.form.categorias.errorNoExiste };
+  const categorias = await resolverCategorias(
+    supabase,
+    negocio.id,
+    propias.map((c) => (typeof c === "string" && c.trim() ? c.trim() : categoriaComun) || undefined),
+  );
   const condicion = formData.get("condicion") === "usado" ? "usado" : "nuevo";
 
   // Cada pieza es independiente: si una falla, las otras se crean igual y se avisa cuántas.
@@ -108,7 +111,7 @@ export async function crearLote(_anterior: EstadoLote, formData: FormData): Prom
         nombre: limpios[i],
         precio: precios[i],
         cantidad: cantidades[i],
-        categoria: categorias[i],
+        categoriaId: categorias[i],
         condicion,
         fotos: [ruta],
         costos: (Object.entries(porUnidad[i]) as [keyof DesgloseCosto, number][]).flatMap(([tipo, monto]) => (monto > 0 ? [{ tipo, monto }] : [])),

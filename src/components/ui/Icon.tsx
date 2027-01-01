@@ -24,6 +24,7 @@ import {
   ExternalLink,
   Eye,
   Heart,
+  LayoutGrid,
   CircleHelp,
   FileSpreadsheet,
   Clock,
@@ -121,6 +122,7 @@ const iconos = {
   editar: Pencil,
   borrar: Trash2,
   etiqueta: Tag,
+  categorias: LayoutGrid,
   calendario: CalendarDays,
   explorar: Compass,
 } as const;

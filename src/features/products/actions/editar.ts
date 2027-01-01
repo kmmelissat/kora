@@ -1,5 +1,6 @@
 "use server";
 
+import { resolverCategorias } from "@/features/categories/repositorio";
 import { revalidatePath } from "next/cache";
 import { rastrearAccion } from "@/lib/analiticaServidor";
 import { redirect } from "next/navigation";
@@ -8,7 +9,7 @@ import { leerFichaVenta, tieneFichaVenta } from "../fichaVenta";
 import { guardarFichaVenta, productoConCodigo } from "../repositorioFichaVenta";
 import { leerFichaTienda, tieneFichaTienda } from "../fichaTienda";
 import { guardarFichaTienda, obtenerFichaTienda } from "../repositorioFichaTienda";
-import { categoriaNoExiste, fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
+import { fotosValidas, leerCostos, leerNombreYPrecio, valoresDe } from "../leerFormulario";
 import {
   actualizarFichaDelGrupo,
   actualizarProducto,
@@ -47,8 +48,6 @@ export async function editarProducto(
   if ("variante" in valores && !etiqueta) errores.variante = t.errorVariantes.etiqueta;
   else if ("variante" in valores && etiqueta.length > MAX_ETIQUETA_VARIANTE) errores.variante = t.errorVariantes.larga(etiqueta, MAX_ETIQUETA_VARIANTE);
 
-  if (categoriaNoExiste(texto("categoria"))) errores.categoria = t.categorias.errorNoExiste;
-
   // Si el precio nuevo ya no es menor que el de antes, deja de ser una oferta: el tachado se quita solo, sin error
   const { info } = leerInfoExtra(valores, precio);
 
@@ -76,9 +75,10 @@ export async function editarProducto(
   const comprometidas = producto.apartadas + producto.vendidas;
   if (cantidad < comprometidas) return { errores: { cantidad: te.errorCantidadMinima(comprometidas) }, valores };
 
+  const [categoriaId] = await resolverCategorias(supabase, negocio.id, [texto("categoria")]);
   const ficha = {
     descripcion: texto("descripcion") || null,
-    categoria: texto("categoria") || null,
+    categoria_id: categoriaId,
     marca: texto("marca") || null,
     condicion: texto("condicion") === "usado" ? ("usado" as const) : ("nuevo" as const),
   };
