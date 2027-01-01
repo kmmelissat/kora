@@ -17,6 +17,7 @@ import { AbanicoFotos } from "./AbanicoFotos";
 import { RADIO_DENTRO, type RellenoDeTarjeta } from "@/components/ui/tarjeta";
 const t = textos.productos.fotos;
 const l = textos.productos.form.kori;
+const lt = textos.productos.lote;
 
 /**
  * La zona para subir fotos: arrastrar y soltar, elegir de la galería o, en el celular, sacar la foto al momento.
@@ -34,6 +35,7 @@ export function ZonaFotos({
   dentroDe = "p-4 md:p-5",
   titulo,
   recortar = true,
+  mosaico = false,
 }: {
   negocioId: string;
   /** El título de la zona cuando todavía no hay fotos (por ejemplo, en Varias fotos) */
@@ -54,6 +56,8 @@ export function ZonaFotos({
   dentroDe?: RellenoDeTarjeta;
   /** Abre el recortador cuadrado con cada foto que se sube. Falso cuando son muchas de una vez (cada una se encuadra entera) */
   recortar?: boolean;
+  /** Solo el cuadro grande de «Agregar más fotos», para ponerlo al final de una cuadrícula de tarjetas que ya muestra las fotos (el lote) */
+  mosaico?: boolean;
 }) {
   const id = useId();
   const camara = useRef<HTMLInputElement>(null);
@@ -148,6 +152,59 @@ export function ZonaFotos({
   const boton = estiloBoton("secundario", "chico");
   // Vacía y a lo grande: el abanico de fotos con «Elegir fotos» como acción principal
   const abanico = !compacto && rutas.length === 0;
+
+  if (mosaico) {
+    return (
+      <div className="flex h-full flex-col gap-2">
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setEncima(true);
+          }}
+          onDragLeave={() => setEncima(false)}
+          onDrop={(e) => void soltadas(e)}
+          className={`flex min-h-44 flex-1 flex-col items-center justify-center gap-3 rounded-tarjeta border border-dashed p-5 text-center transition-colors ${
+            encima ? "border-primary bg-primary/5" : "border-linea-fuerte bg-superficie-2"
+          }`}
+        >
+          <button
+            type="button"
+            data-otra-foto
+            disabled={subiendo || lleno}
+            onClick={() => galeria.current?.abrir()}
+            className="group flex flex-col items-center gap-2 rounded-xl px-3 py-2 disabled:opacity-50"
+          >
+            <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-lima-9 text-tinta-12 shadow-menu transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
+              <Icon nombre="mas" className="size-6" />
+            </span>
+            <span className="text-sm font-semibold">{subiendo ? t.subiendo : lt.agregarMas}</span>
+          </button>
+          <p className="text-sm text-texto-2">
+            <span className="max-md:hidden">{lt.arrastraAqui} · </span>
+            {lt.deN(rutas.length, maximo)}
+          </p>
+          <button type="button" disabled={subiendo || lleno} onClick={() => camara.current?.click()} className={`${boton} md:hidden`}>
+            <Icon nombre="camara" className="size-4" />
+            {l.sacar}
+          </button>
+        </div>
+        <SelectorGaleria
+          negocioId={negocioId}
+          controlRef={galeria}
+          yaPuestas={rutas}
+          maximo={maximo - rutas.length}
+          recortar={recortar}
+          onElegir={(elegidas) => onCambio([...rutas, ...elegidas])}
+        />
+        <input ref={camara} type="file" accept="image/*" capture="environment" hidden onChange={elegidas} aria-label={l.sacar} />
+        <p role="status" className="sr-only">
+          {subiendo ? t.subiendo : ""}
+        </p>
+        <MensajeError>{error}</MensajeError>
+        {dialogoRecorte}
+      </div>
+    );
+  }
 
   // Con fotos ya puestas: no hace falta la franja grande. Las fotos en fila, un cuadrito para sumar más y se pueden reordenar.
   if (!compacto && conMiniaturas && rutas.length > 0) {

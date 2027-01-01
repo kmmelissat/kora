@@ -11,6 +11,8 @@ export type EstadoKori = "quieto" | "ofrece" | "leyendo" | "listo" | "borrosa" |
 /** Lo que Kori propuso: cuántos campos llenó, lo que no pudo ver y las dos salidas (dar por buena la propuesta o quitarla). */
 export type PropuestaKori = {
   campos: number;
+  /** Si se da, va en lugar de «Llené N campos.» (el lote dice en cuántos productos) */
+  resumen?: string;
   /** «la marca y la categoría»: lo que no se vio en la foto, o null si se vio todo */
   noVisto: string | null;
   /** Lo que Kori supuso y conviene revisar («los modelos»), o null si no supuso nada */
@@ -29,8 +31,11 @@ export function CartelKori({
   onOtraFoto,
   onCerrar,
   onLeer,
+  frases,
 }: {
   estado: EstadoKori;
+  /** Las dos frases que se alternan mientras lee, si la pantalla quiere decir otra cosa (por ejemplo, cuál foto va) */
+  frases?: readonly [string, string];
   propuesta?: PropuestaKori;
   /** Con una foto que Kori no pudo leer: volver a intentar con otra */
   onOtraFoto?: () => void;
@@ -49,7 +54,7 @@ export function CartelKori({
   const hizo = estado === "listo" && propuesta && propuesta.campos > 0;
   const contenido = {
     ofrece: { pose: "saludo", texto: l.ofrece },
-    leyendo: { pose: "corriendo", texto: frase === 0 ? l.mirando : l.buscando },
+    leyendo: { pose: "corriendo", texto: frase === 0 ? (frases?.[0] ?? l.mirando) : (frases?.[1] ?? l.buscando) },
     listo: { pose: "saludo", texto: hizo ? l.veo : l.listo },
     borrosa: { pose: "senala", texto: l.borrosa },
     sin_ia: { pose: "senala", texto: l.sinIA },
@@ -77,7 +82,7 @@ export function CartelKori({
           <p className={`text-sm font-semibold leading-snug ${estado === "leyendo" ? "kori-brilla" : "text-texto"}`}>{contenido.texto}</p>
           {hizo && (
             <p className="text-sm text-texto-2">
-              {l.llenoCampos(propuesta.campos)} {l.revisa}
+              {propuesta.resumen ?? l.llenoCampos(propuesta.campos)} {l.revisa}
             </p>
           )}
           {hizo && propuesta.noVisto && <p className="text-sm text-texto-2">{l.noVi(propuesta.noVisto)}</p>}

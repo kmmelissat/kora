@@ -19,17 +19,20 @@ export function EncabezadoTarjeta({
   derecha,
 }: {
   id?: string;
-  icono: NombreIcono;
-  color: keyof typeof FICHAS;
+  /** Sin ícono ni color, el título va solo (las pantallas que no llevan la ficha de color) */
+  icono?: NombreIcono;
+  color?: keyof typeof FICHAS;
   titulo: string;
   ayuda?: string;
   derecha?: ReactNode;
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-lg ${FICHAS[color]}`}>
-        <Icon nombre={icono} className="size-4" />
-      </span>
+      {icono && color && (
+        <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-lg ${FICHAS[color]}`}>
+          <Icon nombre={icono} className="size-4" />
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <h2 id={id} className="text-[16px] leading-8 font-semibold">
           {titulo}
